@@ -25,12 +25,12 @@
 
 1. **下载全部文件到同一个文件夹**（请保持文件名不变）：
    - `AIStudio.zip.001` ~ `AIStudio.zip.005`（5 个必下分卷）
-   - `一键合并与校验.cmd`（推荐，自动合并并校验完整性）
-   - `解压助手.exe`（可选，免手动解压的图形化安装向导）
+   - `merge-and-verify.cmd`（推荐，双击自动合并并校验完整性）
+   - `AIStudio-Setup-Helper.exe`（可选，免手动解压的图形化安装向导）
    - `SHA256.txt`（完整性校验清单）
 2. **合并并解压**：
-   - **方式 A（推荐，无需第三方解压软件）**：双击 `一键合并与校验.cmd`，等待其自动合并生成 `AIStudio.zip` 并校验 SHA-256；随后右键 `AIStudio.zip` 选择「全部提取」到短路径（例如 `D:\AIStudio`），打开目录双击 **`AIStudio.exe`** 即可启动！
-   - **方式 B（解压助手向导）**：先运行 `一键合并与校验.cmd` 得到 `AIStudio.zip`，再双击同目录下的 `解压助手.exe`，选择空目录自动安装并创建快捷方式。
+   - **方式 A（推荐，无需第三方解压软件）**：双击 `merge-and-verify.cmd`，等待其自动合并生成 `AIStudio.zip` 并校验 SHA-256；随后右键 `AIStudio.zip` 选择「全部提取」到短路径（例如 `D:\AIStudio`），打开目录双击 **`AIStudio.exe`** 即可启动！
+   - **方式 B（解压助手向导）**：先运行 `merge-and-verify.cmd` 得到 `AIStudio.zip`，再双击同目录下的 `AIStudio-Setup-Helper.exe`，选择空目录自动安装并创建快捷方式。
    - **方式 C（7-Zip / Bandizip 用户）**：若本机已装 7-Zip / Bandizip，也可以直接右键 `AIStudio.zip.001` 解压得到 `AIStudio` 文件夹，再双击 `AIStudio.exe`。
 3. **连接自己的 AI 模型**：
    - 打开工作台后，点击「连接设置」，登录或配置自己的大模型服务（支持 Codex、Google Antigravity、MiniMax、火山方舟/豆包及多账号会员代理等）。
