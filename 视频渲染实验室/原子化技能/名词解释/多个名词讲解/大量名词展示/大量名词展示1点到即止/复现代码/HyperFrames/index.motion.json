@@ -1,0 +1,8 @@
+{
+  "maxStaticSec": 1.2,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#left-lane", "bySec": 0.5 },
+    { "kind": "appearsBy", "selector": "#right-lane", "bySec": 0.5 },
+    { "kind": "keepsMoving", "withinSelector": "#noun-stream", "maxStaticSec": 1.2 }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "极简策展画报三基底口播",
+  "slug": "minimal-editorial-gallery-three-canvas",
+  "category": "视频口播配图文",
+  "version": "1.1.0",
+  "role": "atomic-talking-head-engine",
+  "systemDefault": false,
+  "licenseStatus": "distilled-original",
+  "licenseLabel": "工作台原创泛化引擎（策展瓷白/黑曜石/博物馆深红三基底画报口播）",
+  "commercialUse": true,
+  "aspectRatios": [
+    "9:16",
+    "3:4",
+    "16:9",
+    "4:3",
+    "custom-even-128-to-4096"
+  ],
+  "defaultResolution": "1080x1920",
+  "fps": 30,
+  "engine": "hyperframes-gsap-rvm-pytorch-gpu",
+  "entryScript": "scripts/produce.mjs",
+  "qaScript": "scripts/qa_check.py",
+  "representativeVideo": "参考视频/极简策展画报三基底口播_全组件视效大赏_9x16.mp4",
+  "coverImage": "参考视频/横版展示封面.jpg",
+  "distillationStats": {
+    "units": 5,
+    "sampleFps": 8,
+    "maxFramesPerSheet": 24,
+    "components": 9,
+    "palettes": 6,
+    "speakerModes": 10
+  },
+  "coreCapabilities": [
+    "美术馆级三基底纯色平滑切换（瓷白 #F2F2F0 ↔ 黑曜石 #121316 ↔ 博物馆深红 #780C07）+ 3套跨行业高定姊妹色板（严格零渐变）",
+    "9类策展画报组件：居中肖像四角元信息、双语门类图库与柔焦弹窗、动态红线划删卡+黑白对比胶囊、平面2.5D/3D透视叠层+手绘红笔圈注、3D透视网格深红锚点、极细瘦体超大数字卡、建筑级红框连线放大对比、深红内收挤压围困、博物馆同色微浮雕章节与黑曜石金句",
+    "动画12原则驱动的人物窗口自适应比例缩放与弧线滑行（随上方信息密度在 62% 英雄肖像 ↔ 42% 高窗 ↔ 24% 方窗 ↔ 粗白描边抠像 ↔ 0% 深红章节间丝滑连续变形）",
+    "原生四画幅架构级重排（9:16 / 3:4 / 16:9 / 4:3），零拉伸人脸裁切 + 100% 真人口播原片色彩保护"
+  ]
+}

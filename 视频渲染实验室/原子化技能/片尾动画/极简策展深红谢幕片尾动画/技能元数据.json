@@ -1,0 +1,25 @@
+{
+  "name": "极简策展深红谢幕片尾动画",
+  "slug": "museum-crimson-outro-credits",
+  "category": "片尾动画",
+  "version": "1.0.0",
+  "role": "atomic-outro-credits-engine",
+  "systemDefault": false,
+  "licenseStatus": "original",
+  "licenseLabel": "工作台自有固定模板（博物馆深红谢幕片尾：左栏动态概括与致谢 + 右栏固定AI剪辑演示）",
+  "commercialUse": true,
+  "aspectRatios": [
+    "16:9"
+  ],
+  "defaultResolution": "1920x1080",
+  "fps": 30,
+  "engine": "pillow-numpy-ffmpeg-subpixel",
+  "entryScript": "scripts/render_outro.py",
+  "representativeVideo": "参考视频/极简策展深红谢幕片尾动画_示例成片.mp4",
+  "coreCapabilities": [
+    "博物馆深红纯色基底（#780C07，零渐变），100% 延续《极简策展画报三基底口播》美术馆级排版美学",
+    "右侧永久固定播放内置自研 AI 剪辑软件演示视频（assets/fixed_outro_video.mp4），自动锁定 10.38s 等长与原音轨",
+    "左侧按固定四段式顺序亚像素丝滑滚屏白色字幕：1.全篇核心概括（可变）→ 2.本片素材来源（可变，无外部素材自动跳过）→ 3.本片制作团队（固定：创作团队）→ 4.大字收尾与创作手记居中定格（固定）",
+    "整技能模板一键直跑：每期视频仅需提供 4 个字段的轻量 JSON，50 秒内稳定输出 1080P 成片与 6 帧 QA 拼图"
+  ]
+}

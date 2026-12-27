@@ -1,0 +1,4 @@
+interface:
+  display_name: "按着文稿打字写在本子上"
+  short_description: "普通换稿直接机械套入账簿模板并自动完成实验和视频渲染"
+  default_prompt: "使用 $notebook-typewriter 的整技能模板直跑模式，把这段中文原文制作成斜角账簿逐字书写动画。"

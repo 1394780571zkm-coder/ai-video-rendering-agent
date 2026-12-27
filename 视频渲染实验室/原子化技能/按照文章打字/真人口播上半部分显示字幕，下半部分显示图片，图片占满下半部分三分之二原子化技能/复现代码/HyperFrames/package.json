@@ -1,0 +1,15 @@
+{
+  "name": "split-caption-image",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx.cmd --yes hyperframes@0.7.71 preview",
+    "prepare": "node scripts/prepare-template.mjs --file user-input.txt --out variables.generated.json",
+    "template:check": "node scripts/check-template-reuse.mjs",
+    "check": "npm.cmd run template:check && npx.cmd --yes hyperframes@0.7.71 check --strict",
+    "snapshot": "npx.cmd --yes hyperframes@0.7.71 snapshot --frames 6",
+    "keyframes": "npx.cmd --yes hyperframes@0.7.71 keyframes . --runtime gsap --json",
+    "render:user": "npm.cmd run prepare && npm.cmd run check && node scripts/render-template.mjs",
+    "render": "node scripts/render-template.mjs"
+  }
+}

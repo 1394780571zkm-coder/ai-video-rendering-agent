@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "source_text": "小红帽走在森林小路上，一只站立的拟人狼从她背后一步一步靠近。小红帽还不知道，危险正在缩短距离。",
+  "requested_mode": "auto",
+  "selected_mode": "full_stage",
+  "route_status": "ordinary",
+  "semantic_facts": {
+    "scene_count": 1,
+    "actor_count": 2,
+    "state_change_only": false,
+    "needs_contextual_background": true,
+    "needs_independent_props": false,
+    "needs_foreground_occlusion": true,
+    "needs_multi_actor_blocking": true,
+    "has_actor_entry_exit": false,
+    "has_continuous_fast_chase": false,
+    "needs_long_panorama": false,
+    "needs_run_cycle": false,
+    "requires_audio": false,
+    "requires_nonstandard_canvas": false,
+    "requires_continuous_joint_animation": false
+  },
+  "evidence": [
+    {
+      "fact": "needs_contextual_background",
+      "quote": "森林小路上",
+      "reason": "地点决定一张完整森林母场景和无人背景层。"
+    },
+    {
+      "fact": "needs_foreground_occlusion",
+      "quote": "走在森林小路上",
+      "reason": "角色需要通过脚边蕨叶与地面关系完成接地。"
+    },
+    {
+      "fact": "needs_multi_actor_blocking",
+      "quote": "一只站立的拟人狼从她背后一步一步靠近",
+      "reason": "狼与小红帽必须在同一母图中确定前后距离和移动通道。"
+    }
+  ],
+  "reason": "文稿不只是人物换表情，而是两名角色在森林空间中发生逐格靠近，并需要前景接地和镜头强化，因此选择完整舞台。"
+}

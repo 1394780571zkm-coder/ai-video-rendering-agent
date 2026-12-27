@@ -1,0 +1,16 @@
+{
+  "duration": 14.4,
+  "maxStaticSec": 2.2,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#commercial-object", "bySec": 0.9 },
+    { "kind": "appearsBy", "selector": "#saved-object", "bySec": 2.9 },
+    { "kind": "appearsBy", "selector": "#virusFree-object", "bySec": 4.85 },
+    { "kind": "appearsBy", "selector": "#comparison-panel", "bySec": 6.95 },
+    { "kind": "appearsBy", "selector": "#conclusion-capsule", "bySec": 12.8 },
+    { "kind": "before", "a": "#commercial-object", "b": "#saved-object" },
+    { "kind": "before", "a": "#saved-object", "b": "#virusFree-object" },
+    { "kind": "before", "a": "#virusFree-object", "b": "#comparison-panel" },
+    { "kind": "staysInFrame", "selector": "#caption-stage" },
+    { "kind": "keepsMoving", "withinSelector": "#main-scene" }
+  ]
+}

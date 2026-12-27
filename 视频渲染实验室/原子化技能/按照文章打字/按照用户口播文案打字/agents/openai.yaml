@@ -1,0 +1,7 @@
+interface:
+  display_name: "按照用户口播文案打字"
+  short_description: "只换口播文字，复用0.25秒紧凑直角运镜模板"
+  default_prompt: "使用 $type-narration-camera-cuts，只把我提供的口播正文填入已验收的0.25秒文字运镜模板并生成同款视频。"
+
+policy:
+  allow_implicit_invocation: true

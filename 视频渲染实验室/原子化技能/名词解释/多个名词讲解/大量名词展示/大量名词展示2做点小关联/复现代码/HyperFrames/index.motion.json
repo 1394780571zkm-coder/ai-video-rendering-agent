@@ -1,0 +1,18 @@
+{
+  "maxStaticSec": 1.4,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#noun-server", "bySec": 2.0 },
+    { "kind": "appearsBy", "selector": "#noun-cpu", "bySec": 5.0 },
+    { "kind": "appearsBy", "selector": "#noun-terminal-app", "bySec": 6.8 },
+    { "kind": "appearsBy", "selector": "#noun-wrench", "bySec": 8.9 },
+    { "kind": "before", "a": "#noun-server", "b": "#noun-cpu" },
+    { "kind": "before", "a": "#noun-cpu", "b": "#noun-terminal-app" },
+    { "kind": "before", "a": "#noun-cpu", "b": "#noun-wrench" },
+    { "kind": "staysInFrame", "selector": "#noun-server" },
+    { "kind": "staysInFrame", "selector": "#noun-cloud" },
+    { "kind": "staysInFrame", "selector": "#noun-cpu" },
+    { "kind": "staysInFrame", "selector": "#noun-terminal" },
+    { "kind": "staysInFrame", "selector": "#noun-wrench" },
+    { "kind": "staysInFrame", "selector": "#noun-agent" }
+  ]
+}

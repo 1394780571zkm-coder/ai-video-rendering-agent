@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D空间像素风动画演示</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #101012; }
+    #composition { width: 100vw; height: 100vh; }
+    #stage { position: relative; overflow: hidden; width: 100%; height: 100%; background: #101012; }
+    .world, .transition { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .world { display: block; }
+    .transition { background: #101012; opacity: 0; pointer-events: none; }
+    .label {
+      position: absolute;
+      left: 5.5%; bottom: 7%;
+      max-width: 89%; width: 89%; white-space: pre-wrap; word-break: break-word;
+      text-align: var(--label-align, left);
+      color: #fff; font: 700 var(--label-size, 42px)/1.18 "Bahnschrift", "Microsoft YaHei", sans-serif;
+      text-shadow: 0 0 0.4em #101012, 0 0 0.1em #101012, 0 0 0.95em var(--accent);
+      opacity: 0; margin: 0; letter-spacing: .025em;
+    }
+  </style>
+</head>
+<body>
+  <main id="composition" data-composition-id="voxel-space" data-start="0" data-width="1920" data-height="1080" data-duration="5.7" data-fps="30">
+    <div id="stage">
+      <canvas class="world" data-layout-ignore aria-hidden="true"></canvas>
+      <p class="label"></p>
+      <div class="transition" data-layout-ignore></div>
+    </div>
+  </main>
+  <script src="./assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+  <script src="./scene-data.js"></script>
+  <script type="module">
+    import { paint } from "./world.mjs";
+    const clock = { time: 0 };
+    const duration = window.VOXEL_PLAN.duration;
+    paint(0);
+    const timeline = window.gsap.timeline({ paused: true });
+    timeline.to(clock, { time: duration, duration, ease: "none", onUpdate: () => paint(clock.time) });
+    window.__timelines = window.__timelines || {};
+    window.__timelines["voxel-space"] = timeline;
+  </script>
+</body>
+</html>

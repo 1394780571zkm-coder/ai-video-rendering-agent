@@ -1,0 +1,4 @@
+interface:
+  display_name: "精致3D数据饼图"
+  short_description: "把五组百分比做成按口播逐项外扩强调的精致3D数据饼图动画"
+  default_prompt: "使用 $create-3d-data-pie-chart，把这段中文口播和五组百分比制作成精致的三维饼图视频；百分比必须真实控制扇形角度，强调时只让外缘伸长。"

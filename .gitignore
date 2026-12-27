@@ -1,0 +1,56 @@
+# Runtime & dependencies
+node_modules/
+.venv/
+.runtime/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local user data, projects & drafts (NEVER commit)
+项目/
+口播原稿/
+口播素材/
+口播文稿提示词化/
+资源库/
+产物/
+output/
+outputs/
+videos/
+发行包/
+文稿编辑器/文稿储存/
+文稿编辑器/内置参考文稿/
+桌面工作台/cover-workspace/data/
+桌面工作台/cover-workspace/实验文件夹/
+桌面工作台/cover-workspace/自媒体真人出镜原子化技能/本人/
+自媒体口播神器/data/
+自媒体口播神器/logs/
+自媒体口播神器/models/
+自媒体口播神器/tools/
+
+# Secrets & local configs
+.env
+.env.*
+*.local.json
+ai-provider-config.json
+api-config.json
+auth.json
+credentials.json
+*.pem
+*.key
+
+# Logs, caches & temporary files
+*.log
+*.tmp
+*.bak
+.tmp/
+tmp/
+.pytest_cache/
+.obsidian/
+.codex*/
+.branchlens/
+.claude/
+_codex_tmp/
+_备份/
+.DS_Store
+Thumbs.db

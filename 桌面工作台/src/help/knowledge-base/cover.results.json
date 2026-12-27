@@ -1,0 +1,45 @@
+{
+  "mode": "cover",
+  "id": "cover.results",
+  "title": "封面结果与窗口控制",
+  "scope": "当前封面结果及窗口",
+  "source": "桌面工作台/cover-workspace/src/public/app.js",
+  "controls": [
+    {
+      "key": "style-id",
+      "label": "选择参考风格",
+      "purpose": "选中一张参考模板并锁定本次生成风格。"
+    },
+    {
+      "key": "download-index",
+      "label": "下载",
+      "purpose": "保存所选封面图片。"
+    },
+    {
+      "key": "doodle-index",
+      "label": "修改",
+      "purpose": "打开指定封面结果的涂鸦修改入口。"
+    },
+    {
+      "key": "window-action=minimize",
+      "label": "最小化窗口",
+      "purpose": "最小化窗口。"
+    },
+    {
+      "key": "window-action=maximize",
+      "label": "最大化或还原窗口",
+      "purpose": "改变窗口显示状态。"
+    },
+    {
+      "key": "window-action=close",
+      "label": "关闭窗口",
+      "purpose": "关闭封面窗口。"
+    },
+    {
+      "key": "class=copy-prompt-button",
+      "label": "一键复制",
+      "purpose": "复制当前生成的封面提示词。",
+      "guideable": false
+    }
+  ]
+}

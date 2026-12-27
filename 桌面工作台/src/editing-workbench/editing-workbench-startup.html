@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>剪辑工作台 - 启动向导</title>
+  <link rel="stylesheet" href="editing-workbench.css">
+  <style>
+    .startup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+    }
+
+    .startup-wizard {
+      background: #2d2d2d;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 800px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .wizard-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .wizard-header h2 {
+      margin: 0 0 10px 0;
+      font-size: 28px;
+      color: #fff;
+    }
+
+    .wizard-header p {
+      margin: 0;
+      color: #999;
+      font-size: 14px;
+    }
+
+    .wizard-steps {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: #3a3a3a;
+      border-radius: 20px;
+      font-size: 14px;
+      color: #999;
+    }
+
+    .step-indicator.active {
+      background: linear-gradient(135deg, #ff6b35 0%, #ff9068 100%);
+      color: white;
+    }
+
+    .step-indicator .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .wizard-content {
+      background: #3a3a3a;
+      border-radius: 12px;
+      padding: 30px;
+      min-height: 400px;
+    }
+
+    .content-section {
+      display: none;
+    }
+
+    .content-section.active {
+      display: block;
+    }
+
+    .import-area {
+      border: 3px dashed #666;
+      border-radius: 12px;
+      padding: 60px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: #2d2d2d;
+    }
+
+    .import-area:hover {
+      border-color: #ff6b35;
+      background: #353535;
+    }
+
+    .import-area .icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .import-area h3 {
+      margin: 0 0 10px 0;
+      font-size: 20px;
+      color: #fff;
+    }
+
+    .import-area p {
+      margin: 0;
+      color: #999;
+      font-size: 14px;
+    }
+
+    .import-area .supported-formats {
+      margin-top: 15px;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .manuscript-selector {
+      margin-bottom: 30px;
+    }
+
+    .manuscript-selector label {
+      display: block;
+      margin-bottom: 10px;
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    .manuscript-selector select {
+      width: 100%;
+      padding: 12px;
+      background: #2d2d2d;
+      border: 1px solid #555;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .clip-settings {
+      margin-top: 30px;
+    }
+
+    .clip-settings h4 {
+      margin: 0 0 20px 0;
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .setting-row label {
+      flex: 1;
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    .setting-row input[type="number"] {
+      width: 100px;
+      padding: 8px 12px;
+      background: #2d2d2d;
+      border: 1px solid #555;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .setting-row .unit {
+      color: #999;
+      font-size: 14px;
+    }
+
+    .preset-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      padding: 6px 12px;
+      background: #2d2d2d;
+      border: 1px solid #555;
+      border-radius: 6px;
+      color: #ccc;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover {
+      background: #404040;
+      border-color: #ff6b35;
+    }
+
+    .file-info {
+      background: #2d2d2d;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 20px;
+      display: none;
+    }
+
+    .file-info.show {
+      display: block;
+    }
+
+    .file-info h4 {
+      margin: 0 0 15px 0;
+      font-size: 16px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .file-info .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .info-item .label {
+      color: #999;
+    }
+
+    .info-item .value {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .wizard-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .btn-wizard {
+      flex: 1;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-wizard.btn-secondary {
+      background: #555;
+      color: #fff;
+    }
+
+    .btn-wizard.btn-secondary:hover {
+      background: #666;
+    }
+
+    .btn-wizard.btn-primary {
+      background: linear-gradient(135deg, #ff6b35 0%, #ff9068 100%);
+      color: white;
+    }
+
+    .btn-wizard.btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+    }
+
+    .btn-wizard:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="startup-overlay" id="startupOverlay">
+    <div class="startup-wizard">
+      <div class="wizard-header">
+        <h2>🎬 剪辑工作台尚未解锁</h2>
+        <p>「英雄总会在关键时刻现身!」需要无法成为人只单。并开始快运自动功伤。每个等待金宝流言后对交字。</p>
+      </div>
+
+      <div class="wizard-steps">
+        <div class="step-indicator active" data-step="1">
+          <span class="step-num">1</span>
+          <span>导入口播 / 台词</span>
+        </div>
+        <div class="step-indicator" data-step="2">
+          <span class="step-num">2</span>
+          <span>写入文稿 / 台词</span>
+        </div>
+        <div class="step-indicator" data-step="3">
+          <span class="step-num">3</span>
+          <span>剪辑设置</span>
+        </div>
+      </div>
+
+      <div class="wizard-content">
+        <!-- 步骤1：导入口播音频/视频 -->
+        <div class="content-section active" data-section="1">
+          <div class="import-area" id="audioImportArea">
+            <span class="icon">🎤</span>
+            <h3>导入口播视频 / 音频</h3>
+            <p>点击选择或拖拽文件到此处</p>
+            <p class="supported-formats">支持格式：MP4, MOV, MKV, AVI, WEBM, M4V, MP3, WAV, M4A</p>
+          </div>
+          <input type="file" id="audioFileInput" accept="audio/*,video/*" style="display: none;" />
+
+          <div class="file-info" id="audioInfo">
+            <h4>🎵 音频信息</h4>
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="label">文件名：</span>
+                <span class="value" id="audioName">-</span>
+              </div>
+              <div class="info-item">
+                <span class="label">时长：</span>
+                <span class="value" id="audioDuration">-</span>
+              </div>
+              <div class="info-item">
+                <span class="label">大小：</span>
+                <span class="value" id="audioSize">-</span>
+              </div>
+              <div class="info-item">
+                <span class="label">格式：</span>
+                <span class="value" id="audioFormat">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 步骤2：选择或输入文稿 -->
+        <div class="content-section" data-section="2">
+          <div class="manuscript-selector">
+            <label>📝 选择已有文稿（可选）：</label>
+            <select id="manuscriptSelect">
+              <option value="">-- 请选择一篇文稿或手动输入 --</option>
+              <option value="送大家一个ai桌宠">送大家一个ai桌宠</option>
+              <option value="demo">示例文稿</option>
+            </select>
+          </div>
+
+          <div class="file-info" id="manuscriptInfo">
+            <h4>📄 文稿信息</h4>
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="label">标题：</span>
+                <span class="value" id="infoTitle">-</span>
+              </div>
+              <div class="info-item">
+                <span class="label">单元数：</span>
+                <span class="value" id="infoUnits">-</span>
+              </div>
+              <div class="info-item">
+                <span class="label">字数：</span>
+                <span class="value" id="infoChars">-</span>
+              </div>
+              <div class="info-item">
+                <span class="label">素材标注：</span>
+                <span class="value" id="infoMedia">-</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px; text-align: center;">
+            <div style="display: inline-block; padding: 0 20px;">
+              <span style="color: #999;">或</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <label style="display: block; margin-bottom: 10px; color: #ccc; font-size: 14px;">✍️ 直接输入台词文本：</label>
+            <textarea
+              id="manualScriptInput"
+              placeholder="输入您的台词或文稿内容，系统将根据音频自动匹配和剪辑..."
+              style="width: 100%; min-height: 200px; padding: 15px; background: #2d2d2d; border: 1px solid #555; border-radius: 8px; color: #fff; font-size: 14px; font-family: inherit; resize: vertical; line-height: 1.8;"
+            ></textarea>
+            <div style="margin-top: 8px; font-size: 12px; color: #999;">
+              💡 提示：可以直接粘贴台词，也可以跳过此步骤，稍后在工作台中补充
+            </div>
+          </div>
+        </div>
+
+        <!-- 步骤3：剪辑设置 -->
+        <div class="content-section" data-section="3">
+          <div class="clip-settings">
+            <h4>剪辑点保留设置</h4>
+
+            <div class="setting-row">
+              <label>📍 剪辑点定义：</label>
+              <select id="clipPointMode" style="width: 200px; padding: 8px;">
+                <option value="exact">精确剪辑（仅保留口播文本对应时间）</option>
+                <option value="extend" selected>延伸剪辑（片头片尾向外延伸）</option>
+              </select>
+            </div>
+
+            <div class="setting-row" id="headExtendRow">
+              <label>🔼 片头向前延伸：</label>
+              <input type="number" id="headExtend" value="20" min="0" max="500" step="10" />
+              <span class="unit">毫秒</span>
+            </div>
+
+            <div class="setting-row" id="tailExtendRow">
+              <label>🔽 片尾向后延伸：</label>
+              <input type="number" id="tailExtend" value="20" min="0" max="500" step="10" />
+              <span class="unit">毫秒</span>
+            </div>
+
+            <div class="setting-row">
+              <label>快速设置：</label>
+              <div class="preset-buttons">
+                <button class="preset-btn" data-preset="0">0 毫秒</button>
+                <button class="preset-btn" data-preset="10">10 毫秒</button>
+                <button class="preset-btn" data-preset="20">20 毫秒</button>
+                <button class="preset-btn" data-preset="50">50 毫秒</button>
+                <button class="preset-btn" data-preset="100">100 毫秒</button>
+                <button class="preset-btn" data-preset="200">200 毫秒</button>
+              </div>
+            </div>
+
+            <div style="margin-top: 20px; padding: 15px; background: #2d2d2d; border-radius: 8px; font-size: 13px; color: #999; line-height: 1.6;">
+              <strong style="color: #fff;">💡 说明：</strong><br>
+              • <strong>精确剪辑</strong>：严格按照识别的文本时间点进行剪辑<br>
+              • <strong>延伸剪辑</strong>：在文本时间点基础上，片头向前、片尾向后延伸一定时间，避免口播内容被截断<br>
+              • <strong>推荐设置</strong>：片头片尾各延伸 20 毫秒，兼顾精准度和流畅度
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-actions">
+        <button class="btn-wizard btn-secondary" id="btnPrev" disabled>上一步</button>
+        <button class="btn-wizard btn-secondary" id="btnSkip">跳过向导</button>
+        <button class="btn-wizard btn-primary" id="btnNext" disabled>下一步</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="editing-workbench-startup.js"></script>
+</body>
+</html>

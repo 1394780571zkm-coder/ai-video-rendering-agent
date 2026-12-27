@@ -1,0 +1,10 @@
+{
+  "name": "reusable-3d-phone-model",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.7.68 preview",
+    "check": "npx --yes hyperframes@0.7.68 check",
+    "render": "npx --yes hyperframes@0.7.68 render"
+  }
+}

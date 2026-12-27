@@ -1,0 +1,13 @@
+{
+  "source": "AI generated 16-frame crumpled-paper sprite sheet",
+  "referencePixelsUsed": false,
+  "frameCount": 16,
+  "firstHalf": "frames 0-7 continue unfolding inside outgoing character mask",
+  "midpoint": "frame 7 fully covers outgoing mask; frame 8 continues on incoming mask with a small center opening",
+  "secondHalf": "frames 8-15 continue outward as a hollow physical-paper ring inside incoming character mask",
+  "finalFrame": "fully transparent",
+  "outputSize": {
+    "width": 973,
+    "height": 1459
+  }
+}

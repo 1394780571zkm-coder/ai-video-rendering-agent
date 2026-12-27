@@ -1,0 +1,4 @@
+interface:
+  display_name: "环形展示图片或视频"
+  short_description: "把四至七个图片或视频嵌入固定三维环形转轮"
+  default_prompt: "使用 $ring-media-carousel-template 把我提供的四至七个图片或视频嵌入固定环形转轮并渲染。"

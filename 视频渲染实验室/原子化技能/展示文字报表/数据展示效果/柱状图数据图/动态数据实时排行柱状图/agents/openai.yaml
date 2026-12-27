@@ -1,0 +1,4 @@
+interface:
+  display_name: "动态数据实时排行柱状图"
+  short_description: "识别并补全连续排行，每秒运行且最高项实时置顶"
+  default_prompt: "使用 $dynamic-ranking-bar-race 从原文识别真实连续排行；宽范围只点名少数对象时补充同口径实体及完整时间序列，再制作从零到首个样本、随后每秒持续运行并将最高项丝滑置顶的强斜向排行榜。"

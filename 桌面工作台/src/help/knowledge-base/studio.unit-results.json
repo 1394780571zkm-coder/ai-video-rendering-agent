@@ -1,0 +1,102 @@
+{
+  "mode": "studio",
+  "id": "studio.unit-results",
+  "title": "单元成品、任务与文件操作",
+  "scope": "当前项目中的指定单元、任务或结果",
+  "source": "桌面工作台/src/renderer.js",
+  "controls": [
+    {
+      "key": "studioRetry",
+      "label": "重新读取",
+      "purpose": "重试加载当前剪辑台。"
+    },
+    {
+      "key": "open-keyframe",
+      "label": "查看关键帧",
+      "purpose": "打开指定任务关键帧文件。"
+    },
+    {
+      "key": "open-unit-job",
+      "label": "打开任务",
+      "purpose": "打开选中的单元制作任务。"
+    },
+    {
+      "key": "accept-unit-job",
+      "label": "确认单元任务",
+      "purpose": "确认指定制作任务的结果。"
+    },
+    {
+      "key": "open-formal-unit-output",
+      "label": "打开正式成片",
+      "purpose": "打开当前指定单元的正式输出文件。"
+    },
+    {
+      "key": "open-skill-root",
+      "label": "打开技能文件夹",
+      "purpose": "打开指定技能的目录。"
+    },
+    {
+      "key": "open-file",
+      "label": "打开绑定文件",
+      "purpose": "打开指定绑定文件。"
+    },
+    {
+      "key": "review-video",
+      "label": "打开并批注",
+      "purpose": "打开指定视频成品进行批注。"
+    },
+    {
+      "key": "review-job",
+      "label": "打开并批注任务",
+      "purpose": "打开选中的单元动画结果进行批注。"
+    },
+    {
+      "key": "open-folder",
+      "label": "打开输出文件夹",
+      "purpose": "查看指定任务的输出目录。"
+    },
+    {
+      "key": "timeline-id",
+      "label": "选择单元",
+      "purpose": "定位指定单元并成为当前编辑对象。"
+    },
+    {
+      "key": "render-unit-id",
+      "label": "制作指定单元",
+      "purpose": "在指定单元上执行相应的动画制作操作。"
+    },
+    {
+      "key": "style-index",
+      "label": "查看样例风格",
+      "purpose": "选择对应的参考风格。"
+    },
+    {
+      "key": "unit-material-close",
+      "label": "关闭补素材窗口",
+      "purpose": "关闭当前补素材对话框。"
+    },
+    {
+      "key": "unitMaterialFileInput",
+      "label": "选补充素材文件",
+      "purpose": "将选择的本地文件加入当前补素材表单。"
+    },
+    {
+      "key": "delete-project-id",
+      "label": "删除项目",
+      "purpose": "在项目列表对指定项目发起删除操作，移到回收站。",
+      "guideable": false
+    },
+    {
+      "key": "codex-select-value",
+      "label": "选择模型选项",
+      "purpose": "在模型设置的下拉选项中设置对应值。",
+      "guideable": false
+    },
+    {
+      "key": "close",
+      "label": "关闭当前弹窗",
+      "purpose": "关闭控件所在的子窗口；多个弹窗复用此标记，必须以当前弹窗为准。",
+      "guideable": false
+    }
+  ]
+}

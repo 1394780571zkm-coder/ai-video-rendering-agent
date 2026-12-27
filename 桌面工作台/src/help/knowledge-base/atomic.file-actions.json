@@ -1,0 +1,19 @@
+{
+  "mode": "atomic",
+  "id": "atomic.file-actions",
+  "title": "独立任务文件",
+  "scope": "选定独立任务产物",
+  "source": "桌面工作台/src/renderer.js",
+  "controls": [
+    {
+      "key": "open-atomic-path",
+      "label": "打开独立任务文件",
+      "purpose": "打开当前独立任务的指定成品或素材。"
+    },
+    {
+      "key": "reveal-atomic-path",
+      "label": "打开所在文件夹",
+      "purpose": "在资源管理器定位指定任务文件。"
+    }
+  ]
+}

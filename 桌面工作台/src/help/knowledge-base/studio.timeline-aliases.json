@@ -1,0 +1,57 @@
+{
+  "mode": "studio",
+  "id": "studio.timeline-aliases",
+  "title": "时间线与口播窗口入口",
+  "scope": "当前剪辑工程",
+  "source": "桌面工作台/src/edit-studio-app.js",
+  "controls": [
+    {
+      "key": "transport=play",
+      "label": "播放或暂停",
+      "purpose": "控制当前预览播放。"
+    },
+    {
+      "key": "right-tab=narration",
+      "label": "口播校对",
+      "purpose": "显示口播校对面板。"
+    },
+    {
+      "key": "cmd=confirmTrimSuggestions",
+      "label": "应用剪辑建议",
+      "purpose": "应用当前建议删除区间。"
+    },
+    {
+      "key": "cmd=cancelTrimSuggestions",
+      "label": "取消剪辑建议",
+      "purpose": "取消当前剪辑建议。"
+    },
+    {
+      "key": "cmd=addTrimCut",
+      "label": "添加黄条",
+      "purpose": "在播放头附近新建删除建议区间。"
+    },
+    {
+      "key": "stProxyState",
+      "label": "预览代理状态",
+      "purpose": "显示原片代理准备情况。"
+    },
+    {
+      "key": "class=codex-select-trigger",
+      "label": "打开模型选项",
+      "purpose": "展开模型或运行参数下拉候选。",
+      "guideable": false
+    },
+    {
+      "key": "class=st-ghost",
+      "label": "取消画幅设置",
+      "purpose": "关闭画幅设置表单。",
+      "guideable": false
+    },
+    {
+      "key": "class=st-export",
+      "label": "应用画幅",
+      "purpose": "确认当前画幅数值并应用到项目。",
+      "guideable": false
+    }
+  ]
+}

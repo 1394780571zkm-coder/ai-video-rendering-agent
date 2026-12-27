@@ -1,0 +1,41 @@
+@font-face { font-family: "Noto Sans SC Local"; src: url("./assets/fonts/NotoSansSC-VF.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "Noto Serif SC Local"; src: url("./assets/fonts/NotoSerifSC-VF.ttf") format("truetype"); font-display: block; }
+* { box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; margin: 0; overflow: hidden; background: #e8e4dc; }
+body { font-family: "Noto Sans SC Local", sans-serif; }
+#root, #curie-chain-scene { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.paper-field { position: absolute; inset: 0; background: #e8e4dc; }
+.line-art { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: .9; }
+#camera-viewport { position: absolute; inset: 0; overflow: hidden; }
+#world { position: absolute; top: 0; left: 0; width: 3920px; height: 1080px; transform-origin: 0 0; will-change: transform; }
+.connectors { position: absolute; inset: 0; z-index: 1; width: 3920px; height: 1080px; overflow: visible; }
+.connector { transform-box: fill-box; transform-origin: 0% 50%; will-change: transform, opacity; filter: drop-shadow(0 6px 0 rgba(64, 60, 53, .16)); }
+.arrow-outline, .arrow-fill { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.arrow-outline { stroke: #514e48; stroke-width: 38px; }
+.arrow-fill { stroke: #fffdf8; stroke-width: 30px; }
+.arrow-head { fill: #fffdf8; stroke: #514e48; stroke-width: 4px; stroke-linejoin: round; }
+.noun-card { position: absolute; z-index: 2; width: 520px; height: 600px; transform-origin: 50% 50%; }
+.card-radioactivity { left: 40px; top: 210px; }
+.card-elements { left: 700px; top: 340px; }
+.card-isolation { left: 1360px; top: 210px; }
+.card-xray { left: 2020px; top: 340px; }
+.card-nobel { left: 2680px; top: 210px; }
+.card-legacy { left: 3340px; top: 340px; }
+.card-pop, .card-float { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform, opacity; }
+.noun-art { display: block; width: 520px; height: 410px; margin: 0 auto; object-fit: contain; }
+.noun-label { position: absolute; bottom: 24px; left: 50%; display: flex; align-items: baseline; gap: 14px; min-width: 300px; padding: 16px 26px 18px; color: #302d29; background: #fffdf8; border: 3px solid #514e48; box-shadow: 8px 8px 0 rgba(81, 78, 72, .15); transform: translateX(-50%) rotate(-1.2deg); }
+.card-elements .noun-label { transform: translateX(-50%) rotate(1deg); }
+.card-isolation .noun-label { transform: translateX(-50%) rotate(-.8deg); }
+.card-xray .noun-label { transform: translateX(-50%) rotate(1.2deg); }
+.card-nobel .noun-label { transform: translateX(-50%) rotate(-1deg); }
+.card-legacy .noun-label { transform: translateX(-50%) rotate(.9deg); }
+.noun-label span { color: #b58a31; font-family: "Noto Serif SC Local", serif; font-size: 20px; font-weight: 800; letter-spacing: .04em; }
+.noun-label strong { font-family: "Noto Serif SC Local", serif; font-size: 42px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+.micro-note { position: absolute; top: 22px; right: -6px; padding: 12px 18px 14px; color: #38342f; background: #f2dda1; border: 2.5px solid #514e48; box-shadow: 5px 5px 0 rgba(81, 78, 72, .13); font-size: 22px; font-weight: 760; letter-spacing: .03em; white-space: nowrap; transform: rotate(3.5deg); transform-origin: 50% 50%; }
+.card-elements .micro-note { top: 4px; right: 8px; transform: rotate(-3deg); }
+.card-isolation .micro-note { top: 45px; right: -4px; transform: rotate(2.5deg); }
+.card-xray .micro-note { top: 10px; right: -6px; transform: rotate(-2.8deg); }
+.card-legacy .micro-note { top: 12px; right: -20px; transform: rotate(-3deg); }
+.note-stack { position: absolute; top: -4px; right: -18px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.note-stack .micro-note { position: relative; top: auto; right: auto; transform: rotate(2.5deg); }
+.note-stack .note-secondary { margin-right: 28px; transform: rotate(-2deg); }

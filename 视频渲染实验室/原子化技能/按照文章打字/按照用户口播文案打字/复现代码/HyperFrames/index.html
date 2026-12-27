@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>按照用户口播文案打字</title>
+    <script src="assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+    <script src="content.generated.js"></script>
+    <style>
+      @font-face {
+        font-family: "NarrationBlack";
+        src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #010001;
+      }
+
+      body {
+        font-family: "NarrationBlack", sans-serif;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      #typewriter-scene,
+      #stage,
+      .stage-fill {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      .stage-fill {
+        background: #010001;
+      }
+
+      #world {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1px;
+        height: 1px;
+        transform-origin: 0 0;
+        will-change: transform;
+      }
+
+      .phrase-group {
+        position: absolute;
+        transform-origin: 0 0;
+      }
+
+      .word-block {
+        position: absolute;
+        display: block;
+        margin: 0;
+        color: #fcfcfc;
+        font-family: "NarrationBlack", sans-serif;
+        font-weight: 900;
+        letter-spacing: -0.064em;
+        text-align: left;
+        white-space: nowrap;
+        word-break: normal;
+        overflow: visible;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+
+      .word-block .base,
+      .word-block .accent {
+        display: inline;
+      }
+
+      .word-block .accent {
+        color: #a5050a;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="50.68"
+      data-width="1920"
+      data-height="1080"
+    >
+      <section
+        id="typewriter-scene"
+        class="clip"
+        data-start="0"
+        data-duration="50.68"
+        data-track-index="1"
+      >
+        <div id="stage">
+          <div class="stage-fill" data-layout-ignore></div>
+          <div id="world" data-layout-allow-overflow></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (() => {
+        const content = window.__TYPEWRITER_CONTENT__;
+        if (!content || !Array.isArray(content.segments) || content.segments.length === 0) {
+          throw new Error("content.generated.js 没有有效文字计划");
+        }
+
+        const world = document.getElementById("world");
+        const scene = document.getElementById("typewriter-scene");
+        scene.dataset.duration = String(content.duration);
+
+        if (!Array.isArray(content.groups) || content.groups.length === 0) {
+          throw new Error("content.generated.js 没有直角文字组计划");
+        }
+
+        const groupElements = new Map();
+        for (const group of content.groups) {
+          const groupElement = document.createElement("div");
+          groupElement.id = group.id;
+          groupElement.className = "phrase-group";
+          groupElement.dataset.hfId = group.id;
+          groupElement.dataset.layoutIgnore = "";
+          groupElement.style.left = `${group.x}px`;
+          groupElement.style.top = `${group.y}px`;
+          groupElement.style.width = `${group.width}px`;
+          groupElement.style.height = `${group.height}px`;
+          groupElement.style.transform = `rotate(${group.rotation}deg)`;
+          world.append(groupElement);
+          groupElements.set(group.id, groupElement);
+        }
+
+        const renderers = content.segments.map((segment) => {
+          const groupElement = groupElements.get(segment.groupId);
+          if (!groupElement) throw new Error(`${segment.id} 找不到所属文字组 ${segment.groupId}`);
+          const block = document.createElement("div");
+          block.id = segment.id;
+          block.className = "word-block";
+          block.dataset.hfId = segment.id;
+          block.dataset.layoutIgnore = "";
+          block.style.left = `${segment.localX}px`;
+          block.style.top = `${segment.localY}px`;
+          block.style.width = `${segment.maxWidth}px`;
+          block.style.height = `${segment.estimatedHeight}px`;
+          block.style.fontSize = `${segment.fontSize}px`;
+          block.style.lineHeight = String(segment.lineHeight);
+
+          const base = document.createElement("span");
+          const accent = document.createElement("span");
+          base.className = "base";
+          accent.className = "accent";
+          block.append(base, accent);
+          groupElement.append(block);
+
+          const baseChars = Array.from(segment.baseText);
+          const accentChars = Array.from(segment.accentText);
+          const totalChars = baseChars.length + accentChars.length;
+          let lastCount = -1;
+
+          return {
+            segment,
+            update(time) {
+              let count = 0;
+              if (time >= segment.typeEnd) count = totalChars;
+              else if (time >= segment.typingStart) {
+                const progress = (time - segment.typingStart) / segment.typingDuration;
+                count = Math.min(totalChars, Math.max(0, Math.floor(progress * totalChars + 1e-6)));
+              }
+              if (count === lastCount) return;
+              lastCount = count;
+              const baseCount = Math.min(baseChars.length, count);
+              const accentCount = Math.max(0, count - baseChars.length);
+              base.textContent = baseChars.slice(0, baseCount).join("");
+              accent.textContent = accentChars.slice(0, accentCount).join("");
+            },
+          };
+        });
+
+        const firstCamera = content.segments[0].camera;
+        const camera = {
+          focusX: firstCamera.focusX,
+          focusY: firstCamera.focusY,
+          scale: firstCamera.scale * 0.58,
+          rotation: firstCamera.rotation,
+        };
+
+        function applyCamera() {
+          const radians = (camera.rotation * Math.PI) / 180;
+          const cos = Math.cos(radians);
+          const sin = Math.sin(radians);
+          const scaledX = camera.focusX * camera.scale;
+          const scaledY = camera.focusY * camera.scale;
+          const rotatedX = scaledX * cos - scaledY * sin;
+          const rotatedY = scaledX * sin + scaledY * cos;
+          const translateX = 960 - rotatedX;
+          const translateY = 540 - rotatedY;
+          world.style.transform = `translate3d(${translateX}px, ${translateY}px, 0) rotate(${camera.rotation}deg) scale(${camera.scale})`;
+        }
+
+        applyCamera();
+
+        window.__timelines = window.__timelines || {};
+        const timeline = gsap.timeline({ paused: true });
+
+        content.segments.forEach((segment, index) => {
+          const target = segment.camera;
+          const targetPose = {
+            focusX: target.focusX,
+            focusY: target.focusY,
+            scale: target.scale,
+            rotation: target.rotation,
+          };
+          const moveDuration = segment.moveDuration;
+          const arriveDuration = moveDuration * (target.impact ? 0.52 : 0.76);
+          const settleDuration = moveDuration - arriveDuration;
+          const direction = index % 2 === 0 ? 1 : -1;
+          const overshoot = {
+            focusX: target.focusX,
+            focusY: target.focusY,
+            scale: target.punchScale,
+            rotation: target.rotation,
+          };
+
+          timeline.to(
+            camera,
+            {
+              ...overshoot,
+              duration: arriveDuration,
+              ease: target.impact ? "expo.inOut" : "power4.inOut",
+              onUpdate: applyCamera,
+            },
+            segment.start,
+          );
+          timeline.to(
+            camera,
+            {
+              ...targetPose,
+              duration: settleDuration,
+              ease: target.impact ? "power4.out" : "sine.out",
+              onUpdate: applyCamera,
+            },
+            segment.start + arriveDuration,
+          );
+
+          const driftStart = segment.start + moveDuration;
+          const driftDuration = Math.max(0, segment.end - driftStart);
+          if (driftDuration > 0.06) {
+            const worldAngle = (segment.groupRotation * Math.PI) / 180;
+            const driftDistance = direction * 6 / Math.max(0.7, target.scale);
+            timeline.to(
+              camera,
+              {
+                focusX: target.focusX + Math.cos(worldAngle) * driftDistance,
+                focusY: target.focusY + Math.sin(worldAngle) * driftDistance,
+                scale: target.scale * (1 + direction * 0.004),
+                rotation: target.rotation,
+                duration: driftDuration,
+                ease: "sine.inOut",
+                onUpdate: applyCamera,
+              },
+              driftStart,
+            );
+          }
+        });
+
+        const driver = { time: 0 };
+        timeline.to(
+          driver,
+          {
+            time: content.duration,
+            duration: content.duration,
+            ease: "none",
+            onUpdate: () => {
+              for (const renderer of renderers) renderer.update(driver.time);
+            },
+          },
+          0,
+        );
+
+        for (const renderer of renderers) renderer.update(0);
+        window.__timelines.main = timeline;
+      })();
+    </script>
+  </body>
+</html>

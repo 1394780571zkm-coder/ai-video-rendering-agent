@@ -1,0 +1,64 @@
+{
+  "duration": 38,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#card-user",
+      "bySec": 1.1
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#card-rider",
+      "bySec": 1.7
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#card-platform",
+      "bySec": 3.7
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#back-word-left",
+      "bySec": 5.9
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#back-word-right",
+      "bySec": 5.9
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#premise-title",
+      "bySec": 10.4
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#premise-1",
+      "bySec": 12.5
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#premise-2",
+      "bySec": 16.8
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#premise-3",
+      "bySec": 21.2
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#card-ai-delivery",
+      "bySec": 26.9
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#final-transformation",
+      "bySec": 35.5
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#final-transformation"
+    }
+  ]
+}

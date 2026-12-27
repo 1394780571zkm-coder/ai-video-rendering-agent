@@ -1,0 +1,14 @@
+{
+  "metricLabel": "成交额",
+  "startValue": 0,
+  "targetValue": 1250000000,
+  "prefix": "¥",
+  "unit": "元",
+  "axisDivisor": 100000000,
+  "axisUnit": "亿元",
+  "metricKind": "money",
+  "chartMode": "candlestick",
+  "reportTitle": "成交额资金趋势",
+  "xLabels": "起点,Q1,Q2,Q3,Q4,当前",
+  "accentColor": "#d63b43"
+}

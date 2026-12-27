@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>木兰说文章展示</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #d8c59c;
+      font-family: Arial, sans-serif;
+    }
+
+    [data-composition-id] {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      color: #2b2116;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255,255,242,.45), transparent 34%),
+        radial-gradient(circle at 78% 72%, rgba(122,76,32,.14), transparent 42%),
+        linear-gradient(135deg, #eadbb6, #cdb782 52%, #ead9b0);
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      opacity: .38;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(96,66,34,.055) 0, rgba(96,66,34,.055) 1px, transparent 1px, transparent 10px),
+        radial-gradient(circle, rgba(72,50,31,.12) 0 1px, transparent 1.5px);
+      background-size: 100% 100%, 22px 22px;
+      mix-blend-mode: multiply;
+    }
+
+    .ink-wash {
+      position: absolute;
+      left: -160px;
+      bottom: -180px;
+      width: 1060px;
+      height: 560px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(80,48,20,.22), transparent 68%);
+      filter: blur(24px);
+      opacity: .56;
+    }
+
+    .hero {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 760px;
+      height: 1080px;
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(.76);
+      filter: drop-shadow(0 42px 48px rgba(62, 39, 14, .34));
+    }
+
+    .hero img {
+      position: absolute;
+      left: -812px;
+      top: -34px;
+      width: 2054px;
+      height: auto;
+      object-fit: contain;
+      filter: saturate(.96) contrast(1.04);
+    }
+
+    .right {
+      position: absolute;
+      left: 790px;
+      top: 104px;
+      width: 1010px;
+      height: 850px;
+      opacity: 0;
+      transform: translateX(44px);
+    }
+
+    .eyebrow {
+      margin-bottom: 18px;
+      color: rgba(78, 53, 28, .66);
+      font-size: 24px;
+      letter-spacing: .18em;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      color: #291c12;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 58px;
+      line-height: 1.08;
+      text-align: center;
+      text-shadow: 0 2px 0 rgba(255,255,255,.34);
+    }
+
+    .quote-area {
+      position: absolute;
+      left: 40px;
+      top: 174px;
+      width: 900px;
+      height: 620px;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(26px) scale(.98);
+    }
+
+    .quote-paper {
+      position: absolute;
+      left: 300px;
+      top: 4px;
+      width: 240px;
+      height: 610px;
+      background: rgba(255, 250, 232, .28);
+      box-shadow: 0 20px 44px rgba(90, 62, 22, .08);
+    }
+
+    .quote-mark {
+      position: absolute;
+      color: rgba(128, 93, 45, .64);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 126px;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .quote-open {
+      left: 82px;
+      top: 32px;
+    }
+
+    .quote-close {
+      right: 52px;
+      bottom: 34px;
+    }
+
+    .quote-viewport {
+      position: absolute;
+      left: 172px;
+      top: 125px;
+      width: 655px;
+      height: 392px;
+      overflow: hidden;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 9%, black 88%, transparent 100%);
+    }
+
+    .quote-inner {
+      color: rgba(51, 35, 22, .9);
+      font-size: 28px;
+      line-height: 1.85;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .quote-inner p {
+      margin: 0 0 28px;
+    }
+
+    .quote-inner .lead {
+      color: rgba(48, 31, 18, .96);
+      font-size: 34px;
+      line-height: 1.75;
+      font-weight: 800;
+    }
+
+    .source {
+      position: absolute;
+      left: 210px;
+      top: 734px;
+      width: 600px;
+      color: rgba(55, 35, 20, .48);
+      font-size: 22px;
+      letter-spacing: .08em;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div data-composition-id="mulan-article-showcase" data-start="0" data-duration="9" data-width="1920" data-height="1080">
+    <div class="paper-grain"></div>
+    <div class="ink-wash"></div>
+
+    <section class="hero" data-layout-ignore>
+      <img src="assets/木兰诗古书_正面抠图.png" alt="木兰诗古书" />
+    </section>
+
+    <section class="right">
+      <div class="eyebrow">CLASSIC TERM</div>
+      <h1>《木兰说》 / 《木兰诗》</h1>
+      <div class="quote-area">
+        <div class="quote-paper"></div>
+        <div class="quote-mark quote-open">“</div>
+        <div class="quote-mark quote-close">”</div>
+        <div class="quote-viewport">
+          <div class="quote-inner">
+            <p class="lead">替父从军，得胜归来，忠孝两全的经典形象。</p>
+            <p>《木兰说》通常指代中国古典文学名篇《木兰诗》，又称《木兰辞》，也可能指同名现代流行作品。</p>
+            <p>故事核心讲述花木兰体恤年迈的父亲，女扮男装替父从军，在战场上屡立战功，得胜归来后辞官回家。</p>
+            <p>古代叙事：它是南北朝时期的乐府民歌，生动描写了木兰的孝心与英勇。</p>
+            <p>现代舞台：现代流行音乐中也曾以此为灵感创作同名作品，例如综艺《创造101》中的唱跳舞台。</p>
+            <p>文化延展：木兰故事被广泛改编为戏曲、动画和电影，成为中华传统文化中“忠孝两全”的象征。</p>
+          </div>
+        </div>
+        <div class="source">古代叙事 / 现代舞台 / 文化延展</div>
+      </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(".hero", {
+        opacity: 0,
+        scale: 0.76,
+        x: -44
+      }, {
+        opacity: 1,
+        scale: 1,
+        x: 0,
+        duration: 0.98,
+        ease: "back.out(1.45)"
+      }, 0.12);
+
+      tl.to(".hero", {
+        y: -14,
+        duration: 2.4,
+        yoyo: true,
+        repeat: 3,
+        ease: "sine.inOut"
+      }, 1.24);
+
+      tl.fromTo(".right", {
+        opacity: 0,
+        x: 44
+      }, {
+        opacity: 1,
+        x: 0,
+        duration: 0.72,
+        ease: "power3.out"
+      }, 0.46);
+
+      tl.fromTo(".quote-area", {
+        opacity: 0,
+        y: 26,
+        scale: 0.98
+      }, {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.72,
+        ease: "power3.out"
+      }, 0.96);
+
+      tl.fromTo(".quote-inner", {
+        y: 0
+      }, {
+        y: -460,
+        duration: 6.4,
+        ease: "sine.inOut"
+      }, 2.0);
+
+      tl.to({}, { duration: 9 }, 0);
+      window.__timelines["mulan-article-showcase"] = tl;
+    </script>
+  </div>
+</body>
+</html>

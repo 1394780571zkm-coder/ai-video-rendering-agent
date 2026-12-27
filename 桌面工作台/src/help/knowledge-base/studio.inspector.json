@@ -1,0 +1,184 @@
+{
+  "mode": "studio",
+  "id": "studio.inspector",
+  "title": "属性与片段参数",
+  "scope": "选中时间线片段或组合",
+  "source": "桌面工作台/src/edit-studio-panels.js",
+  "controls": [
+    {
+      "key": "right-tab=params",
+      "label": "参数",
+      "purpose": "打开选中对象的属性编辑面板。"
+    },
+    {
+      "key": "doc-field=fps",
+      "label": "帧率",
+      "purpose": "调整工程帧率。"
+    },
+    {
+      "key": "inspector-action=openFolder",
+      "label": "打开剪辑工程文件夹",
+      "purpose": "查看当前剪辑工程目录。"
+    },
+    {
+      "key": "inspector-action=revealTimeline",
+      "label": "定位时间线文件",
+      "purpose": "在文件夹定位已保存时间线。"
+    },
+    {
+      "key": "text-field=content",
+      "label": "文字内容",
+      "purpose": "编辑选中文字片段的主文本。"
+    },
+    {
+      "key": "text-field=subContent",
+      "label": "第二行文字",
+      "purpose": "编辑字幕辅助文本。"
+    },
+    {
+      "key": "text-check=bilingual",
+      "label": "双语",
+      "purpose": "切换选中文字的双语设置。"
+    },
+    {
+      "key": "text-font",
+      "label": "字体",
+      "purpose": "选择文字片段字体。"
+    },
+    {
+      "key": "text-effect",
+      "label": "字体效果",
+      "purpose": "选择文字效果样式。"
+    },
+    {
+      "key": "text-field=color",
+      "label": "文字颜色",
+      "purpose": "调整文字主色。"
+    },
+    {
+      "key": "text-field=subColor",
+      "label": "副文字颜色",
+      "purpose": "调整第二行文字颜色。"
+    },
+    {
+      "key": "text-field=strokeColor",
+      "label": "描边颜色",
+      "purpose": "调整文字描边颜色。"
+    },
+    {
+      "key": "text-toggle=bold",
+      "label": "加粗",
+      "purpose": "切换字体粗细。"
+    },
+    {
+      "key": "text-toggle=background",
+      "label": "底色",
+      "purpose": "切换文字底色。"
+    },
+    {
+      "key": "text-field=background",
+      "label": "底色颜色",
+      "purpose": "编辑文字背景色。"
+    },
+    {
+      "key": "inspector-action=editComposition",
+      "label": "编辑动画内部元素",
+      "purpose": "打开选定动画的内部元素编辑器。"
+    },
+    {
+      "key": "inspector-action=applyComposition",
+      "label": "重新渲染并替换片段",
+      "purpose": "把当前内部修改重新渲染并更新选中片段。"
+    },
+    {
+      "key": "inspector-action=center",
+      "label": "居中",
+      "purpose": "将选中素材移回画面中心。"
+    },
+    {
+      "key": "inspector-action=fill",
+      "label": "铺满画面",
+      "purpose": "调整所选素材以覆盖画面。"
+    },
+    {
+      "key": "inspector-action=resetTransform",
+      "label": "重置变换",
+      "purpose": "恢复选中素材的变换参数。"
+    },
+    {
+      "key": "speed-slider",
+      "label": "播放速度",
+      "purpose": "拖动调整选中片段速度。"
+    },
+    {
+      "key": "field=speed",
+      "label": "速度数值",
+      "purpose": "输入选中片段速度。"
+    },
+    {
+      "key": "clip-flag=muted",
+      "label": "静音",
+      "purpose": "使所选片段无声。"
+    },
+    {
+      "key": "inspector-action=split",
+      "label": "在播放头分割",
+      "purpose": "切开选中片段。"
+    },
+    {
+      "key": "inspector-action=delete",
+      "label": "删除片段",
+      "purpose": "删除选中片段。"
+    },
+    {
+      "key": "inspector-action=ungroup",
+      "label": "解除组合",
+      "purpose": "解除选中组合。"
+    },
+    {
+      "key": "inspector-action=combine",
+      "label": "组合",
+      "purpose": "将多个选中片段组合。"
+    },
+    {
+      "key": "batch-font",
+      "label": "批量字体",
+      "purpose": "统一多个选中文字的字体。"
+    },
+    {
+      "key": "batch-effect",
+      "label": "批量效果",
+      "purpose": "统一多个选中文字的效果。"
+    },
+    {
+      "key": "batch-check=bilingual",
+      "label": "批量双语",
+      "purpose": "统一多个选中文字的双语设置。"
+    },
+    {
+      "key": "batch-text=color",
+      "label": "批量文字颜色",
+      "purpose": "统一多个选中文字颜色。"
+    },
+    {
+      "key": "batch-text=subColor",
+      "label": "批量副文字颜色",
+      "purpose": "统一多个选中文字副色。"
+    },
+    {
+      "key": "batch-text=strokeColor",
+      "label": "批量描边颜色",
+      "purpose": "统一多个选中文字描边颜色。"
+    },
+    {
+      "key": "batch-toggle=bold",
+      "label": "批量加粗",
+      "purpose": "统一多个选中文字粗细。"
+    },
+    {
+      "key": "batch-toggle=background",
+      "label": "批量底色",
+      "purpose": "统一多个选中文字底色设置。"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[
+  {"layout":"hero-detail","lines":["核心主题","要点一","要点二","要点三"],"accent":"#f0db79"},
+  {"layout":"stacked-benefits","lines":["更顺手","更清晰","更高效"],"accent":"#43ef9b"},
+  {"layout":"step-tags","lines":["找到问题","看清流程","得到答案"],"accent":"#81d6a3"},
+  {"layout":"number-compare","lines":["2.5","新进展","更近目标","更近内容","更近结果"],"accent":"#f1c75b"},
+  {"layout":"conclusion-pills","lines":["核心结论","排版更美观","结论更明确","数据更完整","表达更清楚"],"accent":"#00b9a7"},
+  {"layout":"checklist","lines":["同一个主题","选择切入角度","展开关键逻辑","形成具体洞察"],"accent":"#72cf4a"},
+  {"layout":"oval-options","lines":["中文","英文","日文","西班牙文"],"accent":"#fbca5c"},
+  {"layout":"editorial-note","lines":["真正有用","来自反复练习"],"accent":"#ebaa69"},
+  {"layout":"behind-person","lines":["关键","人物后景"],"accent":"#e43225"}
+]

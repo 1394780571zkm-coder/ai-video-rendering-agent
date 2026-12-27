@@ -1,0 +1,8 @@
+{
+  "duration": 8,
+  "maxStaticSec": 3,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#phone-model-canvas", "bySec": 0.8 },
+    { "kind": "staysInFrame", "selector": "#phone-model-canvas" }
+  ]
+}

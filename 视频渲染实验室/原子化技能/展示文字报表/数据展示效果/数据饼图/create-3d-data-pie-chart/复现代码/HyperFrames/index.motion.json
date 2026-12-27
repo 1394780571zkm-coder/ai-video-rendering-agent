@@ -1,0 +1,25 @@
+{
+  "duration": 12,
+  "maxStaticSec": 1.6,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#chart-title",
+      "bySec": 0.9
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#pie-canvas",
+      "bySec": 1.4
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#title-block"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#labels-layer"
+    }
+  ]
+}
+

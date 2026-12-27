@@ -1,0 +1,9 @@
+{
+  "layout": "behind-person",
+  "width": 1280,
+  "height": 720,
+  "fps": 25,
+  "duration": 2,
+  "lines": ["40", "个人"],
+  "accent": "#e43225"
+}

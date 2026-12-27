@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "neighborTransition": {
+    "enabled": false,
+    "frameOffsets": [
+      0,
+      2,
+      5,
+      9
+    ],
+    "acceptedOnly": true
+  }
+}

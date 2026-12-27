@@ -1,0 +1,46 @@
+{
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 66
+  },
+  "layoutBindings": {
+    "primaryFrame": {
+      "x": 74,
+      "y": 116,
+      "width": 900,
+      "height": 520,
+      "depth": 60,
+      "z": 80
+    },
+    "surfaceOffsetZ": 0,
+    "topRail": {
+      "offsetY": -74,
+      "height": 42,
+      "spanRatio": 1
+    },
+    "pills": {
+      "offsetY": 68,
+      "gap": 18,
+      "count": 4,
+      "spanRatio": 1
+    }
+  },
+  "cardIds": ["instant", "merchant", "rider", "future"],
+  "audio": [],
+  "camera": [
+    {"at": 0, "x": 0, "y": -40, "z": -180, "rx": 5, "ry": 0, "hold": 0.2},
+    {"at": 0.2, "x": 300, "y": 150, "z": 160, "rx": 12, "ry": -7, "duration": 1.2, "ease": "power4.out"},
+    {"at": 5.2, "x": 0, "y": -20, "z": -40, "rx": 7, "ry": 0, "duration": 0.75, "ease": "power2.inOut"},
+    {"at": 6.2, "x": -325, "y": 120, "z": 170, "rx": 9, "ry": 5, "duration": 0.8, "ease": "power4.out"},
+    {"at": 15, "x": -335, "y": 125, "z": 220, "rx": 7, "ry": 4, "duration": 0.65, "ease": "power2.inOut"},
+    {"at": 21.3, "x": 360, "y": -295, "z": -70, "rx": 5, "ry": 0, "duration": 1, "ease": "power2.inOut"},
+    {"at": 26.8, "x": 735, "y": -500, "z": 340, "rx": 2, "ry": -4, "duration": 0.7, "ease": "power4.out"},
+    {"at": 32.6, "x": 505, "y": -500, "z": 340, "rx": 2, "ry": -1, "duration": 0.65, "ease": "power2.inOut"},
+    {"at": 38.6, "x": 275, "y": -500, "z": 340, "rx": 2, "ry": 1, "duration": 0.65, "ease": "power2.inOut"},
+    {"at": 46.5, "x": 45, "y": -500, "z": 340, "rx": 2, "ry": 4, "duration": 0.75, "ease": "power4.out"},
+    {"at": 54.2, "x": 0, "y": -180, "z": -60, "rx": 5, "ry": 0, "duration": 1.35, "ease": "power2.inOut"},
+    {"at": 60.5, "x": 430, "y": -20, "z": 10, "rx": 5, "ry": -3, "duration": 1, "ease": "power4.out"}
+  ]
+}

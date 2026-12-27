@@ -1,0 +1,10 @@
+{
+  "duration": 45,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#hatch-hole", "bySec": 1.1 },
+    { "kind": "before", "a": "#controller-0", "b": "#controller-1" },
+    { "kind": "before", "a": "#controller-1", "b": "#controller-2" },
+    { "kind": "before", "a": "#controller-7", "b": "#controller-8" },
+    { "kind": "staysInFrame", "selector": "#aperture" }
+  ]
+}

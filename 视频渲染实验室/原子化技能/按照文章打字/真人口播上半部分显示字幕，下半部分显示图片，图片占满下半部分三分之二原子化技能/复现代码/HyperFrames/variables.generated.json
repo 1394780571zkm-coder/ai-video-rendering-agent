@@ -1,0 +1,10 @@
+{
+  "upperImage": "assets/images/IMG-01_上区.jpg",
+  "lowerImage": "assets/images/IMG-01_下区.jpg",
+  "line1": "真正的速度不是一味冲刺",
+  "line2": "耐力来自稳定的节奏",
+  "lineCount": 2,
+  "durationSeconds": 9.35,
+  "charInterval": 0.17,
+  "holdPerChar": 0.27
+}

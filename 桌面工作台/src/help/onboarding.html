@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<title>黑猫先生 · 新手教学关卡</title>
+<link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+<div class="shell" role="dialog" aria-label="新手教学关卡">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">问</span>
+      <div>
+        <strong id="headerTitle">黑猫先生 · 新手教学关卡</strong>
+        <small id="headerSub">跟着真实案例走一遍作者推荐的全流程</small>
+      </div>
+    </div>
+    <nav class="mode-tabs" aria-label="教学视图切换">
+      <button type="button" id="tabQuest" class="mode-tab active">全流程新手教学</button>
+      <button type="button" id="tabHub" class="mode-tab">了解更多 · 各功能页面详解</button>
+    </nav>
+    <div class="top-actions">
+      <button type="button" id="skipBtn" class="ghost-btn">跳过新手教学</button>
+      <button type="button" id="closeBtn" class="icon-close" aria-label="关闭教学" title="关闭并进入工作台">×</button>
+    </div>
+  </header>
+
+  <main class="body">
+    <!-- PPT 幻灯片模式（全流程教学 & 单功能页面详解共用） -->
+    <section id="pptView" class="ppt-view">
+      <div class="stage-col">
+        <div class="stage-frame" id="stageFrame">
+          <div id="mediaBox" class="media-box">
+            <img id="slideImage" alt="软件案例截图">
+            <div id="highlightLayer" class="highlight-layer" aria-hidden="true"></div>
+          </div>
+          <div id="finaleCard" class="finale-card" hidden>
+            <div class="finale-badge">恭喜通关 · 全流程掌握</div>
+            <h2>从大纲到成片与封面，你已掌握完整心法</h2>
+            <div class="pipeline-strip">
+              <div class="pipe-node"><b>1</b><span>大纲构思</span></div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node"><b>2</b><span>一气写稿</span></div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node"><b>3</b><span>念稿录片</span></div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node"><b>4</b><span>黄条回写</span></div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node"><b>5</b><span>划选分单元</span></div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node"><b>6</b><span>技能动画定稿</span></div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node"><b>7</b><span>导出与封面</span></div>
+            </div>
+            <div class="finale-tip">
+              <strong>作者贴心提醒（模型与成本）</strong>
+              <p>左下角「连接」强烈推荐使用 <b>$20/月 Codex 原生账号</b>（直接登录 ChatGPT），每月稳稳产出 4–5 篇高质量内容；不推荐昂贵的 MiniMax 按量 API。自媒体时代，质量优先、内容为王。</p>
+            </div>
+            <div class="finale-actions">
+              <button type="button" id="finaleMoreBtn" class="outline-accent-btn">了解更多：各功能页面创建想法与详解 →</button>
+              <button type="button" id="finaleStartBtn" class="primary-btn">开始我的创作</button>
+            </div>
+          </div>
+        </div>
+        <div class="stage-bar">
+          <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+          <div id="stepDots" class="step-dots" role="tablist" aria-label="幻灯片页码"></div>
+        </div>
+      </div>
+
+      <aside class="narration-col">
+        <div class="meta-row">
+          <span id="stepBadge" class="step-badge"></span>
+          <span id="workspaceBadge" class="workspace-badge"></span>
+        </div>
+        <h1 id="slideTitle"></h1>
+
+        <div class="cat-dialogue">
+          <div class="cat-avatar" aria-hidden="true">
+            <canvas id="catCanvas" width="52" height="44"></canvas>
+          </div>
+          <div class="dialogue-bubble">
+            <div class="speaker">黑猫先生带你走案例</div>
+            <p id="slideDialogue"></p>
+          </div>
+        </div>
+
+        <div class="author-card">
+          <strong>作者思路与避坑提醒</strong>
+          <p id="slideAuthorNote"></p>
+        </div>
+
+        <div class="deck-back-wrap" id="deckBackWrap" hidden>
+          <button type="button" id="backToHubBtn" class="ghost-btn">← 返回功能页面列表</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 「了解更多」各功能页面深度解读大厅 -->
+    <section id="hubView" class="hub-view" hidden>
+      <div class="hub-head">
+        <div>
+          <span class="step-badge">独立功能页面深度解读</span>
+          <h1>了解作者创建每个页面的想法，以及它到底能干什么</h1>
+          <p>点击任意一个功能页面，播放它的专属 PPT，一步一步看懂设计初衷与实操要点。</p>
+        </div>
+        <div class="hub-head-actions">
+          <button type="button" id="hubToQuestBtn" class="ghost-btn">← 重看全流程新手教学</button>
+          <button type="button" id="hubStartBtn" class="primary-btn">全部了解完毕，开始我的创作</button>
+        </div>
+      </div>
+      <div id="featureGrid" class="feature-grid"></div>
+    </section>
+  </main>
+
+  <footer class="bottombar" id="bottomBar">
+    <div class="kbd-hint">快捷键：← 上一步 · → / 空格 下一步 · Esc 关闭</div>
+    <div class="nav-actions">
+      <button type="button" id="prevBtn" class="secondary-btn">← 上一步</button>
+      <button type="button" id="nextBtn" class="primary-btn">下一步 →</button>
+    </div>
+  </footer>
+</div>
+
+<script src="onboarding-data.js"></script>
+<script src="onboarding.js"></script>
+</body>
+</html>

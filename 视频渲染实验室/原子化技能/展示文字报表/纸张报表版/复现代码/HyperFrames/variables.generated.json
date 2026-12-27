@@ -1,0 +1,17 @@
+{
+  "introTitle": "财报重点",
+  "reportTitle": "2026年第一季度经营数据报告",
+  "periodLabel": "2026 Q1",
+  "keyData": "样本企业合计实现营业收入3525.77亿元，同比增长21.7%；实现归母净利润203.07亿元。",
+  "explanation": "利润增长明显快于收入增长，说明盈利质量正在改善。",
+  "englishOriginal": "Repeat viewers generated 64% more conversions than first-time visitors.",
+  "chineseTranslation": "回访用户的转化贡献，比首次访问用户高64%。",
+  "insertedText": "利润增长明显快于收入增长，说明盈利质量正在改善。",
+  "calloutValue": "203.07亿元",
+  "calloutCaption": "Q1归母净利润合计",
+  "illustrationTitle": "三类内容的转化贡献",
+  "effectMode": "callout",
+  "cameraAngle": "auto",
+  "showTitleIntro": 1,
+  "accentColor": "#00d997"
+}

@@ -1,0 +1,20 @@
+{
+  "duration": 15.2,
+  "maxStaticSec": 2.6,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#term", "bySec": 0.7 },
+    { "kind": "appearsBy", "selector": "#card1", "bySec": 0.95 },
+    { "kind": "before", "a": "#card1", "b": "#card2" },
+    { "kind": "before", "a": "#card2", "b": "#card3" },
+    { "kind": "before", "a": "#card3", "b": "#card4" },
+    { "kind": "before", "a": "#card1", "b": "#thinker-wrap" },
+    { "kind": "before", "a": "#thinker-wrap", "b": "#question-ribbon" },
+    { "kind": "staysInFrame", "selector": "#card1" },
+    { "kind": "staysInFrame", "selector": "#card2" },
+    { "kind": "staysInFrame", "selector": "#card3" },
+    { "kind": "staysInFrame", "selector": "#card4" },
+    { "kind": "staysInFrame", "selector": "#thinker-wrap" },
+    { "kind": "staysInFrame", "selector": "#question-ribbon" },
+    { "kind": "keepsMoving", "withinSelector": "#scene" }
+  ]
+}

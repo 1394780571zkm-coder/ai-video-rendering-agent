@@ -1,0 +1,719 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-composition-variables='[
+    {"id":"effectType","type":"enum","label":"效果类型","default":"boom","options":[{"value":"boom","label":"BOOM"},{"value":"hype","label":"夯爆了"},{"value":"price","label":"惊爆价"}]},
+    {"id":"stickerText","type":"string","label":"贴纸文字","default":"BOOM!","maxLength":12},
+    {"id":"stickerSrc","type":"string","label":"AI 字效贴纸图片","default":""},
+    {"id":"foregroundSrc","type":"string","label":"前景图片","default":"assets/images/IMG-01_积木塔_已抠图_绿幕.png"},
+    {"id":"targetLeft","type":"number","label":"主体左边界","default":0.3542,"min":0,"max":1,"step":0.0001},
+    {"id":"targetTop","type":"number","label":"主体上边界","default":0.0833,"min":0,"max":1,"step":0.0001},
+    {"id":"targetRight","type":"number","label":"主体右边界","default":0.6458,"min":0,"max":1,"step":0.0001},
+    {"id":"targetBottom","type":"number","label":"主体下边界","default":0.9167,"min":0,"max":1,"step":0.0001},
+    {"id":"clickX","type":"number","label":"点击点 X","default":0.5,"min":0,"max":1,"step":0.0001},
+    {"id":"clickY","type":"number","label":"点击点 Y","default":0.5,"min":0,"max":1,"step":0.0001}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>动词形容词具象化</title>
+    <script src="assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "NanoByongGyeHei";
+        src: url("assets/fonts/NanoByongGyeHei-Regular.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 400 900;
+        font-display: block;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      body {
+        background: #181511;
+        color: #181511;
+        font-family: "NanoByongGyeHei", sans-serif;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      #scene {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      #paper-background {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: #eeeade;
+      }
+
+      #dot-field {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+
+      .paper-dot {
+        position: absolute;
+        display: block;
+        border-radius: 50%;
+      }
+
+      #foreground-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        pointer-events: none;
+      }
+
+      #foreground-static,
+      #fragment-stage {
+        position: absolute;
+        display: block;
+        transform-origin: 50% 50%;
+      }
+
+      #foreground-image,
+      .fragment-image {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        user-select: none;
+      }
+
+      #fragment-stage {
+        z-index: 20;
+        visibility: hidden;
+      }
+
+      .fragment {
+        position: absolute;
+        inset: 0;
+        display: block;
+        transform-origin: 50% 50%;
+        will-change: transform, opacity;
+      }
+
+      #sticker {
+        position: absolute;
+        z-index: 30;
+        display: block;
+        opacity: 0;
+        transform-origin: 50% 50%;
+        will-change: transform, opacity;
+        pointer-events: none;
+      }
+
+      #sticker-shadow,
+      #sticker-face {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+
+      #sticker-image {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        display: none;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        user-select: none;
+      }
+
+      #root[data-sticker-mode="image"] #sticker-image {
+        display: block;
+      }
+
+      #root[data-sticker-mode="image"] #sticker-shadow,
+      #root[data-sticker-mode="image"] #sticker-face {
+        display: none;
+      }
+
+      #sticker-shadow {
+        z-index: 1;
+        background: #181511;
+        transform: translate(14px, 14px);
+      }
+
+      #sticker-face {
+        z-index: 2;
+        background: #ffc928;
+      }
+
+      #sticker-text {
+        position: relative;
+        z-index: 3;
+        display: block;
+        max-width: 92%;
+        color: #e62b1e;
+        font-family: "NanoByongGyeHei", sans-serif;
+        font-size: 120px;
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: -4px;
+        text-align: center;
+        white-space: nowrap;
+        -webkit-text-stroke: 3px #fbf7ec;
+        text-shadow:
+          -5px 5px 0 #181511,
+          -8px 8px 0 #181511;
+      }
+
+      #sticker-accent-a,
+      #sticker-accent-b {
+        position: absolute;
+        z-index: 2;
+        display: none;
+        width: 42px;
+        height: 42px;
+        border: 8px solid #181511;
+        border-radius: 50%;
+        background: #ffc928;
+      }
+
+      #sticker-accent-a {
+        left: 30px;
+        top: 28px;
+      }
+
+      #sticker-accent-b {
+        right: 30px;
+        bottom: 28px;
+      }
+
+      #root[data-effect="boom"] #sticker-shadow,
+      #root[data-effect="boom"] #sticker-face,
+      #root[data-effect="hype"] #sticker-shadow,
+      #root[data-effect="hype"] #sticker-face {
+        clip-path: polygon(
+          50% 0%,
+          59% 13%,
+          73% 4%,
+          76% 20%,
+          94% 14%,
+          88% 33%,
+          100% 43%,
+          86% 53%,
+          98% 69%,
+          79% 70%,
+          79% 94%,
+          61% 83%,
+          50% 100%,
+          39% 83%,
+          21% 95%,
+          21% 72%,
+          2% 68%,
+          14% 52%,
+          0% 42%,
+          15% 33%,
+          6% 15%,
+          24% 20%,
+          27% 4%,
+          41% 14%
+        );
+      }
+
+      #root[data-effect="boom"] #sticker-face {
+        background: #181511;
+      }
+
+      #root[data-effect="boom"] #sticker-shadow {
+        background: #ffc928;
+      }
+
+      #root[data-effect="boom"] #sticker-text {
+        color: #e62b1e;
+        font-size: 104px;
+        letter-spacing: -5px;
+      }
+
+      #root[data-effect="hype"] #sticker-face {
+        background: #ffc928;
+      }
+
+      #root[data-effect="hype"] #sticker-shadow {
+        background: #181511;
+      }
+
+      #root[data-effect="hype"] #sticker-text {
+        color: #e62b1e;
+        font-size: 112px;
+        letter-spacing: 4px;
+        -webkit-text-stroke-color: #fbf7ec;
+      }
+
+      #root[data-effect="price"] #sticker-shadow,
+      #root[data-effect="price"] #sticker-face {
+        clip-path: polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0 50%);
+      }
+
+      #root[data-effect="price"] #sticker-face {
+        background: #e62b1e;
+      }
+
+      #root[data-effect="price"] #sticker-shadow {
+        background: #181511;
+      }
+
+      #root[data-effect="price"] #sticker-text {
+        color: #ffc928;
+        font-size: 116px;
+        letter-spacing: 2px;
+        -webkit-text-stroke-color: #181511;
+        text-shadow:
+          -4px 4px 0 #fbf7ec,
+          -7px 7px 0 #181511;
+      }
+
+      #root[data-effect="price"] #sticker-accent-a,
+      #root[data-effect="price"] #sticker-accent-b {
+        display: block;
+      }
+
+      #cursor {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 40;
+        display: block;
+        width: 66px;
+        height: 82px;
+        transform-origin: 3px 3px;
+        will-change: transform;
+        pointer-events: none;
+      }
+
+      #cursor svg {
+        display: block;
+        width: 66px;
+        height: 82px;
+        overflow: visible;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="verb-adjective-visualization"
+      data-start="0"
+      data-duration="5.6"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <section
+        id="scene"
+        class="clip"
+        data-start="0"
+        data-duration="5.6"
+        data-track-index="0"
+      >
+        <div id="paper-background" aria-hidden="true">
+          <div id="dot-field" data-layout-ignore></div>
+        </div>
+
+        <div id="foreground-layer">
+          <div id="foreground-static">
+            <img
+              id="foreground-image"
+              src="assets/images/IMG-01_积木塔_已抠图_绿幕.png"
+              alt=""
+              draggable="false"
+            />
+          </div>
+          <div id="fragment-stage" data-layout-allow-overflow aria-hidden="true"></div>
+        </div>
+
+        <div id="sticker" data-layout-allow-occlusion>
+          <img id="sticker-image" alt="" draggable="false" />
+          <div id="sticker-shadow" aria-hidden="true"></div>
+          <div id="sticker-face">
+            <span id="sticker-accent-a" aria-hidden="true"></span>
+            <span id="sticker-accent-b" aria-hidden="true"></span>
+            <span id="sticker-text" data-var-text="stickerText">BOOM!</span>
+          </div>
+        </div>
+
+        <div id="cursor" aria-hidden="true">
+          <svg viewBox="0 0 66 82" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M3 3 L3 64 L18 50 L29 78 L43 71 L31 45 L55 45 Z"
+              fill="#fbf7ec"
+              stroke="#181511"
+              stroke-width="6"
+              stroke-linejoin="round"
+            />
+            <path d="M17 50 L28 45" fill="none" stroke="#e62b1e" stroke-width="5" />
+          </svg>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      "use strict";
+
+      const WIDTH = 1920;
+      const HEIGHT = 1080;
+      const CURSOR_TIP_X = 3;
+      const CURSOR_TIP_Y = 3;
+      const COMPOSITION_ID = "verb-adjective-visualization";
+
+      const defaults = {
+        effectType: "boom",
+        stickerText: "BOOM!",
+        stickerSrc: "",
+        foregroundSrc: "assets/images/IMG-01_积木塔_已抠图_绿幕.png",
+        targetLeft: 0.3542,
+        targetTop: 0.0833,
+        targetRight: 0.6458,
+        targetBottom: 0.9167,
+        clickX: 0.5,
+        clickY: 0.5,
+      };
+
+      const effectSizes = {
+        boom: { width: 520, height: 300 },
+        hype: { width: 760, height: 460 },
+        price: { width: 780, height: 460 },
+      };
+
+      function clamp(value, min, max) {
+        return Math.min(max, Math.max(min, value));
+      }
+
+      function finiteNumber(value, fallback) {
+        const parsed = Number(value);
+        return Number.isFinite(parsed) ? parsed : fallback;
+      }
+
+      function normalizeSource(value, fallback) {
+        const source =
+          value && typeof value === "object" && typeof value.url === "string"
+            ? value.url
+            : typeof value === "string" && value.trim()
+              ? value
+              : fallback;
+        if (/^(?:https?:\/\/|\/\/|data:|blob:)/i.test(source)) {
+          throw new Error("foregroundSrc must be a project-local asset path.");
+        }
+        return source;
+      }
+
+      function readRuntimeVariables() {
+        const values =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        return { ...defaults, ...values };
+      }
+
+      function normalizeTarget(values) {
+        const leftRaw = clamp(finiteNumber(values.targetLeft, defaults.targetLeft), 0, 1);
+        const rightRaw = clamp(finiteNumber(values.targetRight, defaults.targetRight), 0, 1);
+        const topRaw = clamp(finiteNumber(values.targetTop, defaults.targetTop), 0, 1);
+        const bottomRaw = clamp(finiteNumber(values.targetBottom, defaults.targetBottom), 0, 1);
+
+        let left = Math.min(leftRaw, rightRaw);
+        let right = Math.max(leftRaw, rightRaw);
+        let top = Math.min(topRaw, bottomRaw);
+        let bottom = Math.max(topRaw, bottomRaw);
+
+        if (right - left < 0.08) {
+          const center = (left + right) * 0.5;
+          left = clamp(center - 0.04, 0, 0.92);
+          right = left + 0.08;
+        }
+        if (bottom - top < 0.08) {
+          const center = (top + bottom) * 0.5;
+          top = clamp(center - 0.04, 0, 0.92);
+          bottom = top + 0.08;
+        }
+
+        const box = {
+          left: left * WIDTH,
+          top: top * HEIGHT,
+          right: right * WIDTH,
+          bottom: bottom * HEIGHT,
+        };
+        box.width = box.right - box.left;
+        box.height = box.bottom - box.top;
+
+        const suppliedClick = {
+          x: clamp(finiteNumber(values.clickX, (left + right) * 0.5), 0, 1) * WIDTH,
+          y: clamp(finiteNumber(values.clickY, (top + bottom) * 0.5), 0, 1) * HEIGHT,
+        };
+        const clickInsideTarget =
+          suppliedClick.x >= box.left &&
+          suppliedClick.x <= box.right &&
+          suppliedClick.y >= box.top &&
+          suppliedClick.y <= box.bottom;
+        const click = clickInsideTarget
+          ? suppliedClick
+          : { x: (box.left + box.right) * 0.5, y: (box.top + box.bottom) * 0.5 };
+
+        return { box, click };
+      }
+
+      function rectFromCenter(centerX, centerY, width, height) {
+        return {
+          left: centerX - width * 0.5,
+          top: centerY - height * 0.5,
+          right: centerX + width * 0.5,
+          bottom: centerY + height * 0.5,
+          width,
+          height,
+          centerX,
+          centerY,
+        };
+      }
+
+      function resolveStickerPlacement(click, size) {
+        return {
+          name: "click-center",
+          factor: 1,
+          rect: rectFromCenter(click.x, click.y, size.width, size.height),
+        };
+      }
+
+      function buildDotField() {
+        const field = document.getElementById("dot-field");
+        const colors = ["#181511", "#181511", "#e62b1e", "#ffc928", "#1c57a5"];
+        for (let row = 0; row < 8; row += 1) {
+          for (let column = 0; column < 13; column += 1) {
+            const index = row * 13 + column;
+            const dot = document.createElement("span");
+            const size = 4 + ((index * 7 + row * 3) % 4) * 2;
+            const x = 58 + column * 150 + (row % 2) * 24;
+            const y = 62 + row * 133 + ((column * 11 + row * 17) % 27) - 13;
+            dot.className = "paper-dot";
+            dot.style.width = `${size}px`;
+            dot.style.height = `${size}px`;
+            dot.style.left = `${x}px`;
+            dot.style.top = `${y}px`;
+            dot.style.backgroundColor = colors[(index * 3 + row) % colors.length];
+            dot.style.opacity = String(0.12 + ((index + column) % 4) * 0.045);
+            field.appendChild(dot);
+          }
+        }
+      }
+
+      function layoutForeground(box) {
+        const foreground = document.getElementById("foreground-static");
+        const fragments = document.getElementById("fragment-stage");
+        [foreground, fragments].forEach((element) => {
+          element.style.left = `${box.left}px`;
+          element.style.top = `${box.top}px`;
+          element.style.width = `${box.width}px`;
+          element.style.height = `${box.height}px`;
+        });
+      }
+
+      function layoutSticker(placement) {
+        const sticker = document.getElementById("sticker");
+        const rect = placement.rect;
+        sticker.style.left = `${rect.left}px`;
+        sticker.style.top = `${rect.top}px`;
+        sticker.style.width = `${rect.width}px`;
+        sticker.style.height = `${rect.height}px`;
+      }
+
+      function buildFragments(source, box, click) {
+        const stage = document.getElementById("fragment-stage");
+        const fragments = [];
+        const rows = 4;
+        const columns = 5;
+        const seamOverlap = 0.15;
+
+        for (let row = 0; row < rows; row += 1) {
+          for (let column = 0; column < columns; column += 1) {
+            const index = row * columns + column;
+            const fragment = document.createElement("div");
+            const image = document.createElement("img");
+            const top = Math.max(0, row * (100 / rows) - seamOverlap);
+            const bottom = Math.max(0, 100 - (row + 1) * (100 / rows) - seamOverlap);
+            const left = Math.max(0, column * (100 / columns) - seamOverlap);
+            const right = Math.max(0, 100 - (column + 1) * (100 / columns) - seamOverlap);
+            const centerX = box.left + ((column + 0.5) / columns) * box.width;
+            const centerY = box.top + ((row + 0.5) / rows) * box.height;
+            let directionX = centerX - click.x;
+            let directionY = centerY - click.y;
+            let magnitude = Math.hypot(directionX, directionY);
+
+            if (magnitude < 0.001) {
+              const angle = ((index * 137.5) * Math.PI) / 180;
+              directionX = Math.cos(angle);
+              directionY = Math.sin(angle);
+              magnitude = 1;
+            }
+
+            const unitX = directionX / magnitude;
+            const unitY = directionY / magnitude;
+            const tx =
+              Math.abs(unitX) < 0.0001
+                ? Number.POSITIVE_INFINITY
+                : (unitX > 0 ? WIDTH - centerX : centerX) / Math.abs(unitX);
+            const ty =
+              Math.abs(unitY) < 0.0001
+                ? Number.POSITIVE_INFINITY
+                : (unitY > 0 ? HEIGHT - centerY : centerY) / Math.abs(unitY);
+            const exitDistance = Math.min(tx, ty) + Math.max(box.width / columns, box.height / rows) + 260;
+
+            fragment.className = "fragment";
+            fragment.style.clipPath = `inset(${top}% ${right}% ${bottom}% ${left}%)`;
+            fragment.style.transformOrigin = `${((column + 0.5) / columns) * 100}% ${((row + 0.5) / rows) * 100}%`;
+            fragment.dataset.exitX = String(unitX * exitDistance);
+            fragment.dataset.exitY = String(unitY * exitDistance);
+            fragment.dataset.exitRotation = String((index % 2 === 0 ? 1 : -1) * (84 + index * 11));
+
+            image.className = "fragment-image";
+            image.src = source;
+            image.alt = "";
+            image.draggable = false;
+            fragment.appendChild(image);
+            stage.appendChild(fragment);
+            fragments.push(fragment);
+          }
+        }
+
+        return fragments;
+      }
+
+      const root = document.getElementById("root");
+      const values = readRuntimeVariables();
+      const effectType = ["boom", "hype", "price"].includes(String(values.effectType))
+        ? String(values.effectType)
+        : "boom";
+      const foregroundSource = normalizeSource(values.foregroundSrc, defaults.foregroundSrc);
+      const stickerSource = normalizeSource(values.stickerSrc, defaults.stickerSrc);
+      const { box: targetBox, click: clickPoint } = normalizeTarget(values);
+      const stickerPlacement = resolveStickerPlacement(clickPoint, effectSizes[effectType]);
+
+      root.dataset.effect = effectType;
+      root.dataset.stickerMode = stickerSource ? "image" : "html";
+      root.dataset.stickerAnchor = stickerPlacement.name;
+      root.dataset.stickerSizeFactor = String(stickerPlacement.factor);
+      root.dataset.targetBox = [targetBox.left / WIDTH, targetBox.top / HEIGHT, targetBox.right / WIDTH, targetBox.bottom / HEIGHT]
+        .map((value) => value.toFixed(4))
+        .join(",");
+      root.dataset.clickPoint = [clickPoint.x / WIDTH, clickPoint.y / HEIGHT]
+        .map((value) => value.toFixed(4))
+        .join(",");
+
+      buildDotField();
+      layoutForeground(targetBox);
+      layoutSticker(stickerPlacement);
+
+      const foregroundImage = document.getElementById("foreground-image");
+      const foregroundStatic = document.getElementById("foreground-static");
+      const fragmentStage = document.getElementById("fragment-stage");
+      const sticker = document.getElementById("sticker");
+      const stickerImage = document.getElementById("sticker-image");
+      const stickerText = document.getElementById("sticker-text");
+      const cursor = document.getElementById("cursor");
+      foregroundImage.src = foregroundSource;
+      if (stickerSource) {
+        stickerImage.src = stickerSource;
+      }
+      stickerText.textContent = String(values.stickerText || defaults.stickerText);
+
+      const fragments = buildFragments(foregroundSource, targetBox, clickPoint);
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      tl.set(cursor, { x: 220, y: 870, scale: 1, opacity: 1, transformOrigin: "3px 3px" }, 0);
+      tl.set(sticker, { scale: 0.08, opacity: 0, transformOrigin: "50% 50%" }, 0);
+      tl.set(fragments, { x: 0, y: 0, rotation: 0, opacity: 1 }, 0);
+
+      tl.to(
+        cursor,
+        {
+          x: clickPoint.x - CURSOR_TIP_X,
+          y: clickPoint.y - CURSOR_TIP_Y,
+          duration: 1.47,
+          ease: "power3.out",
+        },
+        0.2,
+      );
+
+      tl.to(cursor, { scale: 0.78, duration: 0.049, ease: "power2.in" }, 1.83);
+      tl.to(cursor, { scale: 1, duration: 0.05, ease: "power2.out" }, 1.88);
+
+      tl.set(sticker, { opacity: 1 }, 1.93);
+      tl.to(sticker, { scale: 1.22, duration: 0.22, ease: "power4.out" }, 1.93);
+      tl.to(sticker, { scale: 0.92, duration: 0.18, ease: "power2.inOut" }, 2.15);
+      tl.to(sticker, { scale: 1, duration: 0.24, ease: "back.out(2.2)" }, 2.33);
+
+      if (effectType === "boom") {
+        tl.set(fragmentStage, { visibility: "visible" }, 1.97);
+        tl.set(foregroundStatic, { visibility: "hidden" }, 1.97);
+        fragments.forEach((fragment) => {
+          tl.to(
+            fragment,
+            {
+              x: Number(fragment.dataset.exitX),
+              y: Number(fragment.dataset.exitY),
+              rotation: Number(fragment.dataset.exitRotation),
+              opacity: 0,
+              duration: 0.84,
+              ease: "power3.in",
+            },
+            2.03,
+          );
+        });
+      }
+
+      if (effectType === "hype") {
+        const cycleDuration = 0.5 / 3;
+        const quarterCycle = cycleDuration / 4;
+        [24, 18, 12].forEach((amplitude, index) => {
+          const start = 2.067 + index * cycleDuration;
+          tl.to(foregroundStatic, { x: amplitude, duration: quarterCycle, ease: "power2.in" }, start);
+          tl.to(
+            foregroundStatic,
+            { x: -amplitude, duration: quarterCycle * 2, ease: "power1.inOut" },
+            start + quarterCycle,
+          );
+          tl.to(
+            foregroundStatic,
+            { x: 0, duration: quarterCycle, ease: "power2.out" },
+            start + quarterCycle * 3,
+          );
+        });
+      }
+
+      tl.seek(0);
+      window.__timelines[COMPOSITION_ID] = tl;
+    </script>
+  </body>
+</html>

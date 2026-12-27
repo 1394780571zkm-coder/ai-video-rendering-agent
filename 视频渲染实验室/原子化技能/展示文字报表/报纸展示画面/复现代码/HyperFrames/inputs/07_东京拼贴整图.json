@@ -1,0 +1,29 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 8,
+  "image": "assets/images/tokyo.png",
+  "contentOrigin": "风格泛化样例，成年虚构人物，主题由东京旅行参考图确定",
+  "groups": {},
+  "rasterTextGroups": [
+    {
+      "id": "all",
+      "description": "整图AI文字与图片"
+    }
+  ],
+  "imageAudit": {
+    "approvedClearedBase": false,
+    "description": "纯整图，精读或标注正文前须切换全页同字号重排流程"
+  },
+  "blocks": [],
+  "actions": [],
+  "camera": {
+    "x": 535,
+    "y": 860,
+    "scale": 1.12,
+    "at": 1.5
+  },
+  "returnAt": 6.7
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "固定排行点名弹出柱状图"
+  short_description: "识别并补全静态排行，固定数值后按点名弹出"
+  default_prompt: "使用 $fixed-rank-popout-bar-chart 从原文识别静态排行；宽范围只点名少数对象时补充同口径可比对象，再制作从零到最终固定值后停止、固定行位并按点名弹出的强斜向柱状图。"

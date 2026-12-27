@@ -1,0 +1,120 @@
+:root {
+  --split-upper-height: 360px;
+  --split-lower-height: 720px;
+  --split-boundary-y: 352.8px;
+  --split-divider-height: 12px;
+  --split-accent: #d9ebd2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #0b0d0c;
+}
+
+#root {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+
+.clip {
+  position: absolute;
+}
+
+.split-upper-image,
+.split-lower-image {
+  left: 0;
+  width: 1920px;
+  object-fit: cover;
+}
+
+.split-upper-image {
+  top: 0;
+  height: var(--split-upper-height);
+  z-index: 1;
+  object-position: 50% 48%;
+  filter: grayscale(1) blur(1.2px) brightness(.72) contrast(1.2);
+  transform-origin: 50% 48%;
+}
+
+.split-lower-image {
+  top: var(--split-upper-height);
+  height: var(--split-lower-height);
+  z-index: 2;
+  object-position: 50% 50%;
+  transform-origin: 50% 0%;
+}
+
+.split-upper-scrim {
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: var(--split-upper-height);
+  z-index: 6;
+  overflow: hidden;
+  background: rgba(4, 6, 6, .48);
+}
+
+.split-caption-wrap {
+  position: absolute;
+  left: 138px;
+  right: 110px;
+  top: 48px;
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.split-caption-row {
+  position: relative;
+  flex: 0 0 102px;
+  width: 1480px;
+  height: 102px;
+}
+
+.split-caption-row-offset {
+  margin-left: 190px;
+  width: 1290px;
+}
+
+.split-metal-title {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: auto;
+  max-width: 100%;
+  height: 102px;
+  object-fit: contain;
+  object-position: left center;
+  opacity: 1;
+  clip-path: inset(0 100% 0 0);
+  filter: drop-shadow(0 7px 3px rgba(0, 0, 0, .72)) drop-shadow(0 0 9px rgba(232, 238, 238, .16));
+}
+
+.split-divider-track {
+  left: 0;
+  top: calc(var(--split-boundary-y) - var(--split-divider-height) / 2);
+  width: 1920px;
+  height: var(--split-divider-height);
+  z-index: 10;
+}
+
+.split-divider-track span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--split-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}

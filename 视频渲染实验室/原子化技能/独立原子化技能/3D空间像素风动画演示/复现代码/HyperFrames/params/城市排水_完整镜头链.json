@@ -1,0 +1,11 @@
+{
+  "text": "城市防涝推演先搭起闸门，水位标牌落到侧边。洪峰从右侧撞开闸门，余波凝成应急水泵。应急水泵越过断口落到调度方台。城区的监测点向方台四周成排亮起。散开的巡检图纸向上卷起，从薄薄一摞加速汇成高柱。",
+  "palette": "glacier",
+  "shots": [
+    { "source": "城市防涝推演先搭起闸门，水位标牌落到侧边。", "action": "reveal", "subject": "sluice", "secondary": "token", "duration": 5.2 },
+    { "source": "洪峰从右侧撞开闸门，余波凝成应急水泵。", "action": "impact", "subject": "sluice", "secondary": "wave", "result": "pump", "duration": 4.4 },
+    { "source": "应急水泵越过断口落到调度方台。", "action": "fly", "subject": "pump", "duration": 1.65 },
+    { "source": "城区的监测点向方台四周成排亮起。", "action": "field", "subject": "pump", "surface": "beacons", "duration": 3.8 },
+    { "source": "散开的巡检图纸向上卷起，从薄薄一摞加速汇成高柱。", "action": "stack", "subject": "pump", "duration": 3.45 }
+  ]
+}

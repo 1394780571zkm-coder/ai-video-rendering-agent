@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-composition-variables="[
+    {&quot;id&quot;:&quot;topicTitle&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;主题标题&quot;,&quot;default&quot;:&quot;胶片摄影与数码摄影的演进&quot;,&quot;maxLength&quot;:28},
+    {&quot;id&quot;:&quot;entityAName&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;左实体名称&quot;,&quot;default&quot;:&quot;胶片摄影&quot;,&quot;maxLength&quot;:10},
+    {&quot;id&quot;:&quot;entityBName&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;右实体名称&quot;,&quot;default&quot;:&quot;数码摄影&quot;,&quot;maxLength&quot;:10},
+    {&quot;id&quot;:&quot;entityAImage&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;左实体透明图片&quot;,&quot;default&quot;:&quot;assets/media/胶片相机主体.png&quot;},
+    {&quot;id&quot;:&quot;entityBImage&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;右实体透明图片&quot;,&quot;default&quot;:&quot;assets/media/数码相机主体.png&quot;},
+    {&quot;id&quot;:&quot;entityANodesJson&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;左实体节点 JSON&quot;,&quot;default&quot;:&quot;[{\&quot;time\&quot;:\&quot;1888\&quot;,\&quot;title\&quot;:\&quot;卷片标准化\&quot;,\&quot;detail\&quot;:\&quot;相机走出影楼\&quot;,\&quot;order\&quot;:1},{\&quot;time\&quot;:\&quot;1935\&quot;,\&quot;title\&quot;:\&quot;彩色胶片成熟\&quot;,\&quot;detail\&quot;:\&quot;色彩记录普及\&quot;,\&quot;order\&quot;:2},{\&quot;time\&quot;:\&quot;2007\&quot;,\&quot;title\&quot;:\&quot;工艺价值回归\&quot;,\&quot;detail\&quot;:\&quot;转向创作与收藏\&quot;,\&quot;order\&quot;:5}]&quot;},
+    {&quot;id&quot;:&quot;entityBNodesJson&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;右实体节点 JSON&quot;,&quot;default&quot;:&quot;[{\&quot;time\&quot;:\&quot;1975\&quot;,\&quot;title\&quot;:\&quot;电子成像原型\&quot;,\&quot;detail\&quot;:\&quot;无需传统胶卷\&quot;,\&quot;order\&quot;:3},{\&quot;time\&quot;:\&quot;1999\&quot;,\&quot;title\&quot;:\&quot;消费级普及\&quot;,\&quot;detail\&quot;:\&quot;数码相机走进家庭\&quot;,\&quot;order\&quot;:4},{\&quot;time\&quot;:\&quot;2007\&quot;,\&quot;title\&quot;:\&quot;手机影像兴起\&quot;,\&quot;detail\&quot;:\&quot;拍摄成为日常\&quot;,\&quot;order\&quot;:5}]&quot;},
+    {&quot;id&quot;:&quot;relationTime&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;关系发生时间&quot;,&quot;default&quot;:&quot;2007&quot;,&quot;maxLength&quot;:12},
+    {&quot;id&quot;:&quot;relationLabel&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;关系结论&quot;,&quot;default&quot;:&quot;竞争 → 并存&quot;,&quot;maxLength&quot;:16},
+    {&quot;id&quot;:&quot;backgroundColor&quot;,&quot;type&quot;:&quot;color&quot;,&quot;label&quot;:&quot;背景色&quot;,&quot;default&quot;:&quot;#07131c&quot;},
+    {&quot;id&quot;:&quot;entityAColor&quot;,&quot;type&quot;:&quot;color&quot;,&quot;label&quot;:&quot;左实体强调色&quot;,&quot;default&quot;:&quot;#f2b66d&quot;},
+    {&quot;id&quot;:&quot;entityBColor&quot;,&quot;type&quot;:&quot;color&quot;,&quot;label&quot;:&quot;右实体强调色&quot;,&quot;default&quot;:&quot;#62d5ff&quot;},
+    {&quot;id&quot;:&quot;textColor&quot;,&quot;type&quot;:&quot;color&quot;,&quot;label&quot;:&quot;文字色&quot;,&quot;default&quot;:&quot;#f7f3ea&quot;}
+  ]">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <title>双实体时间线发展对比</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "SkillChinese";
+        src: url("assets/fonts/JinzisheBianzheng-Regular.ttf") format("truetype");
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "SkillNumber";
+        src: url("assets/fonts/Geom-Black.woff2") format("woff2");
+        font-display: swap;
+      }
+
+      :root {
+        --bg: #07131c;
+        --a: #f2b66d;
+        --b: #62d5ff;
+        --text: #f7f3ea;
+        --muted: rgba(247, 243, 234, 0.58);
+        --panel: rgba(9, 19, 28, 0.88);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #03080d;
+      }
+
+      body {
+        color: var(--text);
+        font-family: "SkillChinese", sans-serif;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      #dual-timeline-scene {
+        isolation: isolate;
+      }
+
+      .scene-background {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 19% 48%, color-mix(in srgb, var(--a) 18%, transparent) 0, transparent 30%),
+          radial-gradient(circle at 82% 46%, color-mix(in srgb, var(--b) 17%, transparent) 0, transparent 32%),
+          linear-gradient(135deg, color-mix(in srgb, var(--bg) 84%, #000) 0%, var(--bg) 48%, color-mix(in srgb, var(--bg) 77%, #163044) 100%);
+      }
+
+      .scene-background::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0.22;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size: 72px 72px;
+      }
+
+      #ambient-orbit {
+        position: absolute;
+        left: 570px;
+        top: -220px;
+        width: 780px;
+        height: 780px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+      }
+
+      #ambient-orbit::before,
+      #ambient-orbit::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.055);
+      }
+
+      #ambient-orbit::before {
+        inset: 96px;
+      }
+
+      #ambient-orbit::after {
+        inset: 205px;
+      }
+
+      #film-perforation {
+        position: absolute;
+        left: -30px;
+        right: -30px;
+        bottom: 26px;
+        height: 28px;
+        opacity: 0.14;
+        background-image: radial-gradient(circle, var(--a) 0 4px, transparent 5px);
+        background-size: 42px 28px;
+      }
+
+      #background-sheen {
+        position: absolute;
+        left: 850px;
+        top: -180px;
+        width: 220px;
+        height: 1450px;
+        opacity: 0.16;
+        transform: rotate(11deg);
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      }
+
+      #title-block {
+        position: absolute;
+        left: 92px;
+        top: 66px;
+        z-index: 20;
+        width: 940px;
+      }
+
+      #topic-title {
+        margin: 0;
+        max-width: 900px;
+        color: var(--text);
+        font-size: 54px;
+        line-height: 1.08;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-shadow: 0 8px 28px rgba(0, 0, 0, 0.36);
+      }
+
+      #title-rule {
+        display: block;
+        width: 236px;
+        height: 5px;
+        margin-top: 20px;
+        transform-origin: left center;
+        background: linear-gradient(90deg, var(--a), var(--b));
+        box-shadow: 0 0 24px color-mix(in srgb, var(--b) 45%, transparent);
+      }
+
+      #camera-world {
+        position: absolute;
+        inset: 0;
+        transform-origin: 960px 540px;
+        will-change: transform;
+      }
+
+      .entity-shell {
+        position: absolute;
+        top: 318px;
+        z-index: 10;
+        width: 322px;
+        height: 420px;
+        will-change: transform, opacity;
+      }
+
+      #entity-a-shell {
+        left: 74px;
+      }
+
+      #entity-b-shell {
+        right: 74px;
+      }
+
+      .entity-visual {
+        position: relative;
+        width: 296px;
+        height: 296px;
+        margin: 0 auto;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.09), transparent 62%),
+          rgba(4, 11, 16, 0.64);
+        box-shadow:
+          0 30px 80px rgba(0, 0, 0, 0.45),
+          inset 0 0 0 14px rgba(255, 255, 255, 0.018);
+        overflow: hidden;
+      }
+
+      #entity-a-shell .entity-visual {
+        border-color: color-mix(in srgb, var(--a) 45%, transparent);
+        box-shadow:
+          0 30px 80px rgba(0, 0, 0, 0.45),
+          0 0 70px color-mix(in srgb, var(--a) 18%, transparent);
+      }
+
+      #entity-b-shell .entity-visual {
+        border-color: color-mix(in srgb, var(--b) 45%, transparent);
+        box-shadow:
+          0 30px 80px rgba(0, 0, 0, 0.45),
+          0 0 70px color-mix(in srgb, var(--b) 18%, transparent);
+      }
+
+      .entity-fallback {
+        position: absolute;
+        inset: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: rgba(255, 255, 255, 0.52);
+        font-family: "SkillNumber", sans-serif;
+        font-size: 126px;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .entity-image {
+        position: relative;
+        z-index: 2;
+        display: block;
+        width: 258px;
+        height: 258px;
+        object-fit: contain;
+        filter: drop-shadow(0 24px 26px rgba(0, 0, 0, 0.46));
+      }
+
+      .entity-name {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 74px;
+        margin-top: 22px;
+        padding: 0 26px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 22px;
+        background: rgba(4, 10, 15, 0.72);
+        color: var(--text);
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-align: center;
+        transform-origin: center;
+        will-change: transform;
+      }
+
+      #entity-a-shell .entity-name {
+        border-color: color-mix(in srgb, var(--a) 45%, transparent);
+      }
+
+      #entity-b-shell .entity-name {
+        border-color: color-mix(in srgb, var(--b) 45%, transparent);
+      }
+
+      #timeline-world {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+      }
+
+      #timeline-spine {
+        position: absolute;
+        left: 956px;
+        top: -90px;
+        width: 8px;
+        height: 1260px;
+        border-radius: 8px;
+        background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.88) 12%, rgba(190, 229, 255, 0.95) 84%, transparent);
+        box-shadow:
+          0 0 14px rgba(128, 209, 255, 0.95),
+          0 0 46px rgba(98, 213, 255, 0.42);
+      }
+
+      #timeline-spine::after {
+        content: "";
+        position: absolute;
+        left: -22px;
+        top: 0;
+        width: 52px;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(98, 213, 255, 0.08), transparent);
+      }
+
+      #timeline-scroll {
+        position: absolute;
+        inset: 0;
+        will-change: transform;
+      }
+
+      .timeline-row {
+        position: absolute;
+        left: 0;
+        width: 1920px;
+        height: 112px;
+      }
+
+      .year-chip {
+        position: absolute;
+        left: 894px;
+        top: 26px;
+        z-index: 6;
+        display: grid;
+        place-items: center;
+        width: 132px;
+        height: 58px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 18px;
+        background: rgba(4, 11, 17, 0.94);
+        color: var(--text);
+        font-family: "SkillNumber", "SkillChinese", sans-serif;
+        font-size: 31px;
+        line-height: 1;
+        letter-spacing: 1px;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+        will-change: transform, opacity;
+      }
+
+      .node-stack {
+        position: absolute;
+        top: 0;
+        display: flex;
+        width: 430px;
+        min-height: 100px;
+        gap: 12px;
+        flex-direction: column;
+      }
+
+      .node-stack.side-a {
+        right: 1016px;
+        align-items: flex-end;
+      }
+
+      .node-stack.side-b {
+        left: 1016px;
+        align-items: flex-start;
+      }
+
+      .node-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 414px;
+        min-height: 98px;
+        padding: 16px 24px 15px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(14, 28, 40, 0.96), rgba(6, 14, 21, 0.9));
+        box-shadow: 0 20px 42px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        will-change: transform, opacity;
+      }
+
+      .node-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 5px;
+      }
+
+      .node-card.side-a {
+        border-color: color-mix(in srgb, var(--a) 34%, rgba(255, 255, 255, 0.1));
+        text-align: right;
+      }
+
+      .node-card.side-a::before {
+        right: 0;
+        background: var(--a);
+        box-shadow: 0 0 20px color-mix(in srgb, var(--a) 55%, transparent);
+      }
+
+      .node-card.side-b {
+        border-color: color-mix(in srgb, var(--b) 34%, rgba(255, 255, 255, 0.1));
+        text-align: left;
+      }
+
+      .node-card.side-b::before {
+        left: 0;
+        background: var(--b);
+        box-shadow: 0 0 20px color-mix(in srgb, var(--b) 55%, transparent);
+      }
+
+      .node-title {
+        color: var(--text);
+        font-size: 30px;
+        line-height: 1.08;
+        font-weight: 800;
+        letter-spacing: 1px;
+        white-space: nowrap;
+      }
+
+      .node-detail {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 21px;
+        line-height: 1.1;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+      }
+
+      .connector {
+        position: absolute;
+        top: 54px;
+        display: block;
+        width: 92px;
+        height: 2px;
+        transform-origin: center;
+        will-change: transform, opacity;
+      }
+
+      .connector.side-a {
+        left: 866px;
+        transform-origin: right center;
+        background: linear-gradient(90deg, transparent, var(--a));
+      }
+
+      .connector.side-b {
+        left: 962px;
+        transform-origin: left center;
+        background: linear-gradient(90deg, var(--b), transparent);
+      }
+
+      #relation-summary {
+        position: absolute;
+        left: 50%;
+        bottom: 62px;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        min-height: 72px;
+        padding: 0 30px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 24px;
+        background: rgba(5, 12, 18, 0.92);
+        color: var(--text);
+        box-shadow:
+          0 24px 70px rgba(0, 0, 0, 0.45),
+          0 0 44px rgba(98, 213, 255, 0.15);
+        will-change: transform, opacity;
+      }
+
+      #relation-time {
+        color: var(--muted);
+        font-family: "SkillNumber", "SkillChinese", sans-serif;
+        font-size: 29px;
+      }
+
+      #relation-label {
+        font-size: 35px;
+        font-weight: 800;
+        letter-spacing: 2px;
+      }
+
+      #relation-divider {
+        display: block;
+        width: 98px;
+        height: 4px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, var(--a), var(--b));
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-0jev" id="root" data-composition-id="dual-entity-timeline" data-start="0" data-width="1920" data-height="1080" data-duration="15" data-fps="30">
+      <section data-hf-id="hf-fs7k" id="dual-timeline-scene" class="clip" data-start="0" data-duration="15" data-track-index="1">
+        <div data-hf-id="hf-ou38" class="scene-background" data-layout-ignore="">
+          <div data-hf-id="hf-4ph0" id="ambient-orbit"></div>
+          <div data-hf-id="hf-8c2l" id="background-sheen"></div>
+          <div data-hf-id="hf-qbw5" id="film-perforation"></div>
+        </div>
+
+        <header data-hf-id="hf-8vxd" id="title-block">
+          <h1 data-hf-id="hf-5lba" id="topic-title">胶片摄影与数码摄影的演进</h1>
+          <span data-hf-id="hf-jhpz" id="title-rule"></span>
+        </header>
+
+        <div data-hf-id="hf-zhte" id="camera-world" data-layout-allow-overflow="true">
+          <article data-hf-id="hf-whyx" id="entity-a-shell" class="entity-shell">
+            <div data-hf-id="hf-fa4q" class="entity-visual">
+              <img data-hf-id="hf-adhq" id="entity-a-image" class="entity-image" src="assets/media/胶片相机主体.png" alt="">
+            </div>
+            <div data-hf-id="hf-mhrm" id="entity-a-name" class="entity-name">胶片摄影</div>
+          </article>
+
+          <div data-hf-id="hf-3g0z" id="timeline-world">
+            <div data-hf-id="hf-i5ii" id="timeline-spine"></div>
+            <div data-hf-id="hf-vlhy" id="timeline-scroll"></div>
+          </div>
+
+          <article data-hf-id="hf-0agq" id="entity-b-shell" class="entity-shell">
+            <div data-hf-id="hf-aswe" class="entity-visual">
+              <img data-hf-id="hf-3pl1" id="entity-b-image" class="entity-image" src="assets/media/数码相机主体.png" alt="">
+            </div>
+            <div data-hf-id="hf-ivvn" id="entity-b-name" class="entity-name">数码摄影</div>
+          </article>
+        </div>
+
+        <div data-hf-id="hf-kxvq" id="relation-summary">
+          <span data-hf-id="hf-c1pj" id="relation-time">2007</span>
+          <span data-hf-id="hf-dcua" id="relation-divider"></span>
+          <span data-hf-id="hf-q5l2" id="relation-label">竞争 → 并存</span>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        var defaults = {
+          topicTitle: "胶片摄影与数码摄影的演进",
+          entityAName: "胶片摄影",
+          entityBName: "数码摄影",
+          entityAImage: "assets/media/胶片相机主体.png",
+          entityBImage: "assets/media/数码相机主体.png",
+          entityANodesJson: "[{\"time\":\"1888\",\"title\":\"卷片标准化\",\"detail\":\"相机走出影楼\",\"order\":1},{\"time\":\"1935\",\"title\":\"彩色胶片成熟\",\"detail\":\"色彩记录普及\",\"order\":2},{\"time\":\"2007\",\"title\":\"工艺价值回归\",\"detail\":\"转向创作与收藏\",\"order\":5}]",
+          entityBNodesJson: "[{\"time\":\"1975\",\"title\":\"电子成像原型\",\"detail\":\"无需传统胶卷\",\"order\":3},{\"time\":\"1999\",\"title\":\"消费级普及\",\"detail\":\"数码相机走进家庭\",\"order\":4},{\"time\":\"2007\",\"title\":\"手机影像兴起\",\"detail\":\"拍摄成为日常\",\"order\":5}]",
+          relationTime: "2007",
+          relationLabel: "竞争 → 并存",
+          backgroundColor: "#07131c",
+          entityAColor: "#f2b66d",
+          entityBColor: "#62d5ff",
+          textColor: "#f7f3ea"
+        };
+
+        var resolved = {};
+        if (window.__hyperframes && typeof window.__hyperframes.getVariables === "function") {
+          resolved = window.__hyperframes.getVariables() || {};
+        }
+
+        var params = Object.assign({}, defaults, resolved);
+
+        function parseNodes(value, fallbackValue) {
+          try {
+            var parsed = JSON.parse(value);
+            if (Array.isArray(parsed) && parsed.length >= 2) {
+              return parsed.slice(0, 6);
+            }
+          } catch (error) {
+            return JSON.parse(fallbackValue);
+          }
+          return JSON.parse(fallbackValue);
+        }
+
+        function setText(id, value) {
+          document.getElementById(id).textContent = String(value || "");
+        }
+
+        document.documentElement.style.setProperty("--bg", params.backgroundColor);
+        document.documentElement.style.setProperty("--a", params.entityAColor);
+        document.documentElement.style.setProperty("--b", params.entityBColor);
+        document.documentElement.style.setProperty("--text", params.textColor);
+
+        setText("topic-title", params.topicTitle);
+        setText("entity-a-name", params.entityAName);
+        setText("entity-b-name", params.entityBName);
+        setText("relation-time", params.relationTime);
+        setText("relation-label", params.relationLabel);
+        document.getElementById("entity-a-image").src = params.entityAImage;
+        document.getElementById("entity-b-image").src = params.entityBImage;
+
+        var nodesA = parseNodes(params.entityANodesJson, defaults.entityANodesJson);
+        var nodesB = parseNodes(params.entityBNodesJson, defaults.entityBNodesJson);
+        var combined = [];
+
+        nodesA.forEach(function (node, index) {
+          combined.push({ side: "a", node: node, sourceIndex: index });
+        });
+        nodesB.forEach(function (node, index) {
+          combined.push({ side: "b", node: node, sourceIndex: index });
+        });
+
+        var timeMap = {};
+        combined.forEach(function (entry) {
+          var time = String(entry.node.time || "");
+          var order = Number(entry.node.order);
+          if (!timeMap[time]) {
+            timeMap[time] = {
+              time: time,
+              order: Number.isFinite(order) ? order : 999,
+              nodesA: [],
+              nodesB: []
+            };
+          }
+          timeMap[time].order = Math.min(timeMap[time].order, Number.isFinite(order) ? order : 999);
+          if (entry.side === "a") {
+            timeMap[time].nodesA.push(entry);
+          } else {
+            timeMap[time].nodesB.push(entry);
+          }
+        });
+
+        var rows = Object.keys(timeMap).map(function (key) {
+          return timeMap[key];
+        });
+
+        function numericTime(value) {
+          var match = String(value).match(/\d{3,4}/);
+          return match ? Number(match[0]) : null;
+        }
+
+        rows.sort(function (left, right) {
+          var leftNumber = numericTime(left.time);
+          var rightNumber = numericTime(right.time);
+          if (leftNumber !== null && rightNumber !== null) {
+            return leftNumber - rightNumber;
+          }
+          return left.order - right.order;
+        });
+
+        var timelineScroll = document.getElementById("timeline-scroll");
+        var rowMeta = [];
+        var nodeMeta = [];
+        var rowCount = Math.max(1, rows.length);
+        var span = Math.min(650, Math.max(380, (rowCount - 1) * 155));
+        var step = rowCount > 1 ? span / (rowCount - 1) : 0;
+
+        function createCard(entry, side, cardIndex) {
+          var card = document.createElement("div");
+          card.id = "node-" + side + "-" + cardIndex;
+          card.className = "node-card side-" + side;
+
+          var title = document.createElement("div");
+          title.className = "node-title";
+          title.textContent = String(entry.node.title || "");
+
+          var detail = document.createElement("div");
+          detail.className = "node-detail";
+          detail.textContent = String(entry.node.detail || "");
+
+          card.appendChild(title);
+          card.appendChild(detail);
+          nodeMeta.push({
+            id: card.id,
+            side: side,
+            time: String(entry.node.time || ""),
+            sourceIndex: entry.sourceIndex
+          });
+          return card;
+        }
+
+        var cardCounterA = 0;
+        var cardCounterB = 0;
+
+        rows.forEach(function (rowData, index) {
+          var row = document.createElement("div");
+          row.id = "timeline-row-" + index;
+          row.className = "timeline-row";
+          row.style.top = String(820 - index * step) + "px";
+
+          var year = document.createElement("div");
+          year.id = "year-" + index;
+          year.className = "year-chip";
+          year.textContent = rowData.time;
+          row.appendChild(year);
+
+          var stackA = document.createElement("div");
+          stackA.className = "node-stack side-a";
+          rowData.nodesA.forEach(function (entry) {
+            stackA.appendChild(createCard(entry, "a", cardCounterA));
+            cardCounterA += 1;
+          });
+          row.appendChild(stackA);
+
+          var stackB = document.createElement("div");
+          stackB.className = "node-stack side-b";
+          rowData.nodesB.forEach(function (entry) {
+            stackB.appendChild(createCard(entry, "b", cardCounterB));
+            cardCounterB += 1;
+          });
+          row.appendChild(stackB);
+
+          if (rowData.nodesA.length > 0) {
+            var connectorA = document.createElement("span");
+            connectorA.id = "connector-a-" + index;
+            connectorA.className = "connector side-a";
+            row.appendChild(connectorA);
+          }
+
+          if (rowData.nodesB.length > 0) {
+            var connectorB = document.createElement("span");
+            connectorB.id = "connector-b-" + index;
+            connectorB.className = "connector side-b";
+            row.appendChild(connectorB);
+          }
+
+          timelineScroll.appendChild(row);
+          rowMeta.push({
+            index: index,
+            time: rowData.time,
+            yearId: year.id,
+            connectorA: rowData.nodesA.length > 0 ? "connector-a-" + index : "",
+            connectorB: rowData.nodesB.length > 0 ? "connector-b-" + index : ""
+          });
+        });
+
+        function selectorForIds(ids) {
+          return ids.map(function (id) {
+            return "#" + id;
+          }).join(",");
+        }
+
+        function sideNodeMeta(side) {
+          return nodeMeta.filter(function (meta) {
+            return meta.side === side;
+          }).sort(function (left, right) {
+            return left.sourceIndex - right.sourceIndex;
+          });
+        }
+
+        function rowForTime(time) {
+          return rowMeta.find(function (meta) {
+            return meta.time === String(time);
+          });
+        }
+
+        var metaA = sideNodeMeta("a");
+        var metaB = sideNodeMeta("b");
+        var earlyA = metaA.slice(0, 2);
+        var earlyB = metaB.slice(0, 2);
+        var earlyIds = earlyA.concat(earlyB).map(function (meta) {
+          return meta.id;
+        });
+        function uniqueIds(ids) {
+          return ids.filter(function (id, index) {
+            return id && ids.indexOf(id) === index;
+          });
+        }
+        var earlyARows = earlyA.map(function (meta) {
+          return rowForTime(meta.time);
+        }).filter(Boolean);
+        var earlyRows = earlyA.concat(earlyB).map(function (meta) {
+          return rowForTime(meta.time);
+        }).filter(Boolean);
+        var earlyAYearIds = uniqueIds(earlyARows.map(function (row) {
+          return row.yearId;
+        }));
+        var earlyAConnectorIds = uniqueIds(earlyARows.map(function (row) {
+          return row.connectorA;
+        }));
+        var earlyYearIds = uniqueIds(earlyRows.map(function (row) {
+          return row.yearId;
+        }));
+        var earlyConnectorIds = uniqueIds(earlyRows.reduce(function (ids, row) {
+          return ids.concat([row.connectorA, row.connectorB]);
+        }, []));
+        var remaining = metaA.slice(2).concat(metaB.slice(2)).sort(function (left, right) {
+          var leftRow = rowForTime(left.time);
+          var rightRow = rowForTime(right.time);
+          return (leftRow ? leftRow.index : 0) - (rightRow ? rightRow.index : 0);
+        });
+        var revealedYears = {};
+
+        window.__timelines = window.__timelines || {};
+        var tl = gsap.timeline({ paused: true });
+
+        tl.set("#camera-world", { x: 320, scale: 1.04, transformOrigin: "960px 540px" }, 0);
+        tl.set("#timeline-scroll", { y: -165 }, 0);
+        tl.set(".node-card", { opacity: 0 }, 0);
+        tl.set(".year-chip", { opacity: 0, scale: 0.72 }, 0);
+        tl.set(".connector", { opacity: 0, scaleX: 0 }, 0);
+        tl.set("#entity-b-shell", { x: 260, opacity: 0 }, 0);
+        tl.set("#relation-summary", { xPercent: -50, opacity: 0, y: 34, scale: 0.94 }, 0);
+
+        tl.fromTo("#title-block", { y: -34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.08);
+        tl.fromTo("#title-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.62, ease: "power3.out" }, 0.18);
+        tl.fromTo("#entity-a-shell", { x: -220, opacity: 0 }, { x: 0, opacity: 1, duration: 0.62, ease: "power3.out" }, 0.12);
+
+        // 实体名停留时持续轻柔浮动。两个标签采用错相节奏，避免机械同步；
+        // repeat 为有限次数，保证 HyperFrames 任意时间点寻帧与正式渲染结果一致。
+        tl.fromTo(
+          "#entity-a-name",
+          { y: 0, rotation: 0 },
+          { y: -10, rotation: -0.45, duration: 1.55, repeat: 7, yoyo: true, ease: "sine.inOut", immediateRender: false },
+          0.78
+        );
+        tl.fromTo(
+          "#entity-b-name",
+          { y: 0, rotation: 0 },
+          { y: -10, rotation: 0.45, duration: 1.37, repeat: 7, yoyo: true, ease: "sine.inOut", immediateRender: false },
+          3.96
+        );
+
+        function revealYear(meta, at) {
+          if (!meta || revealedYears[meta.time]) {
+            return;
+          }
+          revealedYears[meta.time] = true;
+          tl.fromTo("#" + meta.yearId, { opacity: 0, scale: 0.72 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(1.7)", immediateRender: false }, at);
+        }
+
+        function revealNode(meta, at) {
+          if (!meta) {
+            return;
+          }
+          var row = rowForTime(meta.time);
+          revealYear(row, at);
+          var direction = meta.side === "a" ? -58 : 58;
+          var connectorId = meta.side === "a" ? row.connectorA : row.connectorB;
+          if (connectorId) {
+            tl.fromTo("#" + connectorId, { opacity: 0, scaleX: 0 }, { opacity: 0.8, scaleX: 1, duration: 0.32, ease: "power2.out", immediateRender: false }, at + 0.04);
+          }
+          tl.fromTo("#" + meta.id, { x: direction, opacity: 0, scale: 0.96 }, { x: 0, opacity: 1, scale: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, at + 0.08);
+        }
+
+        revealNode(earlyA[0], 0.34);
+        revealNode(earlyA[1], 1.55);
+
+        tl.to("#camera-world", { x: -320, scale: 1.04, duration: 0.62, ease: "power4.inOut" }, 3.18);
+        tl.to("#timeline-scroll", { y: 18, duration: 0.62, ease: "power4.inOut" }, 3.18);
+        tl.to("#entity-a-shell", { x: -250, opacity: 0, duration: 0.38, ease: "power3.in" }, 3.18);
+        if (earlyA.length > 0) {
+          tl.to(selectorForIds(earlyA.map(function (meta) { return meta.id; })), { x: -72, opacity: 0.12, duration: 0.36, ease: "power2.in" }, 3.18);
+        }
+        if (earlyAYearIds.length > 0) {
+          tl.to(selectorForIds(earlyAYearIds), { opacity: 0.18, duration: 0.3, ease: "power2.in" }, 3.18);
+        }
+        if (earlyAConnectorIds.length > 0) {
+          tl.to(selectorForIds(earlyAConnectorIds), { opacity: 0.08, duration: 0.3, ease: "power2.in" }, 3.18);
+        }
+        tl.fromTo("#entity-b-shell", { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.52, ease: "power3.out" }, 3.36);
+
+        revealNode(earlyB[0], 3.88);
+        revealNode(earlyB[1], 5.05);
+
+        tl.to("#camera-world", { x: 0, scale: 0.9, duration: 0.76, ease: "power3.inOut" }, 6.78);
+        tl.to("#timeline-scroll", { y: 62, duration: 0.76, ease: "power3.inOut" }, 6.78);
+        tl.to("#entity-a-shell", { x: 0, opacity: 1, duration: 0.58, ease: "power3.out" }, 6.9);
+        tl.to("#entity-b-shell", { x: 0, opacity: 1, duration: 0.58, ease: "power3.out" }, 6.9);
+        if (earlyIds.length > 0) {
+          tl.to(selectorForIds(earlyIds), { x: 0, opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, 6.92);
+        }
+        if (earlyYearIds.length > 0) {
+          tl.to(selectorForIds(earlyYearIds), { opacity: 1, scale: 1, duration: 0.44, stagger: 0.06, ease: "power2.out" }, 7.02);
+        }
+        if (earlyConnectorIds.length > 0) {
+          tl.to(selectorForIds(earlyConnectorIds), { opacity: 0.8, scaleX: 1, duration: 0.4, stagger: 0.05, ease: "power2.out" }, 7.05);
+        }
+        tl.to("#timeline-scroll", { y: -28, duration: 5.2, ease: "none" }, 7.58);
+
+        var remainingStart = 8.05;
+        var remainingStep = remaining.length > 1 ? Math.min(0.72, 3.8 / (remaining.length - 1)) : 0;
+        remaining.forEach(function (meta, index) {
+          revealNode(meta, remainingStart + index * remainingStep);
+        });
+
+        var relationRow = rowForTime(params.relationTime);
+        var relationCards = nodeMeta.filter(function (meta) {
+          return meta.time === String(params.relationTime);
+        }).map(function (meta) {
+          return meta.id;
+        });
+
+        tl.fromTo("#relation-summary", { xPercent: -50, opacity: 0, y: 34, scale: 0.94 }, { xPercent: -50, opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.5)" }, 13.35);
+        if (relationRow) {
+          tl.to("#" + relationRow.yearId, { scale: 1.1, duration: 0.28, repeat: 1, yoyo: true, ease: "power2.inOut" }, 13.48);
+        }
+        if (relationCards.length > 0) {
+          tl.to(selectorForIds(relationCards), { scale: 1.035, duration: 0.3, repeat: 1, yoyo: true, ease: "power2.inOut" }, 13.48);
+        }
+        tl.to("#relation-divider", { scaleX: 1.12, duration: 0.35, repeat: 1, yoyo: true, ease: "power2.inOut" }, 13.55);
+
+        tl.to("#ambient-orbit", { rotation: 12, duration: 15, ease: "none" }, 0);
+        tl.to("#background-sheen", { x: 96, duration: 15, ease: "none" }, 0);
+        tl.to("#film-perforation", { x: 32, duration: 15, ease: "none" }, 0);
+
+        window.__timelines["dual-entity-timeline"] = tl;
+        window.__dualEntityTimelineParameters = params;
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<title>黑猫先生 · 软件使用助手</title>
+<link rel="stylesheet" href="pet.css">
+</head>
+<body>
+<section class="bubble" aria-label="黑猫先生软件使用助手">
+  <header><strong>黑猫先生</strong><span id="state">工作台助手</span>
+    <button id="history" title="本次问答记录">记录</button>
+    <button id="fold" title="收起气泡" aria-label="收起气泡">−</button>
+    <button id="close" title="关闭助手" aria-label="关闭助手">×</button></header>
+  <main aria-live="polite"></main>
+  <footer hidden><span id="progress"></span><button id="stop">退出引导</button></footer>
+</section>
+<button id="cat" title="点我提问 · 拖动换位置" aria-label="黑猫先生，展开或收起助手"><canvas width="52" height="44"></canvas></button>
+<form>
+  <button type="button" id="mode" title="切换 AI 和黑猫手册" aria-pressed="true">AI</button>
+  <input maxlength="600" placeholder="想实现什么效果？问问黑猫先生…" aria-label="输入软件使用问题" autocomplete="off">
+  <button id="send" aria-label="发送问题" title="发送问题">↑</button>
+</form>
+<script src="cat.js"></script>
+<script src="pet.js"></script>
+</body></html>

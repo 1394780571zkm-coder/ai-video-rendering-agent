@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="zh-CN" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+    <script src="runtime-data.js"></script>
+    <style>
+      @font-face { font-family: "HF CJK"; src: local("Microsoft YaHei"); font-style: normal; font-weight: 100 900; }
+      :root {
+        --ink: #0b0d10;
+        --panel: #101319;
+        --paper: #f2f0eb;
+        --muted: #9ca0a9;
+        --line: rgba(190, 198, 210, .20);
+        --line-strong: rgba(190, 198, 210, .34);
+        --red: #f33849;
+        --yellow: #ffd431;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); }
+      body { color: var(--paper); font-family: "HF CJK", Inter, sans-serif; text-rendering: geometricPrecision; }
+      #root, .clip, .viewport { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; }
+      .viewport {
+        perspective: var(--plane-perspective, 1600px);
+        perspective-origin: 54% 40%;
+        background:
+          radial-gradient(ellipse at 50% 72%, rgba(44, 49, 58, .30), transparent 54%),
+          repeating-linear-gradient(117deg, rgba(177, 188, 204, .035) 0 1px, transparent 1px 7px),
+          #080a0d;
+      }
+      .plane-shadow {
+        position: absolute;
+        left: 120px;
+        top: 112px;
+        width: 1680px;
+        height: 850px;
+        border-radius: 42%;
+        background: rgba(0, 0, 0, .80);
+        filter: blur(56px);
+        opacity: .82;
+        transform: translate(28px, 82px) rotateZ(-1deg) skewY(-2deg) scale(.92, .84);
+      }
+      .projection-plane {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        transform-origin: 50% 52%;
+        transform-style: preserve-3d;
+        transform:
+          translate3d(0, var(--plane-translate-y, 14px), 0)
+          rotateX(var(--plane-rotate-x, 7.5deg))
+          rotateY(var(--plane-rotate-y, -1.8deg))
+          rotateZ(var(--plane-rotate-z, -2.2deg))
+          scale(var(--plane-scale, .94));
+        backface-visibility: hidden;
+      }
+      .plane-surface {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: #0b0d10;
+        border: 1px solid rgba(227, 232, 240, .22);
+        box-shadow:
+          0 34px 78px rgba(0, 0, 0, .64),
+          0 8px 18px rgba(0, 0, 0, .46),
+          inset 0 0 0 1px rgba(255, 255, 255, .035);
+        transform: translateZ(0);
+      }
+      .plane-edge-bottom {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: calc(var(--plane-edge-depth, 14px) * -1);
+        height: var(--plane-edge-depth, 14px);
+        background: linear-gradient(180deg, #262b33, #090b0e 78%);
+        clip-path: polygon(0 0, 100% 0, 99.4% 100%, .6% 100%);
+        opacity: .92;
+        transform: translateZ(-8px);
+      }
+      .plane-edge-right {
+        position: absolute;
+        top: 12px;
+        right: calc(var(--plane-edge-depth, 14px) * -1);
+        bottom: 4px;
+        width: var(--plane-edge-depth, 14px);
+        background: linear-gradient(90deg, #242932, #080a0d 82%);
+        clip-path: polygon(0 0, 100% .7%, 100% 99.3%, 0 100%);
+        opacity: .78;
+        transform: translateZ(-8px);
+      }
+      .world {
+        position: absolute;
+        left: 0;
+        top: 0;
+        transform-origin: 50% 50%;
+        will-change: transform;
+        background-color: #0b0d10;
+        background-image:
+          linear-gradient(90deg, rgba(180,190,204,.075) 1px, transparent 1px),
+          linear-gradient(0deg, rgba(180,190,204,.062) 1px, transparent 1px);
+      }
+      .world-title {
+        position: absolute;
+        left: 120px;
+        top: 58px;
+        z-index: 2;
+        color: rgba(210,214,220,.62);
+        font: 18px/1.2 "JetBrains Mono", monospace;
+        letter-spacing: 4px;
+      }
+      .world-line { position: absolute; z-index: 1; background: var(--line); pointer-events: none; }
+      .world-line.v { top: 0; width: 1px; height: 100%; }
+      .world-line.h { left: 0; width: 100%; height: 1px; }
+      .world-line.accent { background: rgba(243,56,73,.25); box-shadow: 0 0 12px rgba(243,56,73,.06); }
+      .story-node { position: absolute; z-index: 5; overflow: visible; will-change: transform, opacity; }
+      .texture-patch {
+        position: absolute;
+        z-index: 1;
+        background-color: rgba(19,24,31,.88);
+        background-image:
+          repeating-linear-gradient(117deg, rgba(161,177,196,.14) 0 1px, transparent 1px 4px),
+          repeating-linear-gradient(63deg, rgba(22,27,35,.56) 0 1px, transparent 1px 5px),
+          repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px);
+        -webkit-mask-image: radial-gradient(ellipse at center, #000 42%, rgba(0,0,0,.9) 70%, transparent 100%);
+        mask-image: radial-gradient(ellipse at center, #000 42%, rgba(0,0,0,.9) 70%, transparent 100%);
+      }
+      .media-glow {
+        position: absolute;
+        z-index: 2;
+        border-radius: 18px;
+        background:
+          radial-gradient(circle at 72% 24%, rgba(239,244,255,.10), transparent 42%),
+          radial-gradient(circle at 20% 80%, rgba(243,56,73,.12), transparent 54%);
+        filter: blur(32px);
+      }
+      .node-line { position: absolute; z-index: 9; pointer-events: none; will-change: transform; }
+      .node-line.h { left: 0; height: 1px; background: var(--line-strong); }
+      .node-line.v { top: 0; width: 1px; background: var(--line-strong); }
+      .node-line.hot { background: rgba(243,56,73,.66); box-shadow: 0 0 12px rgba(243,56,73,.16); }
+      .intersection {
+        position: absolute;
+        z-index: 12;
+        width: 16px;
+        height: 16px;
+        border: 2px solid var(--red);
+        transform: translate(-8px,-8px) rotate(45deg);
+        box-shadow: 0 0 18px rgba(243,56,73,.24);
+      }
+      .media-shell {
+        position: absolute;
+        z-index: 5;
+        overflow: hidden;
+        background: var(--panel);
+        border: 1px solid rgba(230,234,242,.24);
+        box-shadow: 0 24px 70px rgba(0,0,0,.48);
+        will-change: transform, opacity, clip-path;
+      }
+      .media-shell::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 6;
+        pointer-events: none;
+        border: 1px solid rgba(255,255,255,.08);
+        background: linear-gradient(115deg, rgba(255,255,255,.04), transparent 20%, transparent 78%, rgba(243,56,73,.05));
+      }
+      .media-image { position: absolute; inset: 0; width: 100%; height: 100%; display: block; filter: saturate(.85) contrast(1.08) brightness(.88); will-change: transform; }
+      .media-wash { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(90deg, rgba(5,8,12,.32), transparent 48%, rgba(5,8,12,.08)); }
+      .source-label {
+        position: absolute;
+        right: 18px;
+        top: 16px;
+        z-index: 8;
+        padding: 8px 12px;
+        color: rgba(248,247,243,.94);
+        background: rgba(8,10,13,.84);
+        border: 1px solid rgba(255,255,255,.14);
+        font-size: 16px;
+        letter-spacing: 1px;
+      }
+      .live-scan {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        z-index: 7;
+        height: 2px;
+        opacity: .16;
+        pointer-events: none;
+        background: linear-gradient(90deg, transparent, rgba(243,56,73,.72) 28%, rgba(241,246,255,.52) 54%, transparent 88%);
+      }
+      .label-cell {
+        position: absolute;
+        z-index: 10;
+        overflow: hidden;
+        background:
+          repeating-linear-gradient(117deg, rgba(161,177,196,.09) 0 1px, transparent 1px 4px),
+          rgba(10,13,17,.96);
+        border: 1px solid rgba(191,199,211,.28);
+        box-shadow: inset 0 0 46px rgba(0,0,0,.24);
+      }
+      .label-cell::before { content: ""; position: absolute; top: 0; bottom: 0; width: 4px; background: var(--red); }
+      .label-cell.dock-left::before { right: 0; }
+      .label-cell.dock-right::before { left: 0; }
+      .label-inner {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 0;
+        padding: 30px 28px;
+        overflow: hidden;
+      }
+      .label-cell.dock-left .label-inner { align-items: flex-end; text-align: right; padding-right: 30px; }
+      .label-cell.dock-right .label-inner { align-items: flex-start; text-align: left; padding-left: 30px; }
+      .year { color: #dc3143; font: 64px/.94 Georgia, "Times New Roman", serif; letter-spacing: -2px; white-space: nowrap; max-width: 100%; }
+      .keyword { margin-top: 34px; max-width: 100%; color: var(--red); font-size: var(--keyword-size); font-weight: 900; line-height: .96; letter-spacing: -5px; white-space: nowrap; }
+      .node-title { margin-top: 34px; max-width: 100%; color: rgba(242,240,235,.94); font-size: 30px; line-height: 1.28; font-weight: 700; white-space: nowrap; }
+      .node-index { margin-top: 22px; max-width: 100%; color: #858b96; font: 16px/1.2 "JetBrains Mono", monospace; letter-spacing: 1.4px; white-space: nowrap; }
+      .description-cell {
+        position: absolute;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        transform-origin: left center;
+        background:
+          repeating-linear-gradient(117deg, rgba(161,177,196,.09) 0 1px, transparent 1px 4px),
+          rgba(11,14,18,.96);
+        border: 1px solid rgba(201,207,218,.24);
+      }
+      .description-cell::before { content: ""; align-self: stretch; width: 5px; flex: 0 0 5px; background: var(--red); }
+      .description-text { padding: 0 22px; color: rgba(238,237,233,.91); font-size: 26px; white-space: nowrap; overflow: hidden; }
+
+      .report-card { position: absolute; inset: 0; padding: 54px 64px; color: #17191d; background: linear-gradient(90deg, rgba(255,255,255,.97), rgba(229,229,226,.97)); }
+      .report-fold { position: absolute; right: 0; top: 0; width: 76px; height: 76px; background: linear-gradient(225deg, #bfc1c4 0 48%, #f7f6f1 49%); }
+      .report-eyebrow { color: #791c26; font: 15px/1.2 "JetBrains Mono", monospace; letter-spacing: 2px; }
+      .report-headline { margin-top: 34px; font-size: 62px; font-weight: 900; letter-spacing: -3px; }
+      .report-subhead { margin-top: 18px; color: #52565e; font-size: 25px; white-space: nowrap; }
+      .report-rule { height: 2px; margin: 40px 0 26px; background: #1e2229; }
+      .report-lines { display: grid; gap: 20px; }
+      .report-line { display: grid; grid-template-columns: 38px 1fr; color: #30343a; font-size: 22px; }
+      .report-line span:first-child { color: #b62436; font: 16px/1.3 "JetBrains Mono", monospace; }
+
+      .listing-board { position: absolute; inset: 0; padding: 52px 62px; color: #d9f7e9; font-family: "JetBrains Mono", "HF CJK", monospace; background: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px), #081512; background-size: 48px 48px; }
+      .listing-top { display: flex; justify-content: space-between; color: #86ac9b; font-size: 15px; letter-spacing: 1.8px; }
+      .listing-code { margin-top: 70px; font-size: 110px; line-height: .9; font-weight: 800; letter-spacing: -7px; color: #e8fff4; }
+      .listing-date { margin-top: 22px; color: var(--red); font-size: 27px; letter-spacing: 4px; }
+      .listing-figures { position: absolute; right: 60px; bottom: 56px; text-align: right; color: #7da994; font-size: 20px; line-height: 1.9; letter-spacing: 1.8px; }
+      .listing-tick { position: absolute; left: 62px; bottom: 58px; width: 410px; height: 120px; border-left: 2px solid #72d9aa; border-bottom: 2px solid #72d9aa; }
+      .listing-tick::after { content: ""; position: absolute; left: 20px; right: 10px; bottom: 24px; height: 3px; background: #72d9aa; transform: skewY(-9deg); transform-origin: left; box-shadow: 0 -36px 0 rgba(114,217,170,.33); }
+
+      .chart-board { position: absolute; inset: 0; padding: 48px 54px; background: linear-gradient(135deg, #11161c 0%, #0b0e12 100%); }
+      .chart-kicker { color: var(--yellow); font: 16px/1 "JetBrains Mono", monospace; letter-spacing: 2.7px; }
+      .metric-grid { margin-top: 34px; display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid rgba(255,255,255,.18); border-bottom: 1px solid rgba(255,255,255,.12); }
+      .metric { min-height: 194px; padding: 30px 22px; border-right: 1px solid rgba(255,255,255,.12); }
+      .metric:last-child { border-right: 0; }
+      .metric-label { color: #a7adb6; font-size: 18px; white-space: nowrap; }
+      .metric-value { margin-top: 24px; color: #f5f2ea; font: 58px/.95 Georgia, serif; letter-spacing: -2px; white-space: nowrap; }
+      .metric-unit { margin-left: 7px; color: var(--yellow); font: 18px/1 "HF CJK", sans-serif; }
+      .bar-list { margin-top: 44px; display: grid; gap: 22px; }
+      .bar-row { display: grid; grid-template-columns: 170px 1fr 64px; gap: 18px; align-items: center; color: #bbc0c8; font-size: 18px; }
+      .bar-track { height: 11px; background: rgba(255,255,255,.07); overflow: hidden; }
+      .bar-fill { width: var(--bar); height: 100%; background: linear-gradient(90deg, var(--red), var(--yellow)); transform-origin: left center; }
+      .bar-value { color: #f1eee7; font: 18px/1 "JetBrains Mono", monospace; }
+
+      .compare-board { position: absolute; inset: 0; display: grid; grid-template-columns: 40% 60%; background: #0d1116; }
+      .compare-image { position: relative; overflow: hidden; border-right: 1px solid rgba(255,255,255,.18); }
+      .compare-image img { width: 100%; height: 100%; display: block; filter: grayscale(.16) brightness(.62) contrast(1.13); }
+      .compare-image-label { position: absolute; left: 20px; bottom: 18px; padding: 9px 12px; background: rgba(5,8,10,.80); color: #dedbd4; font-size: 16px; }
+      .compare-data { padding: 50px 48px; }
+      .compare-kicker { color: var(--red); font: 15px/1 "JetBrains Mono", monospace; letter-spacing: 2.5px; }
+      .compare-headline { margin-top: 22px; font-size: 40px; font-weight: 800; white-space: nowrap; }
+      .compare-metrics { margin-top: 42px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .compare-metric { padding: 24px 22px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.025); }
+      .compare-metric .metric-value { font-size: 52px; }
+      .tag-list { margin-top: 42px; display: flex; flex-wrap: wrap; gap: 10px; }
+      .tag { padding: 10px 15px; border: 1px solid rgba(255,212,49,.32); color: #ded9c8; font-size: 16px; }
+
+      .viewport-vignette { position: absolute; inset: 0; z-index: 20; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.52) 100%); }
+      .camera-mark { position: absolute; z-index: 21; width: 36px; height: 36px; opacity: .42; pointer-events: none; }
+      .camera-mark.tl { left: 28px; top: 28px; border-left: 1px solid var(--red); border-top: 1px solid var(--red); }
+      .camera-mark.br { right: 28px; bottom: 28px; border-right: 1px solid var(--red); border-bottom: 1px solid var(--red); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="48" data-grid-runtime data-width="1920" data-height="1080">
+      <section id="canvas-clip" class="clip" data-start="0" data-duration="48" data-track-index="1">
+        <div id="viewport" class="viewport">
+          <div class="plane-shadow"></div>
+          <div id="projection-plane" class="projection-plane" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>
+            <div class="plane-surface">
+              <div id="world" class="world" data-layout-allow-overflow></div>
+              <div class="viewport-vignette"></div>
+              <div class="camera-mark tl"></div>
+              <div class="camera-mark br"></div>
+            </div>
+            <div class="plane-edge-bottom"></div>
+            <div class="plane-edge-right"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      (() => {
+        const story = window.GRID_STORY;
+        if (!story || !Array.isArray(story.scenes) || !story.world) throw new Error("runtime-data.js 未提供有效世界画布数据");
+        const viewport = document.getElementById("viewport");
+        const projectionPlane = document.getElementById("projection-plane");
+        const world = document.getElementById("world");
+        const esc = (value) => String(value ?? "").replace(/[&<>\"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'\"':"&quot;","'":"&#39;"}[char]));
+        const rectStyle = (rect) => `left:${rect.x}px;top:${rect.y}px;width:${rect.w}px;height:${rect.h}px`;
+        const uniqueSorted = (values) => [...new Set(values.map((value) => Math.round(value)))].sort((a,b) => a-b);
+        world.style.width = `${story.world.width}px`;
+        world.style.height = `${story.world.height}px`;
+        world.style.backgroundSize = `${story.world.minorGrid}px ${story.world.minorGrid}px`;
+        const projection = story.projection || { mode: "flat" };
+        if (projection.mode === "flat") {
+          projectionPlane.style.setProperty("--plane-rotate-x", "0deg");
+          projectionPlane.style.setProperty("--plane-rotate-y", "0deg");
+          projectionPlane.style.setProperty("--plane-rotate-z", "0deg");
+          projectionPlane.style.setProperty("--plane-scale", "1");
+          projectionPlane.style.setProperty("--plane-translate-y", "0px");
+          projectionPlane.style.setProperty("--plane-edge-depth", "0px");
+          document.querySelector(".plane-shadow").style.opacity = "0";
+        } else {
+          viewport.style.setProperty("--plane-perspective", `${projection.perspective}px`);
+          projectionPlane.style.setProperty("--plane-rotate-x", `${projection.rotateX}deg`);
+          projectionPlane.style.setProperty("--plane-rotate-y", `${projection.rotateY}deg`);
+          projectionPlane.style.setProperty("--plane-rotate-z", `${projection.rotateZ}deg`);
+          projectionPlane.style.setProperty("--plane-scale", String(projection.scale));
+          projectionPlane.style.setProperty("--plane-translate-y", `${projection.translateY}px`);
+          projectionPlane.style.setProperty("--plane-edge-depth", `${projection.edgeDepth}px`);
+        }
+
+        function metricHtml(metric, className = "metric") {
+          return `<div class="${className}"><div class="metric-label">${esc(metric.label)}</div><div class="metric-value">${esc(metric.value)}<span class="metric-unit">${esc(metric.unit)}</span></div></div>`;
+        }
+
+        function renderMedia(scene) {
+          const media = scene.media;
+          if (media.kind === "image") return `<img class="media-image media-kenburns" data-layout-allow-overflow src="${esc(media.src)}" alt="${esc(scene.title)}" style="object-fit:${esc(media.fit || "cover")};object-position:${esc(media.objectPosition || "50% 50%")}"><div class="media-wash"></div>`;
+          if (media.kind === "report") return `<div class="report-card"><div class="report-fold"></div><div class="report-eyebrow">${esc(media.eyebrow)}</div><div class="report-headline">${esc(media.headline)}</div><div class="report-subhead">${esc(media.subhead)}</div><div class="report-rule"></div><div class="report-lines">${media.lines.map((line,index) => `<div class="report-line"><span>0${index + 1}</span><span>${esc(line)}</span></div>`).join("")}</div></div>`;
+          if (media.kind === "listing") return `<div class="listing-board" data-layout-allow-overlap><div class="listing-top"><span>${esc(media.market)}</span><span>OFFICIAL MARKET BOARD</span></div><div class="listing-code">${esc(media.code)}</div><div class="listing-date">${esc(media.date)}</div><div class="listing-tick"></div><div class="listing-figures">${media.figures.map((value) => `<div class="listing-figure">${esc(value)}</div>`).join("")}</div></div>`;
+          if (media.kind === "chart") return `<div class="chart-board"><div class="chart-kicker">ANNUAL RESULTS / NETWORK SCALE</div><div class="metric-grid">${media.metrics.map((metric) => metricHtml(metric)).join("")}</div><div class="bar-list">${media.bars.map((bar) => `<div class="bar-row"><span>${esc(bar.label)}</span><div class="bar-track"><div class="bar-fill" style="--bar:${bar.value}%"></div></div><span class="bar-value">${esc(bar.value)}%</span></div>`).join("")}</div></div>`;
+          if (media.kind === "compare") return `<div class="compare-board"><div class="compare-image"><img class="media-kenburns" data-layout-allow-overflow src="${esc(media.image.src)}" alt="美团第一单网页" style="object-fit:${esc(media.image.fit)};object-position:${esc(media.image.objectPosition)}"><div class="compare-image-label">${esc(media.image.label)}</div></div><div class="compare-data"><div class="compare-kicker">RETAIL + TECHNOLOGY / 2025</div><div class="compare-headline">${esc(media.headline)}</div><div class="compare-metrics">${media.metrics.map((metric) => metricHtml(metric,"compare-metric")).join("")}</div><div class="tag-list">${media.tags.map((tag) => `<span class="tag">${esc(tag)}</span>`).join("")}</div></div></div>`;
+          throw new Error(`未知媒体类型：${media.kind}`);
+        }
+
+        const xLines = [0, story.world.width];
+        const yLines = [0, story.world.height];
+        const accentX = new Set();
+        const accentY = new Set();
+        story.scenes.forEach((scene,index) => {
+          const n = scene.node;
+          const m = scene.media.rect;
+          const l = scene.labelRect;
+          const d = scene.descriptionRect;
+          [n.x, n.x + m.x, n.x + m.x + m.w, n.x + l.x, n.x + l.x + l.w, n.x + d.x, n.x + d.x + d.w].forEach((value) => xLines.push(value));
+          [n.y, n.y + m.y, n.y + m.y + m.h, n.y + l.y, n.y + l.y + l.h, n.y + d.y + d.h].forEach((value) => yLines.push(value));
+          accentX.add(Math.round(n.x + m.x));
+          if (index % 2 === 0) accentY.add(Math.round(n.y + m.y));
+        });
+        uniqueSorted(xLines).forEach((x) => world.insertAdjacentHTML("beforeend", `<div class="world-line v ${accentX.has(x) ? "accent" : ""}" style="left:${x}px"></div>`));
+        uniqueSorted(yLines).forEach((y) => world.insertAdjacentHTML("beforeend", `<div class="world-line h ${accentY.has(y) ? "accent" : ""}" style="top:${y}px"></div>`));
+        world.insertAdjacentHTML("beforeend", `<div class="world-title">MEITUAN / 2010—2025 / ONE CONTINUOUS GRID CANVAS</div>`);
+
+        story.scenes.forEach((scene,index) => {
+          const media = scene.media.rect;
+          const label = scene.labelRect;
+          const desc = scene.descriptionRect;
+          const nodeW = Math.max(media.x + media.w, label.x + label.w, desc.x + desc.w);
+          const nodeH = Math.max(media.y + media.h, label.y + label.h, desc.y + desc.h);
+          const patch = { x: media.x - 88, y: media.y - 78, w: media.w + 176, h: media.h + 156 };
+          const keywordLength = Array.from(scene.keyword).length;
+          const keywordSize = keywordLength <= 2 ? 88 : keywordLength === 3 ? 72 : keywordLength === 4 ? 58 : 48;
+          const node = document.createElement("article");
+          node.id = `node-${scene.id}`;
+          node.className = "story-node";
+          node.dataset.transition = scene.transition;
+          node.style.cssText = `left:${scene.node.x}px;top:${scene.node.y}px;width:${nodeW}px;height:${nodeH}px;--keyword-size:${keywordSize}px;transform-origin:${media.x}px ${media.y}px`;
+          node.innerHTML = `
+            <div class="texture-patch" style="left:${patch.x}px;top:${patch.y}px;width:${patch.w}px;height:${patch.h}px"></div>
+            <div class="media-glow" style="left:${media.x - 30}px;top:${media.y - 30}px;width:${media.w + 60}px;height:${media.h + 60}px"></div>
+            <div class="node-line h h-top hot" style="top:${media.y}px;width:${nodeW}px;transform-origin:${media.x}px 50%"></div>
+            <div class="node-line h h-bottom" style="top:${media.y + media.h}px;width:${nodeW}px;transform-origin:${media.x}px 50%"></div>
+            <div class="node-line v v-left hot" style="left:${media.x}px;height:${nodeH}px;transform-origin:50% ${media.y}px"></div>
+            <div class="node-line v v-right" style="left:${media.x + media.w}px;height:${nodeH}px;transform-origin:50% ${media.y}px"></div>
+            <div class="intersection" style="left:${media.x}px;top:${media.y}px"></div>
+            <div class="media-shell" style="${rectStyle(media)}">${renderMedia(scene)}<div class="live-scan"></div><div class="source-label">${esc(scene.sourceLabel)}</div></div>
+            <div class="label-cell dock-${esc(scene.labelDock)}" style="${rectStyle(label)}"><div class="label-inner"><div class="year">${esc(scene.year)}</div><div class="keyword">${esc(scene.keyword)}</div><div class="node-title">${esc(scene.title)}</div><div class="node-index">WORLD NODE / ${String(index + 1).padStart(2,"0")} — ${String(story.scenes.length).padStart(2,"0")}</div></div></div>
+            <div class="description-cell" style="${rectStyle(desc)}"><div class="description-text">${esc(scene.description)}</div></div>`;
+          world.appendChild(node);
+        });
+
+        const WORLD_ORIGIN = { x: story.world.width / 2, y: story.world.height / 2 };
+        const cameraFor = (focusX, focusY, scale) => ({
+          x: 960 - WORLD_ORIGIN.x - scale * (focusX - WORLD_ORIGIN.x),
+          y: 540 - WORLD_ORIGIN.y - scale * (focusY - WORLD_ORIGIN.y),
+          scale,
+        });
+        const tl = gsap.timeline({ paused: true, defaults: { overwrite: false } });
+        const allNodes = story.scenes.map((scene) => document.getElementById(`node-${scene.id}`));
+
+        story.scenes.forEach((scene) => {
+          const node = document.getElementById(`node-${scene.id}`);
+          gsap.set(node, { autoAlpha: 0, scale: 1 });
+          gsap.set(node.querySelectorAll(".node-line.h"), { scaleX: 0 });
+          gsap.set(node.querySelectorAll(".node-line.v"), { scaleY: 0 });
+          gsap.set(node.querySelectorAll(".texture-patch, .media-glow"), { opacity: 0 });
+          gsap.set(node.querySelector(".intersection"), { opacity: 0, scale: .42 });
+          gsap.set(node.querySelector(".media-shell"), { opacity: 0, scale: .06, clipPath: "inset(0 97% 97% 0)", transformOrigin: "0 0" });
+          gsap.set(node.querySelector(".label-cell"), { opacity: 0, scale: .985 });
+          gsap.set(node.querySelector(".label-inner"), { opacity: 0, x: scene.labelDock === "left" ? 14 : -14 });
+          gsap.set(node.querySelector(".description-cell"), { scaleX: 0 });
+          gsap.set(node.querySelector(".description-text"), { opacity: 0, x: -10 });
+          gsap.set(node.querySelector(".live-scan"), { y: -8 });
+          const kenburns = node.querySelectorAll(".media-kenburns");
+          const bars = node.querySelectorAll(".bar-fill");
+          const details = node.querySelectorAll(".report-line, .metric, .compare-metric, .tag");
+          if (kenburns.length) gsap.set(kenburns, { scale: 1.015 });
+          if (bars.length) gsap.set(bars, { scaleX: 0 });
+          if (details.length) gsap.set(details, { opacity: 0, y: 10 });
+        });
+
+        const initialCamera = cameraFor(story.scenes[0].camera.focusX, story.scenes[0].camera.focusY, story.scenes[0].camera.scale);
+        gsap.set(world, initialCamera);
+
+        function openNode(scene, at) {
+          const node = document.getElementById(`node-${scene.id}`);
+          const media = node.querySelector(".media-shell");
+          const intersection = node.querySelector(".intersection");
+          const horizontal = node.querySelectorAll(".node-line.h");
+          const vertical = node.querySelectorAll(".node-line.v");
+          const texture = node.querySelector(".texture-patch");
+          const glow = node.querySelector(".media-glow");
+          const labelCell = node.querySelector(".label-cell");
+          const labelInner = node.querySelector(".label-inner");
+          const descCell = node.querySelector(".description-cell");
+          const descText = node.querySelector(".description-text");
+          const scan = node.querySelector(".live-scan");
+          const kenburns = node.querySelectorAll(".media-kenburns");
+          const bars = node.querySelectorAll(".bar-fill");
+          const details = node.querySelectorAll(".report-line, .metric, .compare-metric, .tag");
+          tl.set(node, { autoAlpha: 1 }, at)
+            .to(intersection, { opacity: 1, scale: 1, duration: .24, ease: "power2.out" }, at + .08)
+            .to(horizontal, { scaleX: 1, duration: .92, ease: "expo.out" }, at + .18)
+            .to(vertical, { scaleY: 1, duration: .92, ease: "power4.out" }, at + .18)
+            .to(texture, { opacity: .64, duration: .88, ease: "power2.out" }, at + .18)
+            .to(glow, { opacity: .64, duration: 1.02, ease: "sine.out" }, at + .18)
+            .to(media, { opacity: 1, scale: 1, clipPath: "inset(0 0% 0% 0)", duration: .94, ease: "expo.out" }, at + .18)
+            .to(descCell, { scaleX: 1, duration: .72, ease: "power4.out" }, at + .34)
+            .to(labelCell, { opacity: 1, scale: 1, duration: .48, ease: "power3.out" }, at + .52)
+            .to(labelInner, { opacity: 1, x: 0, duration: .44, ease: "power2.out" }, at + .62)
+            .to(descText, { opacity: 1, x: 0, duration: .36, ease: "power2.out" }, at + .74);
+          if (details.length) tl.to(details, { opacity: 1, y: 0, duration: .42, stagger: .045, ease: "power2.out" }, at + .84);
+          if (bars.length) tl.to(bars, { scaleX: 1, duration: .76, stagger: .08, ease: "expo.out" }, at + .9);
+          if (kenburns.length) tl.to(kenburns, { scale: 1.06, duration: 5.3, ease: "none" }, at + .82);
+          tl.to(scan, { y: scene.media.rect.h + 8, duration: 5.2, ease: "none" }, at + .82);
+        }
+
+        function moveCamera(state, at, duration, ease = "power3.inOut") {
+          tl.to(world, { ...state, duration, ease }, at);
+        }
+
+        openNode(story.scenes[0], .18);
+
+        const node1 = document.getElementById("node-2010-start");
+        const node2 = document.getElementById("node-2013-delivery");
+        const node3 = document.getElementById("node-2015-merger");
+        const node4 = document.getElementById("node-2018-listing");
+        const node5 = document.getElementById("node-2024-scale");
+        const node6 = document.getElementById("node-2025-evolution");
+
+        moveCamera(cameraFor(1515, 540, .62), 5.0, 1.35);
+        tl.to(node1, { scale: .68, opacity: .62, duration: 1.22, ease: "power3.inOut" }, 5.0);
+        openNode(story.scenes[1], 5.78);
+        moveCamera(cameraFor(story.scenes[1].camera.focusX, story.scenes[1].camera.focusY, story.scenes[1].camera.scale), 7.08, 1.12, "power4.out");
+
+        moveCamera(cameraFor(3060, 520, .60), 12.0, 1.35);
+        tl.to(node2, { scale: .70, opacity: .62, duration: 1.12, ease: "power3.inOut" }, 12.0);
+        openNode(story.scenes[2], 12.62);
+        moveCamera(cameraFor(story.scenes[2].camera.focusX, story.scenes[2].camera.focusY, story.scenes[2].camera.scale), 14.0, 1.05, "power4.out");
+
+        tl.to(node3, { scale: .06, opacity: 0, duration: .58, ease: "power4.in" }, 18.58);
+        tl.to(node3.querySelectorAll(".node-line.h"), { scaleX: 0, duration: .46, ease: "power3.in" }, 18.66);
+        tl.to(node3.querySelectorAll(".node-line.v"), { scaleY: 0, duration: .46, ease: "power3.in" }, 18.66);
+        moveCamera(cameraFor(story.scenes[3].camera.focusX, story.scenes[3].camera.focusY, story.scenes[3].camera.scale), 19.0, 1.82, "power3.inOut");
+        openNode(story.scenes[3], 20.12);
+
+        moveCamera(cameraFor(1600, 1600, .58), 25.18, 1.34);
+        tl.to(node4, { scale: .58, opacity: .54, duration: 1.15, ease: "power3.inOut" }, 25.28);
+        openNode(story.scenes[4], 25.94);
+        moveCamera(cameraFor(story.scenes[4].camera.focusX, story.scenes[4].camera.focusY, story.scenes[4].camera.scale), 27.62, 1.08, "power4.out");
+
+        moveCamera(cameraFor(2360, 1585, .40), 32.74, 1.42);
+        tl.to(node5, { scale: .58, opacity: .64, duration: 1.18, ease: "power3.inOut" }, 32.82);
+        tl.to(node4, { scale: .46, opacity: .38, duration: 1.08, ease: "power3.inOut" }, 32.82);
+        openNode(story.scenes[5], 33.56);
+        moveCamera(cameraFor(story.scenes[5].camera.focusX, story.scenes[5].camera.focusY, story.scenes[5].camera.scale), 35.36, 1.18, "power4.out");
+
+        const overview = cameraFor(story.world.width / 2, story.world.height / 2, .395);
+        moveCamera(overview, 40.82, 1.75, "power3.inOut");
+        tl.to(allNodes, { scale: 1, opacity: .9, duration: 1.16, stagger: .045, ease: "power3.out" }, 41.0);
+        tl.to(node3.querySelectorAll(".node-line.h"), { scaleX: 1, duration: .76, ease: "expo.out" }, 41.16);
+        tl.to(node3.querySelectorAll(".node-line.v"), { scaleY: 1, duration: .76, ease: "expo.out" }, 41.16);
+        tl.to(world, { x: overview.x + 12, y: overview.y - 7, scale: .399, duration: 5.3, ease: "sine.inOut" }, 42.58);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines.main = tl;
+      })();
+    </script>
+  </body>
+</html>

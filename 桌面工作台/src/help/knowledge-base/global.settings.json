@@ -1,0 +1,319 @@
+{
+  "mode": "atomic",
+  "id": "global.settings",
+  "title": "智能助手连接",
+  "scope": "工作台全局模型和图片模型配置",
+  "source": "桌面工作台/src/index.html",
+  "controls": [
+    {
+      "key": "settingsBtn",
+      "label": "智能助手连接",
+      "purpose": "打开工作台全局模型连接设置。"
+    },
+    {
+      "key": "magpieDiscoverList",
+      "label": "检测到的连接",
+      "purpose": "选择要添加的本机配置。"
+    },
+    {
+      "key": "backProviderBtn",
+      "label": "上一步",
+      "purpose": "返回上一步重新选择或修改配置。"
+    },
+    {
+      "key": "geminiModel",
+      "label": "Gemini 模型",
+      "purpose": "在更多设置中选择要测试和使用的模型。"
+    },
+    {
+      "key": "geminiKey",
+      "label": "Gemini API 密钥",
+      "purpose": "粘贴从 Google AI Studio 复制的密钥，API 额度与网页会员分开计算。"
+    },
+    {
+      "key": "geminiSource",
+      "label": "Gemini 连接方式",
+      "purpose": "选择检测到的配置，或手动填写密钥。"
+    },
+    {
+      "key": "geminiKeyLink",
+      "label": "获取 Gemini 密钥",
+      "purpose": "在浏览器打开 Google AI Studio 的密钥页面。"
+    },
+    {
+      "key": "geminiRescan",
+      "label": "重新检测 Gemini",
+      "purpose": "修改本机配置后重新检测。"
+    },
+    {
+      "key": "llm-provider=gemini",
+      "label": "Google Gemini",
+      "purpose": "检查 Gemini API 密钥和本机网关。应用或网页的登录状态无法直接用于工作台。"
+    },
+    {
+      "key": "llm-provider=codex",
+      "label": "ChatGPT / Codex",
+      "purpose": "使用已登录的本机账号或登录 ChatGPT。"
+    },
+    {
+      "key": "llm-provider=minimax",
+      "label": "MiniMax API",
+      "purpose": "选择 MiniMax 语言模型 API 配置。"
+    },
+    {
+      "key": "llm-provider=magpie",
+      "label": "其他会员 / 多账号",
+      "purpose": "检测本机连接、手动添加服务或设置多个账号。"
+    },
+    {
+      "key": "llm-provider=custom",
+      "label": "自定义服务",
+      "purpose": "选择兼容的第三方语言模型服务。"
+    },
+    {
+      "key": "minimaxRegionSelect",
+      "label": "MiniMax 区域",
+      "purpose": "设置 MiniMax API 区域。"
+    },
+    {
+      "key": "minimaxDefaultModelSelect",
+      "label": "MiniMax 默认模型",
+      "purpose": "选择默认文本模型。"
+    },
+    {
+      "key": "minimaxApiKeyInput",
+      "label": "MiniMax API Key",
+      "purpose": "填写 MiniMax 模型的密钥。"
+    },
+    {
+      "key": "clearMinimaxApiKeyBtn",
+      "label": "清除 MiniMax 密钥",
+      "purpose": "清除保存的对应密钥配置。"
+    },
+    {
+      "key": "minimaxBaseUrlInput",
+      "label": "MiniMax 接口地址",
+      "purpose": "填写 API 地址。"
+    },
+    {
+      "key": "minimaxCustomModelsInput",
+      "label": "MiniMax 自定义模型",
+      "purpose": "配置额外可选模型 ID。"
+    },
+    {
+      "key": "magpieDiscoverBtn",
+      "label": "检测本机连接",
+      "purpose": "检查本机 Magpie 网关、系统环境变量、Gemini 和 Kimi 配置。不会读取浏览器登录信息。"
+    },
+    {
+      "key": "magpieQuickDoubaoBtn",
+      "label": "添加豆包 Coding 会员",
+      "purpose": "快捷添加豆包（火山方舟 Coding Plan）会员额度反代渠道。"
+    },
+    {
+      "key": "magpieQuickKimiBtn",
+      "label": "添加 Kimi Code 会员",
+      "purpose": "快捷添加 Kimi Code 编程会员额度反代渠道。"
+    },
+    {
+      "key": "magpieQuickGlmBtn",
+      "label": "添加智谱 GLM 会员",
+      "purpose": "快捷添加智谱 GLM Coding Plan 编程会员额度反代渠道。"
+    },
+    {
+      "key": "magpieQuickMinimaxBtn",
+      "label": "添加 MiniMax 会员",
+      "purpose": "快捷添加 MiniMax Coding Plan 会员套餐反代渠道。"
+    },
+    {
+      "key": "magpieQuickExternalBtn",
+      "label": "连接本机 Magpie 网关",
+      "purpose": "桥接本机或局域网运行的原生 Magpie 网关（127.0.0.1:3425）。"
+    },
+    {
+      "key": "magpieAddPresetSelect",
+      "label": "更多会员套餐预设",
+      "purpose": "选择豆包 Agent 全能会员、百炼、腾讯云、阶跃星辰或国际站会员预设。"
+    },
+    {
+      "key": "magpieAddAccountBtn",
+      "label": "添加所选套餐",
+      "purpose": "将所选会员套餐加入反代额度池。"
+    },
+    {
+      "key": "magpieImportDiscoveredBtn",
+      "label": "添加所选连接",
+      "purpose": "添加到待测试列表，确认切换后才会保存。"
+    },
+    {
+      "key": "magpieRoutingStrategySelect",
+      "label": "多会员调度策略",
+      "purpose": "选择主备顺序兜底、多会员轮询均摊或健康低延迟优先的额度池路由方式。"
+    },
+    {
+      "key": "magpieDefaultModelSelect",
+      "label": "默认智能入口模型",
+      "purpose": "选择默认走会员池智能路由或定向走某一家会员的模型。"
+    },
+    {
+      "key": "quick-magpie=doubao_coding",
+      "label": "豆包会员快捷入口",
+      "purpose": "一键创建豆包 Coding Plan 会员配置卡。"
+    },
+    {
+      "key": "quick-magpie=kimi_code_cn",
+      "label": "Kimi 会员快捷入口",
+      "purpose": "一键创建 Kimi Code 会员配置卡。"
+    },
+    {
+      "key": "quick-magpie=glm_coding_cn",
+      "label": "GLM 会员快捷入口",
+      "purpose": "一键创建智谱 GLM Coding Plan 会员配置卡。"
+    },
+    {
+      "key": "quick-magpie=minimax_coding_cn",
+      "label": "MiniMax 会员快捷入口",
+      "purpose": "一键创建 MiniMax Coding Plan 会员配置卡。"
+    },
+    {
+      "key": "quick-magpie=external_magpie",
+      "label": "本机 Magpie 快捷入口",
+      "purpose": "一键连接 127.0.0.1:3425 原生 Magpie 网关。"
+    },
+    {
+      "key": "customLlmNameInput",
+      "label": "服务名称",
+      "purpose": "为自定义模型服务命名。"
+    },
+    {
+      "key": "customLlmWireApiSelect",
+      "label": "接口协议",
+      "purpose": "选择自定义语言模型接口类型。"
+    },
+    {
+      "key": "customLlmBaseUrlInput",
+      "label": "接口地址",
+      "purpose": "设置自定义语言模型 API 地址。"
+    },
+    {
+      "key": "customLlmApiKeyInput",
+      "label": "自定义 API Key",
+      "purpose": "填写自定义语言模型密钥。"
+    },
+    {
+      "key": "clearCustomLlmApiKeyBtn",
+      "label": "清除自定义密钥",
+      "purpose": "清除对应密钥配置。"
+    },
+    {
+      "key": "customLlmModelsInput",
+      "label": "自定义模型列表",
+      "purpose": "设置可选模型 ID。"
+    },
+    {
+      "key": "imageProviderSelect",
+      "label": "图片模型来源",
+      "purpose": "配置工作台图片生成服务。"
+    },
+    {
+      "key": "minimaxImageModelSelect",
+      "label": "MiniMax 图片模型",
+      "purpose": "选择 MiniMax 生图模型。"
+    },
+    {
+      "key": "minimaxImageAreaSelect",
+      "label": "图片 API 区域",
+      "purpose": "选择 MiniMax 图片服务区域。"
+    },
+    {
+      "key": "minimaxImageBaseUrlInput",
+      "label": "图片接口地址",
+      "purpose": "填写 MiniMax 生图 API 地址。"
+    },
+    {
+      "key": "minimaxImageApiKeyInput",
+      "label": "图片 API Key",
+      "purpose": "配置 MiniMax 生图密钥。"
+    },
+    {
+      "key": "clearMinimaxImageApiKeyBtn",
+      "label": "清除图片密钥",
+      "purpose": "清除对应密钥配置。"
+    },
+    {
+      "key": "doubaoImageModelSelect",
+      "label": "豆包 Seedream 生图模型",
+      "purpose": "选择火山方舟 Agent Plan 会员可用的豆包 Seedream 生图模型。"
+    },
+    {
+      "key": "doubaoImageAreaSelect",
+      "label": "豆包默认画幅档位",
+      "purpose": "选择豆包 Seedream 生图默认清晰度档位（2K/4K/1K）。"
+    },
+    {
+      "key": "doubaoImageBaseUrlInput",
+      "label": "豆包生图端点",
+      "purpose": "配置火山方舟生图服务地址，留空默认走 Agent Plan 会员端点。"
+    },
+    {
+      "key": "doubaoImageApiKeyInput",
+      "label": "豆包生图独立密钥",
+      "purpose": "单独配置豆包生图密钥，留空自动复用上方豆包会员 Key。"
+    },
+    {
+      "key": "clearDoubaoImageApiKeyBtn",
+      "label": "清除豆包生图密钥",
+      "purpose": "清除单独保存的豆包生图密钥。"
+    },
+    {
+      "key": "customImageBaseUrlInput",
+      "label": "自定义图片接口",
+      "purpose": "配置自定义生图接口地址。"
+    },
+    {
+      "key": "customImageModelInput",
+      "label": "自定义图片模型",
+      "purpose": "填写生图模型 ID。"
+    },
+    {
+      "key": "customImageApiKeyInput",
+      "label": "自定义图片密钥",
+      "purpose": "填写生图密钥。"
+    },
+    {
+      "key": "clearCustomImageApiKeyBtn",
+      "label": "清除自定义图片密钥",
+      "purpose": "清除对应配置。"
+    },
+    {
+      "key": "testProviderBtn",
+      "label": "测试连接",
+      "purpose": "测试所选 API 服务是否可调用。"
+    },
+    {
+      "key": "refreshCodexBtn",
+      "label": "重新检查",
+      "purpose": "检查 Codex 账号和连接状态。"
+    },
+    {
+      "key": "loginCodexBtn",
+      "label": "登录账号",
+      "purpose": "启动 Codex 登录。"
+    },
+    {
+      "key": "saveProviderBtn",
+      "label": "保存并切换",
+      "purpose": "保存并应用当前全局连接配置。"
+    },
+    {
+      "key": "cancelSettingsBtn",
+      "label": "关闭设置",
+      "purpose": "关闭智能助手连接窗口。"
+    },
+    {
+      "key": "closeSettingsBtn",
+      "label": "关闭设置",
+      "purpose": "关闭智能助手连接窗口。"
+    }
+  ]
+}

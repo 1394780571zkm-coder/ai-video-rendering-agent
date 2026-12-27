@@ -1,0 +1,13 @@
+{
+  "name": "fixed-rank-popout-bar-chart",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.7.90 preview",
+    "check": "npx --yes hyperframes@0.7.90 check --no-browser-gpu --timeout 60000 --snapshots --at 0.82,1.16,1.5,2.05,2.65,3.9,5.25,6.5,7.85,9.8",
+    "verify:invariants": "node scripts/verify-invariants.mjs",
+    "keyframes": "npx --yes hyperframes@0.7.90 keyframes . --selector #board-enter --shot snapshots/fixed-zero-to-final-hold-strip.png --layout strip --from 0.7 --to 2.2 --samples 20",
+    "render": "npx --yes hyperframes@0.7.90 render",
+    "publish": "npx --yes hyperframes@0.7.90 publish"
+  }
+}

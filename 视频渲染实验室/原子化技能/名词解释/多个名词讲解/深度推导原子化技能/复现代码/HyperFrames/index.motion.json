@@ -1,0 +1,13 @@
+{
+  "duration": 60,
+  "maxStaticSec": 1.6,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#card-radioactivity .card-pop", "bySec": 0.5 },
+    { "kind": "before", "a": "#card-radioactivity .card-pop", "b": "#card-elements .card-pop" },
+    { "kind": "before", "a": "#card-elements .card-pop", "b": "#card-isolation .card-pop" },
+    { "kind": "before", "a": "#card-isolation .card-pop", "b": "#card-xray .card-pop" },
+    { "kind": "before", "a": "#card-xray .card-pop", "b": "#card-nobel .card-pop" },
+    { "kind": "before", "a": "#card-nobel .card-pop", "b": "#card-legacy .card-pop" },
+    { "kind": "keepsMoving", "withinSelector": "#curie-chain-scene", "maxStaticSec": 1.6 }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "dark-telemetry-intro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HyperFrames + Three.js + GSAP dark-stage precision object, telemetry, table, chart & evidence presentation engine"
+}

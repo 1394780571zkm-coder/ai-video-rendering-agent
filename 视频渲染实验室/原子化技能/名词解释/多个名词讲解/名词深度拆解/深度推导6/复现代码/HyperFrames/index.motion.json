@@ -1,0 +1,35 @@
+{
+  "duration": 19.2,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": ".paper-title",
+      "bySec": 0.9
+    },
+    {
+      "kind": "appearsBy",
+      "selector": ".node-eggs .object-art",
+      "bySec": 1.2
+    },
+    {
+      "kind": "before",
+      "a": ".node-eggs .object-art",
+      "b": ".node-tadpole .object-art"
+    },
+    {
+      "kind": "before",
+      "a": ".node-tadpole .object-art",
+      "b": ".node-froglet .object-art"
+    },
+    {
+      "kind": "before",
+      "a": ".node-froglet .object-art",
+      "b": ".node-adult .object-art"
+    },
+    {
+      "kind": "keepsMoving",
+      "withinSelector": ".page-content",
+      "maxStaticSec": 1.5
+    }
+  ]
+}

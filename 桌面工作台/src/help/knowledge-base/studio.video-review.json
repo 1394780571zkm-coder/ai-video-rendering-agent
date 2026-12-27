@@ -1,0 +1,51 @@
+{
+  "mode": "studio",
+  "id": "studio.video-review",
+  "title": "成品视频批注窗口",
+  "scope": "选定成品视频及其各时间点批注",
+  "source": "桌面工作台/src/video-review.js",
+  "controls": [
+    {
+      "key": "class=review-close",
+      "label": "关闭批注窗口",
+      "purpose": "关闭独立视频批注窗口，草稿自动保存。",
+      "guideable": false
+    },
+    {
+      "key": "class=review-play",
+      "label": "播放或暂停",
+      "purpose": "切换视频播放状态，播放时隐藏笔迹。",
+      "guideable": false
+    },
+    {
+      "key": "class=review-back",
+      "label": "向前 0.04 秒",
+      "purpose": "暂停并向前微移视频时间。",
+      "guideable": false
+    },
+    {
+      "key": "class=review-forward",
+      "label": "向后 0.04 秒",
+      "purpose": "暂停并向后微移视频时间。",
+      "guideable": false
+    },
+    {
+      "key": "class=review-seek",
+      "label": "视频时间",
+      "purpose": "定位视频中要进行圈选批注的时间点。",
+      "guideable": false
+    },
+    {
+      "key": "class=review-undo",
+      "label": "撤销这一帧最后一笔",
+      "purpose": "移除当前批注帧上的最后一条笔迹。",
+      "guideable": false
+    },
+    {
+      "key": "class=review-submit",
+      "label": "提交全部批注给智能助手",
+      "purpose": "将各时间点的同色问题说明及截图一并提交给对应制作任务。",
+      "guideable": false
+    }
+  ]
+}

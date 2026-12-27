@@ -1,0 +1,92 @@
+[
+  {
+    "local": "assets/media/media_01.png",
+    "original": "以时间线介绍故事/参考视频/以时间线介绍故事_母工程演示.mp4",
+    "id": "IMG-01",
+    "sha256": "ff4f5ae0f8f21c27008ef8749fa5e8a0ad51e1ea580a178d5d028ff211c42a9e",
+    "width": 1920,
+    "height": 1080,
+    "source": "本工程原创成片抽帧"
+  },
+  {
+    "local": "assets/media/media_02.png",
+    "original": "名词解释/以时间方式解释名词/时间轴方式介绍多个或者单个事物的它们在的时间位置原子化技能/参考视频/时间轴方式介绍多个或者单个事物的它们在的时间位置.mp4",
+    "id": "IMG-02",
+    "sha256": "21c8e98e48012af55249e93242f75c9edc914526802cf151b1053f0c51853dcb",
+    "width": 1920,
+    "height": 1080,
+    "source": "本工程原创成片抽帧"
+  },
+  {
+    "local": "assets/media/media_03.png",
+    "original": "名词解释/多个名词讲解/名词深度拆解/名词深度拆解三/参考视频/名词深度拆解三_美团优秀案例.mp4",
+    "id": "IMG-03",
+    "sha256": "6d2dd8a7fc6a4f6150aedff495cd1b1db4af7bb72f83e5b14e448177b4750cf1",
+    "width": 1920,
+    "height": 1080,
+    "source": "本工程原创成片抽帧"
+  },
+  {
+    "local": "assets/media/media_04.png",
+    "original": "名词解释/多个名词讲解/名词深度拆解/名词深度推导介绍/参考视频/名词简单介绍_优秀案例.mp4",
+    "id": "IMG-04",
+    "sha256": "0d32133de28a483f79234fec6e003d311890ed943ea3e49527df032401546fb0",
+    "width": 1920,
+    "height": 1080,
+    "source": "本工程原创成片抽帧"
+  },
+  {
+    "local": "assets/media/media_05.png",
+    "original": "独立原子化技能/11_在暗色界面中用折线描画与论文高亮展示数据证据/参考视频/大模型推理尾延迟悬崖.mp4",
+    "id": "IMG-05",
+    "sha256": "12bd1f39c6b8df916d12bbbfe308261a84d053d390f066de82dd9317d2165217",
+    "width": 1920,
+    "height": 1080,
+    "source": "本工程原创成片抽帧"
+  },
+  {
+    "local": "assets/media/media_06.png",
+    "original": "独立原子化技能/28_在暗色斜视角中用手机样机、HUD数据和进度条制作监测看板/参考视频/云端集群压测.mp4",
+    "id": "IMG-06",
+    "sha256": "609139135d076c0a5a2c2e009304cea522f67e17345fa01897ab40ae6fc00e0c",
+    "width": 1920,
+    "height": 1080,
+    "source": "本工程原创成片抽帧"
+  },
+  {
+    "local": "assets/media/media_07.png",
+    "original": "独立原子化技能/3D空间像素风动画演示/参考视频/仓库旁路抢通.mp4",
+    "id": "IMG-07",
+    "sha256": "34f9a8eaf7076a7ddc6bf2283a8528fb1e107fcb96f157e5b34019da123149e4",
+    "width": 1920,
+    "height": 1080,
+    "source": "本工程原创成片抽帧"
+  },
+  {
+    "local": "assets/media/media_08.png",
+    "original": "独立原子化技能/以卡片形式和线框形式解释一件复杂的事情/参考视频/全球芯片供应链推演.mp4",
+    "id": "IMG-08",
+    "sha256": "1ffc2e6fd0966fce7cd5373c20c250683f6134b67cb04f644100fcca9234e3e5",
+    "width": 1920,
+    "height": 1080,
+    "source": "本工程原创成片抽帧"
+  },
+  {
+    "local": "assets/media/media_09.png",
+    "original": "独立原子化技能/半透明画面风格/参考视频/新能源电芯直连降本.mp4",
+    "id": "IMG-09",
+    "sha256": "8ddb88fff31b27d982a0aa7ed42da4e7df67360cddeb74bcbf1a8bcaec174d5c",
+    "width": 1920,
+    "height": 1080,
+    "source": "本工程原创成片抽帧"
+  },
+  {
+    "local": "assets/media/media_10.png",
+    "original": "独立原子化技能/极简空间中用二维向三维转换的矢量几何动效制作概念演变动画/参考视频/异构芯片3D封装架构演变.mp4",
+    "id": "IMG-10",
+    "sha256": "ea83d78262e36f5b89c2ad3b7218bc8f230bc3893e7922f6d8182a1072fece68",
+    "width": 1920,
+    "height": 1080,
+    "source": "本工程原创成片抽帧"
+  }
+]

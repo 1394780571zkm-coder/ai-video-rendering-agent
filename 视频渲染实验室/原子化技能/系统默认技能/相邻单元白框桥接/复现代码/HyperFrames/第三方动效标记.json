@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "status": "removed-original-render-verified",
+  "label": "受限代码及入口已移除，原创样片已验证；商业依赖待复核",
+  "commercialUse": false,
+  "enabled": false,
+  "source": "https://github.com/Vincentwei1021/video-talkcraft",
+  "revision": "501708856fbfdf596e27dba3200e12cf95da57be",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "runtimeDirectory": "assets/vendor/restricted/video-talkcraft",
+  "files": [
+    {
+      "path": "assets/vendor/restricted/video-talkcraft/host-shrink-to-chip.tsx",
+      "sha256": "6f28d5d722df87fbe050d848f960780aa4b125e39b991fdc62f6b90bf207bbc9"
+    },
+    {
+      "path": "assets/vendor/restricted/video-talkcraft/LICENSE",
+      "sha256": "0502f159448d1da3f63fffbdb552f44d0170440d4eedd6f3338eb1b30f7a2ef4"
+    },
+    {
+      "path": "assets/vendor/restricted/video-talkcraft/media-pop-in.tsx",
+      "sha256": "fbd9199ac648b81e6b8ce65d6b1b7f960c40c1129d9de44333141bb4b1d81ac5"
+    },
+    {
+      "path": "assets/vendor/restricted/video-talkcraft/motion.js",
+      "sha256": "5dc7afdce6b6a61e679920cfe1eda084b2a8591569d4b36fde295f556703dea4"
+    },
+    {
+      "path": "assets/vendor/restricted/video-talkcraft/THIRD_PARTY_NOTICES.md",
+      "sha256": "051d2bffde6a30e73701ba25948918496a74ff090077607ed6cc85ac2ea049ff"
+    }
+  ],
+  "replacement": "先禁用并独立重做动效，审计所有派生工程；删除副本不自动等于取得商用授权。",
+  "originalPreview": {
+    "file": "../../参考视频/相邻单元白框桥接_原创参考.mp4",
+    "validated": "2026-12-27",
+    "restrictedRuntimeLoaded": false,
+    "sampleMedia": "程序绘制的原创中性人物或本地原创图形",
+    "checks": [
+      "完整解码",
+      "1920×1080",
+      "无音轨",
+      "画面抽查"
+    ],
+    "commercialReviewPending": true,
+    "restrictedActivationPathRemoved": true
+  }
+}

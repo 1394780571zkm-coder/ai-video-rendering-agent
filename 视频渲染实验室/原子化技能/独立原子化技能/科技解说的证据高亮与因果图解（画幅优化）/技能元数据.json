@@ -1,0 +1,24 @@
+{
+  "name": "科技解说的证据高亮与因果图解（画幅优化）",
+  "category": "独立原子化技能",
+  "version": "1.0.0",
+  "role": "atomic-style-engine",
+  "systemDefault": false,
+  "licenseStatus": "user-review",
+  "engine": "UnitScene",
+  "defaultResolution": "1920x1080",
+  "aspectRatios": [
+    "16:9",
+    "9:16",
+    "1:1",
+    "4:3",
+    "3:4",
+    "21:9",
+    "custom-even-128-to-4096"
+  ],
+  "coreCapabilities": [
+    "科技解说中的证据扫亮、同尺度对比与因果推演。通过瓷白、墨黑与深红区分事实、解释和结论。 背景按明暗底色使用低对比度方格。"
+  ],
+  "coverImage": "实验文件夹/实验_A/24帧拼图.jpg",
+  "creationId": "cfb07878-7f3e-43ba-bdc7-ec6c641f6f9e"
+}

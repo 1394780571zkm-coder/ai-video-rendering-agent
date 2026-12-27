@@ -1,0 +1,209 @@
+{
+  "mode": "studio",
+  "id": "studio.timeline",
+  "title": "时间线编辑与轨道",
+  "scope": "剪辑工程、选中轨道/片段或播放头",
+  "source": "桌面工作台/src/edit-studio-app.js + edit-studio-view.js",
+  "controls": [
+    {
+      "key": "stScroller",
+      "label": "剪辑时间线",
+      "purpose": "在相应单元的时间位置拖入本地图片、视频或音频，形成素材轨片段；导入媒体也记录于本项目我的素材。"
+    },
+    {
+      "key": "tool=select",
+      "label": "选择模式",
+      "purpose": "选择及移动时间线片段。"
+    },
+    {
+      "key": "tool=split",
+      "label": "分割模式",
+      "purpose": "进入剪刀模式，在指定时间切开目标片段。"
+    },
+    {
+      "key": "cmd=undo",
+      "label": "撤销",
+      "purpose": "撤销最近一次时间线编辑。"
+    },
+    {
+      "key": "cmd=redo",
+      "label": "重做",
+      "purpose": "重做已撤销的时间线编辑。"
+    },
+    {
+      "key": "cmd=split",
+      "label": "分割",
+      "purpose": "在播放头处切分选中片段。"
+    },
+    {
+      "key": "cmd=trimLeft",
+      "label": "向左裁剪",
+      "purpose": "以播放头为界裁剪所选片段左侧。"
+    },
+    {
+      "key": "cmd=trimRight",
+      "label": "向右裁剪",
+      "purpose": "以播放头为界裁剪所选片段右侧。"
+    },
+    {
+      "key": "cmd=delete",
+      "label": "删除",
+      "purpose": "删除所选时间线片段。"
+    },
+    {
+      "key": "cmd=speed",
+      "label": "变速",
+      "purpose": "打开选中片段的速度设置。"
+    },
+    {
+      "key": "toggle=snapping",
+      "label": "吸附",
+      "purpose": "控制移动或修剪时对齐邻近剪点。"
+    },
+    {
+      "key": "toggle=linkage",
+      "label": "联动",
+      "purpose": "主轨变化时关联素材跟随对应口播文字。"
+    },
+    {
+      "key": "toggle=previewAxis",
+      "label": "预览轴",
+      "purpose": "鼠标经过时间线时预览对应位置。"
+    },
+    {
+      "key": "cmd=zoomOut",
+      "label": "缩小时间线",
+      "purpose": "缩小时间线比例，查看更长时间。"
+    },
+    {
+      "key": "cmd=zoomIn",
+      "label": "放大时间线",
+      "purpose": "放大时间线比例，细调剪点。"
+    },
+    {
+      "key": "cmd=fit",
+      "label": "适应时间线",
+      "purpose": "让完整时间线适合窗口。"
+    },
+    {
+      "key": "stZoom",
+      "label": "时间线缩放",
+      "purpose": "拖动改变时间线缩放比例。"
+    },
+    {
+      "key": "stConfirmTrimBtn",
+      "label": "应用剪辑建议",
+      "purpose": "应用当前建议删除区间。"
+    },
+    {
+      "key": "stAddTrimCutBtn",
+      "label": "添加黄条",
+      "purpose": "在播放头前后各一秒添加删除建议区间。"
+    },
+    {
+      "key": "stCancelTrimBtn",
+      "label": "取消剪辑建议",
+      "purpose": "取消剪辑建议。"
+    },
+    {
+      "key": "stSkipCutsCheckbox",
+      "label": "跳过建议删除区间",
+      "purpose": "预览时跳过标记删除的区间，便于对照。"
+    },
+    {
+      "key": "track-action=lock",
+      "label": "锁定轨道",
+      "purpose": "锁定或解锁指定轨道的编辑。"
+    },
+    {
+      "key": "track-action=hide",
+      "label": "隐藏轨道",
+      "purpose": "控制该轨道在预览中的可见性。"
+    },
+    {
+      "key": "track-action=mute",
+      "label": "轨道静音",
+      "purpose": "在预览和成片中控制轨道的音频。"
+    },
+    {
+      "key": "menu=split",
+      "label": "分割片段",
+      "purpose": "从右键菜单分割选中片段。"
+    },
+    {
+      "key": "menu=trimLeft",
+      "label": "向左裁剪",
+      "purpose": "从右键菜单裁剪选中片段左侧。"
+    },
+    {
+      "key": "menu=trimRight",
+      "label": "向右裁剪",
+      "purpose": "从右键菜单裁剪选中片段右侧。"
+    },
+    {
+      "key": "menu=combine",
+      "label": "组合",
+      "purpose": "把多个选中片段组合编辑。"
+    },
+    {
+      "key": "menu=ungroup",
+      "label": "解除组合",
+      "purpose": "解除选中片段组合。"
+    },
+    {
+      "key": "menu=copy",
+      "label": "复制",
+      "purpose": "复制当前所选片段。"
+    },
+    {
+      "key": "menu=cut",
+      "label": "剪切",
+      "purpose": "剪切当前所选片段。"
+    },
+    {
+      "key": "menu=paste",
+      "label": "粘贴",
+      "purpose": "粘贴剪贴板中的片段。"
+    },
+    {
+      "key": "menu=speed",
+      "label": "变速",
+      "purpose": "打开所选片段的速度设置。"
+    },
+    {
+      "key": "menu=rewindUnit",
+      "label": "回到制作步骤",
+      "purpose": "将选定单元的制作流程恢复到指定步骤。"
+    },
+    {
+      "key": "menu=resetUnit",
+      "label": "初始化此单元",
+      "purpose": "重置指定单元制作状态，涉及已制作结果。"
+    },
+    {
+      "key": "menu=unitTemplate",
+      "label": "挑选单元技能",
+      "purpose": "进入技能阅览为该单元选技能。"
+    },
+    {
+      "key": "menu=independentTracks",
+      "label": "移到独立轨道",
+      "purpose": "将选中素材分到独立轨道。"
+    },
+    {
+      "key": "menu=materialTrackUp",
+      "label": "上移素材轨道",
+      "purpose": "将所选素材轨道向前景移动。"
+    },
+    {
+      "key": "menu=materialTrackDown",
+      "label": "下移素材轨道",
+      "purpose": "将所选素材轨道向背景移动。"
+    },
+    {
+      "key": "menu=delete",
+      "label": "删除片段",
+      "purpose": "从时间线删除指定片段。"
+    }
+  ]
+}

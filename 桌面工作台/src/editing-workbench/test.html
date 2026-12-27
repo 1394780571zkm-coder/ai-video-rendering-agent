@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>剪辑工作台 - 文稿对照演示</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- 工作台容器将由JS动态生成 -->
+
+    <!-- 文稿对照面板容器 -->
+    <div id="manuscriptAlignmentPanel"></div>
+
+    <!-- 加载顺序很重要 -->
+    <script src="../ai-processor.js"></script>
+    <script src="manuscript-alignment-core.js"></script>
+    <script src="manuscript-alignment-ui.js"></script>
+    <script src="manuscript-alignment-manager.js"></script>
+    <script src="editing-workbench-main.js"></script>
+
+    <!-- 测试数据注入 -->
+    <script>
+      // 等待工作台初始化完成
+      window.addEventListener('load', () => {
+        console.log('页面加载完成，准备注入测试数据...');
+
+        // 模拟视频文件
+        const mockVideoBlob = new Blob([], { type: 'video/mp4' });
+        const mockVideoFile = new File([mockVideoBlob], 'test-video.mp4', {
+          type: 'video/mp4',
+        });
+
+        window.workbench.project.videoFile = mockVideoFile;
+        window.workbench.project.name = 'test-video';
+
+        // 模拟ASR识别结果
+        window.workbench.project.asrResult = {
+          sentences: [
+            {
+              text: '大家好，欢迎来到今天的课程',
+              start_time: 0,
+              end_time: 3.5,
+              confidence: 0.95,
+            },
+            {
+              text: '今天我们要讲解的主题是人工智能的发展历史',
+              start_time: 3.5,
+              end_time: 7.2,
+              confidence: 0.92,
+            },
+            {
+              text: '人工智能这个概念最早出现在1956年的达特茅斯会议',
+              start_time: 7.2,
+              end_time: 11.8,
+              confidence: 0.94,
+            },
+            {
+              text: '当时一群科学家聚集在一起讨论机器是否能够思考',
+              start_time: 11.8,
+              end_time: 15.5,
+              confidence: 0.93,
+            },
+            {
+              text: '从那时起，人工智能经历了多次起起落落',
+              start_time: 15.5,
+              end_time: 19.0,
+              confidence: 0.91,
+            },
+            {
+              text: '包括两次著名的AI寒冬',
+              start_time: 19.0,
+              end_time: 21.5,
+              confidence: 0.96,
+            },
+            {
+              text: '但是到了21世纪，随着深度学习的兴起',
+              start_time: 21.5,
+              end_time: 25.2,
+              confidence: 0.94,
+            },
+            {
+              text: '人工智能迎来了前所未有的发展机遇',
+              start_time: 25.2,
+              end_time: 28.5,
+              confidence: 0.95,
+            },
+            {
+              text: '现在AI已经渗透到我们生活的方方面面',
+              start_time: 28.5,
+              end_time: 32.0,
+              confidence: 0.93,
+            },
+            {
+              text: '好，这就是今天的内容，感谢大家观看',
+              start_time: 32.0,
+              end_time: 35.5,
+              confidence: 0.92,
+            },
+          ],
+          duration: 35.5,
+          language: 'zh',
+        };
+
+        // 模拟原始文稿
+        const mockManuscript = `# 人工智能发展史
+
+## 开场白
+欢迎大家来到今天的课程，我们将一起探讨人工智能的发展历程。
+
+## 起源
+人工智能的概念最早诞生于1956年的达特茅斯会议。当时，约翰·麦卡锡等科学家提出了"机器能否思考"这个经典问题。
+
+## 发展历程
+从诞生至今，AI经历了：
+- 第一次AI寒冬（1974-1980）
+- 第二次AI寒冬（1987-1993）
+- 深度学习时代（2010至今）
+
+## 现代应用
+今天，人工智能技术已经广泛应用于：
+- 语音识别
+- 图像识别
+- 自然语言处理
+- 自动驾驶
+
+## 结束语
+感谢观看本期内容，下期再见！`;
+
+        // 将文稿保存到测试变量
+        window.testManuscript = mockManuscript;
+
+        console.log('✅ 测试数据注入完成');
+        console.log('ASR结果:', window.workbench.project.asrResult);
+
+        window.workbench.updateStatus('测试数据已加载，可以开始文稿对照');
+
+        // 自动提示用户
+        setTimeout(() => {
+          alert(
+            '🎬 欢迎使用剪辑工作台！\n\n' +
+              '测试数据已加载：\n' +
+              '✅ 模拟视频文件\n' +
+              '✅ ASR识别结果（10句话）\n' +
+              '✅ 原始文稿\n\n' +
+              '点击"📋 文稿对照"按钮开始对照流程。'
+          );
+        }, 1000);
+      });
+
+      // 提供快捷测试函数
+      window.testManuscriptAlignment = function () {
+        if (!window.testManuscript) {
+          alert('测试文稿未加载');
+          return;
+        }
+
+        // 打开对照面板
+        window.workbench.manuscriptAlignment.openPanel();
+
+        // 自动导入文稿
+        setTimeout(() => {
+          const textarea = document.querySelector('.manuscript-input textarea');
+          if (textarea) {
+            textarea.value = window.testManuscript;
+            console.log('✅ 已自动填充测试文稿');
+          }
+        }, 500);
+      };
+    </script>
+  </body>
+</html>

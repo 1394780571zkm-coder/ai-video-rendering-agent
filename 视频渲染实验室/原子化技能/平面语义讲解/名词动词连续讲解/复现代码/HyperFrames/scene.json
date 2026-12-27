@@ -1,0 +1,197 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "duration": 18,
+  "background": "#eeeade",
+  "videos": [],
+  "objects": [
+    {
+      "id": "range-title",
+      "rect": [
+        120,
+        75,
+        920,
+        245
+      ],
+      "start": 0.5999999999999943,
+      "end": 17.7,
+      "type": "paper",
+      "lines": [
+        [
+          {
+            "text": "“食指”这个名词"
+          }
+        ],
+        [
+          {
+            "text": "描述的是"
+          },
+          {
+            "text": "一个范围",
+            "mark": true
+          }
+        ]
+      ],
+      "style": "taped",
+      "fontSize": 65,
+      "kicker": "从命名，到空间范围",
+      "rotation": -2
+    },
+    {
+      "id": "range-hand",
+      "rect": [
+        1090,
+        235,
+        660,
+        660
+      ],
+      "start": 0.20000000000000284,
+      "end": 17.7,
+      "type": "image",
+      "src": "assets/illustrations/hand.svg",
+      "style": "cutout"
+    },
+    {
+      "id": "whole-range",
+      "rect": [
+        210,
+        350,
+        570,
+        190
+      ],
+      "start": 1.2999999999999972,
+      "end": 6.2,
+      "type": "paper",
+      "lines": [
+        [
+          {
+            "text": "食指 ≠ 一个点"
+          }
+        ]
+      ],
+      "style": "taped",
+      "fontSize": 65,
+      "caption": "先确认：对象的边界在哪里",
+      "rotation": 2
+    },
+    {
+      "id": "range-whole",
+      "rect": [
+        1384,
+        291,
+        86,
+        260
+      ],
+      "start": 2.4000000000000057,
+      "end": 17.7,
+      "label": "食指范围",
+      "style": "rangebox"
+    },
+    {
+      "id": "range-joint",
+      "rect": [
+        1391,
+        305,
+        71,
+        95
+      ],
+      "start": 6.5,
+      "end": 17.7,
+      "label": "",
+      "style": "rangebox"
+    },
+    {
+      "id": "range-finer",
+      "rect": [
+        1402,
+        318,
+        47,
+        34
+      ],
+      "start": 9.5,
+      "end": 17.7,
+      "label": "",
+      "style": "rangebox"
+    },
+    {
+      "id": "split-one",
+      "rect": [
+        225,
+        350,
+        545,
+        180
+      ],
+      "start": 6.400000000000006,
+      "end": 17.7,
+      "type": "paper",
+      "lines": [
+        [
+          {
+            "text": "指节"
+          }
+        ]
+      ],
+      "style": "taped",
+      "fontSize": 62,
+      "kicker": "继续细分",
+      "rotation": -3
+    },
+    {
+      "id": "split-two",
+      "rect": [
+        350,
+        545,
+        420,
+        90
+      ],
+      "start": 9.299999999999997,
+      "end": 17.7,
+      "type": "paper",
+      "lines": [
+        [
+          {
+            "text": "更细的部分"
+          }
+        ]
+      ],
+      "style": "taped",
+      "fontSize": 47,
+      "rotation": 3
+    },
+    {
+      "id": "range-end",
+      "rect": [
+        620,
+        870,
+        1090,
+        100
+      ],
+      "start": 11.200000000000003,
+      "end": 17.7,
+      "type": "paper",
+      "lines": [
+        [
+          {
+            "text": "拆得再细，仍然是"
+          },
+          {
+            "text": "范围",
+            "accent": true
+          }
+        ]
+      ],
+      "style": "compact centered",
+      "fontSize": 55
+    }
+  ],
+  "actions": [],
+  "lines": [
+    {
+      "id": "range-link",
+      "path": "M790 442C1040 442 1020 420 1373 420",
+      "start": 6.799999999999997,
+      "end": 17.7
+    }
+  ],
+  "source": "原创食指范围图解，无音轨；技术预演待用户确认"
+}

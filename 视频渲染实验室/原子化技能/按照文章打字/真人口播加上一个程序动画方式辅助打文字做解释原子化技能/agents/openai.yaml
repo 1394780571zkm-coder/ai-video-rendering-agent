@@ -1,0 +1,4 @@
+interface:
+  display_name: "语义短句推理板"
+  short_description: "复用背景视频，在半透明推理板中逐字解释口播"
+  default_prompt: "使用 $reasoning-board-typewriter 把这段口播压成语义短句，复用现成背景视频，只替换前景文字完成渲染。"

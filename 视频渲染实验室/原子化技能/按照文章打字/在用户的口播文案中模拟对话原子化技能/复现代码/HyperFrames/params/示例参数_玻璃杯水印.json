@@ -1,0 +1,11 @@
+{
+  "question": "为什么刚洗完的玻璃杯也会有水印？",
+  "turns": [
+    {"side": "a", "text": "肯定是没洗干净。"},
+    {"side": "b", "text": "听起来有道理。"},
+    {"side": "b", "text": "但也不完全对。"},
+    {"side": "a", "text": "那是水里的矿物质留下的？"}
+  ],
+  "focusTurn": 4,
+  "accentColor": "#62f58a"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "口播语义气泡与支持卡片"
+  short_description: "完整理解口播语义，选择对话气泡、支持卡片或两者组合并生成视频画面"
+  default_prompt: "使用 $pixel-dialogue-bubbles，完整阅读技能内代码、Markdown 与参考媒体，再按当前口播重做全部画面或只模仿最合适的一段效果。"

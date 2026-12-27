@@ -1,0 +1,38 @@
+{
+  "name": "11_在暗色界面中用折线描画与论文高亮展示数据证据",
+  "slug": "dark-data-evidence-paper-highlight",
+  "category": "独立原子化技能",
+  "version": "2.1.0",
+  "role": "atomic-style-engine",
+  "systemDefault": false,
+  "licenseStatus": "distilled-original",
+  "licenseLabel": "工作台原创泛化引擎（暗色2.5D全7类数据图表与论文荧光高亮）",
+  "commercialUse": true,
+  "aspectRatios": ["16:9", "9:16", "1:1", "21:9", "custom-even-128-to-4096"],
+  "defaultResolution": "1920x1080",
+  "previewResolution": "1280x720",
+  "fps": 30,
+  "engine": "hyperframes-canvas2d-bloom-gsap",
+  "entryScript": "scripts/produce.mjs",
+  "qaScript": "scripts/qa_check.py",
+  "previewScript": "scripts/preview_sheet.py",
+  "representativeVideo": "参考视频/大模型推理尾延迟悬崖.mp4",
+  "sourceReference": "差评君总数据库/videos/11_在暗色界面中用折线描画与论文高亮展示数据证据.mp4 (48.00s, 2 units, 20 sentences, 仅用于学习蒸馏，未直接分发原片)",
+  "distillationStats": {
+    "units": 2,
+    "sentences": 20,
+    "sampleFps": 8,
+    "maxFramesPerSheet": 30,
+    "totalSampledFrames": 372,
+    "totalSheets": 13
+  },
+  "coreCapabilities": [
+    "三大构成美学引擎：瑞士精密仪表网格 + 纯色非渐变暗底 #0B0D10 + 4套三档明度科学色板(emerald/cyan/amber/violet) + 4层Z深度2.5D视差透视相机",
+    "双通1/3分辨率真选择性泛光管线：0px错位光学辉光，文字永不入泛光通量保持刀锋锐利",
+    "内建12类动画原理：弹性过冲、预备蓄力、聚光压暗、错峰丝带描画、弧线侧倾运镜、4:6停驻呼吸与全程次级微动态",
+    "全11种声明式实证Beat与14大组件：L轴立骨、集群描画、极值跨度卡尺、共识主线、等宽斜率暴击三角、雷达拐点、线性+非线性双区机制楔形、极值A/B带宽对照、横/纵移分屏暗色论文荧光扫笔双语胶囊、对角散点云与双轴投影包围盒",
+    "支持4类跨领域曲线形态(knee_decay / threshold_surge / s_growth / fork_diverge)与128-4096任意偶数像素多画幅自动空间重排",
+    "原生扩展至全7大图表家族(line_ensemble / donut_pie / bar_compare / scatter_regression / radar_web / stacked_area / funnel_flow)，全部共享同套暗色仪器美学、2.5D运镜、选择性泛光与论文高亮分屏",
+    "严格符合《原子化技能正式成片硬规则》与《单帧视觉质量与细节验收标准》：0音轨、0渐变暗底、0水印、0烧录字幕"
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "定格纸片舞台"
+  short_description: "按文稿选择状态切换、完整舞台或长卷追逐并生成定格纸片动画"
+  default_prompt: "使用 $paper-stop-motion-stage 分析这段文稿，先选择制作模式，再生成同源图片层和可验收的纸片定格动画。"

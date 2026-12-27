@@ -1,0 +1,15 @@
+{
+  "name": "notebook-typewriter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx.cmd --yes hyperframes@0.7.71 preview",
+    "variables": "node scripts/parse-notebook-brief.mjs --file user-input.txt --out variables.generated.json",
+    "prepare:input": "npm.cmd run variables && node scripts/sync-duration.mjs --variables variables.generated.json --file index.html",
+    "check:template": "node scripts/check-template-reuse.mjs",
+    "check": "npm.cmd run prepare:input && npm.cmd run check:template && npx.cmd --yes hyperframes@0.7.71 check",
+    "snapshot": "npm.cmd run prepare:input && npm.cmd run check:template && npx.cmd --yes hyperframes@0.7.71 snapshot --frames 6",
+    "render:user": "npm.cmd run variables && node scripts/sync-duration.mjs --variables variables.generated.json --file index.html && npm.cmd run check:template && npx.cmd --yes hyperframes@0.7.71 render . --variables-file variables.generated.json --strict-variables --quality high --output outputs/notebook-typewriter-baseline.mp4 --skill motion-graphics --no-browser-gpu --low-memory-mode --browser-timeout 180 --player-ready-timeout 120000",
+    "render": "npx.cmd --yes hyperframes@0.7.71 render"
+  }
+}

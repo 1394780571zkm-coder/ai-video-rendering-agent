@@ -1,0 +1,30 @@
+{
+  "styleId": "source-callout",
+  "outputFile": "回归测试_来源为空.mp4",
+  "duration": 2.8,
+  "fps": 30,
+  "canvas": { "width": 1920, "height": 1080 },
+  "theme": {
+    "bg": "#F2EBDC",
+    "ink": "#171A1D",
+    "accent": "#FF5A36",
+    "surface": "#FFF9EF"
+  },
+  "copy": {
+    "ghost": "空值",
+    "keywords": [],
+    "sourceLabel": "",
+    "relation": "",
+    "showRelation": false
+  },
+  "media": [
+    {
+      "type": "image",
+      "src": "../../实验文件夹/实验四_来源连线框/素材/来源练习图片.jpg",
+      "label": "无来源回归图片",
+      "fit": "cover",
+      "cropFocus": "center",
+      "loop": false
+    }
+  ]
+}

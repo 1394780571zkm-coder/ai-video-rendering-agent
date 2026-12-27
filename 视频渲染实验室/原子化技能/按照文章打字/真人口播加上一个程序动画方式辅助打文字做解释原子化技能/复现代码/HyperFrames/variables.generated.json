@@ -1,0 +1,7 @@
+{
+  "topic": "如何判断一匹马是否放松？",
+  "backgroundVideo": "assets/videos/背景视频_默认_可复用.mp4",
+  "summaryItemsJson": "[{\"start\":1.2,\"end\":3.05,\"kind\":\"提问\",\"text\":\"先看耳朵，为什么？\",\"keyword\":\"耳朵\"},{\"start\":3.21,\"end\":5.22,\"kind\":\"陈述\",\"text\":\"耳尖转动，正在收集声音\",\"keyword\":\"收集声音\"},{\"start\":5.38,\"end\":7.39,\"kind\":\"陈述\",\"text\":\"头颈一放松，呼吸更均匀\",\"keyword\":\"更均匀\"},{\"start\":7.55,\"end\":9.67,\"kind\":\"陈述\",\"text\":\"尾巴持续紧绷，需要保持距离\",\"keyword\":\"保持距离\"},{\"start\":9.83,\"end\":11.895,\"kind\":\"肯定\",\"text\":\"把多条线索串起，再做判断\",\"keyword\":\"再做判断\"}]",
+  "lineCount": 5,
+  "durationSeconds": 12.695
+}

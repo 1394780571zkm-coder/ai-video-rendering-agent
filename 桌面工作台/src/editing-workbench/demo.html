@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>剪辑工作台演示</title>
+  <link rel="stylesheet" href="editing-workbench.css">
+  <style>
+    .demo-banner {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .demo-controls {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: white;
+      border: 2px solid #667eea;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 10000;
+    }
+
+    .demo-controls h3 {
+      margin: 0 0 10px 0;
+      color: #667eea;
+      font-size: 14px;
+    }
+
+    .demo-controls button {
+      display: block;
+      width: 100%;
+      margin: 5px 0;
+      padding: 8px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .demo-controls button:hover {
+      background: #5568d3;
+    }
+
+    .demo-config {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #ddd;
+    }
+
+    .demo-config input {
+      width: 100%;
+      padding: 6px;
+      margin: 5px 0;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    🎬 剪辑工作台演示模式 - 独立测试环境
+  </div>
+
+  <div class="workbench-container">
+    <!-- 顶部工具栏 -->
+    <header class="workbench-header">
+      <div class="header-left">
+        <h1>剪辑工作台</h1>
+        <div class="project-info">
+          <span id="projectName">演示项目</span>
+          <span class="separator">|</span>
+          <span id="projectStatus">未保存</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <button class="btn-header" id="btnNewProject" title="新建项目">
+          <span class="icon">📄</span>
+          <span>新建</span>
+        </button>
+        <button class="btn-header" id="btnOpenProject" title="打开项目">
+          <span class="icon">📂</span>
+          <span>打开</span>
+        </button>
+        <button class="btn-header" id="btnSaveProject" title="保存项目">
+          <span class="icon">💾</span>
+          <span>保存</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <button class="btn-header" id="btnManuscript" title="文稿写作">
+          <span class="icon">📝</span>
+          <span>文稿</span>
+        </button>
+        <button class="btn-header" id="btnRecorder" title="录制口播">
+          <span class="icon">🎥</span>
+          <span>录制</span>
+        </button>
+        <button class="btn-header btn-primary" id="btnAIProcess" title="AI分析">
+          <span class="icon">🤖</span>
+          <span>AI分析</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主工作区 -->
+    <main class="workbench-main">
+      <!-- 左侧媒体库 -->
+      <aside class="media-library">
+        <div class="panel-header">
+          <h2>媒体库</h2>
+          <button class="btn-icon" id="btnImportMedia" title="导入媒体">
+            <span>📥</span>
+          </button>
+        </div>
+        <div class="media-list" id="mediaList">
+          <div class="empty-state">
+            <span class="icon">📂</span>
+            <p>暂无媒体文件</p>
+            <button class="btn-secondary" onclick="document.getElementById('btnImportMedia').click()">
+              导入视频
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 中心预览区 -->
+      <section class="preview-section">
+        <div class="video-container">
+          <video id="videoPlayer" controls></video>
+          <div class="preview-overlay" id="previewOverlay">
+            <span class="icon">🎬</span>
+            <p>导入视频开始剪辑</p>
+          </div>
+        </div>
+
+        <div class="playback-controls">
+          <button class="btn-control" id="btnPlayPause">
+            <span>▶️</span>
+          </button>
+          <button class="btn-control" id="btnStop">
+            <span>⏹️</span>
+          </button>
+          <button class="btn-control" id="btnMute">
+            <span>🔊</span>
+          </button>
+
+          <div class="time-display">
+            <span id="currentTime">00:00</span>
+            <span>/</span>
+            <span id="totalTime">00:00</span>
+          </div>
+
+          <div class="volume-control">
+            <input type="range" id="volumeSlider" min="0" max="100" value="100" />
+          </div>
+
+          <button class="btn-control btn-primary" id="btnExport">
+            <span>📤 导出</span>
+          </button>
+        </div>
+
+        <!-- 时间轴 -->
+        <div class="timeline-container">
+          <div class="timeline-toolbar">
+            <div class="toolbar-left">
+              <button class="btn-icon" id="btnTimelineZoomIn" title="放大">
+                <span>🔍+</span>
+              </button>
+              <button class="btn-icon" id="btnTimelineZoomOut" title="缩小">
+                <span>🔍-</span>
+              </button>
+            </div>
+            <div class="toolbar-center">
+              <span>时间轴</span>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn-icon" id="btnAddTrack" title="添加轨道">
+                <span>➕</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="timeline-ruler" id="timelineRuler">
+            <!-- 时间刻度动态生成 -->
+          </div>
+
+          <div class="timeline-tracks" id="timelineTracks">
+            <div class="timeline-track" data-track-id="video-1">
+              <div class="track-header">视频</div>
+              <div class="track-content"></div>
+            </div>
+            <div class="timeline-track" data-track-id="audio-1">
+              <div class="track-header">音频</div>
+              <div class="track-content"></div>
+            </div>
+            <div class="timeline-track" data-track-id="subtitle-1">
+              <div class="track-header">字幕</div>
+              <div class="track-content"></div>
+            </div>
+          </div>
+
+          <div class="timeline-playhead" id="timelinePlayhead"></div>
+        </div>
+      </section>
+
+      <!-- 右侧工具面板 -->
+      <aside class="tools-panel">
+        <div class="panel-tabs">
+          <button class="tab-btn active" data-tab="properties">
+            <span>⚙️</span>
+            <span>属性</span>
+          </button>
+          <button class="tab-btn" data-tab="effects">
+            <span>✨</span>
+            <span>效果</span>
+          </button>
+          <button class="tab-btn" data-tab="ai">
+            <span>🤖</span>
+            <span>AI建议</span>
+          </button>
+        </div>
+
+        <div class="tab-content active" data-tab-content="properties">
+          <div class="properties-panel">
+            <h3>片段属性</h3>
+            <div class="empty-state">
+              <p>选择时间轴上的片段查看属性</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" data-tab-content="effects">
+          <div class="effects-panel">
+            <h3>视频效果</h3>
+            <div class="effect-list">
+              <div class="effect-item">
+                <span>🎨</span>
+                <span>色彩调整</span>
+              </div>
+              <div class="effect-item">
+                <span>🌟</span>
+                <span>转场效果</span>
+              </div>
+              <div class="effect-item">
+                <span>🔊</span>
+                <span>音频滤镜</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" data-tab-content="ai">
+          <div class="ai-panel" id="aiSuggestionsPanel">
+            <div class="panel-header">
+              <h3>AI剪辑建议</h3>
+              <button class="btn-icon" id="btnCloseAI">
+                <span>✖️</span>
+              </button>
+            </div>
+            <div class="suggestions-list" id="suggestionsList">
+              <div class="empty-state">
+                <span class="icon">🤖</span>
+                <p>点击顶部"AI分析"按钮</p>
+                <p>获取智能剪辑建议</p>
+              </div>
+            </div>
+            <div class="panel-footer">
+              <button class="btn-primary" id="btnApplyAll">
+                应用所有高优先级建议
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- 状态栏 -->
+    <footer class="workbench-footer">
+      <div class="status-left">
+        <span id="statusMessage">就绪</span>
+      </div>
+      <div class="status-right">
+        <span>帧率: 30fps</span>
+        <span class="separator">|</span>
+        <span>分辨率: 1920x1080</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- AI处理模态框 -->
+  <div class="modal" id="aiProcessModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>AI分析处理</h2>
+      </div>
+      <div class="modal-body">
+        <div class="processing-indicator">
+          <div class="spinner"></div>
+          <p id="processingStatus">正在分析视频...</p>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="processingProgress"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导出模态框 -->
+  <div class="modal" id="exportModal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>导出视频</h2>
+        <button class="btn-icon" id="btnCloseExport">
+          <span>✖️</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>导出格式</label>
+          <select id="exportFormat">
+            <option value="mp4">MP4</option>
+            <option value="mov">MOV</option>
+            <option value="avi">AVI</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>视频质量</label>
+          <select id="exportQuality">
+            <option value="high">高质量</option>
+            <option value="medium">中等质量</option>
+            <option value="low">低质量</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label>
+            <input type="checkbox" id="exportSubtitles" checked />
+            嵌入字幕
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="btnCancelExport">取消</button>
+        <button class="btn-primary" id="btnStartExport">开始导出</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 演示控制面板 -->
+  <div class="demo-controls">
+    <h3>🎮 演示控制</h3>
+    <button onclick="demoLoadSampleVideo()">加载示例视频</button>
+    <button onclick="demoSimulateAIAnalysis()">模拟AI分析</button>
+    <button onclick="demoAddSampleClips()">添加示例片段</button>
+    <button onclick="demoShowAISuggestions()">显示AI建议</button>
+
+    <div class="demo-config">
+      <input type="text" id="demoFunasrEndpoint" placeholder="FunASR端点" value="http://localhost:10095" />
+      <input type="text" id="demoClaudeApiKey" placeholder="Claude API密钥" />
+      <button onclick="demoSaveConfig()">保存配置</button>
+    </div>
+  </div>
+
+  <!-- AI处理器和主逻辑 -->
+  <script src="ai-processor.js"></script>
+  <script src="editing-workbench.js"></script>
+
+  <!-- 演示脚本 -->
+  <script>
+    // 模拟 Electron API（仅用于演示）
+    if (!window.electronAPI) {
+      window.electronAPI = {
+        saveEditingProject: async (data) => {
+          console.log('保存项目（演示）:', data);
+          localStorage.setItem('demo_project', JSON.stringify(data));
+          return { success: true };
+        },
+        loadEditingProject: async () => {
+          console.log('加载项目（演示）');
+          const data = localStorage.getItem('demo_project');
+          return data ? { success: true, data: JSON.parse(data) } : { success: false };
+        },
+        exportVideo: async (options) => {
+          console.log('导出视频（演示）:', options);
+          alert('演示模式：视频导出功能需要在完整应用中使用');
+          return { success: true };
+        },
+      };
+    }
+
+    // 演示功能
+    function demoLoadSampleVideo() {
+      alert('演示模式：请使用"导入媒体"按钮选择本地视频文件');
+    }
+
+    function demoSimulateAIAnalysis() {
+      if (!window.editingWorkbench) {
+        alert('请先初始化工作台');
+        return;
+      }
+
+      alert('开始模拟AI分析...\n注意：实际使用需要：\n1. FunASR服务运行在 localhost:10095\n2. Claude API密钥');
+
+      // 模拟分析结果
+      setTimeout(() => {
+        const mockAnalysis = {
+          overallQuality: {
+            fluency: 8.5,
+            clarity: 9.0,
+            pace: 7.5,
+            consistency: 8.0,
+            score: 8.3,
+          },
+          issues: [
+            {
+              type: 'pause',
+              startTime: 15.2,
+              endTime: 17.5,
+              severity: 'medium',
+              description: '停顿时间较长',
+            },
+            {
+              type: 'repetition',
+              startTime: 45.0,
+              endTime: 48.5,
+              severity: 'high',
+              description: '重复表达',
+            },
+          ],
+          suggestions: [
+            {
+              type: 'cut',
+              startTime: 15.2,
+              endTime: 17.5,
+              reason: '建议剪切：停顿过长',
+            },
+            {
+              type: 'cut',
+              startTime: 45.0,
+              endTime: 48.5,
+              reason: '建议剪切：重复内容',
+            },
+          ],
+        };
+
+        console.log('模拟AI分析结果:', mockAnalysis);
+        alert('AI分析完成（模拟）！\n整体评分: ' + mockAnalysis.overallQuality.score + '/10');
+      }, 2000);
+    }
+
+    function demoAddSampleClips() {
+      alert('演示模式：请导入真实视频文件以添加片段到时间轴');
+    }
+
+    function demoShowAISuggestions() {
+      const aiPanel = document.querySelector('[data-tab="ai"]');
+      if (aiPanel) {
+        aiPanel.click();
+        alert('切换到AI建议面板\n实际建议需要先运行AI分析');
+      }
+    }
+
+    function demoSaveConfig() {
+      const config = {
+        funasrEndpoint: document.getElementById('demoFunasrEndpoint').value,
+        apiKey: document.getElementById('demoClaudeApiKey').value,
+        apiEndpoint: 'https://api.anthropic.com/v1/messages',
+        model: 'claude-3-5-sonnet-20241022',
+      };
+
+      localStorage.setItem('ai_config', JSON.stringify(config));
+      alert('配置已保存到localStorage\n重新加载页面后生效');
+    }
+
+    // 初始化提示
+    console.log('%c🎬 剪辑工作台演示模式', 'font-size: 20px; color: #667eea; font-weight: bold;');
+    console.log('使用右下角的演示控制面板测试各项功能');
+    console.log('完整功能需要：');
+    console.log('1. FunASR服务: http://localhost:10095');
+    console.log('2. Claude API密钥（用于AI分析）');
+    console.log('3. Electron环境（用于文件操作和视频导出）');
+  </script>
+</body>
+</html>

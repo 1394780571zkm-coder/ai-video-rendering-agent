@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>分层媒体双弹窗装饰</title>
+    <script src="assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; }
+      body { background: #eeeade; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      .field { position: absolute; inset: 0; background: #eeeade; }
+      .field-rule { position: absolute; height: 2px; background: rgba(92, 83, 62, .22); }
+      .field-rule.top { left: 96px; right: 96px; top: 108px; }
+      .field-rule.bottom { left: 96px; right: 96px; bottom: 108px; }
+      .corner-mark {
+        position: absolute;
+        width: 122px;
+        height: 92px;
+        border-color: rgba(92, 83, 62, .46);
+        border-style: solid;
+      }
+      .cm1 { left: 62px; top: 64px; border-width: 3px 0 0 3px; }
+      .cm2 { right: 62px; top: 64px; border-width: 3px 3px 0 0; }
+      .cm3 { left: 62px; bottom: 64px; border-width: 0 0 3px 3px; }
+      .cm4 { right: 62px; bottom: 64px; border-width: 0 3px 3px 0; }
+      .popup-stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 190px;
+        padding: 0 130px;
+      }
+      .popup-shell {
+        position: relative;
+        flex: 0 0 720px;
+        width: 720px;
+        height: 405px;
+        transform-style: preserve-3d;
+      }
+      .panel-core,
+      .panel-outline,
+      .panel-active-wash {
+        position: absolute;
+        left: 68px;
+        top: 59px;
+        width: 584px;
+        height: 287px;
+      }
+      .panel-core {
+        overflow: hidden;
+        background: #020202;
+        z-index: 1;
+      }
+      .popup-backdrop {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: .66;
+        filter: saturate(.72) contrast(1.10) brightness(.82);
+      }
+      .panel-black {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, .18);
+      }
+      .panel-active-wash {
+        background: rgba(255, 72, 0, .74);
+        opacity: 0;
+        z-index: 2;
+      }
+      .panel-outline {
+        border: 2px solid rgba(255, 255, 255, .68);
+        box-shadow: none;
+        opacity: .72;
+        z-index: 3;
+      }
+      .popup-frame {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("assets/images/IMG-01_金属橄榄枝包边_已抠图_粉幕.png");
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+        filter: none;
+        z-index: 5;
+      }
+      .popup-title {
+        position: absolute;
+        left: 52px;
+        top: 72px;
+        width: 616px;
+        height: 250px;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+        z-index: 9;
+      }
+      .industry-title-image {
+        background-image: url("assets/images/IMG-03A_产业材质字_已抠图_粉幕.png");
+      }
+      .policy-title-image {
+        background-image: url("assets/images/IMG-03B_政策材质字_已抠图_粉幕.png");
+      }
+      .popup-title.cool-tone {
+        filter: brightness(1.16) saturate(.42);
+        opacity: .28;
+        z-index: 7;
+      }
+      .under-rule {
+        position: absolute;
+        left: 254px;
+        top: 315px;
+        width: 212px;
+        height: 3px;
+        background: #d0aa62;
+        box-shadow: none;
+        transform-origin: 50% 50%;
+        z-index: 11;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="layered-popup"
+      data-start="0"
+      data-duration="6"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <section id="popup-scene" class="clip" data-start="0" data-duration="6" data-track-index="1">
+        <div class="field"></div>
+        <div class="field-rule top" data-layout-ignore></div>
+        <div class="field-rule bottom" data-layout-ignore></div>
+        <div class="corner-mark cm1" data-layout-ignore></div>
+        <div class="corner-mark cm2" data-layout-ignore></div>
+        <div class="corner-mark cm3" data-layout-ignore></div>
+        <div class="corner-mark cm4" data-layout-ignore></div>
+
+        <div class="popup-stage">
+          <div id="popup-industry" class="popup-shell">
+            <div class="panel-core">
+              <img
+                id="industry-backdrop"
+                class="popup-backdrop"
+                src="assets/images/IMG-02A_现代制造产业背景.png"
+                alt=""
+                data-layout-allow-overflow
+              />
+              <div class="panel-black"></div>
+            </div>
+            <div id="industry-active-wash" class="panel-active-wash"></div>
+            <div id="industry-cold-outline" class="panel-outline"></div>
+            <div class="popup-frame"></div>
+            <div
+              id="industry-title-cold"
+              class="popup-title industry-title-image cool-tone"
+            ></div>
+            <div
+              id="industry-title"
+              class="popup-title industry-title-image"
+            ></div>
+            <div id="industry-rule" class="under-rule"></div>
+          </div>
+
+          <div id="popup-policy" class="popup-shell">
+            <div class="panel-core">
+              <img
+                id="policy-backdrop"
+                class="popup-backdrop"
+                src="assets/images/IMG-02B_政策会议背景.png"
+                alt=""
+                data-layout-allow-overflow
+              />
+              <div class="panel-black"></div>
+            </div>
+            <div id="policy-active-wash" class="panel-active-wash"></div>
+            <div id="policy-cold-outline" class="panel-outline"></div>
+            <div class="popup-frame"></div>
+            <div
+              id="policy-title-cold"
+              class="popup-title policy-title-image cool-tone"
+            ></div>
+            <div
+              id="policy-title"
+              class="popup-title policy-title-image"
+            ></div>
+            <div id="policy-rule" class="under-rule"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      tl.addLabel("build", 0.18)
+        .fromTo(
+          "#popup-industry",
+          { opacity: 0, scale: .76, x: -86, rotationY: -12 },
+          { opacity: 1, scale: 1, x: 0, rotationY: 0, duration: .72, ease: "expo.out" },
+          "build",
+        )
+        .fromTo(
+          "#popup-policy",
+          { opacity: 0, scale: .76, x: 86, rotationY: 12 },
+          { opacity: 1, scale: 1, x: 0, rotationY: 0, duration: .82, ease: "power4.out" },
+          "build+=.10",
+        )
+        .fromTo(
+          ["#industry-backdrop", "#policy-backdrop"],
+          { opacity: 0, scale: 1.10 },
+          { opacity: .66, scale: 1.02, duration: 1.04, stagger: .09, ease: "sine.inOut" },
+          "build+=.18",
+        )
+        .fromTo(
+          ["#industry-title", "#industry-title-cold"],
+          { opacity: 0, scale: .72, y: 34 },
+          { opacity: 1, scale: 1, y: 0, duration: .58, ease: "back.out(1.42)" },
+          "build+=.42",
+        )
+        .fromTo(
+          ["#policy-title", "#policy-title-cold"],
+          { opacity: 0, scale: .72, y: 34 },
+          { opacity: 1, scale: 1, y: 0, duration: .66, ease: "back.out(1.28)" },
+          "build+=.54",
+        )
+        .fromTo(
+          ["#industry-rule", "#policy-rule"],
+          { scaleX: 0, opacity: 0 },
+          { scaleX: 1, opacity: 1, duration: .42, stagger: .12, ease: "power3.out" },
+          "build+=.66",
+        )
+        .to("#industry-backdrop", { scale: 1.065, x: -12, duration: 4.72, ease: "none" }, 1.22)
+        .to("#policy-backdrop", { scale: 1.055, x: 11, duration: 4.64, ease: "none" }, 1.30);
+
+      tl.addLabel("industry-background-flash", 1.42)
+        .to(
+          "#industry-active-wash",
+          {
+            keyframes: [
+              { opacity: .68, duration: .11, ease: "power4.out" },
+              { opacity: .60, duration: .09, ease: "none" },
+              { opacity: 0, duration: .34, ease: "power3.in" },
+            ],
+            ease: "none",
+          },
+          "industry-background-flash",
+        );
+
+      tl.addLabel("policy-background-flash", 3.48)
+        .to(
+          "#policy-active-wash",
+          {
+            keyframes: [
+              { opacity: .68, duration: .11, ease: "power4.out" },
+              { opacity: .60, duration: .09, ease: "none" },
+              { opacity: 0, duration: .34, ease: "power3.in" },
+            ],
+            ease: "none",
+          },
+          "policy-background-flash",
+        );
+
+      window.__timelines["layered-popup"] = tl;
+    </script>
+  </body>
+</html>

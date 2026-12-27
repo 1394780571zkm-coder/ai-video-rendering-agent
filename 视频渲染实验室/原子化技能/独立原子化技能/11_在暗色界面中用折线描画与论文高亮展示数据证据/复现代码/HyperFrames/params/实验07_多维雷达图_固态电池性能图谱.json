@@ -1,0 +1,39 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "chartType": "radar_web",
+  "palette": "emerald",
+  "blueprint": "cell_blueprint",
+  "meta": {
+    "title": "液态锂电 vs 固态体系六维综合性能图谱",
+    "subtitle": "标准化 100 分制工程评估体系",
+    "citation": "Solid-State Cell Architecture Review · 2025"
+  },
+  "chartSpec": {
+    "axes": ["能量密度", "热安全边界", "快充倍率", "循环寿命", "低温保持", "规模成本"],
+    "baseline": [58, 52, 66, 78, 64, 86],
+    "hero": [92, 95, 84, 82, 74, 54],
+    "baselineLabel": "液态体系基线",
+    "heroLabel": "氧化物固态体系"
+  },
+  "paper": {
+    "venue": "NATURE ENERGY · PERSPECTIVE",
+    "title": "Trade-Off Frontiers of All-Solid-State Battery Architectures",
+    "authors": "J. Janek, K. Xu, C. Wang",
+    "paragraphs": [
+      "Replacing flammable organic liquids unlocks stacked bipolar cells that push gravimetric ceilings upward.",
+      "Benchmarking demonstrates that solid electrolyte architectures expand thermal stability margins dramatically, while manufacturing cost remains the primary short-term drag.",
+      "Balancing interface impedance against yield determines commercialization timelines."
+    ],
+    "highlights": [
+      { "paragraphIndex": 1, "phrase": "solid electrolyte", "pillLabel": "固态电解质体系" },
+      { "paragraphIndex": 1, "phrase": "thermal stability", "pillLabel": "热安全边界翻倍" }
+    ]
+  },
+  "beats": [
+    { "id": "B01", "type": "establish", "start": 0.0, "end": 2.6, "source": "先以传统液态体系建立六维工程基准线。" },
+    { "id": "B02", "type": "radar_compare", "start": 2.6, "end": 6.6, "source": "叠加固态体系后，能量密度与热安全双双大幅突破。", "params": { "focusVertices": [0, 1], "deltaNote": "能量密度 +58% · 热安全 +83%" } },
+    { "id": "B03", "type": "paper_evidence", "start": 6.6, "end": 11.2, "source": "综述明确指出固态电解质大幅拉宽热稳定边界，但规模成本仍是短板。", "params": { "focusVertices": [0, 1, 5] } },
+    { "id": "B04", "type": "interval_envelope", "start": 11.2, "end": 13.8, "source": "多维图谱直观揭示了技术跃迁与成本制约并存。", "params": { "focusVertices": [0, 1], "deltaNote": "核心突破与成本短板并存" } }
+  ]
+}

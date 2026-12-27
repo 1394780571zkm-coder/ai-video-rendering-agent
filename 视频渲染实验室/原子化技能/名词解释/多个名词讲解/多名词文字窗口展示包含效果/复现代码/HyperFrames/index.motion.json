@@ -1,0 +1,56 @@
+{
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#node-crude-oil-product",
+      "bySec": 0.9
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#node-retail",
+      "bySec": 2
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#node-bank",
+      "bySec": 4.9
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#node-cme",
+      "bySec": 8.1
+    },
+    {
+      "kind": "before",
+      "a": "#node-crude-oil-product",
+      "b": "#node-retail"
+    },
+    {
+      "kind": "before",
+      "a": "#node-retail",
+      "b": "#node-bank"
+    },
+    {
+      "kind": "before",
+      "a": "#node-bank",
+      "b": "#node-cme"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#node-retail"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#node-bank"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#node-cme"
+    },
+    {
+      "kind": "keepsMoving",
+      "withinSelector": "#relation-scene",
+      "maxStaticSec": 2
+    }
+  ]
+}

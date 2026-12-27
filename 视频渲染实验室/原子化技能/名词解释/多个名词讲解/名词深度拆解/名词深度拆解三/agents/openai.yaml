@@ -1,0 +1,4 @@
+interface:
+  display_name: "名词深度拆解三"
+  short_description: "把核心名词做成连续运镜、卡片展开且无音频流的三维知识报表"
+  default_prompt: "使用 $noun-deep-deconstruction-three 把这份名词文稿整理为受控 JSON，并按三维知识报表模板检查后渲染为完全不含音频流的静音成片。"

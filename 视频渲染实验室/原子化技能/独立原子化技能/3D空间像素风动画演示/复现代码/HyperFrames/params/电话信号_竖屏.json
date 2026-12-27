@@ -1,0 +1,23 @@
+{
+  "width": 720,
+  "height": 1280,
+  "palette": "glacier",
+  "text": "发射机把信号送给远处的接收机。接收以后，读数要从显示屏上查看。",
+  "shots": [
+    {
+      "source": "发射机把信号送给远处的接收机。",
+      "action": "connect", "camera": "eye", "layout": "depth", "entry": "present",
+      "subject": { "layers": [["....2....", "2...2...2", ".2..2..2.", "..2.2.2..", "....1....", "....1....", "...131...", "..11311.."], [".........", ".........", ".........", ".........", "....1....", "....1....", "...111...", "..11111.."]] },
+      "secondary": "screen", "effects": ["trail"], "duration": 3.6,
+      "cameraPath": [
+        { "at": 0, "yaw": 20, "height": 6.6, "distance": 15.5, "target": [0, 1.84, 0] },
+        { "at": 1, "yaw": 12, "height": 6.4, "distance": 14.7, "target": [0, 1.78, 0] }
+      ]
+    },
+    {
+      "source": "接收以后，读数要从显示屏上查看。",
+      "action": "focus", "entry": "present", "camera": "push", "transition": "cut",
+      "subject": "screen", "effects": [], "label": "接收确认", "duration": 2.6
+    }
+  ]
+}

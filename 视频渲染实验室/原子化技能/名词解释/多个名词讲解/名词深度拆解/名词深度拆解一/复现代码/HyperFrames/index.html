@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-resolution="landscape" data-composition-variables='[
+    {"id":"term","type":"string","label":"核心名词","default":"城市韧性"},
+    {"id":"clue1Title","type":"string","label":"线索一标题","default":"排水能力"},
+    {"id":"clue1Detail","type":"string","label":"线索一解释","default":"决定积水退得多快"},
+    {"id":"clue2Title","type":"string","label":"线索二标题","default":"地表渗透"},
+    {"id":"clue2Detail","type":"string","label":"线索二解释","default":"决定雨水来得多猛"},
+    {"id":"clue3Title","type":"string","label":"线索三标题","default":"路网冗余"},
+    {"id":"clue3Detail","type":"string","label":"线索三解释","default":"决定中断后有无替代"},
+    {"id":"clue4Title","type":"string","label":"线索四标题","default":"应急协同"},
+    {"id":"clue4Detail","type":"string","label":"线索四解释","default":"决定资源能否及时到位"},
+    {"id":"question","type":"string","label":"收束问题","default":"真正决定韧性的，是什么？"},
+    {"id":"conclusion","type":"string","label":"整体结论","default":"不是一条管道，而是一套系统能力"}
+  ]'>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Smiley Sans";
+        src: url("assets/fonts/SmileySans-Oblique.ttf.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        margin: 0;
+        overflow: hidden;
+        background: #16222A;
+      }
+
+      body {
+        font-family: "Smiley Sans", sans-serif;
+        color: #16222A;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      #scene {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #EEEADF;
+      }
+
+      .paper-field {
+        position: absolute;
+        inset: 0;
+        background: #EEEADF;
+      }
+
+      .paper-line {
+        position: absolute;
+        height: 2px;
+        background: #16222A;
+        opacity: 0.09;
+        transform-origin: 0 50%;
+      }
+
+      .line-a { left: -80px; top: 182px; width: 760px; transform: rotate(-4deg); }
+      .line-b { right: -120px; top: 260px; width: 650px; transform: rotate(6deg); }
+      .line-c { left: 70px; bottom: 140px; width: 520px; transform: rotate(2deg); }
+      .line-d { right: 90px; bottom: 96px; width: 740px; transform: rotate(-3deg); }
+
+      .topline {
+        position: absolute;
+        left: 76px;
+        right: 76px;
+        top: 54px;
+        display: flex;
+        align-items: flex-start;
+        z-index: 30;
+      }
+
+      .term-block {
+        display: flex;
+        align-items: baseline;
+        gap: 24px;
+      }
+
+      #term {
+        max-width: 780px;
+        font-size: 94px;
+        line-height: 0.92;
+        font-weight: 700;
+        letter-spacing: -0.045em;
+      }
+
+      #cluster-wrap {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        transform-origin: 48% 52%;
+        will-change: transform, opacity;
+      }
+
+      #cards-world {
+        position: absolute;
+        inset: 0;
+      }
+
+      .clue-card {
+        position: absolute;
+        top: 310px;
+        width: 350px;
+        height: 360px;
+        color: #16222A;
+        transform-origin: 50% 50%;
+        will-change: transform, opacity;
+      }
+
+      #card1 { left: 110px; }
+      #card2 { left: 545px; }
+      #card3 { left: 980px; }
+      #card4 { left: 1415px; }
+
+      .card-float {
+        position: absolute;
+        inset: 0;
+        padding: 30px;
+        border: 3px solid #16222A;
+        border-radius: 18px;
+        transform-origin: 50% 50%;
+        will-change: transform;
+      }
+
+      .focus-veil {
+        position: absolute;
+        inset: -3px;
+        z-index: 12;
+        border-radius: 20px;
+        background: rgba(238, 234, 223, 0.16);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        opacity: 0;
+        will-change: opacity;
+      }
+
+      #card1 .card-float { background: #DCE7E1; }
+      #card2 .card-float { background: #F0D9C6; }
+      #card3 .card-float { background: #D9E1F2; }
+      #card4 .card-float { background: #E8D9E8; }
+
+      .card-float::after {
+        content: "";
+        position: absolute;
+        inset: 8px -11px -11px 8px;
+        border: 3px solid #16222A;
+        border-radius: 18px;
+        z-index: -1;
+        background: #FFFDF7;
+      }
+
+      .card-title {
+        margin-top: 92px;
+        font-size: 54px;
+        line-height: 1;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+
+      .detail {
+        display: flex;
+        align-content: flex-start;
+        flex-wrap: wrap;
+        min-height: 82px;
+        margin-top: 34px;
+        font-size: 31px;
+        line-height: 1.35;
+        color: #16222A;
+      }
+
+      .detail .char {
+        display: inline-block;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+
+      .memory-bar {
+        position: absolute;
+        left: 30px;
+        right: 30px;
+        bottom: 32px;
+        height: 12px;
+        border-radius: 999px;
+        background: #16222A;
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+      }
+
+      .card-pin {
+        position: absolute;
+        right: 28px;
+        top: 28px;
+        width: 20px;
+        height: 20px;
+        border: 3px solid #16222A;
+        border-radius: 50%;
+        background: #E45B3F;
+      }
+
+      #cluster-bracket {
+        position: absolute;
+        left: 610px;
+        top: 112px;
+        width: 300px;
+        height: 790px;
+        border: 4px solid #16222A;
+        border-radius: 32px;
+        opacity: 0;
+        transform-origin: 50% 50%;
+      }
+
+      #cluster-bracket::before,
+      #cluster-bracket::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        width: 34px;
+        height: 34px;
+        margin-left: -17px;
+        border: 4px solid #16222A;
+        border-radius: 50%;
+        background: #D59B2B;
+      }
+
+      #cluster-bracket::before { top: -20px; }
+      #cluster-bracket::after { bottom: -20px; background: #E45B3F; }
+
+      .logic-rail {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 18px 24px;
+        border: 3px solid #16222A;
+        border-radius: 999px;
+        background: #FFFDF7;
+        font-size: 31px;
+        font-weight: 700;
+        opacity: 0;
+        white-space: nowrap;
+      }
+
+      .logic-rail::after {
+        content: "";
+        display: block;
+        width: 110px;
+        height: 3px;
+        background: #16222A;
+      }
+
+      #logic-left { left: 286px; top: 374px; }
+      #logic-right { left: 936px; top: 620px; flex-direction: row-reverse; }
+
+      #thinker-wrap {
+        position: absolute;
+        right: 52px;
+        bottom: 0;
+        width: 720px;
+        height: 730px;
+        z-index: 20;
+        will-change: transform, opacity;
+      }
+
+      .thinker-inner {
+        position: absolute;
+        inset: 0;
+        will-change: transform;
+      }
+
+      #thinker {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: 50% 100%;
+        filter: drop-shadow(18px 22px 0 #16222A);
+      }
+
+      #question-ribbon {
+        position: absolute;
+        right: 340px;
+        top: 420px;
+        width: 690px;
+        min-height: 154px;
+        z-index: 40;
+        transform-origin: 86% 100%;
+        will-change: transform, opacity;
+      }
+
+      .question-float {
+        position: relative;
+        width: 100%;
+        min-height: 154px;
+        display: flex;
+        align-items: center;
+        padding: 30px 64px 30px 42px;
+        border: 4px solid #16222A;
+        border-radius: 12px;
+        background: #D59B2B;
+        font-size: 48px;
+        line-height: 1.15;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        will-change: transform;
+      }
+
+      .question-float::after {
+        content: "";
+        position: absolute;
+        right: 54px;
+        bottom: -34px;
+        width: 52px;
+        height: 52px;
+        border-right: 4px solid #16222A;
+        border-bottom: 4px solid #16222A;
+        background: #D59B2B;
+        transform: rotate(45deg);
+      }
+
+      #conclusion-lockup {
+        position: absolute;
+        left: 86px;
+        bottom: 54px;
+        width: 1010px;
+        min-height: 138px;
+        padding: 24px 34px 28px;
+        border-top: 4px solid #16222A;
+        z-index: 35;
+        will-change: transform, opacity;
+      }
+
+      #conclusion {
+        margin-top: 0;
+        font-size: 52px;
+        line-height: 1.05;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+      }
+
+      .conclusion-underline {
+        display: block;
+        width: 100%;
+        height: 13px;
+        margin-top: 16px;
+        border-radius: 999px;
+        background: #E45B3F;
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-joq4" id="root" data-composition-id="main" data-start="0" data-duration="15.2" data-width="1920" data-height="1080">
+      <section data-hf-id="hf-6jpl" id="scene" class="clip" data-start="0" data-duration="15.2" data-track-index="1">
+        <div data-hf-id="hf-qftc" class="paper-field" data-layout-ignore=""></div>
+        <div data-hf-id="hf-awqe" class="paper-line line-a" data-layout-ignore=""></div>
+        <div data-hf-id="hf-t48t" class="paper-line line-b" data-layout-ignore=""></div>
+        <div data-hf-id="hf-pnjc" class="paper-line line-c" data-layout-ignore=""></div>
+        <div data-hf-id="hf-bicv" class="paper-line line-d" data-layout-ignore=""></div>
+        <div data-hf-id="hf-o5lv" class="topline">
+          <div data-hf-id="hf-fj26" class="term-block">
+            <div data-hf-id="hf-q8fr" id="term"></div>
+          </div>
+        </div>
+
+        <div data-hf-id="hf-448e" id="cluster-wrap">
+          <div data-hf-id="hf-weid" id="cards-world">
+            <article data-hf-id="hf-2zwq" id="card1" class="clue-card">
+              <div data-hf-id="hf-ovi1" id="card1-float" class="card-float">
+                <div data-hf-id="hf-6x34" class="card-pin"></div>
+                <div data-hf-id="hf-u6ea" id="title1" class="card-title"></div>
+                <div data-hf-id="hf-a25j" id="detail1" class="detail"></div>
+                <div data-hf-id="hf-kj8n" id="bar1" class="memory-bar"></div>
+                <div data-hf-id="hf-thmn" id="veil1" class="focus-veil" data-layout-ignore=""></div>
+              </div>
+            </article>
+            <article data-hf-id="hf-z1sp" id="card2" class="clue-card">
+              <div data-hf-id="hf-9f36" id="card2-float" class="card-float">
+                <div data-hf-id="hf-79x4" class="card-pin"></div>
+                <div data-hf-id="hf-q8a9" id="title2" class="card-title"></div>
+                <div data-hf-id="hf-z6nw" id="detail2" class="detail"></div>
+                <div data-hf-id="hf-9nr0" id="bar2" class="memory-bar"></div>
+                <div data-hf-id="hf-mo44" id="veil2" class="focus-veil" data-layout-ignore=""></div>
+              </div>
+            </article>
+            <article data-hf-id="hf-ya4w" id="card3" class="clue-card">
+              <div data-hf-id="hf-shgb" id="card3-float" class="card-float">
+                <div data-hf-id="hf-6301" class="card-pin"></div>
+                <div data-hf-id="hf-pgmg" id="title3" class="card-title"></div>
+                <div data-hf-id="hf-zybp" id="detail3" class="detail"></div>
+                <div data-hf-id="hf-afet" id="bar3" class="memory-bar"></div>
+                <div data-hf-id="hf-jdst" id="veil3" class="focus-veil" data-layout-ignore=""></div>
+              </div>
+            </article>
+            <article data-hf-id="hf-s4f3" id="card4" class="clue-card">
+              <div data-hf-id="hf-t2mc" id="card4-float" class="card-float">
+                <div data-hf-id="hf-6hb2" class="card-pin"></div>
+                <div data-hf-id="hf-jawn" id="title4" class="card-title"></div>
+                <div data-hf-id="hf-iq1e" id="detail4" class="detail"></div>
+                <div data-hf-id="hf-t74i" id="bar4" class="memory-bar"></div>
+                <div data-hf-id="hf-25ii" id="veil4" class="focus-veil" data-layout-ignore=""></div>
+              </div>
+            </article>
+          </div>
+          <div data-hf-id="hf-d1bm" id="cluster-bracket"></div>
+          <div data-hf-id="hf-lw5q" id="logic-left" class="logic-rail">物理承载</div>
+          <div data-hf-id="hf-17es" id="logic-right" class="logic-rail">组织响应</div>
+        </div>
+
+        <div data-hf-id="hf-cv4f" id="thinker-wrap">
+          <div data-hf-id="hf-ueqi" class="thinker-inner">
+            <img data-hf-id="hf-99sr" id="thinker" src="assets/media/思考者_透明.png" alt="思考者">
+          </div>
+        </div>
+
+        <div data-hf-id="hf-4lzu" id="question-ribbon">
+          <div data-hf-id="hf-b1kd" class="question-float"><span data-hf-id="hf-vili" id="question"></span></div>
+        </div>
+
+        <div data-hf-id="hf-tthf" id="conclusion-lockup">
+          <div data-hf-id="hf-fxf8" id="conclusion"></div>
+          <span data-hf-id="hf-ih9j" class="conclusion-underline"></span>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const defaults = {
+        term: "城市韧性",
+        clue1Title: "排水能力",
+        clue1Detail: "决定积水退得多快",
+        clue2Title: "地表渗透",
+        clue2Detail: "决定雨水来得多猛",
+        clue3Title: "路网冗余",
+        clue3Detail: "决定中断后有无替代",
+        clue4Title: "应急协同",
+        clue4Detail: "决定资源能否及时到位",
+        question: "真正决定韧性的，是什么？",
+        conclusion: "不是一条管道，而是一套系统能力",
+      };
+      const values = window.__hyperframes?.getVariables?.() || defaults;
+      const v = { ...defaults, ...values };
+
+      document.getElementById("term").textContent = v.term;
+      document.getElementById("question").textContent = v.question;
+      document.getElementById("conclusion").textContent = v.conclusion;
+
+      for (let i = 1; i <= 4; i += 1) {
+        document.getElementById(`title${i}`).textContent = v[`clue${i}Title`];
+        const detail = document.getElementById(`detail${i}`);
+        [...v[`clue${i}Detail`]].forEach((char) => {
+          const span = document.createElement("span");
+          span.className = "char";
+          span.textContent = char;
+          detail.appendChild(span);
+        });
+      }
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const cards = ["#card1", "#card2", "#card3", "#card4"];
+      const cardVeils = ["#veil1", "#veil2", "#veil3", "#veil4"];
+      const centerX = [675, 240, -195, -630];
+      const centerStarts = [0.55, 2.0, 3.45, 4.9];
+      const homeStarts = [1.55, 3.0, 4.45, 5.9];
+
+      tl.fromTo("#term", { opacity: 0, y: -36 }, { opacity: 1, y: 0, duration: 0.68, ease: "expo.out" }, 0.15);
+      tl.fromTo(".paper-line", { scaleX: 0 }, { scaleX: 1, duration: 1.15, ease: "sine.inOut", stagger: 0.08 }, 0.1);
+      tl.set(cards, { opacity: 0, scale: 0.92, x: (i) => centerX[i], y: 70 }, 0);
+
+      function presentClue(index, centerStart, homeStart) {
+        const current = cards[index];
+        const previous = cards.slice(0, index);
+        const detailChars = `${current.replace("card", "detail")} .char`;
+        const bar = current.replace("card", "bar");
+
+        if (previous.length > 0) {
+          tl.to(previous, { opacity: 0.42, scale: 0.92, duration: 0.46, ease: "power2.inOut" }, centerStart);
+          tl.to(cardVeils.slice(0, index), { opacity: 0.78, duration: 0.46, ease: "sine.inOut" }, centerStart);
+        }
+        tl.to(
+          current,
+          { opacity: 1, x: centerX[index], y: 50, scale: 1.12, duration: 0.56, ease: "power3.out" },
+          centerStart,
+        );
+        tl.fromTo(
+          detailChars,
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.2, ease: "power2.out", stagger: 0.018 },
+          centerStart + 0.22,
+        );
+        tl.to(detailChars, { opacity: 0.28, y: -3, duration: 0.32, ease: "sine.inOut" }, homeStart);
+        tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 0.38, ease: "power3.out" }, homeStart);
+        tl.to(
+          current,
+          { opacity: 0.58, x: 0, y: 0, scale: 0.94, duration: 0.62, ease: "power2.inOut" },
+          homeStart,
+        );
+      }
+
+      centerStarts.forEach((start, index) => presentClue(index, start, homeStarts[index]));
+
+      tl.to("#card1-float", { y: -5, duration: 1.12, ease: "sine.inOut", yoyo: true, repeat: 11 }, 2.17);
+      tl.to("#card2-float", { y: 5, duration: 1.18, ease: "sine.inOut", yoyo: true, repeat: 9 }, 3.62);
+      tl.to("#card3-float", { y: -5, duration: 1.24, ease: "sine.inOut", yoyo: true, repeat: 7 }, 5.07);
+      tl.to("#card4-float", { y: 5, duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: 6 }, 6.52);
+
+      tl.to(cardVeils, { opacity: 0, duration: 0.5, ease: "sine.inOut" }, 6.64);
+      tl.to(cards, { opacity: 1, scale: 0.94, x: 0, y: 0, duration: 0.52, ease: "power2.inOut" }, 6.64);
+
+      const stackX = [475, 40, -395, -830];
+      const stackY = [-250, -70, 110, 290];
+      cards.forEach((selector, i) => {
+        tl.to(
+          selector,
+          { x: stackX[i], y: stackY[i], scale: 0.5, opacity: 1, duration: 0.82, ease: "power3.inOut" },
+          7.56 + i * 0.055,
+        );
+      });
+
+      tl.fromTo("#cluster-bracket", { opacity: 0, scaleY: 0.16 }, { opacity: 1, scaleY: 1, duration: 0.72, ease: "expo.out" }, 8.08);
+      tl.fromTo("#logic-left", { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: 0.52, ease: "power3.out" }, 8.46);
+      tl.fromTo("#logic-right", { opacity: 0, x: -70 }, { opacity: 1, x: 0, duration: 0.64, ease: "power2.out" }, 8.68);
+
+      tl.to("#cluster-wrap", { scale: 0.86, x: -115, opacity: 0.64, duration: 0.54, ease: "power2.in" }, 9.52);
+      tl.fromTo(
+        "#thinker-wrap",
+        { opacity: 0, x: 140, scale: 0.82 },
+        { opacity: 1, x: 0, scale: 1, duration: 0.86, ease: "power3.out" },
+        9.64,
+      );
+      tl.fromTo(".thinker-inner", { scale: 1 }, { scale: 1.015, duration: 5.2, ease: "sine.inOut" }, 10.0);
+
+      tl.fromTo(
+        "#question-ribbon",
+        { opacity: 0, x: 120, y: -28, scale: 0.9 },
+        { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.68, ease: "power3.out" },
+        10.82,
+      );
+      tl.to(
+        ".question-float",
+        {
+          y: -5,
+          duration: 0.72,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: 4,
+        },
+        11.5,
+      );
+
+      tl.fromTo(
+        "#conclusion-lockup",
+        { opacity: 0, y: 48, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.74, ease: "expo.out" },
+        12.32,
+      );
+      tl.fromTo(".conclusion-underline", { scaleX: 0 }, { scaleX: 1, duration: 0.68, ease: "power3.out" }, 12.82);
+      tl.to("#cluster-wrap", { opacity: 0.84, duration: 0.44, ease: "power1.out" }, 13.1);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

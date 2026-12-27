@@ -1,0 +1,43 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "chartType": "donut_pie",
+  "palette": "emerald",
+  "blueprint": "wafer_die",
+  "meta": {
+    "title": "AI 智算中心全链路能耗占比拆解",
+    "subtitle": "N = 128 机柜实测 · 满载推理工况",
+    "citation": "Datacenter Power Telemetry Audit · 2025"
+  },
+  "chartSpec": {
+    "innerRatio": 0.54,
+    "centerTitle": "总能耗结构",
+    "centerValue": "100%",
+    "slices": [
+      { "label": "算力芯片本体", "value": 54.6, "unit": "%" },
+      { "label": "液冷散热系统", "value": 22.8, "unit": "%" },
+      { "label": "光互联与交换", "value": 13.4, "unit": "%" },
+      { "label": "供电变换损耗", "value": 9.2, "unit": "%" }
+    ]
+  },
+  "paper": {
+    "venue": "IEEE SUSTAINABLE COMPUTING · 2025",
+    "title": "Power Breakdown of Hyperscale AI Inference Clusters",
+    "authors": "R. Patel, W. Lin, E. Lindstrom",
+    "paragraphs": [
+      "As rack power density crosses 120 kW, energy bottlenecks shift decisively from facility overhead back into the accelerator package itself.",
+      "Direct rack-level metering confirms that compute silicon dominates total draw while cooling overhead remains the second largest controllable fraction across continuous serving.",
+      "Architectural gains therefore depend on co-optimizing silicon efficiency alongside liquid-loop thermal lift."
+    ],
+    "highlights": [
+      { "paragraphIndex": 1, "phrase": "compute silicon", "pillLabel": "算力硅片本体" },
+      { "paragraphIndex": 1, "phrase": "cooling overhead", "pillLabel": "液冷散热占比" }
+    ]
+  },
+  "beats": [
+    { "id": "B01", "type": "establish", "start": 0.0, "end": 2.8, "source": "拆解整座智算中心的满载能耗构成。" },
+    { "id": "B02", "type": "explode_slice", "start": 2.8, "end": 6.2, "source": "算力芯片本体就吃掉了超过一半的总电量。", "params": { "sliceIndex": 0, "note": "最大核心瓶颈" } },
+    { "id": "B03", "type": "paper_evidence", "start": 6.2, "end": 10.6, "source": "能耗审计报告指出，芯片本体与液冷开销构成前两大能耗主体。", "params": { "sliceIndex": 0, "centerTitle": "芯片本体占比", "centerValue": "54.6%" } },
+    { "id": "B04", "type": "explode_slice", "start": 10.6, "end": 13.8, "source": "紧随其后的液冷系统则占去近四分之一。", "params": { "sliceIndex": 1, "note": "第二可控变量" } }
+  ]
+}

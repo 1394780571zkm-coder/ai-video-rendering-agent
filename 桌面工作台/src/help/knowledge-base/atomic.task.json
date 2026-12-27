@@ -1,0 +1,79 @@
+{
+  "mode": "atomic",
+  "id": "atomic.task",
+  "title": "制作进度、成果和补素材",
+  "scope": "当前选中的独立复刻任务",
+  "source": "桌面工作台/src/index.html + renderer.js",
+  "controls": [
+    {
+      "key": "openAtomicJobFolderBtn",
+      "label": "打开项目文件夹",
+      "purpose": "打开当前独立任务文件目录。"
+    },
+    {
+      "key": "stopAtomicJobBtn",
+      "label": "停止制作",
+      "purpose": "停止当前独立制作任务。"
+    },
+    {
+      "key": "resumeAtomicJobBtn",
+      "label": "继续完成",
+      "purpose": "恢复当前可继续的任务。"
+    },
+    {
+      "key": "supplementAtomicMaterialsBtn",
+      "label": "补充或说明素材",
+      "purpose": "打开当前任务的补素材表单。"
+    },
+    {
+      "key": "atomicSupplementFileInput",
+      "label": "选择补充素材",
+      "purpose": "为当前任务选择补充图片或视频。"
+    },
+    {
+      "key": "addAtomicSupplementBtn",
+      "label": "添加图片或视频",
+      "purpose": "补充当前制作所需素材。"
+    },
+    {
+      "key": "saveAtomicSupplementBtn",
+      "label": "保存并继续",
+      "purpose": "提交补充素材与说明并继续制作。"
+    },
+    {
+      "key": "cancelAtomicSupplementBtn",
+      "label": "取消",
+      "purpose": "关闭补充素材表单。"
+    },
+    {
+      "key": "acceptAtomicJobBtn",
+      "label": "确认验收完成",
+      "purpose": "验收当前独立任务成品。"
+    },
+    {
+      "key": "atomicAssetsTab",
+      "label": "制作素材",
+      "purpose": "查看当前任务制作所用素材。"
+    },
+    {
+      "key": "atomicOutputsTab",
+      "label": "输出视频",
+      "purpose": "查看当前任务产物视频。"
+    },
+    {
+      "key": "atomicChatInput",
+      "label": "修改意见",
+      "purpose": "输入针对当前独立任务的视频修改要求。"
+    },
+    {
+      "key": "atomicChatSendBtn",
+      "label": "发送并生成下一版",
+      "purpose": "发送修改要求并开启下一版制作。"
+    },
+    {
+      "key": "refreshAtomicJobsBtn",
+      "label": "刷新任务",
+      "purpose": "刷新独立任务列表和进度。"
+    }
+  ]
+}

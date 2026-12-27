@@ -1,0 +1,42 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "chartType": "stacked_area",
+  "palette": "amber",
+  "blueprint": "orbital_rings",
+  "meta": {
+    "title": "全球电网年度新增装机结构演化（2020–2025）",
+    "subtitle": "全口径并网统计 · 归一化份额 (%)",
+    "citation": "Global Grid Capacity Outlook · 2025"
+  },
+  "chartSpec": {
+    "xLabels": ["2020", "2021", "2022", "2023", "2024", "2025"],
+    "xLabel": "统计年份",
+    "yLabel": "新增装机结构占比 (%)",
+    "series": [
+      { "label": "化石火电装机", "values": [56, 49, 41, 33, 25, 19] },
+      { "label": "风光新能源主力", "values": [22, 29, 38, 48, 57, 64], "hero": true },
+      { "label": "水电与核电", "values": [22, 22, 21, 19, 18, 17] }
+    ]
+  },
+  "paper": {
+    "venue": "IEA WORLD ENERGY · 2025",
+    "title": "Structural Inversion in Annual Power Capacity Additions",
+    "authors": "Energy Systems Modeling Division",
+    "paragraphs": [
+      "Five years ago, thermal generation still anchored over half of annual global grid expansions.",
+      "Rapid cost deflation in utility-scale solar crossed the grid-parity inflection point, driving renewable share from 22% to 64% within five years.",
+      "Grid flexibility and storage deployment now govern the next integration stage."
+    ],
+    "highlights": [
+      { "paragraphIndex": 1, "phrase": "utility-scale solar", "pillLabel": "大型光伏装机" },
+      { "paragraphIndex": 1, "phrase": "grid-parity inflection", "pillLabel": "平价上网拐点" }
+    ]
+  },
+  "beats": [
+    { "id": "B01", "type": "establish", "start": 0.0, "end": 2.8, "source": "拉通六年装机堆叠面积，看清能源结构迁徙。" },
+    { "id": "B02", "type": "layer_focus", "start": 2.8, "end": 6.8, "source": "风光新能源占比从百分之二十二一路挤压扩张到百分之六十四。", "params": { "note": "风光新能源：22% → 64%" } },
+    { "id": "B03", "type": "paper_evidence", "start": 6.8, "end": 11.4, "source": "年度能源报告指出，大型光伏跨过平价拐点是结构倒置主因。", "params": { "note": "风光新能源：22% → 64%" } },
+    { "id": "B04", "type": "interval_envelope", "start": 11.4, "end": 13.8, "source": "短短五年完成全球电源新增主力的彻底换代。", "params": { "note": "五年净增 +42% 份额" } }
+  ]
+}

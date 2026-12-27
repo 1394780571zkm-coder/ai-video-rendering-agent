@@ -1,0 +1,4 @@
+interface:
+  display_name: "广角弧尺时间定位"
+  short_description: "用贴弧刻度尺和弧尺曲线上移副本展示时间位置"
+  default_prompt: "使用 $wide-ruler-time-positioning 分析口播中的核心名词与明确时间节点；若适合，输出素材需求、时间锚点和 HyperFrames 变量，让节点主体沿下方弧尺曲线的上移副本换代，并确保每段滚尺只触发一次齿轮启动音。"

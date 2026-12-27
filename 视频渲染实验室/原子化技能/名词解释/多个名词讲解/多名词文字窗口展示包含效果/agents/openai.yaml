@@ -1,0 +1,4 @@
+interface:
+  display_name: "多名词展示包含效果"
+  short_description: "用嵌套窗口、分节虚线和四向镜头展示名词包含、并列与体量关系"
+  default_prompt: "请使用 $show-noun-containment-relations 把口播中的多个名词制作成包含与并列窗口动画。"

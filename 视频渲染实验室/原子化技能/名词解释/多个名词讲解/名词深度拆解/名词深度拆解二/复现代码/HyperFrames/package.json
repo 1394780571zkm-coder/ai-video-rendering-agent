@@ -1,0 +1,16 @@
+{
+  "name": "noun-deep-dive-style-two-hyperframes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-composition.mjs",
+    "dev": "npx --yes hyperframes@0.7.87 preview",
+    "check:template": "node validation/check-template.mjs",
+    "check": "npm run build && npm run check:template && npx --yes hyperframes@0.7.87 check",
+    "snapshot": "npm run build && npx --yes hyperframes@0.7.87 snapshot --at 1,2.3,5.8,7.3,8.2,10.2,12.5,16.8,21.2,26.5,27.6,28.65,29.7,31,32.8,37",
+    "verify:silent": "node validation/verify-silent-output.mjs \"outputs/名词深度拆解二-外卖平台-AI配送-3D均分无声终版.mp4\"",
+    "render": "npm run render:user",
+    "render:user": "npm run build && npx --yes hyperframes@0.7.87 render --quality high --output \"outputs/名词深度拆解二-外卖平台-AI配送-3D均分无声终版.mp4\" && npm run verify:silent",
+    "publish": "npx --yes hyperframes@0.7.87 publish"
+  }
+}

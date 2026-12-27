@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';"><title>创作大纲</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="outline-editor.css"></head><body class="native-outline"><button id="openOutlineButton" hidden></button>  <div id="outlineModal" class="outline-backdrop" hidden>
+    <section class="outline-dialog" role="dialog" aria-modal="false" aria-labelledby="outlineTitle" tabindex="-1">
+      <header class="outline-header">
+        <div><p class="eyebrow">创作准备 · 项目大纲</p><h2 id="outlineTitle">创作大纲</h2><p id="outlineProjectName"></p></div>
+        <button id="closeOutlineButton" class="icon-button" type="button" aria-label="关闭大纲">×</button>
+      </header>
+      <div class="outline-toolbar">
+        <div class="outline-history-tools"><button id="outlineUndo" type="button" title="撤销（Ctrl+Z）" disabled>撤销</button><button id="outlineRedo" type="button" title="重做（Ctrl+Shift+Z / Ctrl+Y）" disabled>重做</button></div>
+        <div class="outline-modes" role="tablist" aria-label="大纲编辑方式">
+          <button id="outlineTextTab" role="tab" aria-selected="true" aria-controls="outlineTextPanel" type="button">纯文本</button>
+          <button id="outlineCanvasTab" role="tab" aria-selected="false" aria-controls="outlineCanvasPanel" type="button">画布</button>
+        </div>
+        <div id="outlineCanvasTools" class="outline-canvas-tools" hidden>
+          <button id="outlineAddNode" type="button">＋ 添加卡片</button>
+          <button id="outlineArrange" type="button">整理排列</button>
+        </div>
+      </div>
+      <div class="outline-body">
+        <section id="outlineTextPanel" role="tabpanel" aria-labelledby="outlineTextTab" class="outline-text-panel">
+          <p class="outline-help">先把想讲的内容列下来。空一行可分成一张画布卡片，两种方式的内容会同步。</p>
+          <textarea id="outlineText" aria-label="大纲纯文本" placeholder="例如：&#10;开头：抛出一个值得思考的问题&#10;&#10;展开：列出观点、例子和转折&#10;&#10;结尾：回到主题，给出行动建议" spellcheck="false"></textarea>
+        </section>
+        <section id="outlineCanvasPanel" role="tabpanel" aria-labelledby="outlineCanvasTab" class="outline-canvas-panel" hidden>
+          <p class="outline-help">双击空白处新建卡片，点击卡片输入文字，点击空白处保存并退出编辑。拖动卡片内部移动，任意边缘可拖出连线；拖动线条断开。空白处拖动框选，Shift 加选；中键或空格 + 拖动平移，滚轮缩放。</p>
+          <div id="outlineViewport" class="outline-viewport" tabindex="0" aria-label="大纲画布">
+            <div id="outlineWorld" class="outline-world"><svg id="outlineEdges" class="outline-edges" aria-hidden="true"></svg><div id="outlineNodes"></div></div>
+            <div id="outlineCanvasEmpty" class="outline-canvas-empty">把想法放到画布上<button id="outlineFirstNode" class="button button--quiet" type="button">＋ 第一张卡片</button></div>
+          </div>
+        </section>
+      </div>
+      <footer class="outline-footer">
+        <div><strong id="outlineSaveState" role="status" aria-live="polite">正在读取…</strong><span>大纲独立保存到当前项目，随时打开继续写。</span></div>
+        <div class="outline-footer-actions"><button id="outlineSaveButton" class="button button--quiet" type="button">保存大纲</button><button id="outlineInsertButton" class="button button--primary" type="button">追加到正文</button></div>
+      </footer>
+    </section>
+  </div>
+<script src="outline-editor.js"></script><script src="outline-window.js"></script></body></html>

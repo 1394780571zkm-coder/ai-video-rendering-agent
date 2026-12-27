@@ -1,0 +1,99 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "duration": 8,
+  "background": "#eeeade",
+  "videos": [
+    {
+      "id": "host",
+      "src": "../assets/media/用户口播.mp4",
+      "start": 0,
+      "end": 8,
+      "rect": [
+        0,
+        0,
+        1920,
+        1080
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "bridge-head",
+      "type": "paper",
+      "label": "",
+      "rect": [
+        1080,
+        190,
+        650,
+        210
+      ],
+      "start": 1.6,
+      "end": 6.7,
+      "fontSize": 68,
+      "style": "taped",
+      "lines": [
+        [
+          {
+            "text": "从创作，"
+          }
+        ],
+        [
+          {
+            "text": "到理解",
+            "mark": true
+          }
+        ]
+      ]
+    },
+    {
+      "id": "bridge-art",
+      "type": "concept",
+      "src": "../assets/illustrations/ai.svg",
+      "rect": [
+        1200,
+        450,
+        380,
+        365
+      ],
+      "start": 2.0,
+      "end": 6.7,
+      "label": "理解",
+      "caption": "让画面承接上一句话"
+    }
+  ],
+  "actions": [
+    {
+      "target": "host",
+      "verb": "frame",
+      "at": 0.8,
+      "rect": [
+        90,
+        330,
+        800,
+        450
+      ],
+      "border": 18,
+      "radius": 0,
+      "rotation": -2,
+      "duration": 0.75
+    },
+    {
+      "target": "host",
+      "verb": "frame",
+      "at": 6.7,
+      "rect": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "border": 0,
+      "radius": 0,
+      "rotation": 0,
+      "duration": 0.7
+    }
+  ],
+  "lines": [],
+  "source": "用户画布15审阅修订；真实口播锚点；透明原创插画；保留原声。"
+}

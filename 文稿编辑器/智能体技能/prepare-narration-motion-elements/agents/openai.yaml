@@ -1,0 +1,4 @@
+interface:
+  display_name: "口播完整动效元素准备"
+  short_description: "按完整动效段落分析口播并把方案与真实素材写回同一本地项目"
+  default_prompt: "使用 $prepare-narration-motion-elements 按两阶段分析当前口播文稿的完整动效元素，并把顺序分析文件或真实素材写回文档写作助手。"

@@ -1,0 +1,59 @@
+{
+  "mode": "writer",
+  "id": "writer.project",
+  "title": "文稿与项目",
+  "scope": "当前文稿项目",
+  "source": "文稿编辑器/src/index.html",
+  "controls": [
+    {
+      "key": "newProjectButton",
+      "label": "新建文稿项目",
+      "purpose": "创建新的独立文稿项目，打开命名和导入面板。"
+    },
+    {
+      "key": "projectSelect",
+      "label": "当前文稿项目",
+      "purpose": "切换正在编辑的项目，关联剪辑工作台和提词器的文稿。"
+    },
+    {
+      "key": "openProjectFolderButton",
+      "label": "打开项目文件夹",
+      "purpose": "在资源管理器打开当前项目目录。"
+    },
+    {
+      "key": "deleteProjectButton",
+      "label": "删除项目",
+      "purpose": "将当前文稿及其 Unit、素材和成品移到回收站，属于整个项目的删除。"
+    },
+    {
+      "key": "projectNameInput",
+      "label": "项目名称",
+      "purpose": "输入新文稿项目名称。"
+    },
+    {
+      "key": "projectDropZone",
+      "label": "导入已有文稿",
+      "purpose": "拖入或选择 Markdown/TXT，作为新文稿正文。"
+    },
+    {
+      "key": "projectFileInput",
+      "label": "选择文稿文件",
+      "purpose": "选择要导入的本地 Markdown/TXT。"
+    },
+    {
+      "key": "confirmCreateProjectButton",
+      "label": "创建并开始写作",
+      "purpose": "保存项目并进入正文编辑区。"
+    },
+    {
+      "key": "allProjectsSearchInput",
+      "label": "搜索文稿",
+      "purpose": "按名称筛选全部文稿项目。"
+    },
+    {
+      "key": "select-project-id",
+      "label": "选择文稿",
+      "purpose": "从全部项目列表打开指定文稿。"
+    }
+  ]
+}

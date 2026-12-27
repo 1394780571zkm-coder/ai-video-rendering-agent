@@ -1,0 +1,13 @@
+{
+  "name": "dynamic-ranking-bar-race",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.7.90 preview",
+    "check": "npx --yes hyperframes@0.7.90 check --no-browser-gpu --timeout 60000 --snapshots --at 0.82,1.08,1.35,1.85,2.35,2.85,3.35,3.85,4.35,4.85,5.35,5.85,6.35,6.85,7.35,7.85,8.35,8.85,9.35,9.85,10.35,10.85,11.35,11.8",
+    "verify:invariants": "node scripts/verify-invariants.mjs",
+    "keyframes": "npx --yes hyperframes@0.7.90 keyframes . --selector #board-enter --shot snapshots/dynamic-zero-base-live-strip.png --layout strip --from 0.7 --to 2.35 --samples 22",
+    "render": "npx --yes hyperframes@0.7.90 render",
+    "publish": "npx --yes hyperframes@0.7.90 publish"
+  }
+}

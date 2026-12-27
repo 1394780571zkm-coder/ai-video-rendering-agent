@@ -1,0 +1,12 @@
+{
+  "name": "paper-report-motion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx.cmd --yes hyperframes@0.7.52 preview",
+    "variables": "node scripts/parse-paper-brief.mjs --file user-input.txt --out variables.generated.json",
+    "render:user": "npm.cmd run variables && npx.cmd --yes hyperframes@0.7.52 render . --variables-file variables.generated.json --strict-variables --quality high --output renders/user-paper-report.mp4 --skill motion-graphics --no-browser-gpu --low-memory-mode --browser-timeout 180 --player-ready-timeout 120000",
+    "check": "npx.cmd --yes hyperframes@0.7.52 check",
+    "render": "npx.cmd --yes hyperframes@0.7.52 render"
+  }
+}

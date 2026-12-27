@@ -1,0 +1,40 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "chartType": "funnel_flow",
+  "palette": "cyan",
+  "blueprint": "wafer_die",
+  "meta": {
+    "title": "先进制程晶圆四阶段良率转化与损耗漏斗",
+    "subtitle": "3nm 试验批次 · 有效裸片留存流向",
+    "citation": "Semiconductor Yield Engineering Telemetry · 2025"
+  },
+  "chartSpec": {
+    "stages": [
+      { "label": "裸片投料", "value": 100, "dropNote": "" },
+      { "label": "光刻对准", "value": 78, "dropNote": "-22% 颗粒缺陷" },
+      { "label": "刻蚀互连", "value": 44, "dropNote": "-34% 刻蚀断崖" },
+      { "label": "封测出货", "value": 36, "dropNote": "-8% 封装损耗" }
+    ]
+  },
+  "paper": {
+    "venue": "IEEE SEMICONDUCTOR MFG · 2025",
+    "title": "Yield Attrition Bottlenecks in Sub-3nm Interconnect Flows",
+    "authors": "Y. Chen, D. Cho, M. Weber",
+    "paragraphs": [
+      "Early-stage defectivity in leading-edge nodes accumulates asymmetrically across front-end and middle-of-line steps.",
+      "Inline metrology confirms that edge-placement error during multi-patterning etch creates the dominant yield cliff before final packaging.",
+      "Closed-loop overlay compensation recovers over half of the mid-stage attrition."
+    ],
+    "highlights": [
+      { "paragraphIndex": 1, "phrase": "edge-placement error", "pillLabel": "套刻边缘偏差" },
+      { "paragraphIndex": 1, "phrase": "dominant yield cliff", "pillLabel": "核心良率断崖" }
+    ]
+  },
+  "beats": [
+    { "id": "B01", "type": "establish", "start": 0.0, "end": 3.0, "source": "追踪先进晶圆从投料到最终封测的完整良率流向。" },
+    { "id": "B02", "type": "bottleneck_lock", "start": 3.0, "end": 6.8, "source": "真正拉垮良率的最大断崖出现在第三道刻蚀互连工序。", "params": { "stageIndex": 2, "label": "最大断崖：骤降 34%" } },
+    { "id": "B03", "type": "paper_evidence", "start": 6.8, "end": 11.4, "source": "半导体制造论文指出，套刻边缘偏差正是中段核心良率断崖的元凶。", "params": { "stageIndex": 2, "label": "最大断崖：骤降 34%" } },
+    { "id": "B04", "type": "interval_envelope", "start": 11.4, "end": 13.8, "source": "锁定中段瓶颈就能挽回超半数良率损失。", "params": { "stageIndex": 2, "label": "锁死中段核心瓶颈" } }
+  ]
+}

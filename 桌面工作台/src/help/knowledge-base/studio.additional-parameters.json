@@ -1,0 +1,29 @@
+{
+  "mode": "studio",
+  "id": "studio.additional-parameters",
+  "title": "字体与批量参数",
+  "scope": "所选时间线片段或字幕",
+  "source": "桌面工作台/src/edit-studio-panels.js",
+  "controls": [
+    {
+      "key": "effect-id",
+      "label": "字体效果模板",
+      "purpose": "选择字体的外观效果预设。"
+    },
+    {
+      "key": "font-pick",
+      "label": "字体选择",
+      "purpose": "采用选中的本地字体。"
+    },
+    {
+      "key": "group-field",
+      "label": "组合参数",
+      "purpose": "调整所选组合的属性。"
+    },
+    {
+      "key": "field",
+      "label": "片段参数",
+      "purpose": "通过滑块或数值输入修改所选片段对应的变换、速度等参数。"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "schema": "general-video.shot-plan.v1",
+  "category": "dialogue-concrete-concept-loop",
+  "duration_s": 58.58,
+  "duration_mode": "先按真实口播时间戳或确认语速拆分每一小节，再由逐节起止时间自动计算",
+  "fps": 30,
+  "canvas": {
+    "w": 1920,
+    "h": 1080,
+    "aspect": "16:9"
+  },
+  "style": "对话态使用纯净暖白画布、顶部裸话题与左右像素气泡，每个已出现气泡保持轻微错相浮动；名词态使用唯一复古异形纸片主外框，不使用聊天外框、表头、状态栏、序号、中心线或多卡阵列",
+  "palette": [
+    "#f4eee3",
+    "#fffaf1",
+    "#171612",
+    "#ff6b57"
+  ],
+  "font": "秋叶圆体 16",
+  "font_file": "assets/fonts/QiuYeYuanTi-16.ttf",
+  "export": "mp4",
+  "audio": {
+    "mode": "silent",
+    "voiceover": false,
+    "music": false,
+    "sfx": false,
+    "source": null,
+    "usage": "当前任务明确提供授权音效时才设置 sfxPath"
+  },
+  "asset_needs": [
+    {
+      "type": "image",
+      "status": "generated-keyed-local",
+      "subject": "真空夹层保温杯剖切",
+      "path": "assets/images/generated/vacuum-thermos-cutout-v1.png"
+    },
+    {
+      "type": "image",
+      "status": "generated-keyed-local",
+      "subject": "冷凝水珠保温杯",
+      "path": "assets/images/generated/condensation-thermos-cutout-v1.png"
+    }
+  ],
+  "customize": {
+    "input": "params/当前参考口播输入.txt",
+    "event_schema": [
+      "dialogue",
+      "concept"
+    ],
+    "concept_required_fields": [
+      "title",
+      "summary",
+      "imageSrc"
+    ],
+    "variables": [
+      "question",
+      "anchorKind",
+      "eventsJson",
+      "turnCount",
+      "conceptCount",
+      "focusTurn",
+      "accentColor",
+      "speechRateCps",
+      "topicDurationSeconds",
+      "durationSeconds",
+      "sfxPath"
+    ]
+  },
+  "source_basis": {
+    "video": "参考视频/在用户的口播文案中模拟对话.mp4",
+    "video_findings": "只抽取双人气泡、聊天触发具象解释和解释后返回聊天的节奏关系",
+    "copyright_adaptation": "贴近用户指定的单主框信息层级与左上旋转入场机制，同时更换主题、物件、生成图、文字、语义图标和轮廓细节；不复制品牌、CPU型号、产品图片、水印或窗口标志",
+    "font_choice_reason": "使用工具箱中已经冻结的秋叶圆体16像素字体"
+  },
+  "layout": {
+    "safe_area": {
+      "left": 240,
+      "right": 240,
+      "top": 110,
+      "bottom": 72
+    },
+    "topic_zone": "直接显示于背景上方；无大框、图标或状态标签",
+    "message_viewport": "左右归边；外层负责排布与整栈上移，内层卡片以5至7px幅度、2.7至3.4秒周期错相浮动；新气泡底边超过690px内部安全线时整栈上移",
+    "concept_layer": "唯一复古异形纸片主外框覆盖主要安全区；侧签和标题位于左侧，具象透明图位于右侧；主框从左上旋转落稳后，唯一说明牌等口播进入说明句才弹出；右上装饰线严格水平且与折角留出间距；不创建独立水滴图标",
+    "final_exit": "话题与聊天组整体下移1420px，完全穿过1080p底边后才隐藏"
+  },
+  "timeline": [
+    {
+      "id": "topic-and-dialogue-a",
+      "start": 0,
+      "end": 13.92,
+      "content": "话题念完后再依次弹出前2轮对白；每轮等待对应口播完成"
+    },
+    {
+      "id": "concept-vacuum",
+      "start": 13.92,
+      "end": 21.3,
+      "content": "真空夹层主框14.24秒进入，说明牌15.41秒随说明句弹出"
+    },
+    {
+      "id": "dialogue-b",
+      "start": 21.3,
+      "end": 35.81,
+      "content": "返回聊天并按4个口播小节依次追加，触发整栈上移"
+    },
+    {
+      "id": "concept-condensation",
+      "start": 35.81,
+      "end": 44.06,
+      "content": "冷凝主框36.13秒进入，解释句37.11秒才弹出"
+    },
+    {
+      "id": "dialogue-c",
+      "start": 44.06,
+      "end": 55.83,
+      "content": "再回聊天并按3个口播小节依次追加"
+    },
+    {
+      "id": "full-drop",
+      "start": 57.38,
+      "end": 58.27,
+      "content": "最后一轮口播结束并停留1.55秒后，话题与全部聊天气泡完整坠出底边"
+    }
+  ],
+  "acceptance_checks": [
+    "对话关键帧只出现话题与气泡，不出现大框、表头、状态、序号、中线或调试文字",
+    "至少9轮对白、2次具象解释和两次返回聊天",
+    "连续乙方对白保持右侧，不机械换边",
+    "每个已出现气泡都有可见但克制的上下浮动，相邻气泡不同步；浮动不改变消息间距和左右归边",
+    "存在timing-audit.generated.md并逐节列出12个口播小节的秒数、分钟、起止时间和动画触发；任何后续内容不得提前出现",
+    "安全边界触发整栈上移，最新气泡完整可读",
+    "两张具象图片脱离文字仍能辨认，名词画面只有一个复古异形主外框且无卡片阵列和抽象SVG",
+    "两次名词页均从左上方带旋转丝滑进入；说明牌必须同时晚于主框落稳和对应说明句开始",
+    "名词页右上装饰线保持水平，不穿过或贴住右上折角",
+    "DOM与时间线中没有标题旁水滴、右上水滴气泡或其他独立水滴装饰",
+    "全部话题与气泡在最终下坠期间保持可见，完全越过底边后才隐藏",
+    "MP4含用户提供的气泡音效轨，不含品牌、水印和运行时网络素材"
+  ]
+}

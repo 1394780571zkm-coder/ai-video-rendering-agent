@@ -1,0 +1,178 @@
+{
+  "category": "asset-fusion",
+  "duration_s": 5.6,
+  "fps": 30,
+  "canvas": {
+    "w": 1920,
+    "h": 1080,
+    "aspect": "16:9"
+  },
+  "style": "Playful Chinese comic-ad impact sticker over a clean foreground cutout; warm paper canvas, code-built dot field, no gradients and no explanatory UI.",
+  "palette": [
+    "#eeeade",
+    "#181511",
+    "#e62b1e",
+    "#ffc928",
+    "#1c57a5",
+    "#fbf7ec"
+  ],
+  "font": "Arial Black / Microsoft YaHei",
+  "beats": [0.2, 1.67, 1.83, 1.93, 2.03, 2.57, 2.87, 5.6],
+  "export": "mp4",
+  "audio": "none",
+  "asset_needs": [
+    {
+      "id": "IMG-01",
+      "role": "boom foreground",
+      "kind": "image",
+      "source": "user-requested built-in AI generation",
+      "treatment": "green-screen removal, tight alpha crop",
+      "path": "assets/images/IMG-01_积木塔_已抠图_绿幕.png",
+      "status": "ready"
+    },
+    {
+      "id": "IMG-02",
+      "role": "previous hype foreground baseline",
+      "kind": "image",
+      "source": "user-requested built-in AI generation",
+      "treatment": "green-screen removal, tight alpha crop",
+      "path": "assets/images/IMG-02_机械键盘_已抠图_绿幕.png",
+      "status": "archived-previous-baseline"
+    },
+    {
+      "id": "IMG-03",
+      "role": "previous price foreground baseline",
+      "kind": "image",
+      "source": "user-requested built-in AI generation",
+      "treatment": "green-screen removal, tight alpha crop",
+      "path": "assets/images/IMG-03_价格购物篮_已抠图_绿幕.png",
+      "status": "archived-previous-baseline"
+    },
+    {
+      "id": "IMG-04",
+      "role": "shared keyboard foreground for HYPE and PRICE",
+      "kind": "image",
+      "source": "user-requested built-in AI generation from composition reference",
+      "treatment": "green-screen removal, tight alpha crop",
+      "path": "assets/images/IMG-04_机械键盘爆炸广告风_已抠图_绿幕.png",
+      "status": "ready"
+    },
+    {
+      "id": "IMG-05",
+      "role": "AI-generated HYPE explosion-lettering sticker",
+      "kind": "image",
+      "source": "user-requested built-in AI generation from typography reference",
+      "treatment": "green-screen removal, tight alpha crop",
+      "path": "assets/images/IMG-05_夯爆了爆炸字效贴纸_已抠图_绿幕.png",
+      "status": "ready"
+    },
+    {
+      "id": "IMG-06",
+      "role": "AI-generated PRICE explosion-lettering sticker",
+      "kind": "image",
+      "source": "user-requested built-in AI generation from typography reference",
+      "treatment": "green-screen removal, tight alpha crop",
+      "path": "assets/images/IMG-06_惊爆价爆炸字效贴纸_已抠图_绿幕.png",
+      "status": "ready"
+    }
+  ],
+  "block": null,
+  "customize": {
+    "reason": "The catalog has click, pop, and particle rules, but no block owns the exact three-way semantic contract or target-aware sticker placement. Hand-author only this gap.",
+    "animation_rules": [
+      "cursor-click-ripple movement/causality without visible ripple",
+      "spring-pop-entrance playful variant",
+      "particle-burst deterministic setup",
+      "depth-scatter-assemble radial explode variant",
+      "hyperframes-keyframes explicit pose ladder"
+    ]
+  },
+  "content": {
+    "dominant_motion": "A rendered cursor identifies the described object, clicks its semantic target, and causes one comic sticker to spring forward from that object.",
+    "shared_timeline": [
+      {
+        "phase": "read",
+        "start": 0,
+        "end": 0.2,
+        "action": "Foreground is already readable; background dots sit quietly."
+      },
+      {
+        "phase": "approach",
+        "start": 0.2,
+        "end": 1.67,
+        "action": "Cursor travels from lower-left to clickPoint with power3.out and stops exactly on the target."
+      },
+      {
+        "phase": "press",
+        "start": 1.83,
+        "end": 1.93,
+        "action": "Cursor compresses around its arrow tip, then releases; target remains at rest until its variant-specific reaction."
+      },
+      {
+        "phase": "sticker-pop",
+        "start": 1.93,
+        "end": 2.57,
+        "action": "Sticker follows scale 0.08 -> 1.22 -> 0.92 -> 1 with explicit keyframes while its geometric center remains exactly at the cursor click point."
+      },
+      {
+        "phase": "hold",
+        "start": 2.87,
+        "end": 5.6,
+        "action": "Resolved semantic state holds; no fade to black and no reset."
+      }
+    ],
+    "positioning_contract": {
+      "targetBox_format": "normalized [left, top, right, bottom] at the click frame",
+      "target_selection": [
+        "Choose the exact visible object named or praised by the narration, not its surrounding card or the full canvas.",
+        "If several matching objects exist, use the one that is visually emphasized at the trigger time; otherwise require a user selection or tracking box.",
+        "For moving footage, sample targetBox at the trigger frame and keep clickPoint attached to that box."
+      ],
+      "clickPoint": "Use a supplied normalized point inside visible target pixels when available; otherwise use the targetBox semantic center. The cursor SVG tip must land exactly on this point.",
+      "stickerCenter": "Exactly equal to clickPoint for BOOM, HYPE, and PRICE.",
+      "placement_rule": "Use only click-center. Do not score candidates, place the sticker adjacent to the target, randomize the position, or move it independently after the click.",
+      "edge_case": "If the 1.22 scale peak would leave the canvas, revise the target layout and the real cursor click point before rendering while preserving stickerCenter = clickPoint.",
+      "z_order": [
+        "background dots",
+        "foreground image",
+        "BOOM fragments when enabled",
+        "sticker",
+        "cursor"
+      ]
+    },
+    "variants": {
+      "boom": {
+        "label": "BOOM!",
+        "image": "IMG-01",
+        "targetBox": [0.3542, 0.0833, 0.6458, 0.9167],
+        "clickPoint": [0.5, 0.5],
+        "reaction": "At 1.97s, replace the intact bitmap with a 5x4 deterministic clipped grid with no visible seam; from 2.03-2.87s all pieces accelerate radially beyond the canvas and fade. This is the only variant allowed to displace or eject foreground content.",
+        "proof_times": [0.1, 1.7, 2.12, 2.5, 2.9, 5.45]
+      },
+      "hype": {
+        "label": "夯爆了",
+        "image": "IMG-04",
+        "stickerImage": "IMG-05",
+        "targetBox": [0.11, 0.2, 0.89, 0.8],
+        "clickPoint": [0.56, 0.5],
+        "reaction": "From 2.067-2.567s the corresponding foreground executes exactly three left-right cycles with diminishing amplitudes 24, 18, and 12px, ending at x=0. Nothing flies out.",
+        "proof_times": [0.1, 1.7, 2.12, 2.28, 2.45, 2.62, 5.45]
+      },
+      "price": {
+        "label": "惊爆价",
+        "image": "IMG-04",
+        "stickerImage": "IMG-06",
+        "targetBox": [0.11, 0.2, 0.89, 0.8],
+        "clickPoint": [0.56, 0.5],
+        "reaction": "Foreground stays byte-position static for the entire 5.6s. Only the cursor and sticker move; no shake, scatter, bounce, or displacement is applied to the price subject.",
+        "proof_times": [0.1, 1.7, 2.12, 2.57, 5.45]
+      }
+    },
+    "gsap_contract": {
+      "timeline": "one synchronously-created gsap.timeline({paused:true}) registered as window.__timelines['verb-adjective-visualization']",
+      "seek": "all delayed state uses explicit fromTo or timeline sets; no event handlers, timers, autoplay, clocks, unseeded randomness, or infinite repeats",
+      "properties": "animate transform aliases and opacity only; never layout properties or clip visibility",
+      "final_state": "hold the resolved sticker state through frame 167; do not fade to black or reset"
+    }
+  }
+}

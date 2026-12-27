@@ -1,0 +1,37 @@
+{
+  "name": "3D空间像素风动画演示",
+  "slug": "voxel-space-animation",
+  "category": "独立原子化技能",
+  "version": "2.0.0",
+  "role": "atomic-style-engine",
+  "systemDefault": false,
+  "licenseStatus": "distilled-original",
+  "licenseLabel": "工作台原创泛化引擎（暗色三维体素与几何轨迹）",
+  "commercialUse": true,
+  "aspectRatios": ["16:9", "9:16", "1:1", "ultra-wide", "custom-even-128-to-4096"],
+  "defaultResolution": "1920x1080",
+  "previewResolution": "1280x720",
+  "fps": 30,
+  "engine": "hyperframes-threejs-gsap",
+  "entryScript": "scripts/produce.mjs",
+  "qaScript": "scripts/qa_check.py",
+  "representativeVideo": "参考视频/仓库旁路抢通.mp4",
+  "sourceReference": "差评君总数据库/videos/15_在暗色三维空间中用几何轨迹与粒子光效制作数据和概念推演.mp4 (224.37s, 7 units, 55 sentences, 仅用于学习蒸馏，未直接分发原片)",
+  "distillationStats": {
+    "units": 7,
+    "sentences": 55,
+    "sampleFps": 8,
+    "maxFramesPerSheet": 30,
+    "totalSampledFrames": 1781,
+    "totalSheets": 81,
+    "extraCalibration": "U01 12fps (233 frames, 8 sheets)"
+  },
+  "coreCapabilities": [
+    "Material A: 20 种内置体素原型 + 任意多层 .123 ASCII 3D 体素（InstancedMesh 法向明暗着色 + 聚合/碎裂/重组）",
+    "Material B: 抗锯齿 fwidth() 世界透视网格 + 216 刻度时钟圆环 + 能量方台 + 贴地圆波 + U02–U07 16 项几何轨迹扩展蓝图",
+    "Material C: 语法高亮三色代码海（scanAt 扫光）+ 白波置换翻飞纸页（paperFront/erase）+ 1–800 精确点阵（centeredCells）",
+    "Material D: 三元高对比发光色系（ion/amber/glacier）+ 1/4 分辨率可分离高斯泛光（buildBloom）+ 安全区自适应标注",
+    "支持声明式 JSON 10 种动作直跑与 --scene-module 连续共享三维世界（mountAuthoredScene + paint(time)）",
+    "严格符合《原子化技能正式成片硬规则》：纯色非渐变暗底 #101012、零水印、零字幕、0 音轨、protected zone 防遮挡"
+  ]
+}

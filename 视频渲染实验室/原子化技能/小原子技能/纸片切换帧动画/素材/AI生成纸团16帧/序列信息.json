@@ -1,0 +1,12 @@
+{
+  "source": "纸团徐徐展开16帧母图.png",
+  "frameCount": 16,
+  "order": "left-to-right, top-to-bottom",
+  "cellSize": {
+    "width": 256,
+    "height": 384
+  },
+  "rawFrames": "带黑底单帧/frame-01.png..frame-16.png",
+  "transparentFrames": "透明单帧/frame-01.png..frame-16.png",
+  "generatedWith": "built-in image generation"
+}

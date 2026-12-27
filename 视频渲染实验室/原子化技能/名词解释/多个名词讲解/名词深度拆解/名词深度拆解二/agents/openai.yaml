@@ -1,0 +1,4 @@
+interface:
+  display_name: "名词深度拆解二"
+  short_description: "用真实3D名词方块、系统罩体和圆周运镜拆解共同前提"
+  default_prompt: "使用 $noun-deep-dive-style-two 把这段口播整理成三个名词的真实3D关系模型，并输出零音频流动画。"

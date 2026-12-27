@@ -1,0 +1,4 @@
+interface:
+  display_name: "深度推导"
+  short_description: "用大纸片、白色弧箭头和运镜梳理有关联的多个名词"
+  default_prompt: "根据口播提取有关系的重点名词，AI 生成主题线稿背景与绿幕纸片素材，并在唯一 HyperFrames 工程中用白色纸带弧箭头和横移镜头依次展示。"

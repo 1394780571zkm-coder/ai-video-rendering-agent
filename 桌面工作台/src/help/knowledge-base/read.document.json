@@ -1,0 +1,29 @@
+{
+  "mode": "read",
+  "id": "read.document",
+  "title": "提词文本与保存",
+  "scope": "当前提词副本",
+  "source": "自媒体口播神器/teleprompter/提词器/static/index.html",
+  "controls": [
+    {
+      "key": "selectSource",
+      "label": "打开原文（建副本）",
+      "purpose": "打开 TXT 或 MD，创建可编辑的提词副本。"
+    },
+    {
+      "key": "teleprompterText",
+      "label": "提词正文",
+      "purpose": "编辑当前要朗读的文字。"
+    },
+    {
+      "key": "saveNow",
+      "label": "立即保存",
+      "purpose": "保存当前提词副本。"
+    },
+    {
+      "key": "retryServiceConnection",
+      "label": "立即重试",
+      "purpose": "尝试重新连接本地提词服务。"
+    }
+  ]
+}

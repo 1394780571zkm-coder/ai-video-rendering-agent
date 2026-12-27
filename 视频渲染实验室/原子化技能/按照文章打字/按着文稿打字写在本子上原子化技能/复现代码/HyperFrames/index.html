@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN" data-composition-variables='[{"id":"title","type":"string","label":"标题","default":"观察笔记"},{"id":"bodyText","type":"string","label":"正文","default":"判断一匹马是否放松，要先看耳朵的方向。耳尖缓慢转动，通常说明它仍在留意周围。"},{"id":"pageTwoTitle","type":"string","label":"第二页标题","default":"继续观察"},{"id":"flipIndex","type":"number","label":"翻页字符位置","default":38,"min":1,"max":100,"step":1},{"id":"flipAt","type":"number","label":"翻页时间","default":13.06,"min":1,"max":35,"step":0.01},{"id":"secondStart","type":"number","label":"第二页书写时间","default":13.06,"min":1,"max":36,"step":0.01},{"id":"durationSeconds","type":"number","label":"视频时长","default":13.06,"min":6,"max":40,"step":0.01},{"id":"charInterval","type":"number","label":"每字秒数","default":0.27,"min":0.27,"max":0.27,"step":0.01},{"id":"paperTexture","type":"enum","label":"纸张材质","default":"paper-clean-ivory.png","options":[{"value":"paper-clean-ivory.png","label":"干净象牙纸"},{"value":"paper-archival-warm.png","label":"暖色档案纸"},{"value":"paper-technical-cool.png","label":"冷色技术纸"},{"value":"paper-recycled-fiber.png","label":"再生纤维纸"}]}]'>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <title>账簿逐字书写</title>
+  <script src="assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+  <script src="components/notebook-paper-slot.js"></script>
+  <script src="components/notebook-motion-template.js"></script>
+  <style>
+    @font-face{font-family:"Nani";src:url("assets/fonts/NaniFont-Regular.woff2") format("woff2");font-display:swap}
+    @font-face{font-family:"Geom";src:url("assets/fonts/Geom-Regular.woff2") format("woff2");font-display:swap}
+    *{box-sizing:border-box}
+    html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#07101c}
+    #root{position:relative;width:1920px;height:1080px;overflow:hidden;color:#111;--paper-texture:url("assets/images/paper-clean-ivory.png")}
+    .clip{position:absolute;inset:0}
+    .backdrop{background:#07101c}
+    .backdrop-grid{position:absolute;inset:0;width:1920px;height:1080px;opacity:.58}
+    .meter{position:absolute;right:72px;bottom:68px;width:260px;height:4px;background:#20314b}
+    .meter span{display:block;width:62%;height:100%;background:#d64b4b}
+    .book-stage{display:grid;place-items:center;perspective:1500px}
+    .book{position:relative;width:1180px;height:650px;transform-style:preserve-3d;transform:rotateX(7deg) rotateY(-5deg) rotateZ(-1.4deg);filter:drop-shadow(0 48px 56px rgba(0,0,0,.55))}
+    .cover{position:absolute;inset:-28px;background:#18212c;border-radius:20px;transform:translateZ(-30px);box-shadow:inset 0 0 0 5px #0a0e14}
+    .page{position:absolute;top:0;width:50%;height:100%;background-color:#e8ece4;background-image:
+      repeating-linear-gradient(to bottom,transparent 0,transparent 62px,rgba(34,43,50,.25) 63px,rgba(34,43,50,.25) 65px),
+      radial-gradient(circle at 35% 22%,rgba(255,255,255,.76),transparent 50%),
+      linear-gradient(rgba(244,241,231,.12),rgba(232,236,228,.12)),
+      var(--paper-texture);background-size:auto,auto,auto,cover;background-position:center;background-repeat:repeat,no-repeat,no-repeat,no-repeat;border:1px solid rgba(43,51,57,.25);overflow:hidden}
+    .left-page{left:0;border-radius:14px 0 0 14px;box-shadow:inset -24px 0 28px rgba(37,39,35,.11)}
+    .under-page{right:0;border-radius:0 14px 14px 0;box-shadow:inset 22px 0 25px rgba(37,39,35,.12)}
+    .flipping-page{right:0;transform-origin:left center;transform-style:preserve-3d;z-index:6;overflow:visible}
+    .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:0 14px 14px 0;background-color:#f2f4ed;background-image:
+      repeating-linear-gradient(to bottom,transparent 0,transparent 62px,rgba(34,43,50,.25) 63px,rgba(34,43,50,.25) 65px),
+      linear-gradient(rgba(248,247,239,.14),rgba(242,244,237,.14)),
+      var(--paper-texture);background-size:auto,auto,cover;background-position:center;background-repeat:repeat,no-repeat,no-repeat;border:1px solid rgba(43,51,57,.25);overflow:hidden}
+    .face.back{transform:rotateY(180deg);background-color:#e1e5dd;background-image:linear-gradient(rgba(225,229,221,.18),rgba(225,229,221,.18)),var(--paper-texture);background-size:auto,cover;background-repeat:no-repeat}
+    .seam{position:absolute;left:50%;top:0;width:30px;height:100%;transform:translateX(-50%) translateZ(18px);background:linear-gradient(90deg,#3e3f3c 0%,#77776f 18%,#deddd3 47%,#f0efe6 53%,#74736b 82%,#3e3f3a 100%);box-shadow:inset 5px 0 7px rgba(0,0,0,.2),inset -5px 0 7px rgba(0,0,0,.18);z-index:12}
+    .ribbon{position:absolute;left:126px;bottom:-100px;width:24px;height:220px;background:#b92935;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);z-index:15}
+    .page-title{margin:58px 58px 0;font:44px "Nani";color:#111820}
+    .typed{margin:42px 58px 0;max-width:470px;min-height:300px;font:36px/1.74 "Nani";letter-spacing:.04em;color:#151b21;white-space:pre-wrap}
+    .face.front .typed{margin-top:90px}
+    .typed.second{margin-top:36px}
+    .under-page.no-title .typed.second{margin-top:90px}
+    .cursor{display:inline-block;width:13px;height:38px;margin-left:6px;vertical-align:-7px;background:#bf3341}
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="notebook-typewriter" data-start="0" data-width="1920" data-height="1080" data-duration="13.06">
+    <section id="notebook-bg" class="clip backdrop" data-start="0" data-duration="13.06" data-track-index="1">
+      <svg class="backdrop-grid" viewBox="0 0 1920 1080" aria-hidden="true" data-layout-ignore>
+        <defs>
+          <pattern id="notebook-grid-pattern" width="72" height="72" patternUnits="userSpaceOnUse">
+            <path d="M72 0H0V72" fill="none" stroke="#36517b" stroke-width="2" stroke-opacity=".48"/>
+          </pattern>
+        </defs>
+        <rect width="1920" height="1080" fill="url(#notebook-grid-pattern)"/>
+      </svg>
+      <div class="meter"><span></span></div>
+    </section>
+    <section id="notebook-book-layer" class="clip book-stage" data-start="0" data-duration="13.06" data-track-index="2" data-layout-allow-overflow>
+      <div class="book" id="notebook-book" data-layout-allow-overflow data-layout-allow-overlap>
+        <div class="cover"></div>
+        <div class="page left-page">
+          <div class="page-title" id="notebook-title" data-layout-allow-occlusion>观察笔记</div>
+          <div class="ribbon"></div>
+        </div>
+        <div class="page under-page" data-layout-allow-overlap>
+          <div class="page-title" id="notebook-page-two-title" data-layout-allow-occlusion>继续观察</div>
+          <div class="typed second"><span id="notebook-second-text"></span><span class="cursor" id="notebook-cursor-two"></span></div>
+        </div>
+        <div class="page flipping-page" id="notebook-flipping-page" data-layout-allow-overlap>
+          <div class="face front">
+            <div class="typed"><span id="notebook-first-text"></span><span class="cursor" id="notebook-cursor-one"></span></div>
+          </div>
+          <div class="face back"></div>
+        </div>
+        <div class="seam"></div>
+      </div>
+    </section>
+  </div>
+  <script>
+    const defaults={"title":"观察笔记","bodyText":"判断一匹马是否放松，要先看耳朵的方向。耳尖缓慢转动，通常说明它仍在留意周围。","pageTwoTitle":"继续观察","flipIndex":38,"flipAt":13.06,"secondStart":13.06,"durationSeconds":13.06,"charInterval":0.27,"paperTexture":"paper-clean-ivory.png"};
+    const v={...defaults,...(window.__hyperframes?.getVariables?.()||{})};
+    const root=document.getElementById("root");
+    root.setAttribute("data-duration",String(v.durationSeconds));
+    document.querySelectorAll(".clip").forEach((el)=>el.setAttribute("data-duration",String(v.durationSeconds)));
+    NotebookPaperSlot.apply(root,v.paperTexture,defaults.paperTexture);
+    const requestedFlipIndex=Math.min(Math.max(0,Number(v.flipIndex)),v.bodyText.length);
+    const shouldFlip=requestedFlipIndex>=48&&v.bodyText.length-requestedFlipIndex>=20;
+    const flipIndex=shouldFlip?requestedFlipIndex:v.bodyText.length;
+    document.getElementById("notebook-title").textContent=v.title;
+    const pageTwoTitle=document.getElementById("notebook-page-two-title");
+    pageTwoTitle.textContent=v.pageTwoTitle;
+    if(!v.pageTwoTitle){
+      pageTwoTitle.remove();
+      document.querySelector(".under-page").classList.add("no-title");
+    }
+    const first=v.bodyText.slice(0,flipIndex);
+    const second=v.bodyText.slice(flipIndex);
+    const firstEl=document.getElementById("notebook-first-text");
+    const secondEl=document.getElementById("notebook-second-text");
+    const cursorOne=document.getElementById("notebook-cursor-one");
+    const cursorTwo=document.getElementById("notebook-cursor-two");
+    window.__timelines=window.__timelines||{};
+    const tl=gsap.timeline({paused:true,defaults:{ease:"power3.out"}});
+    NotebookMotionTemplate.apply(tl,v.durationSeconds);
+    const typeOne={n:0};
+    tl.to(typeOne,{n:first.length,duration:first.length*v.charInterval,ease:"none",onUpdate:()=>{firstEl.textContent=first.slice(0,Math.floor(typeOne.n));}},1);
+    const blinkOne={p:0};
+    tl.to(blinkOne,{p:Math.PI*16,duration:shouldFlip?v.flipAt:v.durationSeconds,ease:"none",onUpdate:()=>{cursorOne.style.opacity=Math.sin(blinkOne.p)>0?"1":"0";}},0);
+    if(shouldFlip){
+      tl.to("#notebook-flipping-page",{rotationY:-178,duration:.95,ease:"expo.out"},v.flipAt);
+      tl.to("#notebook-book",{rotationZ:.7,scale:1.025,duration:.55,ease:"power2.out"},v.flipAt);
+      tl.to("#notebook-book",{rotationZ:0,scale:1,duration:.55,ease:"sine.inOut"},v.flipAt+.55);
+      const typeTwo={n:0};
+      tl.to(typeTwo,{n:second.length,duration:second.length*v.charInterval,ease:"none",onUpdate:()=>{secondEl.textContent=second.slice(0,Math.floor(typeTwo.n));}},v.secondStart);
+      const blinkTwo={p:0};
+      tl.to(blinkTwo,{p:Math.PI*10,duration:Math.max(1,v.durationSeconds-v.secondStart),ease:"none",onUpdate:()=>{cursorTwo.style.opacity=Math.sin(blinkTwo.p)>0?"1":"0";}},v.secondStart);
+    }else{
+      cursorTwo.style.opacity="0";
+    }
+    window.__timelines["notebook-typewriter"]=tl;
+  </script>
+</body>
+</html>

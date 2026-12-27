@@ -1,0 +1,149 @@
+{
+  "mode": "studio",
+  "id": "studio.narration",
+  "title": "口播导入、剪点建议及校对",
+  "scope": "当前关联文稿和口播原片",
+  "source": "桌面工作台/src/studio-narration-workflow.js + edit-studio-app.js",
+  "controls": [
+    {
+      "key": "stAutoTranscribeToggle",
+      "label": "关闭剪辑自动转译",
+      "purpose": "默认开启剪辑自动转译；关闭后应用黄条剪辑只生成剪后成片，不会自动转成文本、校对或导入文稿创作助手。"
+    },
+    {
+      "key": "lock-action=standalone",
+      "label": "导入口播内容",
+      "purpose": "空项目时从锁定页面进入无稿剪辑。"
+    },
+    {
+      "key": "lock-action=projects",
+      "label": "选择已有文稿",
+      "purpose": "选取已有文稿作为剪辑项目。"
+    },
+    {
+      "key": "lock-action=writer",
+      "label": "打开文稿写作助手",
+      "purpose": "进入写作区准备文稿。"
+    },
+    {
+      "key": "lock-action=retry",
+      "label": "重新读取",
+      "purpose": "重新加载当前剪辑项目。"
+    },
+    {
+      "key": "stNarrationName",
+      "label": "口播标题",
+      "purpose": "为无稿口播创建关联文稿时命名。"
+    },
+    {
+      "key": "stSubmitNarration",
+      "label": "导入口播内容",
+      "purpose": "确认口播标题并进入导入流程。"
+    },
+    {
+      "key": "resume",
+      "label": "继续上次导入的口播",
+      "purpose": "继续已有口播导入进度。"
+    },
+    {
+      "key": "stReviewNarrationBtn",
+      "label": "返回原片、调整黄条",
+      "purpose": "返回口播原始剪点审核。"
+    },
+    {
+      "key": "stNarrationTab",
+      "label": "口播校对",
+      "purpose": "打开当前口播的校对流程面板。"
+    },
+    {
+      "key": "action=import",
+      "label": "导入口播媒体",
+      "purpose": "选择口播视频或音频原片。"
+    },
+    {
+      "key": "action=standalone",
+      "label": "导入没有文稿的口播",
+      "purpose": "进入无稿口播导入。"
+    },
+    {
+      "key": "action=cancel",
+      "label": "停止分析",
+      "purpose": "停止当前口播分析任务。"
+    },
+    {
+      "key": "action=retry",
+      "label": "重试分析",
+      "purpose": "重新执行口播分析。"
+    },
+    {
+      "key": "action=add-trim",
+      "label": "添加黄条",
+      "purpose": "为原片新增建议删除区间。"
+    },
+    {
+      "key": "trim-edge=startMs",
+      "label": "删除起点",
+      "purpose": "调整黄条起始时间。"
+    },
+    {
+      "key": "trim-edge=endMs",
+      "label": "删除终点",
+      "purpose": "调整黄条结束时间。"
+    },
+    {
+      "key": "pick-cut",
+      "label": "选择删除区间",
+      "purpose": "选择要检查或编辑的黄条。"
+    },
+    {
+      "key": "action=restore-trim",
+      "label": "恢复黄条区域",
+      "purpose": "取消指定删除区间，保留原片该处。"
+    },
+    {
+      "key": "action=confirm-cut",
+      "label": "应用剪辑",
+      "purpose": "应用用户确认的黄色删除段并进入识别校对。"
+    },
+    {
+      "key": "action=proofread",
+      "label": "识别并校对口播",
+      "purpose": "对剪后口播进行识别、文字校对。"
+    },
+    {
+      "key": "action=edit-cuts",
+      "label": "返回调整剪点",
+      "purpose": "返回黄条编辑。"
+    },
+    {
+      "key": "action=map",
+      "label": "查看句子对应",
+      "purpose": "建立识别文本与源文稿及资料的对应关系。"
+    },
+    {
+      "key": "action=discard",
+      "label": "不保留此处资料",
+      "purpose": "在资料承接审核时明确舍弃指定资料。"
+    },
+    {
+      "key": "action=undo-mapping",
+      "label": "撤销上次承接调整",
+      "purpose": "恢复上一笔资料承接操作。"
+    },
+    {
+      "key": "action=apply",
+      "label": "确认应用文稿",
+      "purpose": "确认校对后的文本和资料归属，并写回或创建关联文稿。"
+    },
+    {
+      "key": "action=back",
+      "label": "返回校对",
+      "purpose": "返回文字校对环节。"
+    },
+    {
+      "key": "manuscript-name",
+      "label": "文稿名称",
+      "purpose": "为识别后的文稿命名。"
+    }
+  ]
+}

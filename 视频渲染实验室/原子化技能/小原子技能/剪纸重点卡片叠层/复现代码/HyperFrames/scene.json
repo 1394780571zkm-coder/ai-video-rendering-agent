@@ -1,0 +1,121 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "duration": 12,
+  "background": "#eeeade",
+  "videos": [
+    {
+      "id": "host",
+      "src": "assets/media/用户口播.mp4",
+      "start": 0,
+      "end": 12,
+      "rect": [
+        0,
+        0,
+        1920,
+        1080
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "opening",
+      "rect": [
+        1190,
+        80,
+        610,
+        235
+      ],
+      "start": 0.7,
+      "end": 8.6,
+      "type": "paper",
+      "lines": [
+        [
+          {
+            "text": "为什么做 AI 的"
+          }
+        ],
+        [
+          {
+            "text": "都是"
+          },
+          {
+            "text": "外行",
+            "mark": true
+          },
+          {
+            "text": "？",
+            "accent": true
+          }
+        ]
+      ],
+      "style": "taped",
+      "fontSize": 54,
+      "kicker": "创作门槛正在改变",
+      "rotation": -2
+    },
+    {
+      "id": "domain-film",
+      "rect": [
+        1170,
+        330,
+        210,
+        320
+      ],
+      "start": 3.0,
+      "end": 8.6,
+      "type": "concept",
+      "src": "assets/illustrations/film.svg",
+      "label": "视频",
+      "caption": "连续画面"
+    },
+    {
+      "id": "domain-animation",
+      "rect": [
+        1387,
+        330,
+        210,
+        320
+      ],
+      "start": 4.4,
+      "end": 8.6,
+      "type": "concept",
+      "src": "assets/illustrations/animation.svg",
+      "label": "动画",
+      "caption": "让画面动起来"
+    },
+    {
+      "id": "domain-music",
+      "rect": [
+        1604,
+        330,
+        210,
+        320
+      ],
+      "start": 5.6,
+      "end": 8.6,
+      "type": "concept",
+      "src": "assets/illustrations/music.svg",
+      "label": "音乐",
+      "caption": "声音也能创作"
+    },
+    {
+      "id": "outsider",
+      "rect": [
+        1270,
+        735,
+        480,
+        80
+      ],
+      "start": 7.1,
+      "end": 8.6,
+      "label": "专业，从哪里开始？",
+      "style": "stamp",
+      "fontSize": 43,
+      "rotation": -5
+    }
+  ],
+  "actions": [],
+  "lines": [],
+  "source": "用户画布15审阅修订；真实口播锚点；透明原创插画；保留原声。"
+}

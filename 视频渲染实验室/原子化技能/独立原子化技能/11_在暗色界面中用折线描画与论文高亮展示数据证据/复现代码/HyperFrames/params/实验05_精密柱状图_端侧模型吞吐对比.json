@@ -1,0 +1,45 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "chartType": "bar_compare",
+  "palette": "cyan",
+  "blueprint": "telemetry_grid",
+  "meta": {
+    "title": "端侧大模型量化方案生成吞吐对比",
+    "subtitle": "7B 参数模型 · 统一移动端 NPU 实测",
+    "citation": "Edge Inference Quantization Benchmark · 2025"
+  },
+  "chartSpec": {
+    "yMin": 0,
+    "yMax": 110,
+    "unit": " tok/s",
+    "yLabel": "生成吞吐速度 (tok/s)",
+    "xLabel": "量化压缩架构",
+    "bars": [
+      { "label": "FP16 原始基线", "value": 18 },
+      { "label": "INT8 权重量化", "value": 34 },
+      { "label": "W4A8 混合精度", "value": 56 },
+      { "label": "稀疏 + INT4 融合", "value": 94 }
+    ]
+  },
+  "paper": {
+    "venue": "MLSYS · EDGE QUANTIZATION",
+    "title": "Breaking the Mobile Memory Wall via Fused 4-Bit Kernels",
+    "authors": "H. Park, J. Morales, T. Wang",
+    "paragraphs": [
+      "Autoregressive token decoding on mobile devices reads full weight matrices per generated token, leaving compute units idle for most cycles.",
+      "Roofline profiling proves decoding is strictly memory-bandwidth bound, and deploying 4-bit kernel fusion eliminates intermediate dequantization stalls.",
+      "This unlocks real-time conversational fluency well above the 50 tok/s interactive threshold."
+    ],
+    "highlights": [
+      { "paragraphIndex": 1, "phrase": "memory-bandwidth bound", "pillLabel": "显存带宽受限" },
+      { "paragraphIndex": 1, "phrase": "4-bit kernel fusion", "pillLabel": "4比特算子融合" }
+    ]
+  },
+  "beats": [
+    { "id": "B01", "type": "establish", "start": 0.0, "end": 2.6, "source": "在同一颗移动端芯片上对比四种量化架构。" },
+    { "id": "B02", "type": "threshold_line", "start": 2.6, "end": 5.8, "source": "跨越每秒五十词流畅红线的只有后两种方案。", "params": { "thresholdValue": 50, "thresholdLabel": "流畅交互阈值 50 tok/s" } },
+    { "id": "B03", "type": "bar_caliper", "start": 5.8, "end": 9.0, "source": "最终融合方案比原始基线直接暴涨五点二倍。", "params": { "fromIndex": 0, "toIndex": 3, "label": "5.2× 吞吐跃升" } },
+    { "id": "B04", "type": "paper_evidence", "start": 9.0, "end": 13.6, "source": "论文证明瓶颈在显存带宽，而四比特算子融合彻底释放了速度。", "params": { "barIndices": [3] } }
+  ]
+}

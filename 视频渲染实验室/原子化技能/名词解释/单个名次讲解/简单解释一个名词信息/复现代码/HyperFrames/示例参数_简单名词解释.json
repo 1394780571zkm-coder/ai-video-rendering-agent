@@ -1,0 +1,23 @@
+{
+  "canvas": {
+    "width": 2560,
+    "height": 1440,
+    "fps": 30,
+    "duration": 4.8
+  },
+  "term": "AMD EPYC 9684X",
+  "termImage": "",
+  "titleLines": ["AMD", "EPYC", "9684X"],
+  "infoItems": [
+    { "text": "96 核 · 192 线程", "level": "primary" },
+    { "text": "1152 MB 三级缓存", "level": "primary" },
+    { "text": "最高加速频率 3.7 GHz", "level": "secondary" }
+  ],
+  "highlightText": "1152 MB 三级缓存",
+  "accentColor": "#f6b51c",
+  "accentTextColor": "#111217",
+  "layout": {
+    "termImage": { "x": 360, "y": 360, "w": 820, "h": 680, "rotation": -12, "floatAmplitude": 14 },
+    "textGroup": { "x": 1500, "y": 390, "w": 720, "h": 620 }
+  }
+}

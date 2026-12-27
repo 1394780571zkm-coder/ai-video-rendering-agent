@@ -1,0 +1,585 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-composition-variables='[
+    {"id":"topMain","type":"string","label":"上方主文字","default":"BKC","maxLength":24},
+    {"id":"topDetail","type":"string","label":"上方补充文字","default":"经典三款","maxLength":28},
+    {"id":"bottomMain","type":"string","label":"下方主文字","default":"入门","maxLength":24},
+    {"id":"bottomDetail","type":"string","label":"下方补充文字","default":"实用热门","maxLength":28}
+  ]'
+>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>名词解释｜参考视频结构复刻</title>
+  <style>
+    @font-face {
+      font-family: "Microsoft YaHei";
+      src: local("Microsoft YaHei");
+    }
+
+    @font-face {
+      font-family: "Bahnschrift SemiCondensed";
+      src: local("Bahnschrift SemiCondensed");
+    }
+
+    :root {
+      --bg: #1b1715;
+      --panel: rgba(22, 14, 10, 0.94);
+      --accent: #ff9a3d;
+      --accent-deep: #c94d1e;
+      --accent-soft: rgba(255, 154, 61, 0.3);
+      --accent-pale: #ffd0a6;
+      --cream: #f7eee7;
+      --grid: rgba(255, 184, 122, 0.045);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    [data-composition-id] {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .scene-fill {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+      background: var(--bg);
+    }
+
+    .hard-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.45;
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+
+    .dust {
+      position: absolute;
+      left: 42px;
+      top: 58px;
+      width: 2px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow:
+        140px 102px rgba(255,255,255,.13), 310px 14px rgba(255,255,255,.16),
+        498px 184px rgba(255,255,255,.12), 724px 76px rgba(255,255,255,.14),
+        910px 222px rgba(255,255,255,.12), 1120px 60px rgba(255,255,255,.16),
+        1372px 170px rgba(255,255,255,.13), 1582px 46px rgba(255,255,255,.12),
+        1770px 246px rgba(255,255,255,.14), 196px 430px rgba(255,255,255,.11),
+        438px 560px rgba(255,255,255,.15), 682px 414px rgba(255,255,255,.11),
+        1020px 602px rgba(255,255,255,.12), 1270px 452px rgba(255,255,255,.14),
+        1510px 610px rgba(255,255,255,.12), 1814px 494px rgba(255,255,255,.15),
+        94px 828px rgba(255,255,255,.12), 352px 944px rgba(255,255,255,.13),
+        744px 812px rgba(255,255,255,.12), 1196px 936px rgba(255,255,255,.14),
+        1584px 840px rgba(255,255,255,.11), 1834px 980px rgba(255,255,255,.14);
+    }
+
+    .orb-unit {
+      position: absolute;
+      z-index: 16;
+      width: 560px;
+      height: 170px;
+      will-change: transform;
+    }
+
+    .orb-float {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+    }
+
+    .orb-copy {
+      position: absolute;
+      inset: 0;
+      transform-origin: 73px 82px;
+      will-change: transform, opacity;
+    }
+
+    #orb-top { left: 220px; top: 180px; }
+    #orb-bottom { left: 1370px; top: 710px; }
+
+    .magnifier {
+      position: absolute;
+      left: 6px;
+      top: 10px;
+      width: 146px;
+      height: 146px;
+      will-change: transform, opacity;
+    }
+
+    .magnifier::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 3px;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      border: 10px solid var(--accent);
+      background: rgba(255, 208, 166, 0.07);
+      box-shadow:
+        inset 0 0 0 2px rgba(255, 223, 190, 0.22),
+        0 0 16px rgba(255, 122, 36, 0.22);
+    }
+
+    .magnifier::after {
+      content: "";
+      position: absolute;
+      left: 94px;
+      top: 100px;
+      width: 64px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      border: 3px solid rgba(255, 208, 166, 0.44);
+      box-shadow: 0 0 12px rgba(255, 122, 36, 0.24);
+      transform: rotate(45deg);
+      transform-origin: 8px 50%;
+    }
+
+    .magnifier-glint {
+      position: absolute;
+      left: 28px;
+      top: 25px;
+      width: 38px;
+      height: 18px;
+      border-top: 4px solid rgba(255, 235, 216, 0.72);
+      border-radius: 50%;
+      transform: rotate(-34deg);
+      opacity: 0.78;
+    }
+
+    .number-plate {
+      position: absolute;
+      left: 86px;
+      top: 43px;
+      width: 250px;
+      max-width: 420px;
+      height: 70px;
+      padding: 5px 22px 7px 32px;
+      background: rgba(19, 11, 8, 0.96);
+      color: var(--accent-pale);
+      font-family: "Bahnschrift SemiCondensed", "Microsoft YaHei", sans-serif;
+      font-size: 58px;
+      line-height: 58px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      clip-path: polygon(0 0, 94% 0, 100% 50%, 94% 100%, 0 100%);
+    }
+
+    .detail-strip {
+      position: absolute;
+      left: 104px;
+      top: 112px;
+      padding: 5px 16px 7px;
+      background: var(--accent);
+      color: #28140b;
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      transform-origin: top center;
+      clip-path: polygon(0 0, 94% 0, 100% 100%, 0 100%);
+    }
+
+    .tech-card {
+      position: absolute;
+      z-index: 10;
+      height: 250px;
+      border: 2px solid rgba(255, 154, 61, 0.88);
+      border-left-width: 5px;
+      border-radius: 18px 4px 18px 4px;
+      background: rgba(29, 18, 13, 0.88);
+      color: var(--cream);
+      overflow: hidden;
+      will-change: transform;
+      box-shadow: inset 0 0 0 1px rgba(255, 208, 166, 0.06);
+    }
+
+    .tech-card::before,
+    .tech-card::after {
+      content: "";
+      position: absolute;
+      width: 86px;
+      height: 3px;
+      background: var(--accent);
+      opacity: 0.62;
+    }
+
+    .tech-card::before { left: 24px; top: 23px; }
+    .tech-card::after { right: 24px; bottom: 23px; }
+
+    #card-left {
+      left: 430px;
+      top: 635px;
+      width: 420px;
+      transform: rotate(-2deg);
+    }
+
+    #card-right {
+      left: 1110px;
+      top: 210px;
+      width: 470px;
+      transform: rotate(1.5deg);
+    }
+
+    .card-copy {
+      position: absolute;
+      inset: 52px 34px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    #card-right .card-copy { padding-left: 138px; }
+
+    .card-kicker {
+      color: var(--accent);
+      font-size: 19px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      white-space: nowrap;
+    }
+
+    .card-title {
+      font-family: "Bahnschrift SemiCondensed", "Microsoft YaHei", sans-serif;
+      font-size: 43px;
+      line-height: 0.98;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .card-meta {
+      color: rgba(244, 239, 232, 0.72);
+      font-size: 23px;
+      line-height: 1.15;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .subject-layer {
+      position: absolute;
+      z-index: 30;
+      left: 630px;
+      top: 80px;
+      width: 660px;
+      height: 910px;
+      will-change: transform, opacity;
+    }
+
+    .subject-float {
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+
+    .subject-layer img,
+    .subject-float img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .baseline {
+      position: absolute;
+      z-index: 4;
+      left: 0;
+      right: 0;
+      top: 55%;
+      height: 1px;
+      background: rgba(255, 122, 36, 0.13);
+    }
+  </style>
+</head>
+<body>
+  <div data-composition-id="term-tech-reference" data-start="0" data-duration="9" data-width="1920" data-height="1080">
+    <div class="scene-fill">
+      <div class="hard-grid" data-layout-ignore></div>
+      <div class="dust" data-layout-ignore></div>
+      <div class="baseline" data-layout-ignore></div>
+
+      <div id="orb-top" class="orb-unit" data-layout-allow-overflow aria-label="第一枚悬浮放大镜信息牌">
+        <div class="orb-float">
+          <div class="magnifier"><div class="magnifier-glint"></div></div>
+          <div class="orb-copy">
+            <div id="top-main" class="number-plate">BKC</div>
+            <div id="top-detail" class="detail-strip">经典三款</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="orb-bottom" class="orb-unit" data-layout-allow-overflow data-layout-allow-occlusion aria-label="第二枚悬浮放大镜信息牌">
+        <div class="orb-float">
+          <div class="magnifier"><div class="magnifier-glint"></div></div>
+          <div class="orb-copy">
+            <div id="bottom-main" class="number-plate">入门</div>
+            <div id="bottom-detail" class="detail-strip">实用热门</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="card-left" class="tech-card" data-layout-allow-occlusion aria-label="从包包左后方抽出的方形卡片">
+        <div class="card-copy">
+          <div class="card-kicker">ENTRY SERIES</div>
+          <div class="card-title">PICOTIN<br />LINDY</div>
+          <div class="card-meta">热门入门款</div>
+        </div>
+      </div>
+
+      <div id="card-right" class="tech-card" data-layout-allow-occlusion aria-label="从包包右后方抽出的方形卡片">
+        <div class="card-copy">
+          <div class="card-kicker">LIFESTYLE</div>
+          <div class="card-title">SILK<br />JEWELRY</div>
+          <div class="card-meta">丝巾 · 珠宝 · 配饰</div>
+        </div>
+      </div>
+
+      <div class="subject-layer" aria-label="Image2 生成并抠图的包包前景主体">
+        <div class="subject-float">
+          <img src="assets/名词主体_已抠图_绿幕.png" alt="橙色皮革结构手袋" />
+        </div>
+      </div>
+    </div>
+
+    <script src="依赖库/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const defaults = {
+        topMain: "BKC",
+        topDetail: "经典三款",
+        bottomMain: "入门",
+        bottomDetail: "实用热门"
+      };
+      const variableApi = window.__hyperframes;
+      const values = Object.assign(
+        {},
+        defaults,
+        variableApi && typeof variableApi.getVariables === "function"
+          ? variableApi.getVariables()
+          : {}
+      );
+
+      const measureCanvas = document.createElement("canvas");
+      const measureContext = measureCanvas.getContext("2d");
+
+      function fitSingleLine(element, text, options) {
+        const safeText = String(text || "").trim() || options.fallback;
+        element.textContent = safeText;
+
+        let fontSize = options.baseFontSize;
+        if (variableApi && typeof variableApi.fitTextFontSize === "function") {
+          const fitted = variableApi.fitTextFontSize(safeText, {
+            maxWidth: options.maxTextWidth,
+            baseFontSize: options.baseFontSize,
+            minFontSize: options.minFontSize,
+            fontWeight: options.fontWeight,
+            fontFamily: options.fontFamily,
+            step: 1
+          });
+          fontSize = fitted.fontSize;
+        } else {
+          fontSize = Math.max(
+            options.minFontSize,
+            Math.min(options.baseFontSize, options.maxTextWidth / Math.max(1, safeText.length * 0.82))
+          );
+        }
+
+        element.style.fontSize = fontSize + "px";
+        measureContext.font = options.fontWeight + " " + fontSize + "px " + options.fontFamily;
+        const measuredWidth = measureContext.measureText(safeText).width;
+        const boxWidth = Math.max(
+          options.minBoxWidth,
+          Math.min(options.maxBoxWidth, Math.ceil(measuredWidth + options.horizontalPadding))
+        );
+        element.style.width = boxWidth + "px";
+      }
+
+      fitSingleLine(document.getElementById("top-main"), values.topMain, {
+        fallback: defaults.topMain,
+        maxTextWidth: 350,
+        baseFontSize: 58,
+        minFontSize: 30,
+        fontWeight: 900,
+        fontFamily: '"Bahnschrift SemiCondensed", "Microsoft YaHei"',
+        minBoxWidth: 150,
+        maxBoxWidth: 420,
+        horizontalPadding: 66
+      });
+      fitSingleLine(document.getElementById("bottom-main"), values.bottomMain, {
+        fallback: defaults.bottomMain,
+        maxTextWidth: 350,
+        baseFontSize: 58,
+        minFontSize: 30,
+        fontWeight: 900,
+        fontFamily: '"Bahnschrift SemiCondensed", "Microsoft YaHei"',
+        minBoxWidth: 150,
+        maxBoxWidth: 420,
+        horizontalPadding: 66
+      });
+      fitSingleLine(document.getElementById("top-detail"), values.topDetail, {
+        fallback: defaults.topDetail,
+        maxTextWidth: 310,
+        baseFontSize: 28,
+        minFontSize: 18,
+        fontWeight: 900,
+        fontFamily: '"Microsoft YaHei"',
+        minBoxWidth: 128,
+        maxBoxWidth: 360,
+        horizontalPadding: 34
+      });
+      fitSingleLine(document.getElementById("bottom-detail"), values.bottomDetail, {
+        fallback: defaults.bottomDetail,
+        maxTextWidth: 310,
+        baseFontSize: 28,
+        minFontSize: 18,
+        fontWeight: 900,
+        fontFamily: '"Microsoft YaHei"',
+        minBoxWidth: 128,
+        maxBoxWidth: 360,
+        horizontalPadding: 34
+      });
+
+      const tl = gsap.timeline({ paused: true });
+
+      tl.set(["#orb-top", "#orb-bottom"], { opacity: 0 });
+      tl.set("#card-left", { x: 390, y: -92, rotation: -8, opacity: 0 });
+      tl.set("#card-right", { x: -330, y: 215, rotation: 6, opacity: 0 });
+      tl.set(["#orb-top .detail-strip", "#orb-bottom .detail-strip"], { scaleY: 0 });
+
+      // 名词主体始终在画面中心：只做纵向落位与悬浮，不再被横向拉向一侧。
+      tl.fromTo(
+        ".subject-layer",
+        { y: 22, scale: 0.94, rotation: -1.2, opacity: 0 },
+        {
+          y: 0,
+          scale: 1,
+          rotation: 0,
+          opacity: 1,
+          duration: 0.7,
+          ease: "back.out(1.25)"
+        },
+        0.04
+      );
+      tl.to(
+        ".subject-float",
+        { y: -7, rotation: 0.34, duration: 1.03, yoyo: true, repeat: 7, ease: "sine.inOut" },
+        0.76
+      );
+
+      // 两枚放大镜在主体左上与右下出现；文字仍绕镜片圆心旋转半圈落位。
+      tl.fromTo(
+        "#orb-top",
+        { x: -28, y: 20, scale: 0.72, opacity: 0 },
+        { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.56, ease: "back.out(1.6)" },
+        0.64
+      );
+      tl.fromTo(
+        "#orb-top .orb-copy",
+        { rotation: -180, scale: 0.92, opacity: 0.12 },
+        { rotation: 0, scale: 1, opacity: 1, duration: 0.82, ease: "back.out(1.3)" },
+        0.92
+      );
+
+      tl.fromTo(
+        "#orb-bottom",
+        { x: 30, y: -18, scale: 0.72, opacity: 0 },
+        { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.58, ease: "back.out(1.6)" },
+        0.94
+      );
+      tl.fromTo(
+        "#orb-bottom .orb-copy",
+        { rotation: 180, scale: 0.92, opacity: 0.12 },
+        { rotation: 0, scale: 1, opacity: 1, duration: 0.84, ease: "back.out(1.3)" },
+        1.22
+      );
+
+      // 萤火虫式游走：采用多段、错相位的小范围曲线漂移，而不是同步上下浮动。
+      tl.to("#orb-top", { x: 18, y: -14, rotation: 1.2, duration: 1.19, ease: "sine.inOut" }, 1.21);
+      tl.to("#orb-top", { x: -12, y: 10, rotation: -0.8, duration: 1.35, ease: "sine.inOut" }, 2.4);
+      tl.to("#orb-top", { x: 14, y: 18, rotation: 1, duration: 1.25, ease: "sine.inOut" }, 3.75);
+      tl.to("#orb-top", { x: -6, y: -9, rotation: -0.6, duration: 1.35, ease: "sine.inOut" }, 5.0);
+      tl.to("#orb-top", { x: 20, y: 6, rotation: 0.8, duration: 1.25, ease: "sine.inOut" }, 6.35);
+      tl.to("#orb-top", { x: 0, y: 0, rotation: 0, duration: 1.4, ease: "sine.inOut" }, 7.6);
+
+      tl.to("#orb-bottom", { x: -16, y: 12, rotation: -0.9, duration: 1.25, ease: "sine.inOut" }, 1.52);
+      tl.to("#orb-bottom", { x: 12, y: -16, rotation: 0.7, duration: 1.25, ease: "sine.inOut" }, 2.77);
+      tl.to("#orb-bottom", { x: -18, y: -4, rotation: -1.1, duration: 1.2, ease: "sine.inOut" }, 4.02);
+      tl.to("#orb-bottom", { x: 8, y: 17, rotation: 0.65, duration: 1.3, ease: "sine.inOut" }, 5.22);
+      tl.to("#orb-bottom", { x: -10, y: -10, rotation: -0.55, duration: 1.2, ease: "sine.inOut" }, 6.52);
+      tl.to("#orb-bottom", { x: 0, y: 0, rotation: 0, duration: 1.28, ease: "sine.inOut" }, 7.72);
+
+      // 镜片轻微闪烁，频率彼此不同，强化“萤火虫”感但不制造大面积泛光。
+      tl.to(
+        "#orb-top .magnifier",
+        { scale: 1.045, opacity: 0.8, duration: 0.55, yoyo: true, repeat: 13, ease: "sine.inOut" },
+        1.3
+      );
+      tl.to(
+        "#orb-bottom .magnifier",
+        { scale: 1.04, opacity: 0.78, duration: 0.74, yoyo: true, repeat: 9, ease: "sine.inOut" },
+        1.58
+      );
+
+      // 左卡和右卡都从包包背后快速抽出、回弹，再轻微漂浮。
+      tl.set("#card-left", { opacity: 1 }, 5.18);
+      tl.to(
+        "#card-left",
+        { x: 0, y: 0, rotation: -2, duration: 0.57, ease: "back.out(1.48)" },
+        5.18
+      );
+      tl.to(
+        "#card-left",
+        { y: -7, rotation: -1.1, duration: 0.805, yoyo: true, repeat: 3, ease: "sine.inOut" },
+        5.78
+      );
+      tl.to(
+        "#orb-bottom .detail-strip",
+        { scaleY: 1, duration: 0.34, ease: "back.out(1.85)" },
+        5.42
+      );
+
+      tl.set("#card-right", { opacity: 1 }, 7.22);
+      tl.to(
+        "#card-right",
+        { x: 0, y: 0, rotation: 1.5, duration: 0.56, ease: "back.out(1.46)" },
+        7.22
+      );
+      tl.to(
+        "#card-right",
+        { y: -5, rotation: 0.8, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut" },
+        7.8
+      );
+      tl.to(
+        "#orb-top .detail-strip",
+        { scaleY: 1, duration: 0.34, ease: "back.out(1.85)" },
+        7.48
+      );
+
+      tl.set({}, {}, 9);
+      window.__timelines["term-tech-reference"] = tl;
+    </script>
+  </div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>名词具象图挡板纵深聚焦</title>
+    <script src="assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+    <script src="components/focus-shutter-subject-slot.js"></script>
+    <script src="components/focus-shutter-motion-template.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      body { background: #e9dfc5; }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      .field {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-color: #e9dfc5;
+        background-image:
+          linear-gradient(rgba(70, 61, 44, 0.12) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(70, 61, 44, 0.12) 1px, transparent 1px),
+          linear-gradient(rgba(70, 61, 44, 0.18) 2px, transparent 2px),
+          linear-gradient(90deg, rgba(70, 61, 44, 0.18) 2px, transparent 2px);
+        background-size:
+          48px 48px,
+          48px 48px,
+          192px 192px,
+          192px 192px;
+        box-shadow: inset 0 0 0 2px rgba(70, 61, 44, 0.18);
+      }
+      .shutter {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 38%;
+        background: #171714;
+        will-change: transform;
+      }
+      .shutter-top {
+        top: 0;
+        z-index: 2;
+      }
+      .subject-wrap {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        will-change: transform, opacity;
+      }
+      .subject-image {
+        display: block;
+        width: 1260px;
+        height: 840px;
+        object-fit: contain;
+      }
+      .shutter-bottom {
+        bottom: 0;
+        z-index: 6;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="focus-shutter"
+      data-start="0"
+      data-duration="3.2"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <section
+        id="focus-scene"
+        class="clip"
+        data-start="0"
+        data-duration="3.2"
+        data-track-index="1"
+      >
+        <div class="field" data-layout-ignore></div>
+        <div
+          id="shutter-top"
+          class="shutter shutter-top"
+          data-layout-allow-overflow
+          aria-label="位于名词具象图后方的上挡板"
+        ></div>
+        <div id="subject-wrap" class="subject-wrap" data-layout-ignore>
+          <img
+            id="subject-image"
+            class="subject-image"
+            src="assets/images/主体图片插槽.png"
+            alt="名词具象化主体"
+          />
+        </div>
+        <div
+          id="shutter-bottom"
+          class="shutter shutter-bottom"
+          data-layout-allow-overflow
+          aria-label="遮住名词具象图下部的下挡板"
+        ></div>
+      </section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.FocusShutterSubjectSlot.apply();
+      window.__timelines["focus-shutter"] =
+        window.FocusShutterMotionTemplate.apply({
+          gsap,
+          timelineId: "focus-shutter",
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "media": [
+    {
+      "type": "image",
+      "fit": "contain",
+      "src": "assets/media/media_01.png"
+    },
+    {
+      "type": "image",
+      "fit": "contain",
+      "src": "assets/media/media_02.png"
+    },
+    {
+      "type": "image",
+      "fit": "contain",
+      "src": "assets/media/media_03.png"
+    },
+    {
+      "type": "image",
+      "fit": "contain",
+      "src": "assets/media/media_04.png"
+    },
+    {
+      "type": "image",
+      "fit": "contain",
+      "src": "assets/media/media_05.png"
+    },
+    {
+      "type": "image",
+      "fit": "contain",
+      "src": "assets/media/media_06.png"
+    },
+    {
+      "type": "image",
+      "fit": "contain",
+      "src": "assets/media/media_07.png"
+    },
+    {
+      "type": "image",
+      "fit": "contain",
+      "src": "assets/media/media_08.png"
+    },
+    {
+      "type": "image",
+      "fit": "contain",
+      "src": "assets/media/media_09.png"
+    },
+    {
+      "type": "image",
+      "fit": "contain",
+      "src": "assets/media/media_10.png"
+    }
+  ],
+  "fps": 30,
+  "curvature": 0.24,
+  "noise": 0.55,
+  "crtResolution": [720, 405],
+  "rgbShift": 4.2,
+  "hold": 1.15,
+  "background": "#eeeade",
+  "shell": "browser",
+  "height": 1080,
+  "width": 1920,
+  "duration": 21.2
+}

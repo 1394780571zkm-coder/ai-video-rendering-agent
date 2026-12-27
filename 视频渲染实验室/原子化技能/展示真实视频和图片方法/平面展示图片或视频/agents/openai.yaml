@@ -1,0 +1,4 @@
+interface:
+  display_name: "平面展示图片或视频"
+  short_description: "以单窗、来源弹窗或一至七宫格展示真实媒体"
+  default_prompt: "使用 $flat-media-display 根据我的素材数量和口播需求选择平面展示方案并渲染。"

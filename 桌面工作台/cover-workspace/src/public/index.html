@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'" />
+    <title>封面创作智能体</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-frame">
+      <header class="window-titlebar" aria-label="窗口标题栏">
+        <div class="window-drag-region">
+          <span class="sr-only">封面创作智能体</span>
+        </div>
+        <div class="window-controls" aria-label="窗口控制">
+          <button class="window-control minimize" type="button" data-window-action="minimize" aria-label="最小化窗口">
+            <span aria-hidden="true"></span>
+          </button>
+          <button class="window-control maximize" type="button" data-window-action="maximize" aria-label="最大化或还原窗口">
+            <span aria-hidden="true"></span>
+          </button>
+          <button class="window-control close" type="button" data-window-action="close" aria-label="关闭窗口">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="shell">
+        <aside class="side">
+          <section class="mode-panel" aria-label="出镜模式">
+            <button class="mode-card active" data-mode="real" type="button">
+              <span class="mode-icon person-icon" aria-hidden="true"></span>
+              <span class="mode-card-copy">
+                <strong>真人出镜</strong>
+              </span>
+            </button>
+            <button class="mode-card" data-mode="nonReal" type="button">
+              <span class="mode-icon picture-icon" aria-hidden="true"></span>
+              <span class="mode-card-copy">
+                <strong>非真人出镜</strong>
+              </span>
+            </button>
+          </section>
+
+          <div class="mode-copy sr-only" aria-live="polite">
+            <h2 id="modeTitle">真人出镜</h2>
+            <p id="modeHint">选择结构分支和参考图后，模型只负责按该风格模板填空。</p>
+          </div>
+
+          <section class="side-dynamic-panels" aria-live="polite">
+
+            <section class="preview-box task-preview">
+              <h3>规则草稿</h3>
+              <div id="draftPreview" class="draft-preview"></div>
+            </section>
+
+            <section class="preview-box image-action-box" aria-label="图片生成结果">
+              <h3 id="imageResultHeading">图片生成</h3>
+              <div id="imageResult" class="image-result"></div>
+            </section>
+          </section>
+
+          <footer class="side-footer">
+            <label class="side-ratio-setting" for="imageSize">
+              <span>封面比例</span>
+              <select id="imageSize">
+                <option value="2048x1536">4:3</option>
+                <option value="2048x1152">16:9</option>
+              </select>
+              <small id="sideRatioStatus" aria-live="polite">切换后自动保存</small>
+            </label>
+            <button id="openUserPersonBtn" class="settings-button user-person-button" type="button" aria-haspopup="dialog" aria-controls="userPersonDialog">
+              <span class="settings-icon person-upload-icon" aria-hidden="true"></span>
+              <span>本人照片</span>
+            </button>
+            <button id="openSettingsBtn" class="settings-button ghost" type="button" aria-haspopup="dialog" aria-controls="apiSettingsDialog">
+              <span class="settings-icon" aria-hidden="true">⚙</span>
+              <span>设置</span>
+            </button>
+          </footer>
+        </aside>
+
+        <section class="workspace">
+          <section class="workspace-top">
+            <section class="preview-column">
+              <div class="choice-panel">
+                <header class="choice-heading">
+                  <h2>选择风格参考</h2>
+                </header>
+
+                <div class="scope-card" id="realScope">
+                  <strong class="scope-label">真人出镜结构</strong>
+                  <div class="segmented" id="realCategoryButtons">
+                    <button class="active" data-real-category="foreground" type="button">人物在前景</button>
+                    <button data-real-category="integrated" type="button">人物融入背景</button>
+                    <button data-real-category="cartoon" type="button">人物卡通Q版化</button>
+                  </div>
+                  <div class="branch-group hidden" id="realIntegratedBranches">
+                    <span>人物融入背景分支</span>
+                    <div class="segmented compact">
+                      <button class="active" data-real-integrated-branch="normal" type="button">正常融入</button>
+                      <button data-real-integrated-branch="wide-angle" type="button">广角透视</button>
+                    </div>
+                  </div>
+                  <p id="realScopeMeta" class="sr-only">当前会锁定到：真人出镜结构 / 人物在前景。</p>
+                </div>
+
+                <div class="scope-card hidden" id="nonRealControls">
+                  <strong class="scope-label">非真人出镜结构</strong>
+                  <div class="segmented" id="categoryButtons">
+                    <button class="active" data-category="big-background" type="button">大字强调加背景</button>
+                    <button data-category="plain" type="button">朴素封面</button>
+                    <button data-category="sentence-background" type="button">一句话概括加背景</button>
+                  </div>
+                  <div class="branch-group" id="bigTextBranches">
+                    <span>大字强调分支</span>
+                    <div class="segmented compact">
+                      <button class="active" data-branch="image-core" type="button">图为核心，字体辅助</button>
+                      <button data-branch="text-core" type="button">字体为核心，图片辅助</button>
+                      <button data-branch="image-text-core" type="button">图片和字体同为强调</button>
+                    </div>
+                  </div>
+                  <div class="branch-group hidden" id="sentenceBackgroundBranches">
+                    <span>一句话概括分支</span>
+                    <div class="segmented compact">
+                      <button data-sentence-branch="contrast" type="button">左右对抗</button>
+                      <button class="active" data-sentence-branch="non-contrast" type="button">非对抗</button>
+                    </div>
+                  </div>
+                  <p id="scopeMeta" class="sr-only">当前会锁定到：图为中心，大字集中在一侧做强调，文字和图片隔离。</p>
+                </div>
+              </div>
+
+              <section class="style-hero" aria-label="当前模板大图预览">
+                <div id="styleHeroEmpty" class="style-hero-empty">
+                  <span class="loading-ring" aria-hidden="true"></span>
+                  <strong>正在读取风格模板</strong>
+                </div>
+                <img id="styleHeroImage" class="hidden" alt="风格模板预览" />
+                <div class="style-hero-shade" aria-hidden="true"></div>
+              </section>
+            </section>
+
+            <aside class="control-column">
+              <section class="upload-card panel-glow" aria-label="上传文件">
+                <header class="panel-heading">
+                  <div class="panel-title">
+                    <span class="upload-heading-icon" aria-hidden="true">⇧</span>
+                    <h2>上传文件</h2>
+                  </div>
+                  <div id="clearButtonSlot" class="upload-clear-cell"></div>
+                </header>
+
+                <div class="upload-grid">
+                  <div class="drop-zone upload-pair tooltip-target" data-kind="script" data-tooltip="仅支持 TXT、MD 纯文本文件；再次选择会替换当前文稿">
+                    <span class="upload-label">文稿文件</span>
+                    <label class="upload-picker">
+                      <span>选择文件</span>
+                      <input type="file" accept=".txt,.md,text/plain,text/markdown" />
+                    </label>
+                    <ul></ul>
+                  </div>
+
+                  <div class="canvas-entry">
+                    <span class="upload-label">参考素材与封面标题</span>
+                    <button id="openCreativeCanvasBtn" type="button">▧ 进入画布编辑</button>
+                    <small id="canvasEntrySummary">添加参考图、用途说明与封面标题</small>
+                  </div>
+                </div>
+              </section>
+
+              <section class="revision-card panel-glow" aria-label="二次修改">
+                <header class="panel-title revision-title">
+                  <span class="edit-heading-icon" aria-hidden="true">✎</span>
+                  <h2>二次修改</h2>
+                </header>
+
+                <div class="revision-textarea-wrap">
+                  <textarea id="revisionInput" rows="4" maxlength="500" aria-label="修改意见" placeholder="请输入修改需求..." title="填写不满意的地方，例如标题大小、人物位置或背景风格"></textarea>
+                  <span id="revisionCount" class="revision-count">0/500</span>
+                </div>
+
+                <div class="revision-upload-grid">
+                  <div class="revision-upload-item">
+                    <span>修改参考图</span>
+                    <label class="revision-picker">
+                      <span id="revisionImagesPickerLabel">选择文件</span>
+                      <input id="revisionImages" type="file" multiple accept="image/*" />
+                    </label>
+                    <img id="revisionImagePreview" class="revision-image-preview hidden" alt="修改参考图预览" />
+                    <small>未选择文件</small>
+                  </div>
+
+                </div>
+
+                <div class="primary-actions" id="primaryActions">
+                  <button id="saveBtn" class="primary solid-primary" type="button" disabled>生成提示词</button>
+                  <button id="generateImageBtn" class="primary solid-primary" type="button" disabled>封面图片生成</button>
+                </div>
+              </section>
+
+            </aside>
+          </section>
+
+          <section class="style-picker" id="stylePicker">
+            <header class="style-picker-heading tooltip-target" data-tooltip="完成结构选择后，点击一张参考图锁定风格">
+              <h3>风格模板库</h3>
+              <p id="stylePickerMeta" class="sr-only">请先完成上面的结构选择，再点击一张参考图。</p>
+            </header>
+            <button id="stylePrevBtn" class="gallery-arrow previous" type="button" aria-label="上一组模板">‹</button>
+            <div class="style-gallery" id="styleGallery" aria-live="polite"></div>
+            <button id="styleNextBtn" class="gallery-arrow next" type="button" aria-label="下一组模板">›</button>
+          </section>
+
+          <section class="hidden" aria-hidden="true">
+            <pre id="contextPreview"></pre>
+            <pre id="runOutput">等待确认生成。</pre>
+          </section>
+        </section>
+      </main>
+
+      <dialog id="creativeCanvasDialog" class="creative-canvas-dialog" aria-labelledby="creativeCanvasTitle">
+        <header class="canvas-dialog-heading">
+          <div><h2 id="creativeCanvasTitle">封面创作画布</h2><p>把参考图与用途连接起来，一起描述你想生成的封面。</p></div>
+          <button id="closeCreativeCanvasBtn" class="icon-button" type="button" aria-label="关闭画布">×</button>
+        </header>
+        <div class="canvas-toolbar">
+          <label id="canvasUploadLabel" class="canvas-upload-label">＋ 添加参考图<input id="canvasImagesInput" type="file" accept="image/*" multiple /></label>
+          <button id="canvasAddNoteBtn" type="button">＋ 整体说明</button>
+          <button id="canvasResetViewBtn" type="button">回到起点</button>
+          <label class="canvas-zoom-label">缩放<select id="canvasZoom" aria-label="画布缩放"><option value="0.65">65%</option><option value="0.8">80%</option><option value="1" selected>100%</option><option value="1.25">125%</option></select></label>
+        </div>
+        <div id="creativeCanvasViewport" class="creative-canvas-viewport">
+          <div id="creativeCanvasSize"><div id="creativeCanvasWorld" class="creative-canvas-world">
+            <svg id="creativeCanvasLinks" class="creative-canvas-links" aria-hidden="true"></svg>
+            <article id="canvasTitleCard" class="canvas-node canvas-title-node">
+              <header class="canvas-node-handle"><strong>封面标题</strong><span>可选</span></header>
+              <label id="titleEntry" class="canvas-title-entry" for="titleInput"><span class="sr-only">封面标题（可选）</span><input id="titleInput" type="text" maxlength="80" placeholder="输入最终封面要出现的标题" autocomplete="off" /></label>
+              <p>填写后逐字保留；留空则根据文稿与风格提炼。</p>
+            </article>
+            <div id="canvasEmptyHint" class="canvas-empty-hint"><strong>把参考图片拖到这里</strong><p>支持多图，也可以粘贴图片。<br />点击或拖动图片的“拉出用途说明”，说明每张图借鉴哪些地方。</p></div>
+          </div></div>
+        </div>
+        <footer class="canvas-dialog-footer"><div><span class="canvas-style-caption">参考风格</span><strong id="canvasStyleLabel"></strong><small id="canvasStatus" role="status"></small></div><button id="canvasDoneBtn" class="primary solid-primary" type="button">完成编辑</button></footer>
+      </dialog>
+
+      <dialog id="userPersonDialog" class="user-person-dialog" aria-labelledby="userPersonTitle">
+        <section class="user-person-card">
+          <header class="settings-heading">
+            <div>
+              <h2 id="userPersonTitle">用户本人</h2>
+              <p>未上传时可先用内置示例女生体验；生成本人照后会自动改用本人。</p>
+            </div>
+            <button id="closeUserPersonBtn" class="icon-button" type="button" aria-label="关闭用户本人照片窗口">×</button>
+          </header>
+
+          <div class="user-person-workflow">
+            <label class="user-person-upload" for="userPersonInput">
+              <input id="userPersonInput" type="file" accept="image/png,image/jpeg,image/webp" />
+              <span class="user-person-upload-copy">
+                <strong>点击上传本人半身照</strong>
+                <small>这是可选设置；建议正脸清晰、无遮挡、光线均匀。</small>
+              </span>
+              <img id="userPersonSourcePreview" class="user-person-preview hidden" alt="待高清化的本人半身照预览" />
+            </label>
+
+            <section id="userPersonSavedPanel" class="user-person-saved hidden" aria-live="polite">
+              <div>
+                <strong id="userPersonSavedTitle">当前身份参考照片</strong>
+                <small id="userPersonSavedNote">真人出镜封面会自动使用这张照片。</small>
+              </div>
+              <img id="userPersonSavedPreview" class="user-person-preview" alt="当前真人出镜身份参考照片" />
+            </section>
+
+            <button id="generateUserPersonBtn" class="primary solid-primary full-button" type="button" disabled>生成高清照片</button>
+            <p id="userPersonStatus" class="user-person-status">正在读取当前身份参考照片。</p>
+          </div>
+        </section>
+      </dialog>
+
+      <dialog id="apiSettingsDialog" class="settings-dialog" aria-labelledby="settingsTitle">
+        <section class="settings-card">
+          <header class="settings-heading">
+            <div>
+              <h2 id="settingsTitle">封面设置</h2>
+              <p>Codex App Server 由工作台自动连接；这里可以查看连接状态和切换一键生成。</p>
+            </div>
+            <button id="closeSettingsBtn" class="icon-button" type="button" aria-label="关闭设置">×</button>
+          </header>
+
+          <section class="api-panel">
+            <label class="connection-mode-field hidden" aria-hidden="true">
+              <span>任务连接</span>
+              <select id="connectionMode">
+                <option value="codex">Codex App Server</option>
+              </select>
+            </label>
+            <section id="codexConnectionPanel" class="codex-connection-panel" aria-live="polite">
+              <div class="codex-connection-mark" aria-hidden="true">CX</div>
+              <div>
+                <div class="codex-connection-heading">
+                  <strong>Codex App Server</strong>
+                  <span id="codexConnectionBadge" class="codex-connection-badge">检查中</span>
+                </div>
+                <p id="codexConnectionStatus">正在读取工作台连接状态…</p>
+                <button id="connectCodexBtn" class="codex-connect-button hidden" type="button">连接 Codex</button>
+              </div>
+            </section>
+            <div id="apiConnectionFields" class="api-connection-fields hidden" aria-hidden="true">
+            <div id="textConnectionFields" class="api-connection-fields">
+            <label>
+              <span>文本模型</span>
+              <select id="textProvider">
+                <option value="codex">Codex App Server</option>
+              </select>
+            </label>
+            <label>
+              <span>文本模型名称</span>
+              <select id="textModel">
+                <option value="codex-default">Codex 默认模型</option>
+              </select>
+            </label>
+            <label>
+              <span>文本模型 API Key</span>
+              <input id="textApiKey" type="password" disabled autocomplete="off" />
+            </label>
+            </div>
+            <label id="imageApiField">
+              <span>图片 API Key</span>
+              <input id="imageApiKey" type="password" disabled autocomplete="off" />
+            </label>
+            </div>
+            <input id="imageQuality" type="hidden" value="high" />
+            <div class="one-click-setting">
+              <div class="one-click-setting-copy">
+                <strong>一键生成</strong>
+                <span>一次完成提示词生成和封面图片生成，只在左侧展示最终图片。</span>
+              </div>
+              <label class="switch-control" for="oneClickGenerate">
+                <input id="oneClickGenerate" type="checkbox" />
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                <span id="oneClickGenerateState" class="switch-state">已关闭</span>
+              </label>
+            </div>
+            <button id="saveApiConfigBtn" class="primary solid-primary full-button hidden" type="button" aria-hidden="true" tabindex="-1">保存连接与生成设置</button>
+            <p id="apiConfigStatus">未读取配置。</p>
+          </section>
+        </section>
+      </dialog>
+
+      <dialog id="doodleDialog" class="doodle-dialog" aria-labelledby="doodleTitle">
+        <section class="doodle-card">
+          <header class="doodle-heading">
+            <div>
+              <h2 id="doodleTitle">涂鸦标注</h2>
+              <p>用鼠标在图片上圈选、划线或点出需要修改的位置。</p>
+            </div>
+            <button id="closeDoodleBtn" class="icon-button" type="button" aria-label="关闭涂鸦">×</button>
+          </header>
+
+          <div id="doodleStage" class="doodle-stage">
+            <div id="doodleCanvasWrap" class="doodle-canvas-wrap">
+              <img id="doodleImage" alt="待涂鸦的 Codex 生成图片" />
+              <canvas id="doodleCanvas" aria-label="涂鸦画布"></canvas>
+              <p id="doodleLoading" class="doodle-loading">正在载入图片...</p>
+            </div>
+          </div>
+
+          <footer class="doodle-toolbar">
+            <label class="doodle-brush-control">
+              <span>画笔粗细</span>
+              <input id="doodleBrushSize" type="range" min="6" max="48" step="2" value="18" />
+            </label>
+            <div class="doodle-toolbar-actions">
+              <button id="clearDoodleBtn" class="ghost" type="button">清空涂鸦</button>
+              <button id="cancelDoodleBtn" class="ghost" type="button">取消</button>
+              <button id="importDoodleBtn" class="primary solid-primary" type="button" disabled>导入修改参考图</button>
+            </div>
+          </footer>
+        </section>
+      </dialog>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

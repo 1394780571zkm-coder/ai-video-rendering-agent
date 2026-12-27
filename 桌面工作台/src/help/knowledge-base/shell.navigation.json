@@ -1,0 +1,81 @@
+{
+  "mode": "studio",
+  "id": "shell.navigation",
+  "title": "工作台导航与窗口",
+  "scope": "主窗口左侧导航栏和系统窗口按钮（全局）",
+  "source": "桌面工作台/src/index.html",
+  "controls": [
+    {
+      "key": "writerWorkspaceBtn",
+      "label": "作 · 写作",
+      "purpose": "切换到文档写作助手。",
+      "guideable": false
+    },
+    {
+      "key": "readWorkspaceBtn",
+      "label": "念 · 提词",
+      "purpose": "切换到提示词念稿器。",
+      "guideable": false
+    },
+    {
+      "key": "studioWorkspaceBtn",
+      "label": "台 · 剪辑",
+      "purpose": "切换到剪辑工作台。",
+      "guideable": false
+    },
+    {
+      "key": "coverWorkspaceBtn",
+      "label": "封 · 封面",
+      "purpose": "切换到封面创作工作区。",
+      "guideable": false
+    },
+    {
+      "key": "atomicWorkspaceBtn",
+      "label": "单 · 单篇复刻",
+      "purpose": "切换到单篇原子技能复刻。",
+      "guideable": false
+    },
+    {
+      "key": "creationWorkspaceBtn",
+      "label": "创 · 技能吸收",
+      "purpose": "切换到技能吸收工作区。",
+      "guideable": false
+    },
+    {
+      "key": "askPetBtn",
+      "label": "问 · 黑猫先生",
+      "purpose": "打开软件使用助手。",
+      "guideable": false
+    },
+    {
+      "key": "minimizeBtn",
+      "label": "最小化",
+      "purpose": "最小化桌面主窗口。",
+      "guideable": false
+    },
+    {
+      "key": "maximizeBtn",
+      "label": "最大化或还原",
+      "purpose": "切换桌面主窗口最大化状态。",
+      "guideable": false
+    },
+    {
+      "key": "closeBtn",
+      "label": "关闭主窗口",
+      "purpose": "发起关闭工作台流程。",
+      "guideable": false
+    },
+    {
+      "key": "addNarrationBtn",
+      "label": "添加口播文稿",
+      "purpose": "项目管理入口的添加口播文稿按钮；当前六个工作区切换逻辑会隐藏这个入口。",
+      "guideable": false
+    },
+    {
+      "key": "settingsBtn",
+      "label": "智能助手连接",
+      "purpose": "从单篇复刻或技能吸收页面打开全局助手配置。",
+      "guideable": false
+    }
+  ]
+}

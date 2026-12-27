@@ -1,0 +1,25 @@
+{
+  "name": "狼来了·小红帽定格纸片舞台",
+  "compositionId": "paper-stop-motion-stage",
+  "canvas": {"width": 1920, "height": 1080, "fps": 30, "durationFrames": 192},
+  "sourceMaster": "assets/stage-demo/wolf/source/master-scene.png",
+  "registeredLayers": [
+    {"id": "forest-background-clean", "z": 0, "purpose": "无人森林底图"},
+    {"id": "wolf", "z": 28, "purpose": "站立的拟人狼"},
+    {"id": "redhood", "z": 31, "purpose": "小红帽"},
+    {"id": "foreground-ferns", "z": 80, "purpose": "遮脚并建立前后关系"}
+  ],
+  "timeline": [
+    {"frames": "0-17", "beat": "森林全景；小红帽以5fps纸片节拍前行，狼在远处"},
+    {"frames": "18-91", "beat": "狼每6帧跳一格，站立着从背后靠近"},
+    {"frames": "92-125", "beat": "狼继续跳格，镜头以30fps连续推近"},
+    {"frames": "126-191", "beat": "狼落位后轻摆，镜头停在危险距离"}
+  ],
+  "acceptance": [
+    "所有拆层与母场景均为1672x941同坐标画布",
+    "前景蕨叶在狼和小红帽之前并遮住脚边",
+    "人物位移每6个输出帧更新一次，镜头运动不降帧",
+    "无字幕、无水印、无参考音频、无AI配音",
+    "最后一帧不是黑帧"
+  ]
+}

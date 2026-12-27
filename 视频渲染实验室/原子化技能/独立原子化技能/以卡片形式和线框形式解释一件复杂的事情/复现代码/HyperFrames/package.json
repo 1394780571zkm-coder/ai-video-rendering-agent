@@ -1,0 +1,7 @@
+{
+  "name": "card-wireframe-explainer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HyperFrames + Three.js + GSAP 3D editorial knowledge card & wireframe network reasoning engine"
+}

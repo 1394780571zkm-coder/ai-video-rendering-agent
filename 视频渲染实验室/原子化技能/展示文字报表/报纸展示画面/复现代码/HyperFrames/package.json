@@ -1,0 +1,11 @@
+{
+  "name": "newspaper-story",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "npx --no-install hyperframes@0.9.8 check .",
+    "preview": "npx --no-install hyperframes@0.9.8 preview .",
+    "render": "npx --no-install hyperframes@0.9.8 render . --quality high --fps 30 --output outputs/报纸展示.mp4"
+  },
+  "devDependencies": { "hyperframes": "0.9.8" }
+}

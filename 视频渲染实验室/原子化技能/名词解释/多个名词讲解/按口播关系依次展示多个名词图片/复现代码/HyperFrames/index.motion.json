@@ -1,0 +1,24 @@
+{
+  "duration": 21,
+  "maxStaticSec": 2.6,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#noun-yuan", "bySec": 1 },
+    { "kind": "appearsBy", "selector": "#noun-rice", "bySec": 2 },
+    { "kind": "appearsBy", "selector": "#noun-research", "bySec": 3.2 },
+    { "kind": "appearsBy", "selector": "#noun-experiment", "bySec": 5.5 },
+    { "kind": "appearsBy", "selector": "#noun-challenge", "bySec": 8 },
+    { "kind": "appearsBy", "selector": "#noun-yield", "bySec": 10.5 },
+    { "kind": "appearsBy", "selector": "#noun-security", "bySec": 13.4 },
+    { "kind": "appearsBy", "selector": "#noun-world", "bySec": 16.6 },
+    { "kind": "before", "a": "#noun-yuan", "b": "#noun-rice" },
+    { "kind": "before", "a": "#noun-rice", "b": "#noun-research" },
+    { "kind": "before", "a": "#noun-research", "b": "#noun-experiment" },
+    { "kind": "before", "a": "#noun-experiment", "b": "#noun-challenge" },
+    { "kind": "before", "a": "#noun-challenge", "b": "#noun-yield" },
+    { "kind": "before", "a": "#noun-yield", "b": "#noun-security" },
+    { "kind": "before", "a": "#noun-security", "b": "#noun-world" },
+    { "kind": "staysInFrame", "selector": "#noun-security" },
+    { "kind": "staysInFrame", "selector": "#noun-world" },
+    { "kind": "keepsMoving", "withinSelector": "#noun-stage" }
+  ]
+}

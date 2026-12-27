@@ -1,0 +1,144 @@
+{
+  "mode": "writer",
+  "id": "writer.selection",
+  "title": "划选文字与单元素材",
+  "scope": "选区及其所属 Unit",
+  "source": "文稿编辑器/src/renderer.js",
+  "controls": [
+    {
+      "key": "intent-type=visual_idea",
+      "label": "想法与素材",
+      "purpose": "记录当前选区的画面想法、图片、视频和文字资料，将附件连到所属 Unit 画布，不必启动 AI。"
+    },
+    {
+      "key": "intent-type=provided_video",
+      "label": "使用我的视频",
+      "purpose": "把用户指定的视频关联到所选文字，表达该处使用这个视频的意图。"
+    },
+    {
+      "key": "intent-type=on_camera",
+      "label": "真人出镜",
+      "purpose": "标记选择的文字需要真人出镜，供提词和后续制作识别。"
+    },
+    {
+      "key": "intent-type=image_generation",
+      "label": "生图",
+      "purpose": "为选区填写图片生成要求和参考图，启动相应任务。"
+    },
+    {
+      "key": "selectionIntentInstruction",
+      "label": "你的想法",
+      "purpose": "说明本段选中文字对应的画面、资料或执行要求。"
+    },
+    {
+      "key": "selectionIntentDropZone",
+      "label": "拖入图片、视频或文字资料",
+      "purpose": "从资源管理器或网页拖入资料，也可点击选择本地文件；保存后资料关联到当前选区。"
+    },
+    {
+      "key": "selectionIntentFileInput",
+      "label": "选择选区素材",
+      "purpose": "为选区选择图片、视频、Markdown 或 TXT。"
+    },
+    {
+      "key": "selectionIntentSharedAssetsButton",
+      "label": "通用素材",
+      "purpose": "打开本项目通用素材选择器，把已有素材引用到当前选区。"
+    },
+    {
+      "key": "selectionIntentSkillButton",
+      "label": "选择图片范式",
+      "purpose": "选择图片生成时使用的技能范式和参考视频。"
+    },
+    {
+      "key": "selectionIntentSaveButton",
+      "label": "保存记录",
+      "purpose": "将想法、附件及用途保存到本 Unit 画布，不启动 Codex。"
+    },
+    {
+      "key": "selectionIntentConfirmButton",
+      "label": "确认使用视频或执行选区任务",
+      "purpose": "根据选区模式确认使用我的视频、真人出镜、生图或打开执行窗口。"
+    },
+    {
+      "key": "selectionIntentWebSearchButton",
+      "label": "联网查资料",
+      "purpose": "按当前选区的查找方向发起资料收集任务。"
+    },
+    {
+      "key": "selectionIntentCancelButton",
+      "label": "取消选区编辑",
+      "purpose": "关闭选区记录编辑。"
+    },
+    {
+      "key": "addSelectionToTaskButton",
+      "label": "加入本次任务，继续划选",
+      "purpose": "把本次选区加入同一个组合任务，继续选择更多文字。"
+    },
+    {
+      "key": "resumeSelectionTaskButton",
+      "label": "继续组合任务",
+      "purpose": "恢复暂存的组合选区。"
+    },
+    {
+      "key": "discardSelectionTaskButton",
+      "label": "取消组合",
+      "purpose": "放弃正在组合的选区任务。"
+    },
+    {
+      "key": "viewSelectionTasksButton",
+      "label": "查看已有任务",
+      "purpose": "显示与当前选区相关的历史记录和任务。"
+    },
+    {
+      "key": "intent-remove-attachment",
+      "label": "移除素材",
+      "purpose": "从当前选区的附件列表移除指定素材。"
+    },
+    {
+      "key": "intent-edit-purpose",
+      "label": "填写或修改用途",
+      "purpose": "为选区里的指定附件填写如何使用。"
+    },
+    {
+      "key": "intent-purpose-input",
+      "label": "素材用途",
+      "purpose": "输入素材在这个选区中的用法。"
+    },
+    {
+      "key": "intent-confirm-purpose",
+      "label": "确认用途",
+      "purpose": "确认该附件的用途说明。"
+    },
+    {
+      "key": "intent-cancel-purpose",
+      "label": "取消用途修改",
+      "purpose": "结束当前附件用途编辑。"
+    },
+    {
+      "key": "remove-task-range",
+      "label": "移除选区段落",
+      "purpose": "从组合任务中去掉指定文字范围。"
+    },
+    {
+      "key": "edit-preview-intent",
+      "label": "重新编辑",
+      "purpose": "重新编辑指定选区已有记录。"
+    },
+    {
+      "key": "delete-preview-intent",
+      "label": "删除选区记录",
+      "purpose": "删除指定选区意图及其关联记录。"
+    },
+    {
+      "key": "view-intent",
+      "label": "查看旧任务",
+      "purpose": "查看指定选区的历史任务。"
+    },
+    {
+      "key": "edit-intent",
+      "label": "编辑旧任务",
+      "purpose": "打开指定历史选区任务进行修改。"
+    }
+  ]
+}

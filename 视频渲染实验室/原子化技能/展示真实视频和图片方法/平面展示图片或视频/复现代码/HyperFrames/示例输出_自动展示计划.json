@@ -1,0 +1,44 @@
+{
+  "styleId": "split-compare",
+  "routeReason": "两个素材存在并列或对比关系",
+  "warnings": [],
+  "duration": 5.6,
+  "fps": 30,
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "theme": {
+    "bg": "#F2EBDC",
+    "ink": "#171A1D",
+    "accent": "#FF5A36",
+    "surface": "#FFF9EF"
+  },
+  "copy": {
+    "ghost": "对照",
+    "keywords": [],
+    "sourceLabel": "",
+    "relation": "",
+    "showRelation": false
+  },
+  "media": [
+    {
+      "type": "video",
+      "src": "../../实验文件夹/实验五_双窗对照/素材/左侧练习片段.mp4",
+      "label": "对象 A",
+      "fit": "cover",
+      "cropFocus": "center",
+      "mediaStart": 0,
+      "loop": true
+    },
+    {
+      "type": "video",
+      "src": "../../实验文件夹/实验五_双窗对照/素材/右侧练习片段.mp4",
+      "label": "对象 B",
+      "fit": "cover",
+      "cropFocus": "center",
+      "mediaStart": 0,
+      "loop": true
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-resolution="landscape"
+  data-composition-variables='[
+    {
+      "id": "layoutMode",
+      "type": "enum",
+      "label": "版式",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "按用户输入" },
+        { "value": "full", "label": "无人满屏" },
+        { "value": "presenter", "label": "真人透明叠加" }
+      ]
+    }
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>大量名词展示</title>
+    <script src="./assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+    <script src="./runtime-data.js"></script>
+    <style>
+      @font-face { font-family: "Microsoft YaHei"; src: local("Microsoft YaHei"); }
+      @font-face { font-family: "Noto Sans CJK SC"; src: local("Noto Sans CJK SC"); }
+
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        margin: 0;
+        overflow: hidden;
+        background: transparent;
+      }
+
+      body {
+        color: #17211e;
+        font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      }
+
+      #root {
+        --lane-inset: 42px;
+        --lane-width: 848px;
+        --card-height: 188px;
+        --card-gap: 16px;
+        --media-width: 278px;
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      #background {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 13% 19%, rgba(42, 111, 88, 0.14), transparent 31%),
+          radial-gradient(circle at 87% 80%, rgba(204, 107, 72, 0.15), transparent 29%),
+          #ece8df;
+      }
+
+      #background::before,
+      #background::after {
+        position: absolute;
+        width: 760px;
+        height: 760px;
+        border: 2px solid rgba(24, 33, 31, 0.07);
+        border-radius: 50%;
+        content: "";
+      }
+
+      #background::before { top: -440px; left: 500px; }
+      #background::after { right: 490px; bottom: -510px; }
+
+      #noun-stream {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+
+      .lane {
+        position: absolute;
+        top: var(--lane-inset);
+        bottom: var(--lane-inset);
+        width: var(--lane-width);
+        overflow: hidden;
+      }
+
+      .lane[data-layout-allow-overflow] { contain: paint; }
+      #left-lane { left: var(--lane-inset); }
+      #right-lane { right: var(--lane-inset); }
+
+      .lane-track {
+        display: flex;
+        flex-direction: column;
+        gap: var(--card-gap);
+        width: 100%;
+        will-change: transform;
+      }
+
+      .flow-card {
+        display: flex;
+        position: relative;
+        flex: 0 0 var(--card-height);
+        align-items: stretch;
+        min-height: var(--card-height);
+        overflow: hidden;
+        border: 1px solid rgba(24, 33, 31, 0.14);
+        border-radius: 18px;
+        background: #fffefb;
+        box-shadow: 0 15px 28px rgba(33, 39, 36, 0.12);
+      }
+
+      .card-media {
+        display: grid;
+        flex: 0 0 var(--media-width);
+        place-items: center;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0.92), transparent 62%),
+          var(--soft, #e7eee9);
+      }
+
+      .card-media img {
+        width: 79%;
+        height: 76%;
+        object-fit: contain;
+      }
+
+      .card-copy {
+        display: flex;
+        min-width: 0;
+        flex: 1;
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+        padding: 20px 30px;
+      }
+
+      .card-copy::before {
+        width: 38px;
+        height: 5px;
+        border-radius: 999px;
+        background: var(--accent, #2a6f58);
+        content: "";
+      }
+
+      .card-company,
+      .card-model {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .card-company {
+        color: #18211f;
+        font-size: 37px;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+        line-height: 1.14;
+      }
+
+      .card-model {
+        color: #58706a;
+        font-size: 25px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        line-height: 1.1;
+      }
+
+      #presenter-safe-zone {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 374px;
+        right: 374px;
+      }
+
+      /* 真人版只有名词卡片不透明：背景与中部区域均为 Alpha。 */
+      .presenter #background { display: none; }
+      #root.presenter { --lane-inset: 32px; --lane-width: 286px; --media-width: 100%; }
+      .presenter .flow-card { border-radius: 14px; box-shadow: 0 11px 22px rgba(20, 31, 29, 0.22); }
+      .presenter .card-media { flex-basis: 100%; }
+      .presenter .card-media img { width: 82%; height: 76%; }
+      .presenter .card-copy {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        min-height: 48px;
+        padding: 8px 13px 9px;
+        background: rgba(18, 29, 27, 0.82);
+      }
+      .presenter .card-copy::before { display: none; }
+      .presenter .card-company { color: #fff; font-size: 19px; line-height: 1.08; }
+      .presenter .card-model { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="mass-noun-media-stream" data-start="0" data-width="1920" data-height="1080">
+      <div id="background" data-layout-ignore></div>
+      <section id="noun-stream" class="clip" data-start="0" data-track-index="1">
+        <div id="left-lane" class="lane" data-layout-allow-overflow><div id="left-track" class="lane-track"></div></div>
+        <div id="right-lane" class="lane" data-layout-allow-overflow><div id="right-track" class="lane-track"></div></div>
+        <div id="presenter-safe-zone" aria-hidden="true" data-layout-ignore></div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+
+      const root = document.getElementById("root");
+      const nounStream = document.getElementById("noun-stream");
+      const input = window.__nounStreamInput || { hasPresenter: false, items: [] };
+      const variables = window.__hyperframes?.getVariables?.() || {};
+      // 真人输入优先：即使渲染器未注入变量默认值，也绝不能误输出带背景的版本。
+      const usePresenterLayout = variables.layoutMode === "presenter" || Boolean(input.hasPresenter);
+      const mode = usePresenterLayout ? "presenter" : "full";
+      const cards = Array.isArray(input.items) ? input.items : [];
+      const leftItems = cards.filter((_, index) => index % 2 === 0);
+      const rightItems = cards.filter((_, index) => index % 2 === 1);
+      const itemsPerLane = Math.max(leftItems.length, rightItems.length, 1);
+      const visiblePerLane = Math.min(5, Math.max(2, itemsPerLane));
+      const laneHeight = mode === "presenter" ? 1016 : 996;
+      const gap = Math.max(12, Math.min(20, Math.round(laneHeight * 0.016)));
+      const cardHeight = Math.floor((laneHeight - gap * (visiblePerLane - 1)) / visiblePerLane);
+      const pitch = cardHeight + gap;
+      const duration = Math.max(8, Number(input.narrationDurationSec) || 8);
+      const repeats = 3;
+
+      root.classList.add(mode);
+      root.style.setProperty("--card-height", `${cardHeight}px`);
+      root.style.setProperty("--card-gap", `${gap}px`);
+      root.dataset.duration = String(duration);
+      nounStream.dataset.duration = String(duration);
+
+      function appendCard(track, item) {
+        const card = document.createElement("article");
+        card.className = "flow-card";
+        card.style.setProperty("--accent", item.accent || "#2a6f58");
+        card.style.setProperty("--soft", item.soft || "#e7eee9");
+
+        const media = document.createElement("div");
+        media.className = "card-media";
+        const image = document.createElement("img");
+        image.src = item.image;
+        image.alt = "";
+        media.append(image);
+
+        const copy = document.createElement("div");
+        copy.className = "card-copy";
+        const company = document.createElement("span");
+        company.className = "card-company";
+        company.textContent = item.company;
+        const model = document.createElement("span");
+        model.className = "card-model";
+        model.textContent = item.model || "";
+        copy.append(company, model);
+        card.append(media, copy);
+        track.append(card);
+      }
+
+      function fillLane(track, items) {
+        for (let copy = 0; copy < repeats; copy += 1) items.forEach((item) => appendCard(track, item));
+      }
+
+      const leftTrack = document.getElementById("left-track");
+      const rightTrack = document.getElementById("right-track");
+      fillLane(leftTrack, leftItems);
+      fillLane(rightTrack, rightItems);
+
+      const leftCycleHeight = leftItems.length * pitch;
+      const rightCycleHeight = rightItems.length * pitch;
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "none" } });
+      tl.addLabel("opposing-flow", 0);
+      tl.fromTo(leftTrack, { y: -leftCycleHeight }, { y: -leftCycleHeight * 2, duration }, "opposing-flow");
+      tl.fromTo(rightTrack, { y: -rightCycleHeight * 2 }, { y: -rightCycleHeight, duration }, "opposing-flow");
+      window.__timelines["mass-noun-media-stream"] = tl;
+    </script>
+  </body>
+</html>

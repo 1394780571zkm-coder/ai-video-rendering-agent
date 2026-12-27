@@ -1,0 +1,4 @@
+interface:
+  display_name: "按口播关系展示多个名词"
+  short_description: "从中文口播中提取多个名词，按语义关系生成图片、编排动效并渲染成片"
+  default_prompt: "使用 $narration-noun-chain，把这段口播制作成按名词关系依次展示原创图片的视频。"

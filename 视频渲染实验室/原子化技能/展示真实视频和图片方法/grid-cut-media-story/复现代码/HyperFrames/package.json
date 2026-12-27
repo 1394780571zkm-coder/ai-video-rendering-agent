@@ -1,0 +1,13 @@
+{
+  "name": "hyperframes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.7.90 preview",
+    "check": "npx --yes hyperframes@0.7.90 check",
+    "render": "npx --yes hyperframes@0.7.90 render",
+    "snapshot": "npx --yes hyperframes@0.7.90 snapshot",
+    "keyframes": "npx --yes hyperframes@0.7.90 keyframes",
+    "publish": "npx --yes hyperframes@0.7.90 publish"
+  }
+}

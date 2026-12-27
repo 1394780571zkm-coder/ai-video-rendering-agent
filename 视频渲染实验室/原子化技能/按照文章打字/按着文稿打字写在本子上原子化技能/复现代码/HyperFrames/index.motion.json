@@ -1,0 +1,18 @@
+{
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#notebook-book",
+      "bySec": 1
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#notebook-book"
+    },
+    {
+      "kind": "keepsMoving",
+      "withinSelector": "#notebook-book",
+      "maxStaticSec": 3
+    }
+  ]
+}

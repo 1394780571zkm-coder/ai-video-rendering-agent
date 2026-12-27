@@ -1,0 +1,10 @@
+{
+  "mediaKind": "image",
+  "mediaFit": "cover",
+  "mediaSource": "assets/images/horse.jpg",
+  "phrasesJson": "[\"这匹马看起来很安静\",\"其实它一直在观察周围\",\"耳朵会判断声音方向\",\"眼睛会捕捉细小变化\",\"鼻子也在分辨陌生气味\",\"脚步看起来很慢\",\"可每一步都在确认安全\",\"安静并不等于放松警惕\"]",
+  "accentColor": "#f4d35e",
+  "soundEnabled": false,
+  "soundSource": "",
+  "durationSeconds": 15.3
+}

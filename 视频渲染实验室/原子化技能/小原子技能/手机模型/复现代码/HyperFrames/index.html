@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>可复用三维手机模型能力演示</title>
+    <link rel="stylesheet" href="./assets/scene.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three/three.module.min.js",
+          "three/addons/": "./assets/vendor/three/addons/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main
+      id="hf-stage"
+      class="clip clean-stage"
+      data-stage
+      data-composition-id="reusable-explodable-phone-model"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="8"
+      data-track-index="0"
+      aria-label="可复用三维手机模型能力演示"
+    >
+      <canvas id="phone-model-canvas" width="1920" height="1080"></canvas>
+    </main>
+
+    <script src="./assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const timeline = gsap.timeline({ paused: true });
+      timeline.fromTo("#hf-stage", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 0);
+      window.__timelines["reusable-explodable-phone-model"] = timeline;
+    </script>
+    <script type="module" src="./assets/phone-model-demo.js"></script>
+  </body>
+</html>

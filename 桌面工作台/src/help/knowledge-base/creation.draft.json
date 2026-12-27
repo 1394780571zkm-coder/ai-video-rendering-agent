@@ -1,0 +1,69 @@
+{
+  "mode": "creation",
+  "id": "creation.draft",
+  "title": "新建、选择和发布技能草稿",
+  "scope": "当前原子技能草稿",
+  "source": "桌面工作台/src/creation.js",
+  "controls": [
+    {
+      "key": "create-drafts",
+      "label": "打开技能草稿",
+      "purpose": "选择历史草稿以继续编辑。"
+    },
+    {
+      "key": "create-new",
+      "label": "新建",
+      "purpose": "建立新的技能吸收任务。"
+    },
+    {
+      "key": "create-name",
+      "label": "技能名称",
+      "purpose": "给新技能命名。"
+    },
+    {
+      "key": "create-sourceBtn",
+      "label": "选择原片",
+      "purpose": "选择用于学习效果的参考视频。"
+    },
+    {
+      "key": "create-input",
+      "label": "原片文件",
+      "purpose": "读取本地参考视频。"
+    },
+    {
+      "key": "create-drop",
+      "label": "参考原片拖放区",
+      "purpose": "拖入本地视频用于分析吸收。"
+    },
+    {
+      "key": "create-ratio",
+      "label": "样片画幅",
+      "purpose": "选择对比样片的画面比例。"
+    },
+    {
+      "key": "create-width",
+      "label": "画幅宽度",
+      "purpose": "自定义样片宽度。"
+    },
+    {
+      "key": "create-height",
+      "label": "画幅高度",
+      "purpose": "自定义样片高度。"
+    },
+    {
+      "key": "create-applySize",
+      "label": "应用画幅",
+      "purpose": "使用当前输入的宽度和高度。"
+    },
+    {
+      "key": "create-save",
+      "label": "保存草稿",
+      "purpose": "保存当前技能草稿的修改。"
+    },
+    {
+      "key": "create-publish",
+      "label": "满意，渲染并入库",
+      "purpose": "确认草稿效果并正式渲染、加入技能库。"
+    }
+  ]
+}

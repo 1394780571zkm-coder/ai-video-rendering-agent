@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <title>深度推导五 · 斜面曲线关系链</title>
+    <script src="assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Microsoft YaHei";
+        src: local("Microsoft YaHei");
+      }
+
+      @font-face {
+        font-family: "Noto Sans SC";
+        src: local("Noto Sans SC");
+      }
+
+      @font-face {
+        font-family: "HF Mono";
+        src: local("Consolas");
+      }
+
+      :root {
+        --background: #E5E0D8;
+        --surface: #F3EEE6;
+        --ink: #171311;
+        --paper: #FFFDF8;
+        --accent: #D20718;
+        --accent-soft: #FF8B84;
+        --stable: #008C27;
+        --muted: #5B534D;
+        --quiet: #AAA29A;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--background);
+        color: var(--ink);
+      }
+
+      body {
+        font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      }
+
+      .mono {
+        font-family: "HF Mono", monospace;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      .clip,
+      #main-scene,
+      .scene-fill {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .scene-fill {
+        overflow: hidden;
+        background: var(--background);
+      }
+
+      .stage {
+        position: absolute;
+        inset: 0;
+        perspective: 1500px;
+        overflow: hidden;
+      }
+
+      #world {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 2600px;
+        height: 1500px;
+        transform-style: preserve-3d;
+        transform-origin: 960px 540px;
+        will-change: transform;
+      }
+
+      .surface {
+        position: absolute;
+        inset: 0;
+        overflow: visible;
+        transform-style: preserve-3d;
+        background-color: var(--surface);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cpath d='M0 0H76M0 0V76' fill='none' stroke='%23171311' stroke-opacity='.09' stroke-width='1.5'/%3E%3C/svg%3E");
+        background-size: 76px 76px;
+      }
+
+      .micro-header {
+        position: absolute;
+        left: 118px;
+        top: 88px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        height: 48px;
+        color: var(--muted);
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        transform: translateZ(24px);
+        z-index: 30;
+      }
+
+      .micro-header::before {
+        content: "";
+        display: block;
+        width: 64px;
+        height: 4px;
+        background: var(--accent);
+      }
+
+      .micro-index {
+        color: var(--ink);
+      }
+
+      #root-term {
+        position: absolute;
+        left: 0;
+        top: 56px;
+        padding: 5px 10px 6px;
+        background: rgba(226, 221, 212, 0.94);
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .connectors {
+        position: absolute;
+        inset: 0;
+        width: 2600px;
+        height: 1500px;
+        overflow: visible;
+        transform: translateZ(10px);
+      }
+
+      .connector-path {
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0;
+      }
+
+      .noun-node {
+        position: absolute;
+        width: 470px;
+        height: 470px;
+        transform-style: preserve-3d;
+        transform: translateZ(64px);
+      }
+
+      #commercial-node {
+        left: 340px;
+        top: 120px;
+        width: 520px;
+        height: 500px;
+      }
+
+      #saved-node {
+        left: 560px;
+        top: 650px;
+      }
+
+      #virusFree-node {
+        left: 1210px;
+        top: 200px;
+      }
+
+      .object-stage {
+        position: relative;
+        width: 100%;
+        height: 350px;
+      }
+
+      .object-motion {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 360px;
+        height: 350px;
+        margin-left: -180px;
+        transform-origin: 50% 88%;
+        will-change: transform, opacity;
+        z-index: 2;
+      }
+
+      #commercial-object {
+        width: 430px;
+        height: 390px;
+        margin-left: -215px;
+        top: -38px;
+      }
+
+      #virusFree-object {
+        width: 340px;
+        height: 390px;
+        margin-left: -170px;
+        top: -32px;
+      }
+
+      .object-motion img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .contact-shadow {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 360px;
+        height: 350px;
+        margin-left: -180px;
+        opacity: 0;
+        --shadow-contact-x: 50%;
+        --shadow-contact-y: 90%;
+        --shadow-a: 0.76;
+        --shadow-b: 0.04;
+        --shadow-c: -0.5;
+        --shadow-d: -0.3;
+        --shadow-offset-x: 0;
+        --shadow-offset-y: -12;
+        --shadow-image: none;
+        transform-origin: var(--shadow-contact-x) var(--shadow-contact-y);
+        will-change: transform, opacity;
+        z-index: 1;
+      }
+
+      .shadow-silhouette {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        background-image: var(--shadow-image);
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+        transform: matrix(var(--shadow-a), var(--shadow-b), var(--shadow-c), var(--shadow-d), var(--shadow-offset-x), var(--shadow-offset-y));
+        transform-origin: var(--shadow-contact-x) var(--shadow-contact-y);
+        mix-blend-mode: multiply;
+        will-change: opacity, filter;
+      }
+
+      .shadow-airborne {
+        opacity: 1;
+        filter: grayscale(1) saturate(0) brightness(0.3) blur(11px);
+      }
+
+      .shadow-near,
+      .shadow-mid,
+      .shadow-far {
+        opacity: 0;
+      }
+
+      .shadow-near {
+        filter: grayscale(1) saturate(0) brightness(0.18) blur(1.4px);
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 56%, rgba(0, 0, 0, 0.16) 67%, #000 82%, #000 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, transparent 56%, rgba(0, 0, 0, 0.16) 67%, #000 82%, #000 100%);
+      }
+
+      .shadow-mid {
+        filter: grayscale(1) saturate(0) brightness(0.22) blur(3.6px);
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 26%, #000 52%, #000 78%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, transparent 26%, #000 52%, #000 78%, transparent 100%);
+      }
+
+      .shadow-far {
+        filter: grayscale(1) saturate(0) brightness(0.27) blur(7px);
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, rgba(0, 0, 0, 0.72) 56%, transparent 78%);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 42%, rgba(0, 0, 0, 0.72) 56%, transparent 78%);
+      }
+
+      #commercial-shadow {
+        top: -38px;
+        width: 430px;
+        height: 390px;
+        margin-left: -215px;
+      }
+
+      #virusFree-shadow {
+        top: -32px;
+        width: 340px;
+        height: 390px;
+        margin-left: -170px;
+      }
+
+      .nameplate {
+        position: absolute;
+        left: 40px;
+        top: 342px;
+        width: 380px;
+        transform-origin: left center;
+        will-change: transform, opacity;
+        z-index: 3;
+      }
+
+      #commercial-node .nameplate {
+        left: 54px;
+        top: 372px;
+        width: 420px;
+      }
+
+      .nameplate-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 76px;
+        padding: 0 24px;
+        color: var(--paper);
+        background: var(--ink);
+      }
+
+      .nameplate-title strong {
+        font-size: 42px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+
+      .nameplate-title span {
+        font-size: 24px;
+        font-weight: 700;
+      }
+
+      .nameplate-meta {
+        display: grid;
+        grid-template-columns: 54px 1fr;
+        min-height: 54px;
+        border: 2px solid var(--ink);
+        border-top: 0;
+        background: rgba(245, 240, 232, 0.84);
+      }
+
+      .nameplate-mark {
+        display: grid;
+        place-items: center;
+        color: var(--paper);
+        background: var(--accent);
+        font-size: 24px;
+        font-weight: 700;
+      }
+
+      #virusFree-node .nameplate-mark {
+        background: var(--stable);
+      }
+
+      .nameplate-copy {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 16px;
+      }
+
+      .nameplate-copy small {
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.15;
+      }
+
+      .nameplate-copy em {
+        color: var(--ink);
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .comparison-shell {
+        position: absolute;
+        left: 1040px;
+        top: 720px;
+        width: 1060px;
+        height: 560px;
+        transform: translateZ(30px);
+        transform-style: preserve-3d;
+      }
+
+      #comparison-panel {
+        position: absolute;
+        inset: 0;
+        border: 3px solid var(--ink);
+        background: rgba(245, 240, 232, 0.9);
+        padding: 42px 46px;
+        will-change: transform, opacity;
+      }
+
+      .comparison-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 32px;
+        margin-bottom: 34px;
+      }
+
+      .comparison-head h2 {
+        max-width: 710px;
+        font-size: 38px;
+        line-height: 1.16;
+        letter-spacing: -0.04em;
+      }
+
+      .comparison-head p {
+        max-width: 240px;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.35;
+        text-align: right;
+      }
+
+      .comparison-body {
+        display: grid;
+        grid-template-columns: 640px 1fr;
+        gap: 42px;
+      }
+
+      .chart-area {
+        display: grid;
+        gap: 30px;
+      }
+
+      .compare-row {
+        display: grid;
+        grid-template-columns: 152px 1fr 70px;
+        column-gap: 18px;
+        row-gap: 10px;
+        align-items: center;
+      }
+
+      .row-label {
+        font-size: 30px;
+        font-weight: 700;
+      }
+
+      .row-value {
+        font-size: 30px;
+        font-weight: 700;
+        text-align: right;
+      }
+
+      .bar-track {
+        display: block;
+        width: 100%;
+        height: 24px;
+        overflow: hidden;
+        background: rgba(166, 157, 148, 0.38);
+      }
+
+      .bar-fill {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: var(--accent);
+        transform-origin: left center;
+        will-change: transform;
+      }
+
+      #bar-fill-1 {
+        background: var(--stable);
+      }
+
+      .row-descriptor {
+        grid-column: 2 / 4;
+        color: var(--muted);
+        font-size: 19px;
+      }
+
+      .callout-area {
+        display: grid;
+        gap: 18px;
+      }
+
+      .economy-callout {
+        min-height: 120px;
+        border-top: 3px solid var(--ink);
+        padding-top: 16px;
+        will-change: transform, opacity;
+      }
+
+      .economy-callout span {
+        display: block;
+        color: var(--accent);
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+
+      .economy-callout strong {
+        display: block;
+        margin-top: 10px;
+        font-size: 28px;
+        line-height: 1.28;
+      }
+
+      #conclusion-capsule {
+        position: absolute;
+        left: 46px;
+        bottom: 30px;
+        min-width: 610px;
+        height: 66px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        color: var(--paper);
+        background: var(--accent);
+        padding: 0 32px;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        transform-origin: center;
+        will-change: transform, opacity;
+      }
+
+      .caption-stage {
+        position: absolute;
+        left: 50%;
+        top: 28px;
+        width: 1460px;
+        height: 82px;
+        margin-left: -730px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 20;
+      }
+
+      .caption-rail {
+        position: absolute;
+        left: 0;
+        top: 10px;
+        width: 84px;
+        height: 4px;
+        background: var(--accent);
+      }
+
+      .caption-index {
+        position: absolute;
+        left: 0;
+        top: 28px;
+        color: var(--muted);
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .caption-line {
+        position: absolute;
+        left: 120px;
+        right: 40px;
+        top: 8px;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--ink);
+        opacity: 0;
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        text-align: center;
+        text-shadow: 0 2px 0 rgba(245, 240, 232, 0.9);
+        will-change: transform, opacity;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-9p2p" id="root" data-composition-id="noun-deep-inference-five" data-start="0" data-duration="14.4" data-width="1920" data-height="1080">
+      <section data-hf-id="hf-e7fg" id="main-scene" class="clip" data-start="0" data-duration="14.4" data-track-index="1">
+        <div data-hf-id="hf-apxe" class="scene-fill">
+          <div data-hf-id="hf-tan6" class="stage">
+            <div data-hf-id="hf-k6zw" id="world" data-layout-allow-overflow="">
+              <div data-hf-id="hf-9rgx" class="surface">
+                <div data-hf-id="hf-0bcz" class="micro-header mono">
+                  <span data-hf-id="hf-4878" class="micro-index">AGRI / 04</span>
+                  <span data-hf-id="hf-0clu" id="root-term">商业红薯种苗</span>
+                </div>
+
+                <svg data-hf-id="hf-ziyh" class="connectors" viewBox="0 0 2600 1500" aria-hidden="true">
+                  <defs data-hf-id="hf-mh0t">
+                    <marker data-hf-id="hf-o066" id="arrow-head" markerWidth="11" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+                      <path data-hf-id="hf-hac0" d="M 2 1 L 10 6 L 2 11" fill="none" stroke="#171311" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </marker>
+                  </defs>
+                  <path data-hf-id="hf-zqro" id="connector-1" class="connector-path" marker-end="url(#arrow-head)" d="M 590 500 C 500 620 520 790 650 870" />
+                  <path data-hf-id="hf-nphi" id="connector-2" class="connector-path" marker-end="url(#arrow-head)" d="M 920 910 C 1080 790 1130 540 1280 470" />
+                  <path data-hf-id="hf-mvel" id="connector-3" class="connector-path" marker-end="url(#arrow-head)" d="M 1460 520 C 1580 590 1580 680 1510 760" />
+                </svg>
+
+                <article data-hf-id="hf-ardf" id="commercial-node" class="noun-node">
+                  <div data-hf-id="hf-g3ao" class="object-stage">
+                    <div data-hf-id="hf-1na2" id="commercial-shadow" class="contact-shadow" aria-hidden="true">
+                      <div data-hf-id="hf-cair" id="commercial-shadow-airborne" class="shadow-silhouette shadow-airborne"></div>
+                      <div data-hf-id="hf-cfar" id="commercial-shadow-far" class="shadow-silhouette shadow-far"></div>
+                      <div data-hf-id="hf-cmid" id="commercial-shadow-mid" class="shadow-silhouette shadow-mid"></div>
+                      <div data-hf-id="hf-cnear" id="commercial-shadow-near" class="shadow-silhouette shadow-near"></div>
+                    </div>
+                    <div data-hf-id="hf-ieac" id="commercial-object" class="object-motion">
+                      <img data-hf-id="hf-jart" id="commercial-img" src="assets/images/commercial-sweet-potato-stock.png" alt="商业红薯种苗">
+                    </div>
+                  </div>
+                  <div data-hf-id="hf-xzza" id="commercial-label" class="nameplate">
+                    <div data-hf-id="hf-wjbu" class="nameplate-title">
+                      <strong data-hf-id="hf-7e0g" id="commercial-title">商业种苗</strong>
+                      <span data-hf-id="hf-h4t7" id="commercial-index" class="mono">#1</span>
+                    </div>
+                    <div data-hf-id="hf-jhjr" class="nameplate-meta">
+                      <div data-hf-id="hf-sjmf" class="nameplate-mark mono">A</div>
+                      <div data-hf-id="hf-5acf" class="nameplate-copy">
+                        <small data-hf-id="hf-6u8d" id="commercial-english" class="mono">commercial planting stock</small>
+                        <em data-hf-id="hf-0mxb" id="commercial-note">购买的是稳定性</em>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article data-hf-id="hf-c4ny" id="saved-node" class="noun-node">
+                  <div data-hf-id="hf-5j0o" class="object-stage">
+                    <div data-hf-id="hf-n10l" id="saved-shadow" class="contact-shadow" aria-hidden="true">
+                      <div data-hf-id="hf-sair" id="saved-shadow-airborne" class="shadow-silhouette shadow-airborne"></div>
+                      <div data-hf-id="hf-sfar" id="saved-shadow-far" class="shadow-silhouette shadow-far"></div>
+                      <div data-hf-id="hf-smid" id="saved-shadow-mid" class="shadow-silhouette shadow-mid"></div>
+                      <div data-hf-id="hf-snear" id="saved-shadow-near" class="shadow-silhouette shadow-near"></div>
+                    </div>
+                    <div data-hf-id="hf-6fh9" id="saved-object" class="object-motion">
+                      <img data-hf-id="hf-qngr" id="saved-img" src="assets/images/saved-seed-tubers.png" alt="自留薯种">
+                    </div>
+                  </div>
+                  <div data-hf-id="hf-3mbv" id="saved-label" class="nameplate">
+                    <div data-hf-id="hf-sp32" class="nameplate-title">
+                      <strong data-hf-id="hf-s510" id="saved-title">自留薯种</strong>
+                      <span data-hf-id="hf-haht" id="saved-index" class="mono">#2</span>
+                    </div>
+                    <div data-hf-id="hf-9evr" class="nameplate-meta">
+                      <div data-hf-id="hf-s5be" class="nameplate-mark mono">B</div>
+                      <div data-hf-id="hf-qrrz" class="nameplate-copy">
+                        <small data-hf-id="hf-uwuw" id="saved-english" class="mono">farmer-saved stock</small>
+                        <em data-hf-id="hf-e6t2" id="saved-note">技术上可以自留</em>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article data-hf-id="hf-wwla" id="virusFree-node" class="noun-node">
+                  <div data-hf-id="hf-4c3l" class="object-stage">
+                    <div data-hf-id="hf-bp6l" id="virusFree-shadow" class="contact-shadow" aria-hidden="true">
+                      <div data-hf-id="hf-vair" id="virusFree-shadow-airborne" class="shadow-silhouette shadow-airborne"></div>
+                      <div data-hf-id="hf-vfar" id="virusFree-shadow-far" class="shadow-silhouette shadow-far"></div>
+                      <div data-hf-id="hf-vmid" id="virusFree-shadow-mid" class="shadow-silhouette shadow-mid"></div>
+                      <div data-hf-id="hf-vnear" id="virusFree-shadow-near" class="shadow-silhouette shadow-near"></div>
+                    </div>
+                    <div data-hf-id="hf-r2i9" id="virusFree-object" class="object-motion">
+                      <img data-hf-id="hf-tp02" id="virusFree-img" src="assets/images/virus-free-slips.png" alt="脱毒种苗">
+                    </div>
+                  </div>
+                  <div data-hf-id="hf-djjr" id="virusFree-label" class="nameplate">
+                    <div data-hf-id="hf-t3e3" class="nameplate-title">
+                      <strong data-hf-id="hf-kjhi" id="virusFree-title">脱毒种苗</strong>
+                      <span data-hf-id="hf-c3t6" id="virusFree-index" class="mono">#3</span>
+                    </div>
+                    <div data-hf-id="hf-90kq" class="nameplate-meta">
+                      <div data-hf-id="hf-rr0d" class="nameplate-mark mono">C</div>
+                      <div data-hf-id="hf-qdgy" class="nameplate-copy">
+                        <small data-hf-id="hf-rr4e" id="virusFree-english" class="mono">virus-free slips</small>
+                        <em data-hf-id="hf-cwo9" id="virusFree-note">整齐 · 健康 · 稳定</em>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <div data-hf-id="hf-mmwq" class="comparison-shell">
+                  <section data-hf-id="hf-6ypj" id="comparison-panel">
+                    <header data-hf-id="hf-eg4y" class="comparison-head">
+                      <h2 data-hf-id="hf-20ff" id="comparison-title">自留薯种与脱毒种苗 · 示意指数</h2>
+                      <p data-hf-id="hf-9ay1" id="comparison-disclaimer" class="mono">只表达文稿关系，不冒充田间统计</p>
+                    </header>
+                    <div data-hf-id="hf-nmps" class="comparison-body">
+                      <div data-hf-id="hf-rb0u" class="chart-area">
+                        <div data-hf-id="hf-nlkm" class="compare-row">
+                          <span data-hf-id="hf-3rrn" id="row-label-0" class="row-label">自留薯种</span>
+                          <span data-hf-id="hf-gdgi" class="bar-track"><span data-hf-id="hf-o4p8" id="bar-fill-0" class="bar-fill"></span></span>
+                          <span data-hf-id="hf-17wg" id="row-value-0" class="row-value mono">58</span>
+                          <span data-hf-id="hf-jjuf" id="row-descriptor-0" class="row-descriptor">病害与整齐度更易波动</span>
+                        </div>
+                        <div data-hf-id="hf-klei" class="compare-row">
+                          <span data-hf-id="hf-ux2c" id="row-label-1" class="row-label">脱毒种苗</span>
+                          <span data-hf-id="hf-98na" class="bar-track"><span data-hf-id="hf-r3yt" id="bar-fill-1" class="bar-fill"></span></span>
+                          <span data-hf-id="hf-c51b" id="row-value-1" class="row-value mono">92</span>
+                          <span data-hf-id="hf-zy1h" id="row-descriptor-1" class="row-descriptor">整季表现更稳定</span>
+                        </div>
+                      </div>
+                      <aside data-hf-id="hf-z6r1" class="callout-area">
+                        <div data-hf-id="hf-xims" id="callout-0" class="economy-callout">
+                          <span data-hf-id="hf-a77c" id="callout-eyebrow-0" class="mono">表面节省</span>
+                          <strong data-hf-id="hf-etk8" id="callout-value-0">少一笔购苗费</strong>
+                        </div>
+                        <div data-hf-id="hf-yaal" id="callout-1" class="economy-callout">
+                          <span data-hf-id="hf-0lrx" id="callout-eyebrow-1" class="mono">隐性代价</span>
+                          <strong data-hf-id="hf-lzn8" id="callout-value-1">缺株 · 病害 · 规格不齐</strong>
+                        </div>
+                      </aside>
+                    </div>
+                    <div data-hf-id="hf-y1u0" id="conclusion-capsule">算的是整季收益，不是一袋种苗</div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div data-hf-id="hf-6wrg" id="caption-stage" class="caption-stage" data-layout-allow-caption-zone="">
+            <div data-hf-id="hf-c32j" class="caption-rail"></div>
+            <div data-hf-id="hf-l6a0" id="caption-index" class="caption-index mono">01 / 07</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="runtime-data.js"></script>
+    <script>
+      (() => {
+        const payload = window.NOUN_DEEP_INFERENCE_FIVE;
+        if (!payload?.content || !payload?.fixed) {
+          throw new Error("缺少 runtime-data.js，请先运行 scripts/build-input.mjs。");
+        }
+        const data = payload.content;
+        const fixed = payload.fixed;
+        const byId = (id) => document.getElementById(id);
+
+        byId("root-term").textContent = data.term;
+        const shadowProjection = fixed.shadowProjection;
+        const matrix = shadowProjection.matrix;
+        for (const entity of data.entities) {
+          byId(`${entity.id}-img`).src = data.assets[entity.id];
+          const shadow = byId(`${entity.id}-shadow`);
+          const contact = shadowProjection.contactPoints[entity.id];
+          shadow.style.setProperty("--shadow-image", `url("${data.assets[entity.id]}")`);
+          shadow.style.setProperty("--shadow-contact-x", `${contact.x}%`);
+          shadow.style.setProperty("--shadow-contact-y", `${contact.y}%`);
+          shadow.style.setProperty("--shadow-a", String(matrix.a));
+          shadow.style.setProperty("--shadow-b", String(matrix.b));
+          shadow.style.setProperty("--shadow-c", String(matrix.c));
+          shadow.style.setProperty("--shadow-d", String(matrix.d));
+          const contactOffset = shadowProjection.contactOffsetPx[entity.id];
+          shadow.style.setProperty("--shadow-offset-x", String(contactOffset.x));
+          shadow.style.setProperty("--shadow-offset-y", String(contactOffset.y));
+          byId(`${entity.id}-title`).textContent = entity.title;
+          byId(`${entity.id}-index`).textContent = entity.index;
+          byId(`${entity.id}-english`).textContent = entity.english;
+          byId(`${entity.id}-note`).textContent = entity.note;
+        }
+        byId("comparison-title").textContent = data.comparison.title;
+        byId("comparison-disclaimer").textContent = data.comparison.disclaimer;
+        data.comparison.rows.forEach((row, index) => {
+          byId(`row-label-${index}`).textContent = row.label;
+          byId(`row-value-${index}`).textContent = String(row.value);
+          byId(`row-descriptor-${index}`).textContent = row.descriptor;
+        });
+        data.comparison.callouts.forEach((callout, index) => {
+          byId(`callout-eyebrow-${index}`).textContent = callout.eyebrow;
+          byId(`callout-value-${index}`).textContent = callout.value;
+        });
+        byId("conclusion-capsule").textContent = data.comparison.conclusion;
+
+        const captionStage = byId("caption-stage");
+        data.captions.forEach((caption, index) => {
+          const line = document.createElement("div");
+          line.id = `caption-line-${index}`;
+          line.className = "caption-line";
+          line.textContent = caption.text;
+          captionStage.appendChild(line);
+        });
+
+        document.querySelectorAll(".connector-path").forEach((path) => {
+          const length = path.getTotalLength();
+          path.style.strokeDasharray = `${length}`;
+          path.style.strokeDashoffset = `${length}`;
+          path.style.opacity = "0";
+        });
+
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        const world = byId("world");
+        const cam = { ...fixed.camera.opening };
+        const applyCamera = () => {
+          world.style.transform = `translate3d(${cam.x}px, ${cam.y}px, ${cam.z}px) rotateX(${cam.rx}deg) rotateY(${cam.ry}deg) rotateZ(${cam.rz}deg)`;
+        };
+        applyCamera();
+
+        const addDrop = (role, at, rebound = 26) => {
+          const object = `#${role}-object`;
+          const shadow = `#${role}-shadow`;
+          const shadowAirborne = `#${role}-shadow-airborne`;
+          const shadowNear = `#${role}-shadow-near`;
+          const shadowMid = `#${role}-shadow-mid`;
+          const shadowFar = `#${role}-shadow-far`;
+          const label = `#${role}-label`;
+          tl.fromTo(
+            object,
+            { y: -250, scale: 0.9, rotation: -3, opacity: 0 },
+            { y: 0, scale: 1.035, rotation: 0, opacity: 1, duration: 0.5, ease: "power4.in" },
+            at,
+          );
+          tl.fromTo(
+            shadow,
+            { scale: 1.1, opacity: 0.18 },
+            { scale: 1, opacity: 0.82, duration: 0.5, ease: "sine.in", immediateRender: false },
+            at,
+          );
+          tl.fromTo(shadowAirborne, { opacity: 0.86 }, { opacity: 0.12, duration: 0.5, ease: "power3.in" }, at);
+          tl.fromTo(shadowNear, { opacity: 0 }, { opacity: 0.98, duration: 0.5, ease: "power4.in" }, at);
+          tl.fromTo(shadowMid, { opacity: 0 }, { opacity: 0.72, duration: 0.5, ease: "power4.in" }, at);
+          tl.fromTo(shadowFar, { opacity: 0 }, { opacity: 0.48, duration: 0.5, ease: "power4.in" }, at);
+          tl.to(object, { y: -rebound, scale: 1, duration: 0.22, ease: "power2.out" }, at + 0.5);
+          tl.to(shadow, { scale: 0.95, opacity: 0.48, duration: 0.22, ease: "power2.out" }, at + 0.5);
+          tl.to(shadowAirborne, { opacity: 0.55, duration: 0.22, ease: "sine.out" }, at + 0.5);
+          tl.to(shadowNear, { opacity: 0.28, duration: 0.22, ease: "sine.out" }, at + 0.5);
+          tl.to(shadowMid, { opacity: 0.22, duration: 0.22, ease: "sine.out" }, at + 0.5);
+          tl.to(shadowFar, { opacity: 0.18, duration: 0.22, ease: "sine.out" }, at + 0.5);
+          tl.to(object, { y: 0, duration: 0.3, ease: "power2.in" }, at + 0.72);
+          tl.to(shadow, { scale: 1, opacity: 0.78, duration: 0.3, ease: "power2.in" }, at + 0.72);
+          tl.to(shadowAirborne, { opacity: 0.06, duration: 0.3, ease: "power2.in" }, at + 0.72);
+          tl.to(shadowNear, { opacity: 0.98, duration: 0.3, ease: "power2.in" }, at + 0.72);
+          tl.to(shadowMid, { opacity: 0.72, duration: 0.3, ease: "power2.in" }, at + 0.72);
+          tl.to(shadowFar, { opacity: 0.48, duration: 0.3, ease: "power2.in" }, at + 0.72);
+          tl.fromTo(
+            label,
+            { scaleX: 0.15, opacity: 0, transformOrigin: "0% 50%" },
+            { scaleX: 1, opacity: 1, duration: 0.46, ease: "expo.out" },
+            at + 0.78,
+          );
+        };
+
+        addDrop("commercial", fixed.timing.heroDrop, 24);
+        tl.fromTo(
+          cam,
+          { ...fixed.camera.opening },
+          { ...fixed.camera.overview, duration: 1.55, ease: "power2.inOut", onUpdate: applyCamera },
+          fixed.timing.overviewMove,
+        );
+        tl.to("#connector-1", { strokeDashoffset: 0, opacity: 0.62, duration: 0.72, ease: "power2.out" }, 1.52);
+        addDrop("saved", fixed.timing.savedDrop, 28);
+        tl.to("#connector-2", { strokeDashoffset: 0, opacity: 0.62, duration: 0.82, ease: "none" }, 3.18);
+        addDrop("virusFree", fixed.timing.stableDrop, 22);
+        tl.to("#connector-3", { strokeDashoffset: 0, opacity: 0.62, duration: 0.7, ease: "power2.out" }, 5.28);
+
+        tl.fromTo(
+          "#comparison-panel",
+          { y: 92, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.82, ease: "power3.out" },
+          fixed.timing.comparisonReveal,
+        );
+        data.comparison.rows.forEach((row, index) => {
+          tl.fromTo(
+            `#bar-fill-${index}`,
+            { scaleX: 0 },
+            { scaleX: row.value / 100, duration: 1, ease: "power2.out" },
+            6.72 + index * 0.24,
+          );
+        });
+
+        tl.to(
+          cam,
+          { ...fixed.camera.comparison, duration: 1.28, ease: "power4.out", onUpdate: applyCamera },
+          fixed.timing.comparisonDive,
+        );
+        data.comparison.callouts.forEach((callout, index) => {
+          tl.fromTo(
+            `#callout-${index}`,
+            { x: 52, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.52, ease: index === 0 ? "expo.out" : "power3.out" },
+            fixed.timing.callouts + index * 0.7,
+          );
+        });
+        tl.to(
+          cam,
+          { ...fixed.camera.final, duration: 0.95, ease: "power2.inOut", onUpdate: applyCamera },
+          11.35,
+        );
+        tl.fromTo(
+          "#conclusion-capsule",
+          { scale: 0.84, y: 30, opacity: 0 },
+          { scale: 1, y: 0, opacity: 1, duration: 0.62, ease: "power3.out" },
+          fixed.timing.conclusion,
+        );
+
+        data.captions.forEach((caption, index) => {
+          const selector = `#caption-line-${index}`;
+          tl.fromTo(
+            selector,
+            { y: 14, opacity: 0, visibility: "visible" },
+            { y: 0, opacity: 1, visibility: "visible", duration: 0.24, ease: "power3.out" },
+            caption.start + 0.04,
+          );
+          tl.to(selector, { y: -10, opacity: 0, duration: 0.18, ease: "power2.in" }, caption.end - 0.18);
+          tl.set(selector, { opacity: 0, visibility: "hidden" }, caption.end);
+          tl.set("#caption-index", { innerText: `${String(index + 1).padStart(2, "0")} / 07` }, caption.start);
+        });
+
+        window.__timelines["noun-deep-inference-five"] = tl;
+      })();
+    </script>
+  </body>
+</html>

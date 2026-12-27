@@ -1,0 +1,111 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "palette": "violet",
+  "blueprint": "network_mesh",
+  "meta": {
+    "title": "大语言模型参数规模与推理准确率跃迁",
+    "subtitle": "42 组独立随机种子 · 多步推理基准评估",
+    "citation": "Scaling Evaluation Suite · Multi-Seed Trajectory"
+  },
+  "dataset": {
+    "mode": "s_growth",
+    "ensembleCount": 42,
+    "seed": 30917,
+    "xMin": 1,
+    "xMax": 100,
+    "yMin": 0,
+    "yMax": 100,
+    "xLabel": "等效训练算力规模 (10²¹ FLOPs)",
+    "yLabel": "多步推理准确率 (%)",
+    "kneeXEarly": 0.30,
+    "kneeXLate": 0.64
+  },
+  "sidebarItems": [
+    "注意力头分化",
+    "电路协同激活",
+    "隐式思维链形成",
+    "损失景观相变"
+  ],
+  "paper": {
+    "venue": "NEURIPS · SCALING DYNAMICS",
+    "title": "Sharp Capability Transitions Across Identical Pretraining Runs",
+    "authors": "S. Alvarez, Y. Zhou, D. Lindholm, et al.",
+    "paragraphs": [
+      "Multi-step reasoning accuracy frequently stays near random baseline across early compute budgets before climbing rapidly through a narrow transition corridor.",
+      "Even when models share the same pretraining corpus and optimizer recipe, subtle random seed variance alters the exact compute threshold where reasoning circuits lock into place.",
+      "Benchmarking only a single run therefore masks the intrinsic transition window across training trajectories."
+    ],
+    "highlights": [
+      {
+        "paragraphIndex": 1,
+        "phrase": "same pretraining corpus",
+        "pillLabel": "相同预训练语料"
+      },
+      {
+        "paragraphIndex": 1,
+        "phrase": "random seed variance",
+        "pillLabel": "随机种子漂移"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "B01",
+      "type": "establish",
+      "start": 0.0,
+      "end": 2.8,
+      "source": "追踪四十二组独立训练种子，画出推理能力跃迁曲线。"
+    },
+    {
+      "id": "B02",
+      "type": "extreme_band_a",
+      "start": 2.8,
+      "end": 6.0,
+      "source": "涌现最早的模型在较低算力阶段就已启动陡峭爬升，",
+      "params": {
+        "label": "最早跃迁种子",
+        "bandLabel": "高斜率跃迁区"
+      }
+    },
+    {
+      "id": "B03",
+      "type": "extreme_band_b",
+      "start": 6.0,
+      "end": 9.2,
+      "source": "但也有收敛较慢的种子，直到算力翻倍后才突然开窍。",
+      "params": {
+        "label": "晚发跃迁种子",
+        "bandLabel": "延后跃迁区"
+      }
+    },
+    {
+      "id": "B04",
+      "type": "paper_evidence",
+      "start": 9.2,
+      "end": 13.8,
+      "source": "论文强调，它们使用的是相同预训练语料，差异源于随机种子漂移。",
+      "params": {
+        "curveRef": "late",
+        "bandLabel": "延后跃迁区"
+      }
+    },
+    {
+      "id": "B05",
+      "type": "scatter_cloud",
+      "start": 13.8,
+      "end": 16.2,
+      "source": "所有种子的涌现门槛天然呈斜向离散分布。"
+    },
+    {
+      "id": "B06",
+      "type": "interval_envelope",
+      "start": 16.2,
+      "end": 19.2,
+      "source": "所谓能力涌现并非单一神迹点，而是一段统计相变窗口。",
+      "params": {
+        "boxLabel": "能力相变窗口"
+      }
+    }
+  ]
+}

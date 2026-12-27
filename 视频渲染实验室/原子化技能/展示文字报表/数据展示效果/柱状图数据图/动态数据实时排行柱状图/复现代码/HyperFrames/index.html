@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>动态数据实时排行柱状图</title>
+    <link rel="stylesheet" href="assets/styles/chart-shell.css" />
+    <style>
+      #badge-main {
+        position: relative;
+        display: block;
+        width: 280px;
+        height: 38px;
+      }
+
+      .badge-stage-label {
+        position: absolute;
+        inset: 0;
+        display: block;
+        opacity: 0;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .badge-stage-label:first-child {
+        opacity: 1;
+      }
+    </style>
+    <script src="assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+    <script src="data.generated.js"></script>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="dynamic-ranking-bar-race"
+      data-start="0"
+      data-duration="12"
+      data-fps="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <section id="chart-scene" class="clip" data-start="0" data-duration="12" data-track-index="1">
+        <div class="scene-backdrop" data-layout-ignore="true"></div>
+        <svg id="network-world" class="network-world" viewBox="0 0 2004 1164" data-layout-ignore="true" aria-hidden="true">
+          <path d="M18 235 L238 112 L448 246 L662 104 L876 216 L1120 78 L1376 198 L1588 88 L1962 242" />
+          <path d="M-12 776 L212 616 L462 782 L724 578 L996 748 L1244 552 L1512 726 L1788 544 L2030 684" />
+          <path d="M112 1060 L346 862 L598 982 L852 826 L1104 1026 L1374 832 L1640 1002 L1908 816" />
+          <line x1="238" y1="112" x2="212" y2="616" /><line x1="448" y1="246" x2="462" y2="782" />
+          <line x1="876" y1="216" x2="996" y2="748" /><line x1="1376" y1="198" x2="1512" y2="726" />
+          <circle cx="238" cy="112" r="5" /><circle cx="662" cy="104" r="4" /><circle cx="1120" cy="78" r="5" />
+          <circle cx="462" cy="782" r="5" /><circle cx="996" cy="748" r="4" /><circle cx="1512" cy="726" r="5" />
+        </svg>
+        <div class="bg-readout" data-layout-ignore="true" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div id="board-enter" class="board-stage">
+          <div class="board-tilt">
+            <div class="tech-frame" data-layout-ignore="true"></div>
+            <div class="tech-frame-extra" data-layout-ignore="true"></div>
+            <article id="board-surface" class="board-surface">
+              <header class="board-header">
+                <div class="title-stack">
+                  <h1 class="chart-title"><span id="title-prefix"></span><span id="title-accent" class="accent"></span><span id="title-suffix"></span></h1>
+                  <div id="chart-subtitle" class="chart-subtitle"></div>
+                </div>
+                <div class="time-badge">
+                  <strong id="badge-main"></strong>
+                  <span id="badge-sub"></span>
+                </div>
+              </header>
+              <div class="chart-body">
+                <div id="row-layer" class="row-layer"></div>
+                <div class="axis-line" aria-hidden="true"></div>
+                <div id="axis-ticks" class="axis-ticks"></div>
+                <div class="chart-footer">
+                  <span id="footer-left"></span>
+                  <span id="motion-status" class="motion-status"></span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (() => {
+        const data = window.__CHART_DATA__;
+        if (!data) throw new Error("data.generated.js 未生成");
+
+        const escapeHTML = (value) => String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+        const initialStage = data.stages[0];
+
+        document.querySelector("#title-prefix").textContent = data.titlePrefix;
+        document.querySelector("#title-accent").textContent = data.titleAccent;
+        document.querySelector("#title-suffix").textContent = data.titleSuffix;
+        document.querySelector("#chart-subtitle").textContent = data.subtitle;
+        document.querySelector("#badge-main").innerHTML = data.stages
+          .map((stage, index) => `<span id="badge-stage-${index}" class="badge-stage-label">${escapeHTML(stage.label)}</span>`)
+          .join("");
+        document.querySelector("#badge-sub").textContent = data.badgeSub;
+        document.querySelector("#footer-left").textContent = data.footerLeft;
+        document.querySelector("#motion-status").textContent = `${data.footerRight} · ${data.entities.find((entity) => entity.id === initialStage.orderedIds[0]).label} 领先`;
+        document.querySelector("#axis-ticks").innerHTML = data.axisTicks
+          .map((tick) => `<span>${escapeHTML(tick)}分</span>`)
+          .join("");
+
+        document.querySelector("#row-layer").innerHTML = data.entities.map((entity) => {
+          const value = initialStage.values[entity.id];
+          const rank = initialStage.ranks[entity.id];
+          return `
+            <div
+              id="row-${escapeHTML(entity.id)}"
+              class="rank-row"
+              data-row-id="${escapeHTML(entity.id)}"
+              data-layout-allow-overlap="true"
+              style="top:${rank * data.rowStep}px;--bar-from:${escapeHTML(entity.colorFrom)};--bar-to:${escapeHTML(entity.colorTo)}"
+            >
+              <div id="row-card-${escapeHTML(entity.id)}" class="row-card">
+                <div id="rank-glow-${escapeHTML(entity.id)}" class="rank-glow"></div>
+                <div class="province-cell">
+                  <span id="rank-number-${escapeHTML(entity.id)}" class="rank-number">${String(rank + 1).padStart(2, "0")}</span>
+                  <span class="province-mark">${escapeHTML(entity.mark)}</span>
+                  <span class="province-name">${escapeHTML(entity.label)}</span>
+                </div>
+                <div class="bar-track"><span id="bar-${escapeHTML(entity.id)}" class="bar-fill"></span></div>
+                <div class="bar-value"><span id="value-${escapeHTML(entity.id)}" class="value-number">${escapeHTML(value)}</span>分</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        tl.addLabel("初始排行", 0.12);
+        tl.fromTo(
+          "#board-enter",
+          { autoAlpha: 0, y: 54, scale: 0.955 },
+          { autoAlpha: 1, y: 0, scale: 1, duration: 0.82, ease: "power4.out" },
+          "初始排行",
+        );
+        tl.fromTo(
+          "#network-world",
+          { x: -20, y: 12, opacity: 0.32 },
+          { x: 22, y: -14, opacity: 0.6, duration: 11.65, ease: "sine.inOut" },
+          0.16,
+        );
+        tl.fromTo(
+          ".chart-title",
+          { autoAlpha: 0, x: -34 },
+          { autoAlpha: 1, x: 0, duration: 0.56, ease: "expo.out" },
+          0.42,
+        );
+        tl.fromTo(
+          ".time-badge",
+          { autoAlpha: 0, x: 28 },
+          { autoAlpha: 1, x: 0, duration: 0.46, ease: "power3.out" },
+          0.58,
+        );
+
+        tl.addLabel("零值快速起跑", data.bootstrapStart);
+        tl.addLabel("逐秒慢速运行", data.liveStart);
+
+        data.entities.forEach((entity) => {
+          const rank = initialStage.ranks[entity.id];
+          const at = 0.45 + rank * 0.02;
+          const value = initialStage.values[entity.id];
+          tl.fromTo(
+            `#row-card-${entity.id}`,
+            { autoAlpha: 0, x: -28 },
+            { autoAlpha: 1, x: 0, duration: 0.2, ease: "power3.out" },
+            at,
+          );
+          tl.fromTo(
+            `#bar-${entity.id}`,
+            { scaleX: 0 },
+            { scaleX: initialStage.ratios[entity.id], duration: data.bootstrapDuration, ease: "power4.out" },
+            data.bootstrapStart,
+          );
+          tl.fromTo(
+            `#value-${entity.id}`,
+            { innerText: 0 },
+            { innerText: value, snap: { innerText: 1 }, duration: data.bootstrapDuration, ease: "power4.out" },
+            data.bootstrapStart,
+          );
+          if (rank === 0) {
+            tl.fromTo(
+              `#row-${entity.id}`,
+              { x: 0, scale: 1 },
+              { x: 22, scale: 1.035, duration: 0.44, ease: "power3.out" },
+              0.72,
+            );
+            tl.to(`#rank-glow-${entity.id}`, { opacity: 0.78, duration: 0.3, ease: "power2.out" }, 0.74);
+          }
+        });
+
+        data.stages.slice(1).forEach((stage, stageIndex) => {
+          const previousStage = data.stages[stageIndex];
+          const segmentDuration = stage.at - previousStage.at;
+          const at = data.liveStart + previousStage.at;
+          const winner = data.entities.find((entity) => entity.id === stage.orderedIds[0]);
+          tl.addLabel(`连续数据-${String(stage.at).padStart(2, "0")}秒`, at);
+          tl.set(".badge-stage-label", { opacity: 0 }, at);
+          tl.set(`#badge-stage-${stageIndex + 1}`, { opacity: 1 }, at);
+          tl.set("#motion-status", { innerText: `${data.footerRight} · 数据持续更新 · ${winner.label}领先` }, at);
+
+          data.entities.forEach((entity) => {
+            const rank = stage.ranks[entity.id];
+            const y = (rank - entity.initialRank) * data.rowStep;
+            const isWinner = rank === 0;
+            tl.to(
+              `#row-${entity.id}`,
+              {
+                y,
+                x: isWinner ? 22 : 0,
+                scale: isWinner ? 1.035 : 1,
+                duration: segmentDuration,
+                ease: "power2.inOut",
+              },
+              at,
+            );
+            tl.to(
+              `#bar-${entity.id}`,
+              { scaleX: stage.ratios[entity.id], duration: segmentDuration, ease: "none" },
+              at,
+            );
+            tl.to(
+              `#value-${entity.id}`,
+              { innerText: stage.values[entity.id], snap: { innerText: 1 }, duration: segmentDuration, ease: "none" },
+              at,
+            );
+            tl.to(
+              `#rank-glow-${entity.id}`,
+              { opacity: isWinner ? 0.78 : 0, duration: 0.44, ease: isWinner ? "power2.out" : "power1.in" },
+              at + Math.min(0.18, segmentDuration * 0.18),
+            );
+            tl.set(`#rank-number-${entity.id}`, { innerText: String(rank + 1).padStart(2, "0") }, at + segmentDuration * 0.52);
+          });
+        });
+
+        tl.seek(0);
+        window.__timelines["dynamic-ranking-bar-race"] = tl;
+      })();
+    </script>
+  </body>
+</html>

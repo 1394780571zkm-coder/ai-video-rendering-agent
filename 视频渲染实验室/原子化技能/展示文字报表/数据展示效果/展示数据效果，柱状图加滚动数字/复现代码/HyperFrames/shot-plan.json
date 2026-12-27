@@ -1,0 +1,12 @@
+{
+  "schema": "motion-graphics.shot-plan.v1",
+  "category": "charts",
+  "duration": 2.933333,
+  "asset_needs": [],
+  "brief": "可泛化巨量数字模板。顶部数字从0波动到目标值，下方透视报表依据金额、播放量、用户量或销量自动选择K线、柱状图或折线图。",
+  "content": {
+    "layout": "hero-metric-over-perspective-report",
+    "motion": ["deterministic-value-wave", "chart-build", "moving-marker"],
+    "exclusions": ["speaker", "subtitle", "platform-watermark", "source-video-background"]
+  }
+}

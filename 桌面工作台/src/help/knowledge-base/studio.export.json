@@ -1,0 +1,59 @@
+{
+  "mode": "studio",
+  "id": "studio.export",
+  "title": "导出成片",
+  "scope": "当前剪辑工程最终视频",
+  "source": "桌面工作台/src/edit-studio-panels.js",
+  "controls": [
+    {
+      "key": "stExportBtn",
+      "label": "导出",
+      "purpose": "打开当前成片的导出设置。"
+    },
+    {
+      "key": "stExportName",
+      "label": "作品名称",
+      "purpose": "填写导出文件的名称。"
+    },
+    {
+      "key": "stExportPath",
+      "label": "保存位置",
+      "purpose": "查看当前成片导出路径。"
+    },
+    {
+      "key": "choose-path",
+      "label": "更改保存位置",
+      "purpose": "选取成片导出目录。"
+    },
+    {
+      "key": "stExportSize",
+      "label": "分辨率",
+      "purpose": "选择导出视频尺寸。"
+    },
+    {
+      "key": "stExportQuality",
+      "label": "码率质量",
+      "purpose": "选择导出编码质量。"
+    },
+    {
+      "key": "stExportFps",
+      "label": "帧率",
+      "purpose": "设置导出视频帧率。"
+    },
+    {
+      "key": "start",
+      "label": "导出成片",
+      "purpose": "使用当前设置启动导出。"
+    },
+    {
+      "key": "reveal",
+      "label": "打开所在文件夹",
+      "purpose": "在导出完成后打开成片所在目录。"
+    },
+    {
+      "key": "open-licenses",
+      "label": "打开授权文件夹",
+      "purpose": "查看字体或其他相关授权文件。"
+    }
+  ]
+}

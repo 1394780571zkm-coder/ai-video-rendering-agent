@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>简单解释一个名词信息</title>
+  <style>
+    :root {
+      --w: 2560px;
+      --h: 1440px;
+      --fg: rgba(255, 255, 255, 0.94);
+      --muted: rgba(255, 255, 255, 0.72);
+      --accent: #f6b51c;
+      --accent-ink: #111217;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #08090b;
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: var(--w);
+      height: var(--h);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 28% 55%, rgba(255, 255, 255, 0.12), transparent 23%),
+        radial-gradient(circle at 72% 40%, rgba(255, 255, 255, 0.04), transparent 28%),
+        linear-gradient(135deg, #151719, #08090b 58%, #101113);
+      color: var(--fg);
+      transform-origin: center;
+    }
+
+    .stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px);
+      background-size: 100% 72px;
+      opacity: 0.32;
+      pointer-events: none;
+    }
+
+    .term-image-wrap {
+      position: absolute;
+      left: 360px;
+      top: 360px;
+      width: 820px;
+      height: 680px;
+      display: grid;
+      place-items: center;
+      transform: rotate(-12deg) translateX(-48px);
+      opacity: 0;
+      filter: drop-shadow(0 0 16px rgba(255,255,255,0.48)) drop-shadow(0 28px 38px rgba(0,0,0,0.45));
+      animation: objectIn 0.7s cubic-bezier(.2,.9,.2,1) 0.25s both;
+    }
+
+    .term-image-motion {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      transform-style: preserve-3d;
+      animation: objectFloat 2.4s ease-in-out 1.02s 2 both;
+    }
+
+    .term-image-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .text-group {
+      position: absolute;
+      left: 1500px;
+      top: 390px;
+      width: 720px;
+      color: var(--fg);
+    }
+
+    .brand-label {
+      display: inline-flex;
+      align-items: center;
+      height: 82px;
+      padding: 0 20px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: popIn 0.32s cubic-bezier(.2,1.35,.28,1) 0.78s forwards;
+    }
+
+    .title-lines {
+      margin-top: 18px;
+      font-size: 86px;
+      line-height: 1.05;
+      font-weight: 360;
+      letter-spacing: 0;
+    }
+
+    .title-line {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: popIn 0.34s cubic-bezier(.2,1.35,.28,1) forwards;
+    }
+
+    .title-line:nth-child(1) { animation-delay: 0.92s; }
+    .title-line:nth-child(2) { animation-delay: 1.04s; }
+    .title-line:nth-child(3) { animation-delay: 1.16s; }
+
+    .info-lines {
+      margin-top: 44px;
+      font-size: 32px;
+      line-height: 1.48;
+      color: var(--muted);
+      font-weight: 520;
+    }
+
+    .info-line {
+      width: fit-content;
+      padding: 0 8px;
+      margin-left: -8px;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: popIn 0.28s cubic-bezier(.2,1.32,.3,1) forwards;
+    }
+
+    .info-line.primary {
+      font-size: 42px;
+      line-height: 1.34;
+      font-weight: 760;
+      color: rgba(255, 255, 255, 0.94);
+      margin-bottom: 8px;
+    }
+
+    .info-line.secondary {
+      font-size: 29px;
+      line-height: 1.46;
+      font-weight: 520;
+      color: rgba(255, 255, 255, 0.66);
+    }
+
+    .info-line:nth-child(1) { animation-delay: 1.32s; }
+    .info-line:nth-child(2) { animation-delay: 1.43s; }
+    .info-line:nth-child(3) { animation-delay: 1.54s; }
+    .info-line:nth-child(4) { animation-delay: 1.65s; }
+    .info-line:nth-child(5) { animation-delay: 1.76s; }
+
+    .info-line.highlight {
+      color: var(--accent-ink);
+      background: var(--accent);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent);
+      animation-name: highlightIn;
+    }
+
+    @keyframes objectIn {
+      to { opacity: 1; transform: rotate(-12deg) translateX(0); }
+    }
+
+    @keyframes objectFloat {
+      0% { transform: translateY(0); }
+      25% { transform: translateY(-14px); }
+      50% { transform: translateY(0); }
+      75% { transform: translateY(14px); }
+      100% { transform: translateY(0); }
+    }
+
+    @keyframes lineIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(18px) scale(0.88); }
+      70% { opacity: 1; transform: translateY(-3px) scale(1.04); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes highlightIn {
+      0% { opacity: 0; transform: translateY(12px) scaleX(0.2); transform-origin: left center; box-shadow: 0 0 0 0 transparent; }
+      55% { opacity: 1; transform: translateY(0) scaleX(1.08); transform-origin: left center; box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 30%, transparent); }
+      100% { opacity: 1; transform: translateY(0) scaleX(1); transform-origin: left center; box-shadow: 0 0 0 0 transparent; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <div class="term-image-wrap">
+      <div class="term-image-motion">
+        <img id="termImage" alt="" />
+      </div>
+    </div>
+
+    <section class="text-group">
+      <div class="brand-label" id="brandLabel"></div>
+      <div class="title-lines" id="titleLines"></div>
+      <div class="info-lines" id="infoLines"></div>
+    </section>
+  </main>
+
+  <script>
+    const fallback = {
+      term: "AMD EPYC 9684X",
+      termImage: "",
+      titleLines: ["AMD", "EPYC", "9684X"],
+      infoItems: [
+        { text: "96 核 · 192 线程", level: "primary" },
+        { text: "1152 MB 三级缓存", level: "primary" },
+        { text: "最高加速频率 3.7 GHz", level: "secondary" }
+      ],
+      highlightText: "1152 MB 三级缓存",
+      accentColor: "#f6b51c",
+      accentTextColor: "#111217"
+    };
+
+    async function loadData() {
+      try {
+        const res = await fetch("示例参数_简单名词解释.json");
+        return await res.json();
+      } catch {
+        return fallback;
+      }
+    }
+
+    function fitStage() {
+      const stage = document.getElementById("stage");
+      const scale = Math.min(window.innerWidth / 2560, window.innerHeight / 1440);
+      stage.style.transform = `scale(${scale})`;
+    }
+
+    function render(data) {
+      document.getElementById("termImage").src = data.termImage || "";
+      const isHex = (value) => typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value);
+      document.documentElement.style.setProperty("--accent", isHex(data.accentColor) ? data.accentColor : fallback.accentColor);
+      document.documentElement.style.setProperty("--accent-ink", isHex(data.accentTextColor) ? data.accentTextColor : fallback.accentTextColor);
+      const titleLines = Array.isArray(data.titleLines) ? data.titleLines : [data.term || ""];
+      const brand = titleLines[0] || "";
+      document.getElementById("brandLabel").textContent = brand;
+      document.getElementById("titleLines").innerHTML = titleLines.slice(1).map((line) => `<div class="title-line">${line}</div>`).join("");
+      const infoItems = Array.isArray(data.infoItems)
+        ? data.infoItems
+        : (data.infoLines || []).map((text, index) => ({ text, level: index < 2 ? "primary" : "secondary" }));
+      document.getElementById("infoLines").innerHTML = infoItems.map((item) => {
+        const text = String(item.text || "");
+        const level = item.level === "primary" ? "primary" : "secondary";
+        const highlight = data.highlightText && text.includes(data.highlightText) ? " highlight" : "";
+        return `<div class="info-line ${level}${highlight}">${text}</div>`;
+      }).join("");
+    }
+
+    window.addEventListener("resize", fitStage);
+    loadData().then((data) => {
+      render(data);
+      fitStage();
+    });
+  </script>
+</body>
+</html>

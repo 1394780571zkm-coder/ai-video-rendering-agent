@@ -1,0 +1,762 @@
+[
+  {
+    "sample": "A",
+    "components": [
+      {
+        "group": "paperGrid",
+        "id": "paperGrid",
+        "name": "瓷白背景 · 暖灰方格",
+        "type": "rect"
+      },
+      {
+        "group": "生产线   /   贴片与检测",
+        "id": "v2",
+        "name": "生产线   /   贴片与检测",
+        "type": "rect"
+      },
+      {
+        "group": "生产线   /   贴片与检测",
+        "id": "v3",
+        "name": "生产线   /   贴片与检测",
+        "type": "text"
+      },
+      {
+        "group": "生产线   /   贴片与检测",
+        "id": "v4",
+        "name": "贴片提速 50%，整线也能快 50% 吗？",
+        "type": "text"
+      },
+      {
+        "group": "产能对比图",
+        "id": "v7",
+        "name": "产能对比图",
+        "type": "path"
+      },
+      {
+        "group": "产能对比图",
+        "id": "v8",
+        "name": "产能对比图",
+        "type": "path"
+      },
+      {
+        "group": "产能对比图",
+        "id": "v9",
+        "name": "每小时可处理的电路板",
+        "type": "text"
+      },
+      {
+        "group": "产能对比图",
+        "id": "v10",
+        "name": "单位：块 / 小时",
+        "type": "text"
+      },
+      {
+        "group": "产能对比图",
+        "id": "v11",
+        "name": "产能对比图",
+        "type": "rect"
+      },
+      {
+        "group": "产能对比图",
+        "id": "v12",
+        "name": "产能对比图",
+        "type": "rect"
+      },
+      {
+        "group": "产能对比图",
+        "id": "v13",
+        "name": "0",
+        "type": "text"
+      },
+      {
+        "group": "产能对比图",
+        "id": "v14",
+        "name": "产能对比图",
+        "type": "rect"
+      },
+      {
+        "group": "产能对比图",
+        "id": "v15",
+        "name": "30",
+        "type": "text"
+      },
+      {
+        "group": "产能对比图",
+        "id": "v16",
+        "name": "产能对比图",
+        "type": "rect"
+      },
+      {
+        "group": "产能对比图",
+        "id": "v17",
+        "name": "60",
+        "type": "text"
+      },
+      {
+        "group": "产能对比图",
+        "id": "v18",
+        "name": "产能对比图",
+        "type": "rect"
+      },
+      {
+        "group": "产能对比图",
+        "id": "v19",
+        "name": "90",
+        "type": "text"
+      },
+      {
+        "group": "产能对比图",
+        "id": "v20",
+        "name": "产能对比图",
+        "type": "rect"
+      },
+      {
+        "group": "产能对比图",
+        "id": "v21",
+        "name": "120",
+        "type": "text"
+      },
+      {
+        "group": "贴片机产能",
+        "id": "v22",
+        "name": "贴片",
+        "type": "text"
+      },
+      {
+        "group": "贴片机产能",
+        "id": "v23",
+        "name": "贴片机产能",
+        "type": "rect"
+      },
+      {
+        "group": "贴片机产能",
+        "id": "v24",
+        "name": "80",
+        "type": "text"
+      },
+      {
+        "group": "检测台产能",
+        "id": "v25",
+        "name": "检测",
+        "type": "text"
+      },
+      {
+        "group": "检测台产能",
+        "id": "v26",
+        "name": "检测台产能",
+        "type": "rect"
+      },
+      {
+        "group": "检测台产能",
+        "id": "v27",
+        "name": "90",
+        "type": "text"
+      },
+      {
+        "group": "新增贴片产能",
+        "id": "v28",
+        "name": "新增贴片产能",
+        "type": "rect"
+      },
+      {
+        "group": "新增贴片产能",
+        "id": "v29",
+        "name": "120",
+        "type": "text"
+      },
+      {
+        "group": "检测上限",
+        "id": "v30",
+        "name": "检测上限",
+        "type": "rect"
+      },
+      {
+        "group": "检测上限",
+        "id": "v31",
+        "name": "检测上限",
+        "type": "path"
+      },
+      {
+        "group": "检测上限",
+        "id": "v32",
+        "name": "检测能力不变",
+        "type": "text"
+      },
+      {
+        "group": "明暗切换",
+        "id": "v33",
+        "name": "明暗切换",
+        "type": "rect"
+      },
+      {
+        "group": "inkGrid",
+        "id": "inkGrid",
+        "name": "墨黑背景 · 蓝灰方格",
+        "type": "rect"
+      },
+      {
+        "group": "串联工序   /   产能上限",
+        "id": "v34",
+        "name": "串联工序   /   产能上限",
+        "type": "rect"
+      },
+      {
+        "group": "串联工序   /   产能上限",
+        "id": "v35",
+        "name": "串联工序   /   产能上限",
+        "type": "text"
+      },
+      {
+        "group": "串联工序   /   产能上限",
+        "id": "v36",
+        "name": "整条线，受最慢的一道工序限制",
+        "type": "text"
+      },
+      {
+        "group": "贴片节点",
+        "id": "v39",
+        "name": "贴片节点",
+        "type": "path"
+      },
+      {
+        "group": "贴片节点",
+        "id": "v40",
+        "name": "贴片",
+        "type": "text"
+      },
+      {
+        "group": "贴片节点",
+        "id": "v41",
+        "name": "120",
+        "type": "text"
+      },
+      {
+        "group": "贴片节点",
+        "id": "v42",
+        "name": "块 / 小时",
+        "type": "text"
+      },
+      {
+        "group": "贴片流向",
+        "id": "v43",
+        "name": "贴片流向",
+        "type": "rect"
+      },
+      {
+        "group": "贴片流向",
+        "id": "v44",
+        "name": "贴片流向",
+        "type": "path"
+      },
+      {
+        "group": "检测节点",
+        "id": "v45",
+        "name": "检测节点",
+        "type": "path"
+      },
+      {
+        "group": "检测节点",
+        "id": "v46",
+        "name": "检测节点",
+        "type": "path"
+      },
+      {
+        "group": "检测节点",
+        "id": "v47",
+        "name": "检测",
+        "type": "text"
+      },
+      {
+        "group": "检测节点",
+        "id": "v48",
+        "name": "90",
+        "type": "text"
+      },
+      {
+        "group": "检测节点",
+        "id": "v49",
+        "name": "块 / 小时",
+        "type": "text"
+      },
+      {
+        "group": "检测流向",
+        "id": "v50",
+        "name": "检测流向",
+        "type": "rect"
+      },
+      {
+        "group": "检测流向",
+        "id": "v51",
+        "name": "检测流向",
+        "type": "path"
+      },
+      {
+        "group": "整线产出上限节点",
+        "id": "v52",
+        "name": "整线产出上限节点",
+        "type": "path"
+      },
+      {
+        "group": "整线产出上限节点",
+        "id": "v53",
+        "name": "整线产出上限",
+        "type": "text"
+      },
+      {
+        "group": "整线产出上限节点",
+        "id": "v54",
+        "name": "90",
+        "type": "text"
+      },
+      {
+        "group": "整线产出上限节点",
+        "id": "v55",
+        "name": "块 / 小时",
+        "type": "text"
+      },
+      {
+        "group": "瓶颈转移结论",
+        "id": "v56",
+        "name": "瓶颈转移结论",
+        "type": "rect"
+      },
+      {
+        "group": "瓶颈转移结论",
+        "id": "v57",
+        "name": "改造前",
+        "type": "text"
+      },
+      {
+        "group": "瓶颈转移结论",
+        "id": "v58",
+        "name": "80",
+        "type": "text"
+      },
+      {
+        "group": "瓶颈转移结论",
+        "id": "v59",
+        "name": "瓶颈转移结论",
+        "type": "rect"
+      },
+      {
+        "group": "瓶颈转移结论",
+        "id": "v60",
+        "name": "瓶颈转移结论",
+        "type": "path"
+      },
+      {
+        "group": "瓶颈转移结论",
+        "id": "v61",
+        "name": "90",
+        "type": "text"
+      },
+      {
+        "group": "瓶颈转移结论",
+        "id": "v62",
+        "name": "瓶颈转移结论",
+        "type": "rect"
+      },
+      {
+        "group": "瓶颈转移结论",
+        "id": "v63",
+        "name": "整线每小时只多产",
+        "type": "text"
+      },
+      {
+        "group": "瓶颈转移结论",
+        "id": "v64",
+        "name": "10",
+        "type": "text"
+      },
+      {
+        "group": "瓶颈转移结论",
+        "id": "v65",
+        "name": "块",
+        "type": "text"
+      },
+      {
+        "group": "产线观察",
+        "id": "readingGuide",
+        "name": "竖版阅读提示",
+        "type": "text"
+      },
+      {
+        "group": "产线观察",
+        "id": "questionNote",
+        "name": "竖版证据提示",
+        "type": "text"
+      },
+      {
+        "group": "示意数据标识",
+        "id": "v5",
+        "name": "示意数据标识",
+        "type": "path"
+      },
+      {
+        "group": "示意数据标识",
+        "id": "v6",
+        "name": "示意数据",
+        "type": "text"
+      },
+      {
+        "group": "示意数据标识",
+        "id": "v37",
+        "name": "示意数据标识",
+        "type": "path"
+      },
+      {
+        "group": "示意数据标识",
+        "id": "v38",
+        "name": "示意数据",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "sample": "B",
+    "components": [
+      {
+        "group": "paperGrid",
+        "id": "paperGrid",
+        "name": "瓷白背景 · 暖灰方格",
+        "type": "rect"
+      },
+      {
+        "group": "工业视觉   /   传输策略",
+        "id": "v2",
+        "name": "工业视觉   /   传输策略",
+        "type": "rect"
+      },
+      {
+        "group": "工业视觉   /   传输策略",
+        "id": "v3",
+        "name": "工业视觉   /   传输策略",
+        "type": "text"
+      },
+      {
+        "group": "工业视觉   /   传输策略",
+        "id": "v4",
+        "name": "相机拍下的每一帧，都要上传吗？",
+        "type": "text"
+      },
+      {
+        "group": "边缘筛选记录",
+        "id": "v7",
+        "name": "边缘筛选记录",
+        "type": "path"
+      },
+      {
+        "group": "边缘筛选记录",
+        "id": "v8",
+        "name": "边缘筛选记录",
+        "type": "path"
+      },
+      {
+        "group": "边缘筛选记录",
+        "id": "v9",
+        "name": "产线相机   /   采集设置",
+        "type": "text"
+      },
+      {
+        "group": "边缘筛选记录",
+        "id": "v10",
+        "name": "CAM   01",
+        "type": "text"
+      },
+      {
+        "group": "边缘筛选记录",
+        "id": "v11",
+        "name": "边缘筛选记录",
+        "type": "rect"
+      },
+      {
+        "group": "边缘筛选记录",
+        "id": "v12",
+        "name": "01",
+        "type": "text"
+      },
+      {
+        "group": "边缘筛选记录",
+        "id": "v13",
+        "name": "边缘筛选记录",
+        "type": "rect"
+      },
+      {
+        "group": "边缘筛选记录",
+        "id": "v14",
+        "name": "相机每秒采集 100 帧图像",
+        "type": "text"
+      },
+      {
+        "group": "边缘筛选记录",
+        "id": "v15",
+        "name": "边缘筛选记录",
+        "type": "rect"
+      },
+      {
+        "group": "边缘筛选记录",
+        "id": "v16",
+        "name": "02",
+        "type": "text"
+      },
+      {
+        "group": "边缘筛选记录",
+        "id": "v17",
+        "name": "边缘筛选记录",
+        "type": "rect"
+      },
+      {
+        "group": "边缘筛选记录",
+        "id": "v18",
+        "name": "设备先在本地筛选，只上传其中 10 帧",
+        "type": "text"
+      },
+      {
+        "group": "计算口径",
+        "id": "v19",
+        "name": "计算口径",
+        "type": "path"
+      },
+      {
+        "group": "计算口径",
+        "id": "v20",
+        "name": "比较条件",
+        "type": "text"
+      },
+      {
+        "group": "计算口径",
+        "id": "v21",
+        "name": "每帧大小相同，忽略额外开销",
+        "type": "text"
+      },
+      {
+        "group": "明暗切换",
+        "id": "v22",
+        "name": "明暗切换",
+        "type": "rect"
+      },
+      {
+        "group": "inkGrid",
+        "id": "inkGrid",
+        "name": "墨黑背景 · 蓝灰方格",
+        "type": "rect"
+      },
+      {
+        "group": "边缘筛选   /   每秒 100 帧",
+        "id": "v23",
+        "name": "边缘筛选   /   每秒 100 帧",
+        "type": "rect"
+      },
+      {
+        "group": "边缘筛选   /   每秒 100 帧",
+        "id": "v24",
+        "name": "边缘筛选   /   每秒 100 帧",
+        "type": "text"
+      },
+      {
+        "group": "边缘筛选   /   每秒 100 帧",
+        "id": "v25",
+        "name": "把筛选留在本地",
+        "type": "text"
+      },
+      {
+        "group": "采集阵列",
+        "id": "v28",
+        "name": "采集阵列",
+        "type": "path"
+      },
+      {
+        "group": "采集阵列",
+        "id": "v29",
+        "name": "采集阵列",
+        "type": "path"
+      },
+      {
+        "group": "采集阵列",
+        "id": "v30",
+        "name": "采集阵列",
+        "type": "path"
+      },
+      {
+        "group": "采集阵列",
+        "id": "v31",
+        "name": "采集阵列",
+        "type": "path"
+      },
+      {
+        "group": "采集阵列",
+        "id": "v32",
+        "name": "采集阵列",
+        "type": "path"
+      },
+      {
+        "group": "采集阵列",
+        "id": "v33",
+        "name": "采集阵列",
+        "type": "path"
+      },
+      {
+        "group": "采集阵列",
+        "id": "v34",
+        "name": "采集阵列",
+        "type": "path"
+      },
+      {
+        "group": "采集阵列",
+        "id": "v35",
+        "name": "采集阵列",
+        "type": "path"
+      },
+      {
+        "group": "采集阵列",
+        "id": "v36",
+        "name": "采集阵列",
+        "type": "path"
+      },
+      {
+        "group": "采集阵列",
+        "id": "v37",
+        "name": "采集阵列",
+        "type": "path"
+      },
+      {
+        "group": "采集阵列",
+        "id": "v38",
+        "name": "采集阵列",
+        "type": "path"
+      },
+      {
+        "group": "采集阵列",
+        "id": "v39",
+        "name": "每个方块代表一帧",
+        "type": "text"
+      },
+      {
+        "group": "上传路径",
+        "id": "v40",
+        "name": "上传路径",
+        "type": "rect"
+      },
+      {
+        "group": "上传路径",
+        "id": "v41",
+        "name": "上传路径",
+        "type": "path"
+      },
+      {
+        "group": "上传路径",
+        "id": "v42",
+        "name": "上传路径",
+        "type": "path"
+      },
+      {
+        "group": "上传路径",
+        "id": "v43",
+        "name": "上传",
+        "type": "text"
+      },
+      {
+        "group": "上传路径",
+        "id": "v44",
+        "name": "10",
+        "type": "text"
+      },
+      {
+        "group": "上传路径",
+        "id": "v45",
+        "name": "帧",
+        "type": "text"
+      },
+      {
+        "group": "本地处理路径",
+        "id": "v46",
+        "name": "本地处理路径",
+        "type": "rect"
+      },
+      {
+        "group": "本地处理路径",
+        "id": "v47",
+        "name": "本地处理路径",
+        "type": "path"
+      },
+      {
+        "group": "本地处理路径",
+        "id": "v48",
+        "name": "本地处理路径",
+        "type": "path"
+      },
+      {
+        "group": "本地处理路径",
+        "id": "v49",
+        "name": "留在本地",
+        "type": "text"
+      },
+      {
+        "group": "本地处理路径",
+        "id": "v50",
+        "name": "90",
+        "type": "text"
+      },
+      {
+        "group": "本地处理路径",
+        "id": "v51",
+        "name": "帧",
+        "type": "text"
+      },
+      {
+        "group": "上传量降幅",
+        "id": "v52",
+        "name": "上传量降幅",
+        "type": "rect"
+      },
+      {
+        "group": "上传量降幅",
+        "id": "v53",
+        "name": "上传量减少",
+        "type": "text"
+      },
+      {
+        "group": "上传量降幅",
+        "id": "v54",
+        "name": "90%",
+        "type": "text"
+      },
+      {
+        "group": "视觉采集",
+        "id": "readingGuide",
+        "name": "竖版阅读提示",
+        "type": "text"
+      },
+      {
+        "group": "视觉采集",
+        "id": "questionNote",
+        "name": "竖版证据提示",
+        "type": "text"
+      },
+      {
+        "group": "示意数据标识",
+        "id": "v5",
+        "name": "示意数据标识",
+        "type": "path"
+      },
+      {
+        "group": "示意数据标识",
+        "id": "v6",
+        "name": "示意数据",
+        "type": "text"
+      },
+      {
+        "group": "示意数据标识",
+        "id": "v26",
+        "name": "示意数据标识",
+        "type": "path"
+      },
+      {
+        "group": "示意数据标识",
+        "id": "v27",
+        "name": "示意数据",
+        "type": "text"
+      }
+    ]
+  }
+]

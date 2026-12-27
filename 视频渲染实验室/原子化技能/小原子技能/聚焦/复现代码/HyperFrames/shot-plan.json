@@ -1,0 +1,30 @@
+{
+  "category": "名词具象图纵深聚焦",
+  "duration_s": 3.2,
+  "fps": 30,
+  "canvas": { "w": 1920, "h": 1080, "aspect": "16:9" },
+  "style": "米黄色双尺度构成网格、单主体与上下黑色挡板前后叠压",
+  "palette": ["#E9DFC5", "#171714"],
+  "export": "mp4",
+  "asset_needs": [
+    {
+      "kind": "透明背景名词具象化图片",
+      "source": "本地文件",
+      "state": "单主体、无文字"
+    }
+  ],
+  "customize": {
+    "subjectSrc": "assets/images/游戏手柄主体.png"
+  },
+  "content": {
+    "scenes": [
+      {
+        "id": "focus",
+        "start": 0,
+        "end": 3.2,
+        "motion": "主体与上下薄挡板同帧启动、同帧冲过落点，再同步回弹；上挡板在主体后方，下挡板只遮主体下沿",
+        "beats": [0.16, 0.48, 0.66, 0.76, 0.86]
+      }
+    ]
+  }
+}

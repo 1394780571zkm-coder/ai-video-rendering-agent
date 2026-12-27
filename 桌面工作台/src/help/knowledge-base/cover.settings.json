@@ -1,0 +1,64 @@
+{
+  "mode": "cover",
+  "id": "cover.settings",
+  "title": "封面模型和生成配置",
+  "scope": "封面文字及图片模型连接",
+  "source": "桌面工作台/cover-workspace/src/public/index.html",
+  "controls": [
+    {
+      "key": "openSettingsBtn",
+      "label": "封面设置",
+      "purpose": "打开封面的模型连接和生成配置。"
+    },
+    {
+      "key": "connectionMode",
+      "label": "连接方式",
+      "purpose": "选择封面生成服务连接方式。"
+    },
+    {
+      "key": "connectCodexBtn",
+      "label": "连接 Codex",
+      "purpose": "发起封面 Codex 账号连接。"
+    },
+    {
+      "key": "textProvider",
+      "label": "文字模型服务",
+      "purpose": "选择封面文字服务商。"
+    },
+    {
+      "key": "textModel",
+      "label": "文字模型",
+      "purpose": "指定封面提示词模型。"
+    },
+    {
+      "key": "textApiKey",
+      "label": "文字 API 密钥",
+      "purpose": "填写文字模型服务密钥。"
+    },
+    {
+      "key": "imageApiKey",
+      "label": "图片 API 密钥",
+      "purpose": "填写图片生成服务密钥。"
+    },
+    {
+      "key": "imageQuality",
+      "label": "图片质量",
+      "purpose": "选择封面图片生成质量。"
+    },
+    {
+      "key": "oneClickGenerate",
+      "label": "一键生成",
+      "purpose": "控制是否将提示词和图片生成串联执行。"
+    },
+    {
+      "key": "saveApiConfigBtn",
+      "label": "保存连接与生成设置",
+      "purpose": "保存封面模型和生成参数。"
+    },
+    {
+      "key": "closeSettingsBtn",
+      "label": "关闭设置",
+      "purpose": "返回封面界面。"
+    }
+  ]
+}

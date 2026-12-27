@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>黑色背景风格做一个东西的介绍</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0C0E0D; }
+    #composition { width: 100vw; height: 100vh; background: #0C0E0D; }
+    #stage { position: relative; overflow: hidden; width: 100%; height: 100%; background: #0C0E0D; }
+    .world, .hud {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hud { pointer-events: none; }
+  </style>
+</head>
+<body>
+  <main id="composition" data-composition-id="dark-telemetry-intro" data-start="0" data-width="1920" data-height="1080" data-duration="22.0" data-fps="30">
+    <div id="stage">
+      <canvas class="world" data-layout-ignore aria-hidden="true"></canvas>
+      <canvas class="hud" data-layout-ignore aria-hidden="true"></canvas>
+    </div>
+  </main>
+  <script src="./assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+  <script src="./scene-data.js"></script>
+  <script type="module">
+    import { paint } from "./world.mjs";
+    const plan = window.DARK_TELEMETRY_PLAN;
+    const clock = { time: 0 };
+    const duration = plan.duration;
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready.catch(() => {});
+    }
+    paint(0);
+    const timeline = window.gsap.timeline({ paused: true });
+    timeline.to(clock, {
+      time: duration,
+      duration,
+      ease: "none",
+      onUpdate: () => paint(clock.time),
+    });
+    window.__timelines = window.__timelines || {};
+    window.__timelines["dark-telemetry-intro"] = timeline;
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "name": "网页文稿论文报纸演示",
+  "slug": "editorial-document-web-paper-motion",
+  "category": "独立原子化技能",
+  "version": "3.1.0",
+  "role": "atomic-style-engine",
+  "systemDefault": false,
+  "licenseStatus": "distilled-original",
+  "licenseLabel": "工作台原创泛化引擎（v3.1 原创书签与纸媒材质 × 6-DOF 3D纵深运镜 × 真实摄影图文报道）",
+  "presetsFile": "复现代码/material_and_camera_presets.json",
+  "qualifiedFrameChecklist": "技能说明/05_合格画面强制准出清单.md",
+  "commercialUse": true,
+  "aspectRatios": ["16:9", "9:16", "custom-even"],
+  "defaultResolution": "1280x720",
+  "masterResolution": "1920x1080",
+  "fps": 30,
+  "engine": "python-pillow-opencv-ffmpeg",
+  "entryScript": "复现代码/scene_runner.py",
+  "qaScript": "复现代码/qa_check.py",
+  "batchScript": "scripts/render_all_experiments.py",
+  "representativeVideo": "参考视频/固态电池国标发布与参数解读_代表成片.mp4",
+  "sourceReference": "差评君总数据库/videos/01_在网页或者画面中展示文稿论文报纸.mp4 (175.76s, 12 units, 1324 sampled 8fps frames, 50 contact sheets, 仅用于学习蒸馏，未直接分发原片)",
+  "distillationStats": {
+    "units": 12,
+    "sampleFps": 8,
+    "maxFramesPerSheet": 30,
+    "totalSampledFrames": 1324,
+    "totalSheets": 50
+  },
+  "coreCapabilities": [
+    "v3 物理纸媒材质引擎：多频纤维云斑铜版纸 / 工程方格暗纹稿纸 / 暖棉复古纸 / 再生斑点灰牛皮硬纸板 / 高饱和度皇家钴蓝夹页衬纸（可切换朱红/深翠/姜黄）",
+    "原创暖砂灰再生斑点书签 3 件套（chamfer_ledger 45°斜切角+竖排中文短签+微型条码 / ribbon_top 顶部阶梯卡 / notch_minimal 拇指凹槽卡）+ 5 色特种纸夹页 + 双孔真实 Alpha 镂空（零原片抄袭）",
+    "6-DOF 虚拟 3D 摄影机运镜（apply_camera_3d：pitch/yaw/roll/dof/focus_y 插值），支持平面建立→3D斜角俯冲掠读→轨道微摇与动态光学浅景深",
+    "固化高定质感预设库 material_and_camera_presets.json，新文案零调参稳定复刻影棚级质感",
+    "建筑绘图桌构成背景（极淡细方格 + '+' 十字准星 + 竖排巨型低透明装饰大字）+ 影棚顶置柔光箱聚焦打光与自然镜头暗角（Spotlight + Vignette）",
+    "绝对垂直居中乘性荧光笔高亮（按 textbbox 真实字形墨水中心对称包裹 + 1.2px 柔边墨水羽化，含柔杏奶油琥珀 #f4d1a0、翡翠荧光绿 #12f094 与正反色黑底双语条）",
+    "第一优先级真实图片/AI摄影嵌入（支持 seamless_white 无缝融入白纸与印刷油墨融合），彻底淘汰简陋 SVG 占位图，且绝不伪造口播人小窗动画",
+    "高定 UI 版式：极简官网顶栏、双色曲线规格书标、双栏红顶报纸、Nature 级大衬线刊头、Notion/Vercel 极简流程图、全屏聚焦 GitHub README（含月桂花环奖杯）与磨砂玻璃半透明 3D K 线绿转红急跌卡"
+  ]
+}

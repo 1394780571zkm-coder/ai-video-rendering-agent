@@ -1,0 +1,48 @@
+{
+  "name": "以卡片形式和线框形式解释一件复杂的事情",
+  "slug": "card-wireframe-explainer",
+  "category": "独立原子化技能",
+  "version": "1.0.0",
+  "role": "atomic-style-engine",
+  "systemDefault": false,
+  "licenseStatus": "distilled-original",
+  "licenseLabel": "工作台原创泛化引擎（暗色三维知识卡片与线框星图推演）",
+  "commercialUse": true,
+  "tags": ["卡片", "线框", "三维推演", "关系网络", "切片隧道", "X-Ray", "复杂解释", "科普"],
+  "aspectRatios": ["16:9", "9:16", "1:1", "21:9", "custom-even-128-to-4096"],
+  "defaultResolution": "1920x1080",
+  "fps": 30,
+  "engine": "hyperframes-threejs-gsap",
+  "entryScript": "scripts/produce.mjs",
+  "qaScript": "scripts/qa_check.py",
+  "previewScript": "scripts/preview_sheet.py",
+  "representativeVideo": "参考视频/全球芯片供应链推演.mp4",
+  "palettes": ["amber_copper", "glacier_cyan", "jade_brass", "vermilion_ivory"],
+  "cardStyles": ["blueprint_dossier", "editorial_tall", "split_glass_index", "minimal_monolith"],
+  "antiCloningPolicy": "STRICT: 严禁像素级/毫秒级复刻源片开场、卡片版式与固定分镜顺序；仅复用底层渲染技术与视觉DNA，必须依据用户文本自由泛化原创空间布景与动画效果。",
+  "modes": [
+    "full_pipeline",
+    "cards_and_tunnel",
+    "tunnel_only",
+    "constellation_only",
+    "constellation_to_cards"
+  ],
+  "sourceReference": "差评君总数据库/videos/07_在暗色三维空间中用橙色卡片和细线网络制作关系推演.mp4 (23.767s, 30fps, 713f, 3 units, 10 sentences, 仅用于学习蒸馏，未直接分发原片)",
+  "distillationStats": {
+    "units": 3,
+    "sentences": 10,
+    "sampleFps": 8,
+    "maxFramesPerSheet": 30,
+    "totalSampledFrames": 193,
+    "totalSheets": 8,
+    "diagramPrototypes": 19
+  },
+  "coreCapabilities": [
+    "M1: 1280×704 瑞士建筑栅格双面黑曜石知识卡（19种2×HiDPI矢量微图示 + Noto Serif SC衬线大字 + 物理侧壁厚度 + 独立压暗背面）",
+    "M2: 单着色器无闪烁 Solid <-> X-Ray 点虚线剥离 + 圆角弧长均匀发光点阵火花描边（防叠字三档模式）",
+    "M3: 数学精确交集 45° 斜纹高质感色块 + 3D 风琴切片穿透隧道 + 磁吸变速体积扫光窗 + 非相邻跨片微丝穿连",
+    "M4: Y 轴压扁坍缩零硬切变形至三维笛卡尔/极坐标星图 + 正交3段L形坐标定位游标 + 接地投影虚线杆 + 彗星脉冲主路径与可选双路径",
+    "1:1 原生分辨率 <canvas class='hud'> 同步投影标签层（免疫泛光发虚、贪心去重零重叠、深黑微托防线穿字）",
+    "严格遵守《原子化技能正式成片硬规则》：纯色非渐变暗底 #0B0908（四角差≤1.5）、零水印、零字幕、0音轨、protected zone 防遮挡"
+  ]
+}

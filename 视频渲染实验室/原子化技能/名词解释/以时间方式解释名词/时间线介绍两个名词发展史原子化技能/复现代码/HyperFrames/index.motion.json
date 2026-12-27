@@ -1,0 +1,34 @@
+{
+  "duration": 15,
+  "maxStaticSec": 2.2,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#entity-a-shell",
+      "bySec": 0.7
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#entity-b-shell",
+      "bySec": 4.2
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#relation-summary",
+      "bySec": 14
+    },
+    {
+      "kind": "before",
+      "a": "#entity-a-shell",
+      "b": "#entity-b-shell"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#topic-title"
+    },
+    {
+      "kind": "keepsMoving",
+      "withinSelector": "#dual-timeline-scene"
+    }
+  ]
+}

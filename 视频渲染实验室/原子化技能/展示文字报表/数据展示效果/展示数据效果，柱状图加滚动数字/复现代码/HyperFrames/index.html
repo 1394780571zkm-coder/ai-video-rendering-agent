@@ -1,0 +1,588 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-resolution="landscape"
+  data-composition-variables='[
+    {"id":"metricLabel","type":"string","label":"指标名称","default":"播放量"},
+    {"id":"startValue","type":"number","label":"起始数值","default":0},
+    {"id":"targetValue","type":"number","label":"顶部完整目标数值","default":5000000,"min":0},
+    {"id":"prefix","type":"string","label":"数值前缀","default":""},
+    {"id":"unit","type":"string","label":"顶部计量单位","default":"次"},
+    {"id":"axisDivisor","type":"number","label":"报表轴缩写除数","default":10000,"min":1},
+    {"id":"axisUnit","type":"string","label":"报表轴单位","default":"万次"},
+    {"id":"metricKind","type":"enum","label":"指标类型","default":"views","options":[{"value":"auto","label":"自动"},{"value":"money","label":"金额"},{"value":"views","label":"播放量"},{"value":"users","label":"用户量"},{"value":"sales","label":"销量"},{"value":"generic","label":"通用"}]},
+    {"id":"chartMode","type":"enum","label":"图表类型","default":"auto","options":[{"value":"auto","label":"自动"},{"value":"bar","label":"柱状图"},{"value":"line","label":"折线图"},{"value":"candlestick","label":"K线图"}]},
+    {"id":"reportTitle","type":"string","label":"报表标题","default":""},
+    {"id":"xLabels","type":"string","label":"横轴标签（逗号分隔）","default":""},
+    {"id":"seriesValues","type":"string","label":"真实序列（逗号分隔）","default":""},
+    {"id":"chartMaxValue","type":"number","label":"图表纵轴上限","default":0,"min":0},
+    {"id":"summaryText","type":"string","label":"报表摘要","default":""},
+    {"id":"accentColor","type":"color","label":"强调色","default":"#e13d45"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>巨量数字动态报表</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Metric Condensed";
+        src: url("assets/fonts/JinzisheBianzheng-Regular.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 700;
+      }
+
+      @font-face {
+        font-family: "Metric UI";
+        src: url("assets/fonts/Geom-Regular.otf") format("opentype");
+        font-style: normal;
+        font-weight: 400;
+      }
+
+      :root {
+        --accent: #e13d45;
+        --paper: #fbfbfa;
+        --ink: #616268;
+        --grid: #d7d7da;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #060708;
+      }
+
+      body {
+        font-family: "Metric UI", sans-serif;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        color: white;
+        background:
+          radial-gradient(circle at 50% 17%, rgba(255, 255, 255, 0.08), transparent 27%),
+          linear-gradient(145deg, transparent 0 28%, rgba(255, 255, 255, 0.026) 28.2% 29%, transparent 29.2% 100%),
+          linear-gradient(26deg, transparent 0 61%, rgba(255, 255, 255, 0.022) 61.2% 63%, transparent 63.2% 100%),
+          #090a0c;
+      }
+
+      #root::before {
+        content: "";
+        position: absolute;
+        inset: -80px;
+        background:
+          repeating-linear-gradient(90deg, transparent 0 135px, rgba(255, 255, 255, 0.018) 136px 138px),
+          repeating-linear-gradient(0deg, transparent 0 92px, rgba(255, 255, 255, 0.014) 93px 95px);
+        transform: rotate(-8deg) scale(1.08);
+        opacity: 0.72;
+      }
+
+      #root::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at center, transparent 36%, rgba(0, 0, 0, 0.62) 100%);
+        pointer-events: none;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+
+      #ambient-layer {
+        z-index: 1;
+      }
+
+      .ambient-line {
+        position: absolute;
+        left: 170px;
+        top: 390px;
+        width: 1580px;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      }
+
+      .metric-kicker {
+        position: absolute;
+        left: 210px;
+        top: 38px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 28px;
+        letter-spacing: 8px;
+      }
+
+      .metric-kicker::before {
+        content: "";
+        display: block;
+        width: 54px;
+        height: 3px;
+        background: var(--accent);
+      }
+
+      #hero-layer {
+        z-index: 8;
+      }
+
+      .hero-row {
+        position: absolute;
+        left: 170px;
+        top: 74px;
+        display: flex;
+        width: 1580px;
+        height: 330px;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 20px;
+        color: #f5f5f3;
+      }
+
+      .hero-prefix {
+        margin-bottom: 49px;
+        font-family: "Metric Condensed", sans-serif;
+        font-size: 118px;
+        line-height: 1;
+      }
+
+      .hero-value {
+        display: block;
+        min-width: 260px;
+        font-family: "Metric Condensed", sans-serif;
+        font-size: 292px;
+        font-weight: 700;
+        line-height: 0.94;
+        letter-spacing: -10px;
+        text-align: center;
+        transform: scaleX(0.82);
+        transform-origin: center bottom;
+        filter: drop-shadow(0 7px 8px rgba(0, 0, 0, 0.42));
+      }
+
+      .hero-unit {
+        margin-bottom: 43px;
+        font-size: 82px;
+        font-weight: 700;
+        letter-spacing: 2px;
+      }
+
+      .trend-chip {
+        position: absolute;
+        right: 235px;
+        top: 345px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: rgba(255, 255, 255, 0.58);
+        font-size: 22px;
+        letter-spacing: 3px;
+      }
+
+      .trend-chip strong {
+        color: var(--accent);
+        font-size: 28px;
+      }
+
+      #report-layer {
+        z-index: 5;
+      }
+
+      .report-shell,
+      .report-chart {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+
+      .report-shell {
+        z-index: 1;
+      }
+
+      .report-ghost {
+        position: absolute;
+        z-index: 2;
+        left: 280px;
+        top: 467px;
+        width: 1380px;
+        height: 270px;
+        overflow: hidden;
+        clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+        color: var(--accent);
+        font-family: "Metric Condensed", sans-serif;
+        font-size: 255px;
+        line-height: 1;
+        text-align: center;
+        opacity: 0.12;
+        filter: blur(16px);
+        transform: skewX(-2deg) scaleY(0.84);
+      }
+
+      .report-chart {
+        z-index: 3;
+      }
+
+      .chart-mode {
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="massive-metric-report"
+      data-start="0"
+      data-duration="2.933333"
+      data-width="1920"
+      data-height="1080"
+    >
+      <section id="ambient-layer" class="clip" data-start="0" data-duration="2.933333" data-track-index="1">
+        <div class="ambient-line"></div>
+        <div class="metric-kicker"><span id="metric-label">播放量</span></div>
+      </section>
+
+      <section id="report-layer" class="clip" data-start="0" data-duration="2.933333" data-track-index="5">
+        <svg class="report-shell" viewBox="0 0 1920 1080" aria-label="斜向动态报表">
+          <defs>
+            <filter id="paper-shadow" x="-20%" y="-20%" width="140%" height="170%">
+              <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000000" flood-opacity="0.5" />
+            </filter>
+          </defs>
+          <path
+            id="report-paper"
+            d="M 292 420 Q 270 420 254 451 L 50 937 Q 36 974 80 974 L 1842 974 Q 1887 974 1874 938 L 1664 452 Q 1651 420 1627 420 Z"
+            fill="#fbfbfa"
+            filter="url(#paper-shadow)"
+          />
+        </svg>
+
+        <div id="report-ghost" class="report-ghost">0</div>
+
+        <svg class="report-chart" viewBox="0 0 1920 1080" aria-label="依据指标类型变化的动态图表">
+          <defs>
+            <clipPath id="report-clip">
+              <path d="M 292 420 Q 270 420 254 451 L 50 937 Q 36 974 80 974 L 1842 974 Q 1887 974 1874 938 L 1664 452 Q 1651 420 1627 420 Z" />
+            </clipPath>
+          </defs>
+          <g id="chart-content" clip-path="url(#report-clip)">
+            <g id="chart-grid"></g>
+            <g id="chart-labels"></g>
+            <g id="bar-group" class="chart-mode"></g>
+            <g id="line-group" class="chart-mode"></g>
+            <g id="candlestick-group" class="chart-mode"></g>
+            <g id="chart-marker">
+              <line id="marker-line" x1="0" y1="535" x2="0" y2="860" stroke="#9fa1a7" stroke-width="2" stroke-dasharray="8 8" opacity="0.5" />
+              <circle id="marker-dot" cx="0" cy="700" r="10" fill="var(--accent)" stroke="#ffffff" stroke-width="4" />
+            </g>
+          </g>
+        </svg>
+      </section>
+
+      <section id="hero-layer" class="clip" data-start="0" data-duration="2.933333" data-track-index="8">
+        <div class="hero-row">
+          <span id="hero-prefix" class="hero-prefix"></span>
+          <span id="hero-value" class="hero-value">0</span>
+          <span id="hero-unit" class="hero-unit">次</span>
+        </div>
+        <div class="trend-chip"><strong>↗</strong><span id="trend-caption">持续增长</span></div>
+      </section>
+    </div>
+
+    <script>
+      const defaults = {
+        metricLabel: "播放量",
+        startValue: 0,
+        targetValue: 5000000,
+        prefix: "",
+        unit: "次",
+        axisDivisor: 10000,
+        axisUnit: "万次",
+        metricKind: "views",
+        chartMode: "auto",
+        reportTitle: "",
+        xLabels: "",
+        seriesValues: "",
+        chartMaxValue: 0,
+        summaryText: "",
+        accentColor: "#e13d45",
+      };
+      const variables = { ...defaults, ...(window.__hyperframes?.getVariables?.() || {}) };
+      document.documentElement.style.setProperty("--accent", variables.accentColor);
+
+      const metricPresets = {
+        money: { mode: "candlestick", caption: "趋势", labels: ["起点", "第一季", "第二季", "第三季", "第四季", "当前"] },
+        views: { mode: "bar", caption: "增长趋势", labels: ["发布", "1小时", "6小时", "12小时", "24小时", "当前"] },
+        users: { mode: "line", caption: "累计趋势", labels: ["第1周", "第2周", "第3周", "第4周", "第5周", "当前"] },
+        sales: { mode: "bar", caption: "阶段趋势", labels: ["阶段1", "阶段2", "阶段3", "阶段4", "阶段5", "当前"] },
+        generic: { mode: "line", caption: "变化趋势", labels: ["起点", "阶段1", "阶段2", "阶段3", "阶段4", "当前"] },
+      };
+
+      const detectedKind = variables.metricKind === "auto" ? "generic" : variables.metricKind;
+      const preset = metricPresets[detectedKind] || metricPresets.generic;
+      const activeMode = variables.chartMode === "auto" ? preset.mode : variables.chartMode;
+      const reportTitle = variables.reportTitle || `${variables.metricLabel}${preset.caption}`;
+      const customLabels = String(variables.xLabels || "").split(/[，,]/).map((item) => item.trim()).filter(Boolean);
+      const xAxisLabels = customLabels.length >= 2 ? customLabels : preset.labels;
+      const parsedSeries = String(variables.seriesValues || "")
+        .split(/[,，]/)
+        .map((item) => Number(item.trim()))
+        .filter((item) => Number.isFinite(item) && item >= 0);
+      const fallbackWaveform = [0.02, 0.12, 0.08, 0.22, 0.18, 0.34, 0.29, 0.48, 0.42, 0.61, 0.55, 0.72, 0.67, 0.84, 0.79, 0.93, 0.88, 1];
+      const fallbackMaximum = Math.max(1, Number(variables.targetValue) || 1);
+      const chartValues = parsedSeries.length >= 2
+        ? parsedSeries
+        : fallbackWaveform.map((fraction) => fraction * fallbackMaximum);
+      const chartAxisMax = Math.max(1, Number(variables.chartMaxValue) || 0, ...chartValues);
+
+      document.getElementById("metric-label").textContent = variables.metricLabel;
+      document.getElementById("hero-prefix").textContent = variables.prefix;
+      document.getElementById("hero-unit").textContent = variables.unit;
+      document.getElementById("trend-caption").textContent = reportTitle;
+
+      const finalDisplay = `${variables.prefix}${formatNumber(variables.targetValue)}${variables.unit}`;
+      const estimatedLength = finalDisplay.replace(/[,.]/g, "").length;
+      const heroSize = Math.max(210, Math.min(292, 420 - estimatedLength * 16));
+      document.getElementById("hero-value").style.fontSize = `${heroSize}px`;
+
+      const svgNamespace = "http://www.w3.org/2000/svg";
+      const gridGroup = document.getElementById("chart-grid");
+      const labelsGroup = document.getElementById("chart-labels");
+      const barGroup = document.getElementById("bar-group");
+      const lineGroup = document.getElementById("line-group");
+      const candlestickGroup = document.getElementById("candlestick-group");
+
+      const mapPoint = (u, v) => {
+        const left = 262 + (58 - 262) * v;
+        const right = 1658 + (1865 - 1658) * v;
+        return [left + (right - left) * u, 422 + 548 * v];
+      };
+
+      const addLine = (parent, start, end, attributes = {}) => {
+        const element = document.createElementNS(svgNamespace, "line");
+        element.setAttribute("x1", start[0].toFixed(2));
+        element.setAttribute("y1", start[1].toFixed(2));
+        element.setAttribute("x2", end[0].toFixed(2));
+        element.setAttribute("y2", end[1].toFixed(2));
+        Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
+        parent.appendChild(element);
+        return element;
+      };
+
+      const addText = (parent, position, text, attributes = {}) => {
+        const element = document.createElementNS(svgNamespace, "text");
+        element.setAttribute("x", position[0].toFixed(2));
+        element.setAttribute("y", position[1].toFixed(2));
+        element.textContent = text;
+        Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
+        parent.appendChild(element);
+        return element;
+      };
+
+      const labelStyle = { fill: "#62646a", "font-family": "Metric UI", "font-size": "24" };
+      const yFractions = [0, 0.25, 0.5, 0.75, 1];
+      yFractions.forEach((fraction, index) => {
+        const v = 0.78 - fraction * 0.56;
+        addLine(gridGroup, mapPoint(0.13, v), mapPoint(0.94, v), {
+          stroke: index === 0 ? "#8c8e94" : "#d6d7da",
+          "stroke-width": index === 0 ? "3" : "2",
+          "stroke-dasharray": index === 0 ? "0" : "8 8",
+        });
+        const axisValue = chartAxisMax * fraction;
+        addText(labelsGroup, mapPoint(0.055, v + 0.01), `${formatAxis(axisValue)}${variables.axisUnit}`, labelStyle);
+      });
+      addLine(gridGroup, mapPoint(0.13, 0.17), mapPoint(0.13, 0.79), { stroke: "#7f8187", "stroke-width": "3" });
+      addText(labelsGroup, mapPoint(0.13, 0.11), reportTitle, {
+        fill: "#46484e",
+        "font-family": "Metric UI",
+        "font-size": "28",
+        "font-weight": "700",
+      });
+      if (variables.summaryText) {
+        addText(labelsGroup, mapPoint(0.94, 0.11), variables.summaryText, {
+          fill: "#777980",
+          "font-family": "Metric UI",
+          "font-size": "20",
+          "text-anchor": "end",
+        });
+      }
+
+      xAxisLabels.forEach((label, index) => {
+        const u = 0.17 + (0.74 * index) / Math.max(1, xAxisLabels.length - 1);
+        addText(labelsGroup, mapPoint(u, 0.91), label, labelStyle);
+      });
+
+      const waveform = chartValues.map((value) => value / chartAxisMax);
+      const chartPoints = waveform.map((value, index) => {
+        const u = 0.15 + (0.77 * index) / (waveform.length - 1);
+        return mapPoint(u, 0.76 - value * 0.5);
+      });
+
+      const barWidth = Math.max(28, Math.min(54, 620 / waveform.length));
+      waveform.forEach((value, index) => {
+        const top = chartPoints[index];
+        const bottom = mapPoint(0.15 + (0.77 * index) / (waveform.length - 1), 0.78);
+        const bar = document.createElementNS(svgNamespace, "rect");
+        bar.setAttribute("class", "metric-bar");
+        bar.setAttribute("x", (top[0] - barWidth / 2).toFixed(2));
+        bar.setAttribute("y", top[1].toFixed(2));
+        bar.setAttribute("width", barWidth.toFixed(2));
+        bar.setAttribute("height", Math.max(8, bottom[1] - top[1]).toFixed(2));
+        bar.setAttribute("rx", "3");
+        const isDecline = index > 0 && chartValues[index] < chartValues[index - 1];
+        bar.setAttribute("fill", isDecline ? "#2d6fa5" : variables.accentColor);
+        bar.style.transformBox = "fill-box";
+        bar.style.transformOrigin = "50% 100%";
+        barGroup.appendChild(bar);
+      });
+
+      const areaPath = document.createElementNS(svgNamespace, "path");
+      const baseLeft = mapPoint(0.15, 0.78);
+      const baseRight = mapPoint(0.92, 0.78);
+      areaPath.setAttribute("d", `M ${baseLeft[0]} ${baseLeft[1]} L ${chartPoints.map((point) => `${point[0]} ${point[1]}`).join(" L ")} L ${baseRight[0]} ${baseRight[1]} Z`);
+      areaPath.setAttribute("fill", variables.accentColor);
+      areaPath.setAttribute("opacity", "0.13");
+      lineGroup.appendChild(areaPath);
+      const linePath = document.createElementNS(svgNamespace, "path");
+      linePath.setAttribute("d", `M ${chartPoints.map((point) => `${point[0]} ${point[1]}`).join(" L ")}`);
+      linePath.setAttribute("fill", "none");
+      linePath.setAttribute("stroke", variables.accentColor);
+      linePath.setAttribute("stroke-width", "7");
+      linePath.setAttribute("stroke-linecap", "round");
+      linePath.setAttribute("stroke-linejoin", "round");
+      lineGroup.appendChild(linePath);
+      chartPoints.forEach((point) => {
+        const dot = document.createElementNS(svgNamespace, "circle");
+        dot.setAttribute("cx", point[0].toFixed(2));
+        dot.setAttribute("cy", point[1].toFixed(2));
+        dot.setAttribute("r", "7");
+        dot.setAttribute("fill", "#ffffff");
+        dot.setAttribute("stroke", variables.accentColor);
+        dot.setAttribute("stroke-width", "4");
+        lineGroup.appendChild(dot);
+      });
+
+      waveform.forEach((value, index) => {
+        const u = 0.15 + (0.77 * index) / (waveform.length - 1);
+        const open = Math.max(0.03, Math.min(0.97, value + (index % 2 === 0 ? -0.045 : 0.04)));
+        const close = Math.max(0.03, Math.min(0.97, value + (index % 3 === 0 ? 0.05 : -0.025)));
+        const high = Math.min(1, Math.max(open, close) + 0.08);
+        const low = Math.max(0, Math.min(open, close) - 0.08);
+        const highPoint = mapPoint(u, 0.76 - high * 0.5);
+        const lowPoint = mapPoint(u, 0.76 - low * 0.5);
+        const openPoint = mapPoint(u, 0.76 - open * 0.5);
+        const closePoint = mapPoint(u, 0.76 - close * 0.5);
+        const color = close >= open ? variables.accentColor : "#246da3";
+        addLine(candlestickGroup, highPoint, lowPoint, { stroke: color, "stroke-width": "4" });
+        const body = document.createElementNS(svgNamespace, "rect");
+        body.setAttribute("class", "metric-candle");
+        body.setAttribute("x", (openPoint[0] - 14).toFixed(2));
+        body.setAttribute("y", Math.min(openPoint[1], closePoint[1]).toFixed(2));
+        body.setAttribute("width", "28");
+        body.setAttribute("height", Math.max(9, Math.abs(openPoint[1] - closePoint[1])).toFixed(2));
+        body.setAttribute("fill", color);
+        body.style.transformBox = "fill-box";
+        body.style.transformOrigin = "50% 100%";
+        candlestickGroup.appendChild(body);
+      });
+
+      const modeGroups = { bar: barGroup, line: lineGroup, candlestick: candlestickGroup };
+      Object.entries(modeGroups).forEach(([mode, group]) => {
+        group.style.opacity = mode === activeMode ? "1" : "0";
+      });
+
+      const counterState = { value: Number(variables.startValue) || 0 };
+      const heroValue = document.getElementById("hero-value");
+      const reportGhost = document.getElementById("report-ghost");
+
+      function formatNumber(value) {
+        return Number(value).toLocaleString("zh-CN", { maximumFractionDigits: Number.isInteger(Number(variables.targetValue)) ? 0 : 1 });
+      }
+
+      function formatAxis(value) {
+        const scaled = Number(value) / Math.max(1, Number(variables.axisDivisor) || 1);
+        if (Number.isInteger(scaled)) return scaled.toLocaleString("zh-CN");
+        return scaled.toFixed(1).replace(/\.0$/, "");
+      }
+
+      function renderCounter() {
+        const text = formatNumber(counterState.value);
+        heroValue.textContent = text;
+        reportGhost.textContent = `${variables.prefix}${text}${variables.unit}`;
+      }
+      renderCounter();
+
+      window.__timelines = window.__timelines || {};
+      const timeline = gsap.timeline({ paused: true });
+      timeline.fromTo("#hero-layer", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0);
+      timeline.fromTo("#report-paper, #chart-content, #report-ghost", { opacity: 0, y: 42 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, 0);
+
+      const valueWave = [0.08, 0.05, 0.2, 0.16, 0.36, 0.3, 0.55, 0.48, 0.72, 0.65, 0.88, 0.82, 1];
+      const segmentDuration = 0.17;
+      valueWave.forEach((fraction, index) => {
+        const value = variables.startValue + (variables.targetValue - variables.startValue) * fraction;
+        timeline.to(counterState, {
+          value,
+          duration: segmentDuration,
+          ease: index % 2 === 0 ? "power2.out" : "power1.inOut",
+          onUpdate: renderCounter,
+        }, 0.3 + index * segmentDuration);
+      });
+
+      const markerStart = chartPoints[0];
+      document.getElementById("marker-line").setAttribute("x1", markerStart[0]);
+      document.getElementById("marker-line").setAttribute("x2", markerStart[0]);
+      document.getElementById("marker-dot").setAttribute("cx", markerStart[0]);
+      document.getElementById("marker-dot").setAttribute("cy", markerStart[1]);
+      chartPoints.slice(1).forEach((point, index) => {
+        const previous = chartPoints[index];
+        timeline.to("#chart-marker", {
+          x: point[0] - markerStart[0],
+          y: point[1] - markerStart[1],
+          duration: 0.12,
+          ease: "power1.inOut",
+        }, 0.4 + index * 0.12);
+      });
+
+      if (activeMode === "bar") {
+        timeline.fromTo(".metric-bar", { scaleY: 0, opacity: 0.2 }, {
+          scaleY: 1,
+          opacity: 1,
+          duration: 0.72,
+          stagger: 0.055,
+          ease: "back.out(1.25)",
+        }, 0.22);
+      } else if (activeMode === "line") {
+        timeline.fromTo("#line-group", { x: -90, opacity: 0 }, { x: 0, opacity: 1, duration: 1.45, ease: "power3.out" }, 0.2);
+      } else {
+        timeline.fromTo(".metric-candle", { scaleY: 0, opacity: 0.2 }, {
+          scaleY: 1,
+          opacity: 1,
+          duration: 0.62,
+          stagger: 0.06,
+          ease: "power3.out",
+        }, 0.22);
+      }
+
+      timeline.to(".hero-row", { color: variables.accentColor, duration: 0.75, ease: "power1.inOut" }, 1.0);
+      timeline.to(".hero-row", { scale: 1.035, duration: 0.18, ease: "power3.out" }, 1.45);
+      timeline.to(".hero-row", { scale: 1, duration: 0.22, ease: "back.out(1.4)" }, 1.63);
+      timeline.to("#chart-content", { x: -34, duration: 2.55, ease: "none" }, 0.35);
+      window.__timelines["massive-metric-report"] = timeline;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "duration": 48,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#node-2010-start .media-shell", "bySec": 1.4 },
+    { "kind": "keepsMoving", "withinSelector": "#viewport", "maxStaticSec": 5 }
+  ]
+}

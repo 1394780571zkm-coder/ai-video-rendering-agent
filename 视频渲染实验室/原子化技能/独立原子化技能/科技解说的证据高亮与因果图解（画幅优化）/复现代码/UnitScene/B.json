@@ -1,0 +1,1796 @@
+[
+  {
+    "type": "scene",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11.8,
+    "background": "#F2F2F0",
+    "responsive": {
+      "width": 1280,
+      "height": 720,
+      "regions": {
+        "paperMeta": {
+          "box": [
+            68,
+            50,
+            1146,
+            52
+          ],
+          "tall": [
+            6,
+            5,
+            88,
+            5
+          ],
+          "square": [
+            6,
+            5,
+            88,
+            6
+          ],
+          "vertical": false,
+          "wide": [
+            5.3125,
+            6.944444444444445,
+            89.53125,
+            7.222222222222222
+          ]
+        },
+        "paperTitle": {
+          "box": [
+            68,
+            103,
+            1144,
+            84
+          ],
+          "tall": [
+            6,
+            13,
+            88,
+            13
+          ],
+          "square": [
+            6,
+            14,
+            88,
+            11
+          ],
+          "vertical": false,
+          "wide": [
+            5.3125,
+            14.305555555555555,
+            89.375,
+            11.666666666666666
+          ],
+          "tallBox": [
+            68,
+            103,
+            565,
+            154
+          ]
+        },
+        "darkMeta": {
+          "box": [
+            68,
+            50,
+            1146,
+            52
+          ],
+          "tall": [
+            6,
+            5,
+            88,
+            5
+          ],
+          "square": [
+            6,
+            5,
+            88,
+            6
+          ],
+          "vertical": false,
+          "wide": [
+            5.3125,
+            6.944444444444445,
+            89.53125,
+            7.222222222222222
+          ]
+        },
+        "darkTitle": {
+          "box": [
+            68,
+            103,
+            488,
+            84
+          ],
+          "tall": [
+            6,
+            13,
+            88,
+            10
+          ],
+          "square": [
+            6,
+            14,
+            45,
+            10
+          ],
+          "vertical": false,
+          "wide": [
+            5,
+            14,
+            39,
+            12
+          ]
+        },
+        "strip": {
+          "box": [
+            0,
+            0,
+            300,
+            30
+          ],
+          "tall": [
+            6,
+            33,
+            64,
+            4
+          ]
+        },
+        "note": {
+          "box": [
+            0,
+            0,
+            300,
+            48
+          ],
+          "tall": [
+            6,
+            76,
+            70,
+            8
+          ]
+        },
+        "record": {
+          "box": [
+            65,
+            210,
+            1150,
+            384
+          ],
+          "tall": [
+            5,
+            38,
+            90,
+            25
+          ],
+          "square": [
+            5,
+            30,
+            90,
+            39
+          ],
+          "vertical": false,
+          "wide": [
+            5.078125,
+            29.166666666666664,
+            89.84375,
+            53.33333333333333
+          ]
+        },
+        "condition": {
+          "box": [
+            65,
+            598,
+            630,
+            71
+          ],
+          "tall": [
+            6,
+            65,
+            87,
+            8
+          ],
+          "square": [
+            6,
+            72,
+            70,
+            12
+          ],
+          "vertical": false,
+          "wide": [
+            5.078125,
+            83.05555555555556,
+            49.21875,
+            9.86111111111111
+          ]
+        },
+        "array": {
+          "box": [
+            65,
+            215,
+            482,
+            435
+          ],
+          "tall": [
+            13,
+            27,
+            74,
+            31
+          ],
+          "square": [
+            5,
+            31,
+            42,
+            48
+          ],
+          "vertical": false,
+          "wide": [
+            5.078125,
+            29.86111111111111,
+            37.65625,
+            60.416666666666664
+          ]
+        },
+        "branches": {
+          "box": [
+            537,
+            217,
+            680,
+            245
+          ],
+          "tall": [
+            6,
+            61,
+            88,
+            18
+          ],
+          "square": [
+            48,
+            34,
+            48,
+            22
+          ],
+          "vertical": false,
+          "wide": [
+            41.953125,
+            30.13888888888889,
+            53.125,
+            34.02777777777778
+          ]
+        },
+        "saving": {
+          "box": [
+            680,
+            490,
+            539,
+            145
+          ],
+          "tall": [
+            13,
+            82,
+            74,
+            13
+          ],
+          "square": [
+            51,
+            59,
+            44,
+            18
+          ],
+          "vertical": false,
+          "wide": [
+            53.125,
+            68.05555555555556,
+            42.109375,
+            20.13888888888889
+          ]
+        }
+      }
+    }
+  },
+  {
+    "type": "camera",
+    "id": "lens",
+    "name": "镜头",
+    "keys": [
+      {
+        "t": 0,
+        "scale": 1
+      },
+      {
+        "t": 4.9,
+        "scale": 1.018,
+        "ease": "smooth"
+      },
+      {
+        "t": 5.5,
+        "scale": 1
+      },
+      {
+        "t": 11.8,
+        "scale": 1.025,
+        "ease": "smooth"
+      }
+    ]
+  },
+  {
+    "id": "paperGrid",
+    "name": "瓷白背景 · 暖灰方格",
+    "type": "rect",
+    "role": "background",
+    "x": 0,
+    "y": 0,
+    "width": 1280,
+    "height": 720,
+    "gridSpacing": 48,
+    "gridWidth": 1.2,
+    "color": "#C1C2BB",
+    "opacity": 0.52,
+    "end": 5.1
+  },
+  {
+    "id": "v2",
+    "name": "工业视觉   /   传输策略",
+    "group": "工业视觉   /   传输策略",
+    "type": "rect",
+    "x": 71,
+    "y": 60,
+    "color": "#8A171A",
+    "start": 0,
+    "end": 5.1,
+    "width": 9,
+    "height": 24,
+    "region": "paperMeta"
+  },
+  {
+    "id": "v3",
+    "name": "工业视觉   /   传输策略",
+    "group": "工业视觉   /   传输策略",
+    "type": "text",
+    "x": 94,
+    "y": 60,
+    "color": "#636365",
+    "start": 0,
+    "end": 5.1,
+    "text": "工业视觉   /   传输策略",
+    "fontSize": 21,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 600,
+    "align": "left",
+    "region": "paperMeta"
+  },
+  {
+    "id": "v4",
+    "name": "相机拍下的每一帧，都要上传吗？",
+    "group": "工业视觉   /   传输策略",
+    "type": "text",
+    "x": 68,
+    "y": 111,
+    "color": "#19191B",
+    "start": 0,
+    "end": 5.1,
+    "text": "相机拍下的每一帧，都要上传吗？",
+    "fontSize": 56,
+    "font": "\"SimSun\",\"Songti SC\",serif",
+    "weight": 900,
+    "align": "left",
+    "breakAt": 9,
+    "lineHeight": 75,
+    "region": "paperTitle"
+  },
+  {
+    "id": "v7",
+    "name": "边缘筛选记录",
+    "group": "边缘筛选记录",
+    "type": "path",
+    "x": 70,
+    "y": 225,
+    "color": "#1A191413",
+    "start": 0.15,
+    "end": 5.1,
+    "d": "M17 0 H1123 Q1140 0 1140 17 V347 Q1140 364 1123 364 H17 Q0 364 0 347 V17 Q0 0 17 0Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "shadow": {
+      "color": "#00000066",
+      "blur": 20,
+      "y": 10
+    },
+    "edgeColor": "#FFFFFF40",
+    "edgeWidth": 1.5,
+    "opacity": 0,
+    "region": "record"
+  },
+  {
+    "id": "v8",
+    "name": "边缘筛选记录",
+    "group": "边缘筛选记录",
+    "type": "path",
+    "x": 70,
+    "y": 217,
+    "color": "#FFFFFF",
+    "start": 0.15,
+    "end": 5.1,
+    "d": "M17 0 H1123 Q1140 0 1140 17 V347 Q1140 364 1123 364 H17 Q0 364 0 347 V17 Q0 0 17 0Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "shadow": {
+      "color": "#19121937",
+      "blur": 32,
+      "y": 14
+    },
+    "edgeColor": "#FFFFFF",
+    "edgeWidth": 3,
+    "region": "record"
+  },
+  {
+    "id": "v9",
+    "name": "产线相机   /   采集设置",
+    "group": "边缘筛选记录",
+    "type": "text",
+    "x": 110,
+    "y": 257,
+    "color": "#636365",
+    "start": 0.37,
+    "end": 5.1,
+    "text": "产线相机   /   采集设置",
+    "fontSize": 25,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "record"
+  },
+  {
+    "id": "v10",
+    "name": "CAM   01",
+    "group": "边缘筛选记录",
+    "type": "text",
+    "x": 1043,
+    "y": 257,
+    "color": "#636365",
+    "start": 0.38,
+    "end": 5.1,
+    "text": "CAM   01",
+    "fontSize": 22,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "record"
+  },
+  {
+    "id": "v11",
+    "name": "边缘筛选记录",
+    "group": "边缘筛选记录",
+    "type": "rect",
+    "x": 110,
+    "y": 308,
+    "color": "#DDDFDB",
+    "start": 0.46,
+    "end": 5.1,
+    "width": 1055,
+    "height": 2,
+    "fillWindow": [
+      0,
+      0.4
+    ],
+    "region": "record"
+  },
+  {
+    "id": "v12",
+    "name": "01",
+    "group": "边缘筛选记录",
+    "type": "text",
+    "x": 111,
+    "y": 357,
+    "color": "#8A171A",
+    "start": 0.58,
+    "end": 5.1,
+    "text": "01",
+    "fontSize": 22,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "record"
+  },
+  {
+    "id": "v13",
+    "name": "边缘筛选记录",
+    "group": "边缘筛选记录",
+    "type": "rect",
+    "x": 450,
+    "y": 342,
+    "color": "#FFD5C4",
+    "start": 1.19,
+    "end": 5.1,
+    "width": 140,
+    "height": 55,
+    "fillWindow": [
+      0,
+      0.48
+    ],
+    "region": "record"
+  },
+  {
+    "id": "v14",
+    "name": "相机每秒采集 100 帧图像",
+    "group": "边缘筛选记录",
+    "type": "text",
+    "x": 186,
+    "y": 349,
+    "color": "#19191B",
+    "start": 0.64,
+    "end": 5.1,
+    "text": "相机每秒采集 100 帧图像",
+    "fontSize": 44,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "record"
+  },
+  {
+    "id": "v15",
+    "name": "边缘筛选记录",
+    "group": "边缘筛选记录",
+    "type": "rect",
+    "x": 112,
+    "y": 412,
+    "color": "#E4E6E3",
+    "start": 1.61,
+    "end": 5.1,
+    "width": 1053,
+    "height": 1,
+    "fillWindow": [
+      0,
+      0.36
+    ],
+    "region": "record"
+  },
+  {
+    "id": "v16",
+    "name": "02",
+    "group": "边缘筛选记录",
+    "type": "text",
+    "x": 111,
+    "y": 446,
+    "color": "#8A171A",
+    "start": 1.83,
+    "end": 5.1,
+    "text": "02",
+    "fontSize": 22,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "record"
+  },
+  {
+    "id": "v17",
+    "name": "边缘筛选记录",
+    "group": "边缘筛选记录",
+    "type": "rect",
+    "x": 573,
+    "y": 432,
+    "color": "#FFD5C4",
+    "start": 2.51,
+    "end": 5.1,
+    "width": 354,
+    "height": 55,
+    "fillWindow": [
+      0,
+      0.51
+    ],
+    "region": "record"
+  },
+  {
+    "id": "v18",
+    "name": "设备先在本地筛选，只上传其中 10 帧",
+    "group": "边缘筛选记录",
+    "type": "text",
+    "x": 186,
+    "y": 437,
+    "color": "#19191B",
+    "start": 1.94,
+    "end": 5.1,
+    "text": "设备先在本地筛选，只上传其中 10 帧",
+    "fontSize": 44,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "record"
+  },
+  {
+    "id": "v19",
+    "name": "计算口径",
+    "group": "计算口径",
+    "type": "path",
+    "x": 70,
+    "y": 602,
+    "color": "#19191B",
+    "start": 3.28,
+    "end": 5.1,
+    "d": "M9 0 H608 Q617 0 617 9 V53 Q617 62 608 62 H9 Q0 62 0 53 V9 Q0 0 9 0Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "shadow": {
+      "color": "#00000066",
+      "blur": 20,
+      "y": 10
+    },
+    "edgeColor": "#FFFFFF40",
+    "edgeWidth": 1.5,
+    "region": "condition"
+  },
+  {
+    "id": "v20",
+    "name": "比较条件",
+    "group": "计算口径",
+    "type": "text",
+    "x": 93,
+    "y": 617,
+    "color": "#FFCA9A",
+    "start": 3.34,
+    "end": 5.1,
+    "text": "比较条件",
+    "fontSize": 26,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "condition"
+  },
+  {
+    "id": "v21",
+    "name": "每帧大小相同，忽略额外开销",
+    "group": "计算口径",
+    "type": "text",
+    "x": 240,
+    "y": 618,
+    "color": "#FFFFFF",
+    "start": 3.54,
+    "end": 5.1,
+    "text": "每帧大小相同，忽略额外开销",
+    "fontSize": 25,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 500,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "condition"
+  },
+  {
+    "id": "v22",
+    "name": "明暗切换",
+    "group": "明暗切换",
+    "type": "rect",
+    "x": 0,
+    "y": 0,
+    "color": "#131416",
+    "start": 5.1,
+    "width": 1280,
+    "height": 720,
+    "role": "background"
+  },
+  {
+    "id": "inkGrid",
+    "name": "墨黑背景 · 蓝灰方格",
+    "type": "rect",
+    "role": "background",
+    "x": 0,
+    "y": 0,
+    "width": 1280,
+    "height": 720,
+    "gridSpacing": 48,
+    "gridWidth": 1.2,
+    "color": "#43484E",
+    "opacity": 0.39,
+    "start": 5.1
+  },
+  {
+    "id": "v23",
+    "name": "边缘筛选   /   每秒 100 帧",
+    "group": "边缘筛选   /   每秒 100 帧",
+    "type": "rect",
+    "x": 71,
+    "y": 60,
+    "color": "#F3A598",
+    "start": 5.1,
+    "width": 9,
+    "height": 24,
+    "region": "darkMeta"
+  },
+  {
+    "id": "v24",
+    "name": "边缘筛选   /   每秒 100 帧",
+    "group": "边缘筛选   /   每秒 100 帧",
+    "type": "text",
+    "x": 94,
+    "y": 60,
+    "color": "#CCCBCA",
+    "start": 5.1,
+    "text": "边缘筛选   /   每秒 100 帧",
+    "fontSize": 21,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 600,
+    "align": "left",
+    "region": "darkMeta"
+  },
+  {
+    "id": "v25",
+    "name": "把筛选留在本地",
+    "group": "边缘筛选   /   每秒 100 帧",
+    "type": "text",
+    "x": 68,
+    "y": 111,
+    "color": "#FFFFFF",
+    "start": 5.1,
+    "text": "把筛选留在本地",
+    "fontSize": 56,
+    "font": "\"SimSun\",\"Songti SC\",serif",
+    "weight": 900,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "y": 8,
+        "opacity": 1
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "lineHeight": 75,
+    "region": "darkTitle"
+  },
+  {
+    "id": "v28",
+    "name": "采集阵列",
+    "group": "采集阵列",
+    "type": "path",
+    "x": 70,
+    "y": 221,
+    "color": "#25262A",
+    "start": 5.1,
+    "d": "M18 0 H449 Q467 0 467 18 V403 Q467 421 449 421 H18 Q0 421 0 403 V18 Q0 0 18 0Z",
+    "keys": [
+      {
+        "t": 0,
+        "y": 10,
+        "opacity": 1
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "shadow": {
+      "color": "#00000066",
+      "blur": 20,
+      "y": 10
+    },
+    "edgeColor": "#FFFFFF40",
+    "edgeWidth": 1.5,
+    "region": "array"
+  },
+  {
+    "id": "v29",
+    "name": "采集阵列",
+    "group": "采集阵列",
+    "type": "path",
+    "x": 135,
+    "y": 250,
+    "color": "#FFCA9A",
+    "start": 5.29,
+    "d": "M0 0h24v24h-24ZM35 0h24v24h-24ZM70 0h24v24h-24ZM105 0h24v24h-24ZM140 0h24v24h-24ZM175 0h24v24h-24ZM210 0h24v24h-24ZM245 0h24v24h-24ZM280 0h24v24h-24ZM315 0h24v24h-24Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 10
+      },
+      {
+        "t": 0.24,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "array"
+  },
+  {
+    "id": "v30",
+    "name": "采集阵列",
+    "group": "采集阵列",
+    "type": "path",
+    "x": 135,
+    "y": 282,
+    "color": "#FFFFFF",
+    "start": 5.354,
+    "d": "M0 0h24v24h-24ZM35 0h24v24h-24ZM70 0h24v24h-24ZM105 0h24v24h-24ZM140 0h24v24h-24ZM175 0h24v24h-24ZM210 0h24v24h-24ZM245 0h24v24h-24ZM280 0h24v24h-24ZM315 0h24v24h-24Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 10
+      },
+      {
+        "t": 0.24,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      },
+      {
+        "t": 1.35,
+        "opacity": 1
+      },
+      {
+        "t": 1.77,
+        "opacity": 0.17,
+        "ease": "smooth"
+      }
+    ],
+    "region": "array"
+  },
+  {
+    "id": "v31",
+    "name": "采集阵列",
+    "group": "采集阵列",
+    "type": "path",
+    "x": 135,
+    "y": 314,
+    "color": "#FFFFFF",
+    "start": 5.418,
+    "d": "M0 0h24v24h-24ZM35 0h24v24h-24ZM70 0h24v24h-24ZM105 0h24v24h-24ZM140 0h24v24h-24ZM175 0h24v24h-24ZM210 0h24v24h-24ZM245 0h24v24h-24ZM280 0h24v24h-24ZM315 0h24v24h-24Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 10
+      },
+      {
+        "t": 0.24,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      },
+      {
+        "t": 1.35,
+        "opacity": 1
+      },
+      {
+        "t": 1.77,
+        "opacity": 0.17,
+        "ease": "smooth"
+      }
+    ],
+    "region": "array"
+  },
+  {
+    "id": "v32",
+    "name": "采集阵列",
+    "group": "采集阵列",
+    "type": "path",
+    "x": 135,
+    "y": 346,
+    "color": "#FFFFFF",
+    "start": 5.482,
+    "d": "M0 0h24v24h-24ZM35 0h24v24h-24ZM70 0h24v24h-24ZM105 0h24v24h-24ZM140 0h24v24h-24ZM175 0h24v24h-24ZM210 0h24v24h-24ZM245 0h24v24h-24ZM280 0h24v24h-24ZM315 0h24v24h-24Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 10
+      },
+      {
+        "t": 0.24,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      },
+      {
+        "t": 1.35,
+        "opacity": 1
+      },
+      {
+        "t": 1.77,
+        "opacity": 0.17,
+        "ease": "smooth"
+      }
+    ],
+    "region": "array"
+  },
+  {
+    "id": "v33",
+    "name": "采集阵列",
+    "group": "采集阵列",
+    "type": "path",
+    "x": 135,
+    "y": 378,
+    "color": "#FFFFFF",
+    "start": 5.546,
+    "d": "M0 0h24v24h-24ZM35 0h24v24h-24ZM70 0h24v24h-24ZM105 0h24v24h-24ZM140 0h24v24h-24ZM175 0h24v24h-24ZM210 0h24v24h-24ZM245 0h24v24h-24ZM280 0h24v24h-24ZM315 0h24v24h-24Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 10
+      },
+      {
+        "t": 0.24,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      },
+      {
+        "t": 1.35,
+        "opacity": 1
+      },
+      {
+        "t": 1.77,
+        "opacity": 0.17,
+        "ease": "smooth"
+      }
+    ],
+    "region": "array"
+  },
+  {
+    "id": "v34",
+    "name": "采集阵列",
+    "group": "采集阵列",
+    "type": "path",
+    "x": 135,
+    "y": 410,
+    "color": "#FFFFFF",
+    "start": 5.61,
+    "d": "M0 0h24v24h-24ZM35 0h24v24h-24ZM70 0h24v24h-24ZM105 0h24v24h-24ZM140 0h24v24h-24ZM175 0h24v24h-24ZM210 0h24v24h-24ZM245 0h24v24h-24ZM280 0h24v24h-24ZM315 0h24v24h-24Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 10
+      },
+      {
+        "t": 0.24,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      },
+      {
+        "t": 1.35,
+        "opacity": 1
+      },
+      {
+        "t": 1.77,
+        "opacity": 0.17,
+        "ease": "smooth"
+      }
+    ],
+    "region": "array"
+  },
+  {
+    "id": "v35",
+    "name": "采集阵列",
+    "group": "采集阵列",
+    "type": "path",
+    "x": 135,
+    "y": 442,
+    "color": "#FFFFFF",
+    "start": 5.674,
+    "d": "M0 0h24v24h-24ZM35 0h24v24h-24ZM70 0h24v24h-24ZM105 0h24v24h-24ZM140 0h24v24h-24ZM175 0h24v24h-24ZM210 0h24v24h-24ZM245 0h24v24h-24ZM280 0h24v24h-24ZM315 0h24v24h-24Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 10
+      },
+      {
+        "t": 0.24,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      },
+      {
+        "t": 1.35,
+        "opacity": 1
+      },
+      {
+        "t": 1.77,
+        "opacity": 0.17,
+        "ease": "smooth"
+      }
+    ],
+    "region": "array"
+  },
+  {
+    "id": "v36",
+    "name": "采集阵列",
+    "group": "采集阵列",
+    "type": "path",
+    "x": 135,
+    "y": 474,
+    "color": "#FFFFFF",
+    "start": 5.738,
+    "d": "M0 0h24v24h-24ZM35 0h24v24h-24ZM70 0h24v24h-24ZM105 0h24v24h-24ZM140 0h24v24h-24ZM175 0h24v24h-24ZM210 0h24v24h-24ZM245 0h24v24h-24ZM280 0h24v24h-24ZM315 0h24v24h-24Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 10
+      },
+      {
+        "t": 0.24,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      },
+      {
+        "t": 1.35,
+        "opacity": 1
+      },
+      {
+        "t": 1.77,
+        "opacity": 0.17,
+        "ease": "smooth"
+      }
+    ],
+    "region": "array"
+  },
+  {
+    "id": "v37",
+    "name": "采集阵列",
+    "group": "采集阵列",
+    "type": "path",
+    "x": 135,
+    "y": 506,
+    "color": "#FFFFFF",
+    "start": 5.802,
+    "d": "M0 0h24v24h-24ZM35 0h24v24h-24ZM70 0h24v24h-24ZM105 0h24v24h-24ZM140 0h24v24h-24ZM175 0h24v24h-24ZM210 0h24v24h-24ZM245 0h24v24h-24ZM280 0h24v24h-24ZM315 0h24v24h-24Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 10
+      },
+      {
+        "t": 0.24,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      },
+      {
+        "t": 1.35,
+        "opacity": 1
+      },
+      {
+        "t": 1.77,
+        "opacity": 0.17,
+        "ease": "smooth"
+      }
+    ],
+    "region": "array"
+  },
+  {
+    "id": "v38",
+    "name": "采集阵列",
+    "group": "采集阵列",
+    "type": "path",
+    "x": 135,
+    "y": 538,
+    "color": "#FFFFFF",
+    "start": 5.866,
+    "d": "M0 0h24v24h-24ZM35 0h24v24h-24ZM70 0h24v24h-24ZM105 0h24v24h-24ZM140 0h24v24h-24ZM175 0h24v24h-24ZM210 0h24v24h-24ZM245 0h24v24h-24ZM280 0h24v24h-24ZM315 0h24v24h-24Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 10
+      },
+      {
+        "t": 0.24,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      },
+      {
+        "t": 1.35,
+        "opacity": 1
+      },
+      {
+        "t": 1.77,
+        "opacity": 0.17,
+        "ease": "smooth"
+      }
+    ],
+    "region": "array"
+  },
+  {
+    "id": "v39",
+    "name": "每个方块代表一帧",
+    "group": "采集阵列",
+    "type": "text",
+    "x": 135,
+    "y": 585,
+    "color": "#CCCBCA",
+    "start": 6,
+    "text": "每个方块代表一帧",
+    "fontSize": 21,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 500,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "array"
+  },
+  {
+    "id": "v40",
+    "name": "上传路径",
+    "group": "上传路径",
+    "type": "rect",
+    "x": 540,
+    "y": 260,
+    "color": "#FFCA9A",
+    "start": 6.91,
+    "width": 114,
+    "height": 4,
+    "fillWindow": [
+      0,
+      0.42
+    ],
+    "region": "branches"
+  },
+  {
+    "id": "v41",
+    "name": "上传路径",
+    "group": "上传路径",
+    "type": "path",
+    "x": 652,
+    "y": 252,
+    "color": "#FFCA9A",
+    "start": 7.22,
+    "d": "M0 0L18 10L0 20Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 0
+      },
+      {
+        "t": 0.14,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "branches"
+  },
+  {
+    "id": "v42",
+    "name": "上传路径",
+    "group": "上传路径",
+    "type": "path",
+    "x": 687,
+    "y": 222,
+    "color": "#8A171A",
+    "start": 7.23,
+    "d": "M13 0 H510 Q523 0 523 13 V97 Q523 110 510 110 H13 Q0 110 0 97 V13 Q0 0 13 0Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "shadow": {
+      "color": "#00000066",
+      "blur": 20,
+      "y": 10
+    },
+    "edgeColor": "#F7B5A4",
+    "edgeWidth": 2,
+    "region": "branches"
+  },
+  {
+    "id": "v43",
+    "name": "上传",
+    "group": "上传路径",
+    "type": "text",
+    "x": 720,
+    "y": 256,
+    "color": "#FFFFFF",
+    "start": 7.31,
+    "text": "上传",
+    "fontSize": 30,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "branches"
+  },
+  {
+    "id": "v44",
+    "name": "10",
+    "group": "上传路径",
+    "type": "text",
+    "x": 989,
+    "y": 237,
+    "color": "#FFFFFF",
+    "start": 7.43,
+    "text": "10",
+    "fontSize": 62,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 800,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "branches"
+  },
+  {
+    "id": "v45",
+    "name": "帧",
+    "group": "上传路径",
+    "type": "text",
+    "x": 1116,
+    "y": 263,
+    "color": "#FFFFFF",
+    "start": 7.49,
+    "text": "帧",
+    "fontSize": 26,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "branches"
+  },
+  {
+    "id": "v46",
+    "name": "本地处理路径",
+    "group": "本地处理路径",
+    "type": "rect",
+    "x": 540,
+    "y": 399,
+    "color": "#7E8D91",
+    "start": 7.75,
+    "width": 114,
+    "height": 4,
+    "fillWindow": [
+      0,
+      0.42
+    ],
+    "region": "branches"
+  },
+  {
+    "id": "v47",
+    "name": "本地处理路径",
+    "group": "本地处理路径",
+    "type": "path",
+    "x": 652,
+    "y": 391,
+    "color": "#7E8D91",
+    "start": 8.06,
+    "d": "M0 0L18 10L0 20Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 0
+      },
+      {
+        "t": 0.14,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "branches"
+  },
+  {
+    "id": "v48",
+    "name": "本地处理路径",
+    "group": "本地处理路径",
+    "type": "path",
+    "x": 687,
+    "y": 351,
+    "color": "#25262A",
+    "start": 8.08,
+    "d": "M13 0 H510 Q523 0 523 13 V90 Q523 103 510 103 H13 Q0 103 0 90 V13 Q0 0 13 0Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "shadow": {
+      "color": "#00000066",
+      "blur": 20,
+      "y": 10
+    },
+    "edgeColor": "#FFFFFF40",
+    "edgeWidth": 1.5,
+    "region": "branches"
+  },
+  {
+    "id": "v49",
+    "name": "留在本地",
+    "group": "本地处理路径",
+    "type": "text",
+    "x": 720,
+    "y": 385,
+    "color": "#FFFFFF",
+    "start": 8.16,
+    "text": "留在本地",
+    "fontSize": 29,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "branches"
+  },
+  {
+    "id": "v50",
+    "name": "90",
+    "group": "本地处理路径",
+    "type": "text",
+    "x": 989,
+    "y": 366,
+    "color": "#FFFFFF",
+    "start": 8.3,
+    "text": "90",
+    "fontSize": 60,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 800,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "branches"
+  },
+  {
+    "id": "v51",
+    "name": "帧",
+    "group": "本地处理路径",
+    "type": "text",
+    "x": 1116,
+    "y": 391,
+    "color": "#CCCBCA",
+    "start": 8.36,
+    "text": "帧",
+    "fontSize": 26,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "branches"
+  },
+  {
+    "id": "v52",
+    "name": "上传量降幅",
+    "group": "上传量降幅",
+    "type": "rect",
+    "x": 688,
+    "y": 497,
+    "color": "#535050",
+    "start": 8.75,
+    "width": 517,
+    "height": 2,
+    "fillWindow": [
+      0,
+      0.4
+    ],
+    "region": "saving"
+  },
+  {
+    "id": "v53",
+    "name": "上传量减少",
+    "group": "上传量降幅",
+    "type": "text",
+    "x": 692,
+    "y": 562,
+    "color": "#FFFFFF",
+    "start": 8.98,
+    "text": "上传量减少",
+    "fontSize": 33,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "saving"
+  },
+  {
+    "id": "v54",
+    "name": "90%",
+    "group": "上传量降幅",
+    "type": "text",
+    "x": 929,
+    "y": 524,
+    "color": "#FFCA9A",
+    "start": 9.26,
+    "text": "90%",
+    "fontSize": 94,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 800,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "saving"
+  },
+  {
+    "id": "readingGuide",
+    "type": "text",
+    "text": "02    /    本地采集与上传",
+    "x": 0,
+    "y": 0,
+    "fontSize": 22,
+    "weight": 700,
+    "color": "#89191B",
+    "name": "竖版阅读提示",
+    "group": "视觉采集",
+    "onlyLayout": "tall",
+    "start": 0.2,
+    "end": 4.9,
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 0.5,
+        "opacity": 1
+      }
+    ],
+    "region": "strip"
+  },
+  {
+    "id": "questionNote",
+    "type": "text",
+    "text": "先筛选，再传输",
+    "x": 0,
+    "y": 0,
+    "fontSize": 33,
+    "weight": 700,
+    "color": "#242426",
+    "name": "竖版证据提示",
+    "group": "视觉采集",
+    "onlyLayout": "tall",
+    "start": 3.58,
+    "end": 4.9,
+    "keys": [
+      {
+        "t": 0,
+        "y": 10,
+        "opacity": 0
+      },
+      {
+        "t": 0.4,
+        "y": 0,
+        "opacity": 1
+      }
+    ],
+    "region": "note"
+  },
+  {
+    "id": "v5",
+    "name": "示意数据标识",
+    "group": "示意数据标识",
+    "type": "path",
+    "x": 1060,
+    "y": 54,
+    "color": "#19191B",
+    "start": 0,
+    "end": 5.1,
+    "d": "M8 0 H143 Q151 0 151 8 V35 Q151 43 143 43 H8 Q0 43 0 35 V8 Q0 0 8 0Z",
+    "shadow": {
+      "color": "#00000066",
+      "blur": 20,
+      "y": 10
+    },
+    "edgeColor": "#FFFFFF40",
+    "edgeWidth": 1.5,
+    "region": "paperMeta"
+  },
+  {
+    "id": "v6",
+    "name": "示意数据",
+    "group": "示意数据标识",
+    "type": "text",
+    "x": 1087,
+    "y": 63,
+    "color": "#FFCA9A",
+    "start": 0,
+    "end": 5.1,
+    "text": "示意数据",
+    "fontSize": 23,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "region": "paperMeta"
+  },
+  {
+    "id": "v26",
+    "name": "示意数据标识",
+    "group": "示意数据标识",
+    "type": "path",
+    "x": 1060,
+    "y": 54,
+    "color": "#25262A",
+    "start": 5.1,
+    "d": "M8 0 H143 Q151 0 151 8 V35 Q151 43 143 43 H8 Q0 43 0 35 V8 Q0 0 8 0Z",
+    "shadow": {
+      "color": "#00000066",
+      "blur": 20,
+      "y": 10
+    },
+    "edgeColor": "#FFFFFF40",
+    "edgeWidth": 1.5,
+    "region": "darkMeta"
+  },
+  {
+    "id": "v27",
+    "name": "示意数据",
+    "group": "示意数据标识",
+    "type": "text",
+    "x": 1087,
+    "y": 63,
+    "color": "#FFCA9A",
+    "start": 5.1,
+    "text": "示意数据",
+    "fontSize": 23,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "region": "darkMeta"
+  }
+]

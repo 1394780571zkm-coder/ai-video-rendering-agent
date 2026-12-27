@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>固定排行点名弹出柱状图</title>
+    <link rel="stylesheet" href="assets/styles/chart-shell.css" />
+    <script src="assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+    <script src="data.generated.js"></script>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="fixed-rank-popout-bar-chart"
+      data-start="0"
+      data-duration="10"
+      data-fps="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <section id="chart-scene" class="clip" data-start="0" data-duration="10" data-track-index="1">
+        <div class="scene-backdrop" data-layout-ignore="true"></div>
+        <svg id="network-world" class="network-world" viewBox="0 0 2004 1164" data-layout-ignore="true" aria-hidden="true">
+          <path d="M18 235 L238 112 L448 246 L662 104 L876 216 L1120 78 L1376 198 L1588 88 L1962 242" />
+          <path d="M-12 776 L212 616 L462 782 L724 578 L996 748 L1244 552 L1512 726 L1788 544 L2030 684" />
+          <path d="M112 1060 L346 862 L598 982 L852 826 L1104 1026 L1374 832 L1640 1002 L1908 816" />
+          <line x1="238" y1="112" x2="212" y2="616" /><line x1="448" y1="246" x2="462" y2="782" />
+          <line x1="876" y1="216" x2="996" y2="748" /><line x1="1376" y1="198" x2="1512" y2="726" />
+          <circle cx="238" cy="112" r="5" /><circle cx="662" cy="104" r="4" /><circle cx="1120" cy="78" r="5" />
+          <circle cx="462" cy="782" r="5" /><circle cx="996" cy="748" r="4" /><circle cx="1512" cy="726" r="5" />
+        </svg>
+        <div class="bg-readout" data-layout-ignore="true" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div id="board-enter" class="board-stage">
+          <div class="board-tilt">
+            <div class="tech-frame" data-layout-ignore="true"></div>
+            <div class="tech-frame-extra" data-layout-ignore="true"></div>
+            <article id="board-surface" class="board-surface">
+              <header class="board-header">
+                <div class="title-stack">
+                  <h1 class="chart-title"><span id="title-prefix"></span><span id="title-accent" class="accent"></span><span id="title-suffix"></span></h1>
+                  <div id="chart-subtitle" class="chart-subtitle"></div>
+                </div>
+                <div class="time-badge">
+                  <strong id="badge-main"></strong>
+                  <span id="badge-sub"></span>
+                </div>
+              </header>
+              <div class="chart-body">
+                <div id="row-layer" class="row-layer"></div>
+                <div class="axis-line" aria-hidden="true"></div>
+                <div id="axis-ticks" class="axis-ticks"></div>
+                <div class="chart-footer">
+                  <span id="footer-left"></span>
+                  <span id="motion-status" class="motion-status"></span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (() => {
+        const data = window.__CHART_DATA__;
+        if (!data) throw new Error("data.generated.js 未生成");
+
+        const escapeHTML = (value) => String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+
+        document.querySelector("#title-prefix").textContent = data.titlePrefix;
+        document.querySelector("#title-accent").textContent = data.titleAccent;
+        document.querySelector("#title-suffix").textContent = data.titleSuffix;
+        document.querySelector("#chart-subtitle").textContent = data.subtitle;
+        document.querySelector("#badge-main").textContent = data.badgeMain;
+        document.querySelector("#badge-sub").textContent = data.badgeSub;
+        document.querySelector("#footer-left").textContent = data.footerLeft;
+        document.querySelector("#motion-status").textContent = data.footerRight;
+
+        document.querySelector("#axis-ticks").innerHTML = data.axisTicks
+          .map((tick) => `<span>${escapeHTML(tick)}分</span>`)
+          .join("");
+
+        document.querySelector("#row-layer").innerHTML = data.rows.map((row, index) => `
+          <div
+            id="row-${escapeHTML(row.id)}"
+            class="rank-row"
+            data-row-id="${escapeHTML(row.id)}"
+            style="top:${index * data.rowStep}px;--bar-from:${escapeHTML(row.colorFrom)};--bar-to:${escapeHTML(row.colorTo)}"
+          >
+            <div id="row-card-${escapeHTML(row.id)}" class="row-card">
+              <div id="rank-glow-${escapeHTML(row.id)}" class="rank-glow"></div>
+              <div class="province-cell">
+                <span class="rank-number">${String(index + 1).padStart(2, "0")}</span>
+                <span class="province-mark">${escapeHTML(row.mark)}</span>
+                <span class="province-name">${escapeHTML(row.label)}</span>
+              </div>
+              <div class="bar-track"><span id="bar-${escapeHTML(row.id)}" class="bar-fill"></span></div>
+              <div class="bar-value"><span id="value-${escapeHTML(row.id)}" class="value-number">${escapeHTML(row.value)}</span>分</div>
+            </div>
+          </div>
+        `).join("");
+
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        tl.addLabel("建立表格", 0.12);
+        tl.fromTo(
+          "#board-enter",
+          { autoAlpha: 0, y: 54, scale: 0.955 },
+          { autoAlpha: 1, y: 0, scale: 1, duration: 0.82, ease: "power4.out" },
+          "建立表格",
+        );
+        tl.fromTo(
+          "#network-world",
+          { x: -18, y: 10, opacity: 0.34 },
+          { x: 18, y: -12, opacity: 0.58, duration: 9.65, ease: "sine.inOut" },
+          0.16,
+        );
+        tl.fromTo(
+          ".chart-title",
+          { autoAlpha: 0, x: -34 },
+          { autoAlpha: 1, x: 0, duration: 0.56, ease: "expo.out" },
+          0.42,
+        );
+        tl.fromTo(
+          ".time-badge",
+          { autoAlpha: 0, x: 28 },
+          { autoAlpha: 1, x: 0, duration: 0.46, ease: "power3.out" },
+          0.58,
+        );
+
+        tl.addLabel("零值快速起跑", data.bootstrapStart);
+
+        data.rows.forEach((row, index) => {
+          const at = 0.4 + index * 0.02;
+          tl.fromTo(
+            `#row-card-${row.id}`,
+            { autoAlpha: 0, x: -28 },
+            { autoAlpha: 1, x: 0, duration: 0.23, ease: "power3.out" },
+            at,
+          );
+          tl.fromTo(
+            `#bar-${row.id}`,
+            { scaleX: 0 },
+            { scaleX: row.ratio, duration: data.bootstrapDuration, ease: "power4.out" },
+            data.bootstrapStart,
+          );
+          tl.fromTo(
+            `#value-${row.id}`,
+            { innerText: 0 },
+            { innerText: row.value, snap: { innerText: 1 }, duration: data.bootstrapDuration, ease: "power4.out" },
+            data.bootstrapStart,
+          );
+        });
+
+        data.mentions.forEach((mention, mentionIndex) => {
+          const target = data.rows.find((row) => row.id === mention.id);
+          const enterAt = mention.at;
+          const settleAt = enterAt + 0.42;
+          const leaveAt = enterAt + mention.hold;
+          const label = `点名-${mentionIndex + 1}-${target.id}`;
+          tl.addLabel(label, enterAt);
+
+          data.rows.forEach((row) => {
+            const selector = `#row-card-${row.id}`;
+            if (row.id === target.id) {
+              tl.to(selector, { x: 38, scale: 1.055, opacity: 1, duration: 0.42, ease: "power4.out" }, enterAt);
+              tl.to(selector, { x: 29, scale: 1.04, duration: 0.22, ease: "sine.out" }, settleAt);
+              tl.to(`#rank-glow-${row.id}`, { opacity: 1, duration: 0.26, ease: "power2.out" }, enterAt + 0.04);
+            } else {
+              tl.to(`#bar-${row.id}`, { opacity: 0.18, duration: 0.28, ease: "power2.out" }, enterAt);
+            }
+          });
+
+          tl.set("#motion-status", { innerText: `正在讲解 · ${target.label}` }, enterAt + 0.03);
+          data.rows.forEach((row) => {
+            const selector = `#row-card-${row.id}`;
+            if (row.id === target.id) {
+              tl.to(selector, { x: 0, scale: 1, opacity: 1, duration: 0.38, ease: "power3.inOut" }, leaveAt);
+              tl.to(`#rank-glow-${row.id}`, { opacity: 0, duration: 0.3, ease: "power2.in" }, leaveAt);
+            } else {
+              tl.to(`#bar-${row.id}`, { opacity: 1, duration: 0.34, ease: "power2.out" }, leaveAt);
+            }
+          });
+          tl.set("#motion-status", { innerText: data.footerRight }, leaveAt + 0.38);
+        });
+
+        tl.seek(0);
+        window.__timelines["fixed-rank-popout-bar-chart"] = tl;
+      })();
+    </script>
+  </body>
+</html>

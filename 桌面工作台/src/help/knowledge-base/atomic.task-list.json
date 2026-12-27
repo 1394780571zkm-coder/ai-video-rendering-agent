@@ -1,0 +1,29 @@
+{
+  "mode": "atomic",
+  "id": "atomic.task-list",
+  "title": "独立任务列表与补素材细节",
+  "scope": "选中的独立复刻任务",
+  "source": "桌面工作台/src/renderer.js",
+  "controls": [
+    {
+      "key": "atomic-job-id",
+      "label": "查看指定任务",
+      "purpose": "打开列表中指定独立任务。"
+    },
+    {
+      "key": "delete-atomic-job-id",
+      "label": "删除独立任务",
+      "purpose": "删除所选独立复刻任务。"
+    },
+    {
+      "key": "atomic-supplement-note",
+      "label": "补充素材用途",
+      "purpose": "说明补充文件的具体用法。"
+    },
+    {
+      "key": "remove-atomic-supplement",
+      "label": "移除补充素材",
+      "purpose": "移除尚未提交的补充素材。"
+    }
+  ]
+}

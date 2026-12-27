@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "composition_id": "paper-stop-motion-stage",
+  "name": "狼来了·小红帽定格纸片舞台",
+  "source_text": "小红帽走在森林小路上，一只站立的拟人狼从她背后一步一步靠近。小红帽还不知道，危险正在缩短距离。",
+  "canvas": {"width": 1920, "height": 1080, "fps": 30},
+  "audio": {"enabled": false},
+  "scenes": [
+    {
+      "id": "wolf-approaches-redhood",
+      "master_id": "wolf-redhood-forest-master-v1",
+      "master_image": "../复现代码/HyperFrames/assets/stage-demo/wolf/source/master-scene.png",
+      "duration_frames": 192,
+      "background": {
+        "id": "forest-background-clean",
+        "image": "../复现代码/HyperFrames/assets/stage-demo/wolf/source/background-clean.png",
+        "z": 0
+      },
+      "actors": [
+        {
+          "id": "wolf",
+          "label": "站立的拟人卡通狼",
+          "image": "../复现代码/HyperFrames/assets/stage-demo/wolf/layers/actor-wolf.png",
+          "z": 28,
+          "role": "pursuer"
+        },
+        {
+          "id": "redhood",
+          "label": "提篮子的小红帽",
+          "image": "../复现代码/HyperFrames/assets/stage-demo/wolf/layers/actor-redhood.png",
+          "z": 31,
+          "role": "unaware-walker"
+        }
+      ],
+      "foreground": [
+        {
+          "id": "foreground-ferns",
+          "label": "遮住脚边的前景蕨叶",
+          "image": "../复现代码/HyperFrames/assets/stage-demo/wolf/layers/foreground-ferns.png",
+          "z": 80,
+          "occludes": ["wolf", "redhood"]
+        }
+      ],
+      "events": [
+        {
+          "type": "idle_rock",
+          "targets": ["redhood"],
+          "start_frame": 0,
+          "duration_frames": 192,
+          "hold_frames": 6,
+          "intensity": 0.32,
+          "evidence": "小红帽走在森林小路上"
+        },
+        {
+          "type": "stepped_traverse",
+          "target": "wolf",
+          "start_frame": 18,
+          "duration_frames": 108,
+          "hold_frames": 6,
+          "from": {"x": -250, "y": 3},
+          "to": {"x": 230, "y": 0},
+          "evidence": "站立的拟人狼从她背后一步一步靠近"
+        },
+        {
+          "type": "camera_focus",
+          "target": "wolf",
+          "start_frame": 92,
+          "duration_frames": 54,
+          "scale": 1.28,
+          "screen": {"x": 0.43, "y": 0.49},
+          "target_offset": {"x": 230, "y": 0},
+          "evidence": "危险正在缩短距离"
+        },
+        {
+          "type": "idle_rock",
+          "targets": ["wolf"],
+          "start_frame": 126,
+          "duration_frames": 66,
+          "hold_frames": 6,
+          "intensity": 0.42,
+          "evidence": "危险正在缩短距离"
+        }
+      ]
+    }
+  ]
+}

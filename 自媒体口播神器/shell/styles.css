@@ -1,0 +1,99 @@
+:root {
+  color-scheme: light;
+  font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", sans-serif;
+  --ink: #0a0a0a;
+  --paper: #f5f3ee;
+  --white: #ffffff;
+  --orange: #ff5a1f;
+  --orange-soft: #fff0e8;
+  --green: #08775e;
+  --line: #d9d6cf;
+  --muted: #77736c;
+  --text: #151515;
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--ink); color: var(--text); }
+body { display: grid; grid-template-rows: 34px minmax(0, 1fr); }
+button { font: inherit; }
+
+.window-titlebar {
+  position: relative;
+  z-index: 1000;
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  height: 34px;
+  border-bottom: 1px solid #dedbd5;
+  color: #171717;
+  background: #fff;
+  user-select: none;
+}
+.window-drag-region { display: flex; min-width: 0; flex: 1; align-items: center; gap: 8px; padding: 0 12px; cursor: default; }
+.window-app-name { overflow: hidden; font-size: 11px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.window-app-section { padding-left: 8px; border-left: 1px solid #e5e1da; color: #9a958d; font-size: 9px; font-weight: 400; white-space: nowrap; }
+.window-controls { display: flex; flex: 0 0 auto; height: 100%; }
+.window-control { position: relative; display: grid; place-items: center; width: 42px; height: 100%; padding: 0; border: 0; border-radius: 0; color: #353535; background: transparent; cursor: pointer; }
+.window-control:hover:not(:disabled) { background: #f0eee9; }
+.window-control.close:hover:not(:disabled) { color: #fff; background: #e5483f; }
+.window-control:focus-visible { z-index: 1; outline: 2px solid var(--orange); outline-offset: -3px; }
+.window-control:disabled { color: #aaa6a0; cursor: default; opacity: .48; }
+.minimize-symbol { width: 9px; height: .8px; background: currentColor; transform: translateY(3px); }
+.maximize-symbol { position: relative; width: 9px; height: 8px; border: 1px solid currentColor; }
+.window-control.restoring .maximize-symbol::before { content: ""; position: absolute; width: 7px; height: 6px; border: 1px solid currentColor; transform: translate(2px, -3px); }
+.window-control.restoring .maximize-symbol { transform: translate(-2px, 2px); background: #fff; }
+.close-symbol::before,.close-symbol::after { content: ""; position: absolute; width: 10px; height: 1px; background: currentColor; }
+.close-symbol::before { transform: rotate(45deg); }
+.close-symbol::after { transform: rotate(-45deg); }
+.app-shell { display: grid; grid-template-columns: 228px minmax(0, 1fr); width: 100%; min-height: 0; height: 100%; padding: 10px 14px 14px 0; background: var(--ink); }
+.sidebar {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 22px;
+  padding: 18px 15px 14px;
+  color: #fff;
+  background: #090909;
+}
+.brand { display: flex; align-items: center; gap: 12px; padding: 4px 6px 14px; border-bottom: 1px solid #2c2c2c; }
+.brand-mark {
+  display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px;
+  border-radius: 12px; color: #fff; background: var(--orange);
+  font-size: 21px; font-weight: 950; box-shadow: 0 10px 28px rgba(255, 90, 31, .24);
+}
+.brand strong { display: block; font-size: 14px; letter-spacing: .01em; white-space: nowrap; }
+.brand small, .nav-item small { display: block; margin-top: 4px; color: #8f8f8f; font-size: 10px; }
+nav { display: grid; gap: 10px; }
+.nav-item {
+  position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 11px;
+  width: 100%; padding: 11px; border: 1px solid #2e2e2e; border-radius: 12px;
+  color: #d2d2d2; background: #121212; text-align: left; cursor: pointer; transition: .18s ease;
+}
+.nav-item:hover { border-color: #4a4a4a; background: #1a1a1a; color: white; transform: translateY(-1px); }
+.nav-item.active { border-color: var(--orange); color: white; background: #171717; box-shadow: inset 3px 0 0 var(--orange); }
+.nav-item.active::after { content: ""; position: absolute; right: -16px; width: 3px; height: 34px; border-radius: 3px; background: var(--orange); }
+.nav-icon { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #383838; border-radius: 10px; background: #080808; color: #f1f1f1; font-weight: 900; }
+.nav-item.active .nav-icon { border-color: var(--orange); color: var(--orange); }
+.nav-item b { font-size: 14px; }
+.local-card { margin-top: auto; padding: 13px; border: 1px solid #303030; border-radius: 13px; background: #111; }
+.status-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.status-row i { width: 8px; height: 8px; border-radius: 50%; background: #f2b84b; box-shadow: 0 0 12px currentColor; }
+.status-row i.ready { background: #31c48d; }
+.local-card p { min-height: 34px; margin: 10px 0; color: #999; font-size: 10px; line-height: 1.7; }
+.output-setting { margin: 0 0 9px; padding: 9px; border: 1px solid #282828; border-radius: 9px; background: #0a0a0a; }
+.output-setting span { display: block; margin-bottom: 4px; color: #888; font-size: 9px; }
+.output-setting strong { display: block; overflow: hidden; color: #f0f0f0; font-size: 10px; font-weight: 600; line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }
+.local-card button { width: 100%; margin-top: 6px; padding: 8px 10px; border: 1px solid #383838; border-radius: 8px; color: #ddd; background: #171717; cursor: pointer; font-size: 11px; }
+.local-card button:hover { border-color: var(--orange); color: white; }
+.workspace { display: grid; grid-template-rows: minmax(0, 1fr); min-width: 0; min-height: 0; overflow: hidden; border-radius: 12px; background: var(--paper); }
+.frame-stack { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--paper); }
+iframe.hidden { visibility: hidden; pointer-events: none; }
+
+@media (max-width: 900px) {
+  .app-shell { grid-template-columns: 84px minmax(0, 1fr); }
+  .sidebar { padding-inline: 12px; }
+  .brand { justify-content: center; }
+  .brand > div, .nav-item span:last-child, .local-card { display: none; }
+  .nav-item { display: grid; grid-template-columns: 1fr; justify-items: center; padding: 10px; }
+}

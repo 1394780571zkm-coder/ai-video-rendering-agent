@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        margin: 0;
+        overflow: hidden;
+        background: #18251d;
+      }
+
+      #stage,
+      #paper-stage-clip,
+      #stage-viewport,
+      #stage-world,
+      #stage-effects,
+      .stage-entity,
+      .entity-channel,
+      .entity-state,
+      .entity-transition-host,
+      .stage-paper-transition,
+      .stage-paper-mask,
+      .stage-paper-frame,
+      .stage-effect {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+
+      .stage-effect {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      #stage,
+      #paper-stage-clip,
+      #stage-viewport {
+        overflow: hidden;
+      }
+
+      #stage-world {
+        z-index: 1;
+        transform-origin: 960px 540px;
+        will-change: transform;
+      }
+
+      #stage-effects {
+        z-index: 200;
+        pointer-events: none;
+      }
+
+      .registered-layer-image {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 1920px;
+        height: 1080px;
+        object-fit: fill;
+        user-select: none;
+        pointer-events: none;
+      }
+
+      .stage-background {
+        position: absolute;
+        inset: 0;
+      }
+
+      .stage-entity,
+      .entity-channel,
+      .entity-state,
+      .entity-transition-host {
+        pointer-events: none;
+      }
+
+      .stage-paper-transition,
+      .stage-paper-mask,
+      .stage-paper-frame {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .stage-paper-mask {
+        overflow: hidden;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: 0 0;
+        mask-position: 0 0;
+        -webkit-mask-size: 100% 100%;
+        mask-size: 100% 100%;
+      }
+
+      .stage-paper-frame img {
+        position: absolute;
+        display: block;
+        object-fit: fill;
+      }
+
+      .spotlight-effect svg {
+        display: block;
+        width: 1920px;
+        height: 1080px;
+      }
+
+      .burst-effect {
+        inset: auto;
+        width: 0;
+        height: 0;
+      }
+
+      .burst-spoke {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
+        transform-origin: 0 0;
+      }
+
+      .burst-mark {
+        position: absolute;
+        left: -7px;
+        top: -36px;
+        width: 14px;
+        height: 72px;
+        transform-origin: 50% 100%;
+      }
+
+      .reaction-symbol {
+        inset: auto;
+        width: auto;
+        height: auto;
+        font-family: serif;
+        font-size: 168px;
+        font-weight: 900;
+        line-height: 1;
+        -webkit-text-stroke: 8px #f4eee0;
+        paint-order: stroke fill;
+        transform-origin: 50% 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="stage"
+      data-composition-id="paper-stop-motion-stage"
+      data-start="0"
+      data-duration="6.4"
+      data-fps="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="paper-stage-clip"
+        class="clip"
+        data-start="0"
+        data-duration="6.4"
+        data-track-index="0"
+        data-layout-allow-overflow="true"
+      >
+        <div id="stage-viewport">
+          <div id="stage-world"></div>
+          <div id="stage-effects" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+    <script src="./params/stage-plan.js"></script>
+    <script src="./components/stage-layer-template.js"></script>
+    <script src="./components/stop-motion-performance-library.js"></script>
+    <script src="./components/stage-camera-library.js"></script>
+    <script src="./components/stage-effects-library.js"></script>
+    <script src="./components/paper-state-switch-library.js"></script>
+    <script>
+      (() => {
+        const plan = window.PAPER_STAGE_PLAN;
+        const scene = plan.scenes[0];
+        const world = document.getElementById("stage-world");
+        const effectsLayer = document.getElementById("stage-effects");
+        const baseRuntime = window.StageLayerTemplate.mount(world, scene, plan.canvas, effectsLayer);
+        const runtime = Object.freeze({ ...baseRuntime, paperSequencePath: plan.paperSequencePath });
+        const timeline = gsap.timeline({ paused: true });
+        const camera = window.StageCamera.create(runtime);
+
+        window.StopMotionPerformance.initialize(runtime);
+        window.StopMotionPerformance.prime(runtime, scene.events);
+        scene.events.forEach((event, index) => {
+          window.StopMotionPerformance.addEvent(timeline, runtime, event);
+          window.StageCamera.addEvent(timeline, runtime, camera, event);
+          window.StageEffects.addEvent(timeline, runtime, event, index);
+          window.PaperStateSwitch.addEvent(timeline, runtime, event, index);
+        });
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines[plan.compositionId] = timeline;
+        timeline.seek(0);
+        window.StopMotionPerformance.prime(runtime, scene.events);
+      })();
+    </script>
+  </body>
+</html>

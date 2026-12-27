@@ -1,0 +1,12 @@
+{
+  "name": "hyperframes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:input": "node scripts/build-input.mjs",
+    "dev": "npx --yes hyperframes@0.7.88 preview",
+    "check": "npm run build:input && npx --yes hyperframes@0.7.88 check",
+    "render": "npm run build:input && npx --yes hyperframes@0.7.88 render",
+    "publish": "npx --yes hyperframes@0.7.88 publish"
+  }
+}

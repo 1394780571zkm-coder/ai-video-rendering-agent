@@ -1,0 +1,46 @@
+{
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 14.4
+  },
+  "timing": {
+    "heroDrop": 0.25,
+    "overviewMove": 1.45,
+    "savedDrop": 2.15,
+    "stableDrop": 4.05,
+    "comparisonReveal": 6.05,
+    "comparisonDive": 8.45,
+    "callouts": 9.65,
+    "conclusion": 12.05
+  },
+  "camera": {
+    "opening": { "x": 250, "y": 70, "z": 300, "rx": 18, "ry": -3, "rz": -7 },
+    "overview": { "x": -40, "y": -20, "z": -120, "rx": 12, "ry": 0, "rz": -5 },
+    "comparison": { "x": -430, "y": -250, "z": 220, "rx": 6, "ry": 0, "rz": -3 },
+    "final": { "x": -500, "y": -280, "z": 275, "rx": 4, "ry": 0, "rz": -2 }
+  },
+  "shadowProjection": {
+    "lightDirection": "upper-left-to-lower-right",
+    "contactCoordinateSpace": "rendered-element-after-contain",
+    "minimumSilhouetteOverlapRatio": 0.2,
+    "matrix": { "a": 0.76, "b": 0.04, "c": -0.5, "d": -0.3 },
+    "contactPoints": {
+      "commercial": { "x": 36.692, "y": 89.633 },
+      "saved": { "x": 53.256, "y": 86.443 },
+      "virusFree": { "x": 39.952, "y": 89.766 }
+    },
+    "contactOffsetPx": {
+      "commercial": { "x": 0, "y": -14 },
+      "saved": { "x": -8, "y": -40 },
+      "virusFree": { "x": -30, "y": -65 }
+    },
+    "measuredSilhouetteOverlapRatio": {
+      "saved": 0.2746,
+      "virusFree": 0.2066
+    }
+  },
+  "entityIds": ["commercial", "saved", "virusFree"],
+  "audio": []
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-composition-variables='[
+  {"id":"upperImage","type":"string","label":"上区图片副本","default":"assets/images/IMG-01_上区.jpg"},
+  {"id":"lowerImage","type":"string","label":"下区图片副本","default":"assets/images/IMG-01_下区.jpg"},
+  {"id":"line1","type":"string","label":"第一行","default":"真正的速度不是一味冲刺","maxLength":30},
+  {"id":"line2","type":"string","label":"第二行","default":"耐力来自稳定的节奏","maxLength":30},
+  {"id":"lineCount","type":"number","label":"行数","default":2,"min":1,"max":2,"step":1},
+  {"id":"durationSeconds","type":"number","label":"视频时长","default":9.35,"min":3,"max":30,"step":0.01},
+  {"id":"charInterval","type":"number","label":"每字秒数","default":0.17,"min":0.17,"max":0.17,"step":0.01},
+  {"id":"holdPerChar","type":"number","label":"每字停留秒数","default":0.27,"min":0.27,"max":0.27,"step":0.01}
+]'>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <title>上字幕下图片模板</title>
+  <script src="assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+  <link rel="stylesheet" href="components/split-caption-image-template.css" />
+</head>
+<body>
+  <div id="root" data-composition-id="split-caption-image" data-start="0" data-width="1920" data-height="1080" data-duration="9.35">
+    <img id="split-upper-image" class="clip split-upper-image" data-var-src="upperImage" src="assets/images/IMG-01_上区.jpg" data-start="0" data-duration="9.35" data-track-index="1" alt="" />
+    <img id="split-lower-image" class="clip split-lower-image" data-var-src="lowerImage" src="assets/images/IMG-01_下区.jpg" data-start="0" data-duration="9.35" data-track-index="2" alt="" />
+    <section id="split-upper-scrim" class="clip split-upper-scrim" data-start="0" data-duration="9.35" data-track-index="3">
+      <div class="split-caption-wrap">
+        <div class="split-caption-row" id="split-row-1">
+          <img class="split-metal-title" id="split-metal-line-1" src="assets/text-metal/line-1-metal.png" alt="" />
+        </div>
+        <div class="split-caption-row split-caption-row-offset" id="split-row-2">
+          <img class="split-metal-title" id="split-metal-line-2" src="assets/text-metal/line-2-metal.png" alt="" />
+        </div>
+      </div>
+    </section>
+    <div id="split-divider-layer" class="clip split-divider-track" data-start="0" data-duration="9.35" data-track-index="4">
+      <span id="split-divider"></span>
+    </div>
+  </div>
+  <script src="components/split-caption-image-template.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["split-caption-image"] = window.SplitCaptionImageTemplate.mount({
+      compositionId: "split-caption-image",
+      rootId: "root",
+    });
+  </script>
+</body>
+</html>

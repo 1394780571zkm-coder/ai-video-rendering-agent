@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, initial-scale=1.0" />
+    <title>差评君科技科普视觉引擎</title>
+    <style>
+      @font-face {
+        font-family: "CPBody";
+        src: url("assets/fonts/ChillGSans-Medium.otf") format("opentype");
+        font-weight: 400 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "CPHeavy";
+        src: url("assets/fonts/NanoByongGyeHei-Regular.ttf") format("truetype");
+        font-weight: 700 900;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "CPSlant";
+        src: url("assets/fonts/SmileySans-Oblique.woff2") format("woff2");
+        font-weight: 500 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "CPGeom";
+        src: url("assets/fonts/Geom-Bold.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "CPGeom";
+        src: url("assets/fonts/Geom-Regular.woff2") format("woff2");
+        font-weight: 400;
+        font-display: block;
+      }
+    </style>
+    <link rel="stylesheet" href="assets/css/chaping-studio.css" />
+  </head>
+  <body>
+    <main
+      id="hf-stage"
+      class="cp-stage"
+      data-stage
+      data-composition-id="chaping-tech-explainer"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+      data-start="0"
+      data-duration="28"
+      data-track-index="0"
+      aria-label="科技科普动画舞台"
+    >
+      <svg class="cp-svg-defs" width="0" height="0" aria-hidden="true">
+        <defs>
+          <filter id="cp-paper-grain" x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="17" result="noise" />
+            <feColorMatrix type="saturate" values="0" in="noise" result="gray" />
+            <feComponentTransfer in="gray">
+              <feFuncA type="linear" slope="0.068" />
+            </feComponentTransfer>
+          </filter>
+          <pattern id="cp-dark-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#ffffff" stroke-opacity="0.075" stroke-width="1" />
+          </pattern>
+          <pattern id="cp-dark-cross" width="84" height="84" patternUnits="userSpaceOnUse">
+            <path d="M 84 0 L 0 0 0 84" fill="none" stroke="#ffffff" stroke-opacity="0.032" stroke-width="1" />
+            <circle cx="21" cy="21" r="0.9" fill="#ffffff" fill-opacity="0.09" />
+            <circle cx="63" cy="21" r="0.9" fill="#ffffff" fill-opacity="0.09" />
+            <circle cx="21" cy="63" r="0.9" fill="#ffffff" fill-opacity="0.09" />
+            <circle cx="63" cy="63" r="0.9" fill="#ffffff" fill-opacity="0.09" />
+            <line x1="36" y1="42" x2="48" y2="42" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2" />
+            <line x1="42" y1="36" x2="42" y2="48" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2" />
+            <circle cx="0" cy="0" r="1.4" fill="#22e57e" fill-opacity="0.22" />
+          </pattern>
+          <pattern id="cp-dark-green-grid" width="46" height="46" patternUnits="userSpaceOnUse">
+            <path d="M 46 0 L 0 0 0 46" fill="none" stroke="#22a864" stroke-opacity="0.26" stroke-width="1" />
+            <circle cx="0" cy="0" r="1.2" fill="#34f59a" fill-opacity="0.32" />
+          </pattern>
+          <pattern id="cp-light-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+            <circle cx="14" cy="14" r="1" fill="#181a19" fill-opacity="0.08" />
+          </pattern>
+          <pattern id="cp-light-jing" width="112" height="112" patternUnits="userSpaceOnUse">
+            <path d="M 112 0 L 0 0 0 112" fill="none" stroke="#181a19" stroke-opacity="0.048" stroke-width="1" />
+            <line x1="50" y1="56" x2="62" y2="56" stroke="#181a19" stroke-opacity="0.2" stroke-width="1.2" />
+            <line x1="56" y1="50" x2="56" y2="62" stroke="#181a19" stroke-opacity="0.2" stroke-width="1.2" />
+            <circle cx="0" cy="0" r="1.1" fill="#181a19" fill-opacity="0.12" />
+          </pattern>
+        </defs>
+      </svg>
+      <div id="cp-scene-root" class="cp-scene-root"></div>
+    </main>
+
+    <script src="./assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+    <script src="./scene-data.js"></script>
+    <script src="./assets/js/halftone.js"></script>
+    <script src="./assets/js/ae-kit.js"></script>
+    <script src="./assets/js/scenes.js"></script>
+    <script src="./assets/js/engine.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        var cfg = window.CHAPING_SCENE || {};
+        var dur = Number(cfg.duration) > 0 ? Number(cfg.duration) : 28;
+        var stage = document.getElementById("hf-stage");
+        if (stage) stage.setAttribute("data-duration", String(dur));
+        var clock = { t: 0 };
+        var master = gsap.timeline({ paused: true });
+        master.to(
+          clock,
+          {
+            t: dur,
+            duration: dur,
+            ease: "none",
+            onUpdate: function () {
+              if (typeof window.__renderChapingAt === "function") {
+                window.__renderChapingAt(clock.t);
+              }
+            },
+          },
+          0
+        );
+        window.__timelines["chaping-tech-explainer"] = master;
+        if (typeof window.__initChapingEngine === "function") {
+          window.__initChapingEngine(cfg);
+          window.__renderChapingAt(0);
+        }
+      })();
+    </script>
+  </body>
+</html>

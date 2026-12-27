@@ -1,0 +1,144 @@
+{
+  "title": "差评君科技科普全能风格 · 综合原创母版成片",
+  "duration": 28,
+  "fps": 30,
+  "segments": [
+    {
+      "type": "phoneEntriesHook",
+      "start": 0,
+      "end": 4.2,
+      "transition": "fade",
+      "props": {
+        "appTitle": "星语协作 · 对话窗",
+        "question": "这个对话界面里藏着几个语音入口？",
+        "reply": "半屏界面里全在催我直接开口说话",
+        "draftText": "我就想安安静静打个字...",
+        "heroLeft": "语音",
+        "heroRight": "入口",
+        "summaryLabel": "半屏挤满 5 个语音入口"
+      }
+    },
+    {
+      "type": "darkTerminalBrandsIso",
+      "start": 4.2,
+      "end": 8.4,
+      "transition": "slide",
+      "props": {
+        "watermark": "智能赛道",
+        "windowTitle": "TECH ECOSYSTEM // ENTRY MATRIX",
+        "brands": [
+          { "name": "星语科技", "product": "星语语音助手", "icon": "orbit", "color": "#15844c" },
+          { "name": "云声实验室", "product": "云声智写", "icon": "wave", "color": "#2d6cdf" },
+          { "name": "智核引擎", "product": "智核AI输入", "icon": "prism", "color": "#d95b26" },
+          { "name": "灵犀互动", "product": "灵犀极速版", "icon": "grid", "color": "#7b4ae2" }
+        ],
+        "incumbents": [
+          { "title": "星海互联", "sub": "老牌底座 · 42%", "x": 40, "y": 40, "w": 410, "h": 540 },
+          { "title": "极速听写", "sub": "核心词库 · 31%", "x": 476, "y": 40, "w": 424, "h": 256 },
+          { "title": "讯脉科技", "sub": "生态入口 · 27%", "x": 476, "y": 322, "w": 424, "h": 258 }
+        ],
+        "challengers": ["星语入局", "云声切入", "智核抢滩"]
+      }
+    },
+    {
+      "type": "dotMatrixFlywheel",
+      "start": 8.4,
+      "end": 12.4,
+      "transition": "zoom",
+      "props": {
+        "queryStr": "zhi'neng'yu'yin",
+        "candidates": ["智能语音", "技能语言", "职能寓言", "指令预演"],
+        "factors": [
+          { "text": "结合上下文", "x": 1295, "y": 335 },
+          { "text": "高频词权重", "x": 355, "y": 325 },
+          { "text": "专有词汇库", "x": 1315, "y": 585 },
+          { "text": "个人使用习惯", "x": 320, "y": 595 }
+        ],
+        "loopNodes": ["使用人群越多", "模型越懂语境", "体验跃升 · 留住更多人"]
+      }
+    },
+    {
+      "type": "dialogueAndAiCleanup",
+      "start": 12.4,
+      "end": 16.4,
+      "transition": "slide",
+      "props": {
+        "bubbles": [
+          { "meta": "用户 A · 北京", "text": "还在手动敲字，属于当代古法输入了", "tone": "mint", "x": 170, "y": 150 },
+          { "meta": "用户 B · 上海", "text": "手动敲键盘，复古玩家专属仪式感", "tone": "white", "x": 960, "y": 248 },
+          { "meta": "用户 C · 深圳", "text": "动动嘴就能写完周报，谁还嫌累？", "tone": "mint", "x": 1030, "y": 452 },
+          { "meta": "用户 D · 杭州", "text": "我的工作流：直接对着空气下指令", "tone": "white", "x": 255, "y": 552 },
+          { "meta": "用户 E · 成都", "text": "以前练手速，现在练清晰表达", "tone": "white", "x": 980, "y": 744 },
+          { "meta": "用户 F · 广州", "text": "理性看待，准确度才是真护城河", "tone": "mint", "x": 150, "y": 760 }
+        ],
+        "finalSentence": "我想订周四的票。"
+      }
+    },
+    {
+      "type": "tactileFolderAnd3dHighlight",
+      "start": 16.4,
+      "end": 20.6,
+      "transition": "slide",
+      "props": {
+        "topBar": "EchoFlow Assistant · Available on Desktop & Mobile",
+        "headline1": "Don't type,",
+        "headline2": "just speak.",
+        "hlLine1": "把自然口语实时整理成流畅结构化文字",
+        "hlLine2": "跨应用识别上下文与高频专业术语",
+        "cta": "Get started on Desktop",
+        "reportTitle": "ECOSYSTEM DATA BRIEF · 2026",
+        "reportKicker": "端侧智能语音引擎估值九个月跃升三倍",
+        "reportFacts": [
+          "最新一轮融资达 2.8 亿美元，整体估值突破 20 亿美元",
+          "累计融资 3.61 亿美元，产品进入超过 10,000 家企业团队"
+        ],
+        "calloutBig": "超过 1,200 亿",
+        "calloutSub": "日均自然语音与语境纠错汉字处理量",
+        "brandEn": "Typeless",
+        "brandZh": "少打字",
+        "metricVal": "50万+",
+        "metricLabel": "跨平台应用商店实装量"
+      }
+    },
+    {
+      "type": "techArchitectureNeural",
+      "start": 20.6,
+      "end": 24.4,
+      "transition": "slide",
+      "props": {
+        "heroCode": "ASR",
+        "heroSub": "自动语音识别核心",
+        "probs": [
+          { "text": "人将话的时候", "pct": 21, "win": false },
+          { "text": "人讲话的时候", "pct": 68, "win": true },
+          { "text": "任讲画的时候", "pct": 11, "win": false }
+        ],
+        "modules": ["声学模型", "发音词典", "语言模型"],
+        "forkWords": [
+          { "word": "公事", "score": "0.08", "win": false },
+          { "word": "公式", "score": "0.97", "win": true },
+          { "word": "攻势", "score": "0.05", "win": false }
+        ],
+        "slotPrefix": "这道数学",
+        "slotAnswer": "公式",
+        "slotSuffix": "太难解了"
+      }
+    },
+    {
+      "type": "bypassTopologyAndDesktopUI",
+      "start": 24.4,
+      "end": 28,
+      "transition": "zoom",
+      "props": {
+        "leftNode": "APP",
+        "midNode": "中间层",
+        "rightNode": "用户",
+        "desktopHint": "按住快捷键或鼠标，随时随地语音直输...",
+        "tip1": "发送语音",
+        "tip2": "语音输入文字 (按住 Fn)",
+        "keyBanner": "跨软件全局快捷键呼出",
+        "keyQuery": "给 AI 团队下达今日早会任务"
+      }
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "mode": "studio",
+  "id": "studio.scene",
+  "title": "单元动画内部编辑",
+  "scope": "选定单元动画、图层及关键帧",
+  "source": "桌面工作台/src/edit-studio-scene.js",
+  "controls": [
+    {
+      "key": "member-field=text",
+      "label": "组件文字",
+      "purpose": "修改选中组件成员文字。"
+    },
+    {
+      "key": "member-field=color",
+      "label": "组件颜色",
+      "purpose": "修改选中组件成员颜色。"
+    },
+    {
+      "key": "axis-space",
+      "label": "坐标系",
+      "purpose": "切换三维操作所用坐标空间。"
+    },
+    {
+      "key": "quick-rot=-90",
+      "label": "Y 轴左转 90 度",
+      "purpose": "将选中的三维对象绕 Y 轴左转 90 度。"
+    },
+    {
+      "key": "quick-rot=-15",
+      "label": "Y 轴左转 15 度",
+      "purpose": "微调选中三维对象左转。"
+    },
+    {
+      "key": "quick-rot=0",
+      "label": "旋转归零",
+      "purpose": "重置选中对象旋转角度。"
+    },
+    {
+      "key": "quick-rot=15",
+      "label": "Y 轴右转 15 度",
+      "purpose": "微调选中三维对象右转。"
+    },
+    {
+      "key": "quick-rot=90",
+      "label": "Y 轴右转 90 度",
+      "purpose": "将选中三维对象绕 Y 轴右转 90 度。"
+    },
+    {
+      "key": "spatial-key-add",
+      "label": "添加三维路径点",
+      "purpose": "在当前播放秒创建可拖动的路径关键点。"
+    },
+    {
+      "key": "spatial-mode",
+      "label": "三维编辑模式",
+      "purpose": "切换位移、旋转或缩放等三维操作。"
+    },
+    {
+      "key": "glyph-color",
+      "label": "字形颜色",
+      "purpose": "调整当前选定字形颜色。"
+    },
+    {
+      "key": "glyph-size=0.9",
+      "label": "缩小字形",
+      "purpose": "缩小选定字形。"
+    },
+    {
+      "key": "glyph-size=1.1",
+      "label": "放大字形",
+      "purpose": "放大选定字形。"
+    },
+    {
+      "key": "glyph-back",
+      "label": "选回整组",
+      "purpose": "退出字形细节选择，返回整体选择。"
+    },
+    {
+      "key": "field=text",
+      "label": "文字",
+      "purpose": "编辑选中动画元素文字。"
+    },
+    {
+      "key": "field=color",
+      "label": "颜色",
+      "purpose": "编辑选中动画元素颜色。"
+    },
+    {
+      "key": "key-select",
+      "label": "运动关键点",
+      "purpose": "选择基础参数或具体时间的运动关键点。"
+    },
+    {
+      "key": "key-add",
+      "label": "在播放头设点",
+      "purpose": "在当前播放时间增加运动关键点。"
+    },
+    {
+      "key": "live-pick",
+      "label": "定位组件组",
+      "purpose": "选择并定位指定动画组件。"
+    },
+    {
+      "key": "live-field=text",
+      "label": "组件实时文字",
+      "purpose": "更新指定组件中的文字。"
+    },
+    {
+      "key": "live-field=color",
+      "label": "组件实时颜色",
+      "purpose": "更新指定组件中的颜色。"
+    },
+    {
+      "key": "toggle",
+      "label": "场景代码",
+      "purpose": "显示或隐藏场景代码。"
+    },
+    {
+      "key": "retry",
+      "label": "重新读取",
+      "purpose": "重试加载当前单元动画。"
+    },
+    {
+      "key": "undo",
+      "label": "撤销",
+      "purpose": "撤销单元动画内部编辑。"
+    },
+    {
+      "key": "redo",
+      "label": "重做",
+      "purpose": "重做单元动画内部编辑。"
+    },
+    {
+      "key": "history",
+      "label": "历史版本",
+      "purpose": "选择动画编辑历史版本。"
+    },
+    {
+      "key": "jump",
+      "label": "回到此步",
+      "purpose": "将单元动画恢复至选中的历史版本。"
+    },
+    {
+      "key": "one",
+      "label": "仅恢复所选到此步",
+      "purpose": "仅恢复指定选中元素至该历史版本。"
+    },
+    {
+      "key": "reset",
+      "label": "恢复整个单元初始状态",
+      "purpose": "恢复当前动画全部元素初始状态，会丢弃后续编辑；不用于素材保存。"
+    },
+    {
+      "key": "save",
+      "label": "保存参数",
+      "purpose": "保存当前单元动画内部参数。"
+    },
+    {
+      "key": "render",
+      "label": "最终渲染",
+      "purpose": "按当前动画参数进行最终渲染。"
+    },
+    {
+      "key": "scene-pick-layers",
+      "label": "逐层点选",
+      "purpose": "切换动画预览的层级查看与点选模式。"
+    },
+    {
+      "key": "move-mode",
+      "label": "移动方式",
+      "purpose": "选择动画内部对象移动操作方式。"
+    }
+  ]
+}

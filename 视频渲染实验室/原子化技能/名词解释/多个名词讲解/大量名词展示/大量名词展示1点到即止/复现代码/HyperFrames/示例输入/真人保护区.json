@@ -1,0 +1,17 @@
+{
+  "hasPresenter": true,
+  "items": [
+    { "label": "模型工坊", "mark": "M", "accent": "#176b55", "soft": "#d9efe7" },
+    { "label": "星云智能", "mark": "N", "accent": "#3967a6", "soft": "#e0eafe" },
+    { "label": "矩阵算力", "mark": "X", "accent": "#bf5b38", "soft": "#fde5dc" },
+    { "label": "语义引擎", "mark": "Y", "accent": "#8755a5", "soft": "#efe2f7" },
+    { "label": "前沿芯片", "mark": "F", "accent": "#2c7f8a", "soft": "#d9f0f1" },
+    { "label": "云图平台", "mark": "C", "accent": "#ad6d19", "soft": "#faecd5" },
+    { "label": "智算网络", "mark": "Z", "accent": "#5c7a30", "soft": "#e7f0d7" },
+    { "label": "跃迁机器人", "mark": "R", "accent": "#b94c61", "soft": "#f9dfe5" },
+    { "label": "光锥数据", "mark": "G", "accent": "#2f6b86", "soft": "#dcecf4" },
+    { "label": "算法实验室", "mark": "A", "accent": "#846735", "soft": "#f4ead2" },
+    { "label": "新域应用", "mark": "U", "accent": "#276f69", "soft": "#d9eeeb" },
+    { "label": "边界科技", "mark": "B", "accent": "#774f91", "soft": "#ebdff4" }
+  ]
+}

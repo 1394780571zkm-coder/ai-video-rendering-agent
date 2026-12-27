@@ -1,0 +1,22 @@
+{
+  "name": "narration-document-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "边写 Markdown 边通过 Codex App Server 准备口播动画的本地桌面应用",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "node_modules\\electron\\dist\\electron.exe .",
+    "precheck": "node --check src/selection-anchors.js && node --check src/selection-popover-layout.js && node --check src/intent-highlight-hover.js && node --check src/selection-task-cleanup.cjs && node --check src/selection-unit-migration.cjs",
+    "check": "node --check src/main.cjs && node --check src/preload.cjs && node --check src/project-store.cjs && node --check src/recent-project-store.cjs && node --check src/provider-client.cjs && node --check src/codex-writer-client.cjs && node --check src/writer-service.cjs && node --check src/workbench-project-adapter.cjs && node --check src/writer-project-deletion.cjs && node --check src/creative-intent-store.cjs && node --check src/canvas-knowledge-loader.cjs && node --check src/writer-unit-canvas.cjs && node --check src/skill-generation-context.cjs && node --check src/parallel-unit-task-runner.cjs && node --check src/selection-research.cjs && node --check src/writer-unit-orchestrator.cjs && node --check src/renderer.js && node --check scripts/cleanup-legacy-text-products.mjs",
+    "test:ui": "node scripts/electron-ui-smoke.mjs",
+    "test:research-ui": "node scripts/electron-research-ui-smoke.mjs",
+    "test:outline-ui": "node scripts/electron-outline-native-smoke.mjs",
+    "test:outline-embedded-ui": "node scripts/electron-outline-native-smoke.mjs --embedded",
+    "test:outline": "node --check src/outline-window.js && node --check src/outline-editor.js && node --check src/project-outline.cjs && node --test tests/project-outline.test.cjs",
+    "cleanup:legacy-text-products": "node scripts/cleanup-legacy-text-products.mjs",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "electron": "43.1.0"
+  }
+}

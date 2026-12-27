@@ -1,0 +1,103 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "palette": "amber",
+  "blueprint": "orbital_rings",
+  "meta": {
+    "title": "高原风电机组极限负荷效率衰减",
+    "subtitle": "40 台同批机组 · 高海拔强湍流工况",
+    "citation": "Wind Turbine Field Reliability Study · 2025"
+  },
+  "dataset": {
+    "mode": "knee_decay",
+    "ensembleCount": 40,
+    "seed": 51903,
+    "xMin": 0,
+    "xMax": 12000,
+    "yMin": 60,
+    "yMax": 100,
+    "xLabel": "满发累计小时数 (h)",
+    "yLabel": "气动转换效率 (%)",
+    "kneeXEarly": 0.36,
+    "kneeXLate": 0.76
+  },
+  "paper": {
+    "venue": "RENEWABLE ENERGY · FIELD REPORT",
+    "title": "Accelerated Efficiency Knees Under High-Turbulence Load",
+    "authors": "H. Lindqvist, R. Gao, M. Novak",
+    "paragraphs": [
+      "Blade leading-edge erosion initially reduces aerodynamic yield at a gentle linear rate across early operating seasons.",
+      "Field telemetry from the same turbine batch exposed to a matched wind regime shows that micro-delamination triggers an abrupt efficiency cliff at dispersed operating hours.",
+      "Preventive maintenance schedules must therefore anchor on the lower bound of the empirical fatigue band."
+    ],
+    "highlights": [
+      {
+        "paragraphIndex": 1,
+        "phrase": "same turbine batch",
+        "pillLabel": "同批次机组"
+      },
+      {
+        "paragraphIndex": 1,
+        "phrase": "matched wind regime",
+        "pillLabel": "同风况区间"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "B01",
+      "type": "establish",
+      "start": 0.0,
+      "end": 2.6,
+      "source": "统计四十台高原机组多年运行数据，得到效率衰减簇。"
+    },
+    {
+      "id": "B02",
+      "type": "slope_compare",
+      "start": 2.6,
+      "end": 6.4,
+      "source": "前期磨损极为温和，但跨过疲劳拐点后效率断崖下跌。",
+      "params": {
+        "runSpan": 1800,
+        "runLabel": "1800h",
+        "phase1Title": "前期：线性磨损",
+        "phase2Title": "后期：疲劳骤降",
+        "delta1": "-2.1%",
+        "delta2": "-13.4%"
+      }
+    },
+    {
+      "id": "B03",
+      "type": "mechanism_wedges",
+      "start": 6.4,
+      "end": 9.4,
+      "source": "效率跌落由常规表面磨蚀与裂纹扩展双机制叠加驱动。",
+      "params": {
+        "label1": "表面磨蚀 ①",
+        "label2": "裂纹扩展 ②",
+        "kneeLabel": "疲劳拐点"
+      }
+    },
+    {
+      "id": "B04",
+      "type": "paper_evidence",
+      "start": 9.4,
+      "end": 14.0,
+      "source": "实证报告强调，即便同批次机组处于同风况区间，拐点仍存在先天离散。",
+      "params": {
+        "curveRef": "early",
+        "bandLabel": "高效衰减区"
+      }
+    },
+    {
+      "id": "B05",
+      "type": "interval_envelope",
+      "start": 14.0,
+      "end": 17.2,
+      "source": "因此检修策略必须锁定整段疲劳区间，而非迷信单一阈值。",
+      "params": {
+        "boxLabel": "安全检修区间"
+      }
+    }
+  ]
+}

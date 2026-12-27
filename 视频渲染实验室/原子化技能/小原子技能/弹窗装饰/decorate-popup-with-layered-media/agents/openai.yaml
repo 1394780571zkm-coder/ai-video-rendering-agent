@@ -1,0 +1,4 @@
+interface:
+  display_name: "分层媒体弹窗装饰"
+  short_description: "复用固定金属包边，只替换语义背景和一至五字金属标题"
+  default_prompt: "使用 $decorate-popup-with-layered-media，把文稿中的两个短概念做成固定金属包边、半透明语义背景和银面黄铜标题组成的左右弹窗。"

@@ -1,0 +1,11 @@
+{
+  "name": "large-noun-relationship-grid",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.7.83 preview",
+    "check": "npx --yes hyperframes@0.7.83 check",
+    "keyframes": "npx --yes hyperframes@0.7.83 keyframes . --json",
+    "render": "npx --yes hyperframes@0.7.83 render"
+  }
+}

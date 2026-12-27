@@ -1,0 +1,4 @@
+interface:
+  display_name: "名词简单介绍"
+  short_description: "用中心名词、短解释节点、虚线关系和动态重排制作简介绍动画"
+  default_prompt: "使用 $introduce-noun-simply，把这段中文口播制作成核心名词、短解释节点、动态虚线和逐步重排的名词关系动画。"

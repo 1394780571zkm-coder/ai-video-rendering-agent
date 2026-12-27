@@ -1,0 +1,53 @@
+{
+  "name": "线框画细节拆解",
+  "aliases": ["线框化细节拆解", "3D线框细节拆解", "3D建模线框拆解"],
+  "slug": "wireframe-detail-teardown",
+  "category": "独立原子化技能",
+  "version": "1.0.0",
+  "role": "atomic-style-engine",
+  "systemDefault": false,
+  "licenseStatus": "distilled-original",
+  "licenseLabel": "工作台原创泛化引擎（暗色 3D 线框化细节拆解与数据矩阵联动）",
+  "commercialUse": true,
+  "aspectRatios": ["16:9", "9:16", "1:1", "ultra-wide", "custom-even-128-to-4096"],
+  "defaultResolution": "1920x1080",
+  "previewResolution": "1280x720",
+  "fps": 30,
+  "engine": "python-numpy-cv2-pil-3d-ssaa",
+  "entryScript": "复现代码/scene_runner.py",
+  "qaScript": "复现代码/qa_check.py",
+  "representativeVideo": "参考视频/航空涡扇发动机线框拆解与冗余分析_代表成片.mp4",
+  "sourceReferences": [
+    "差评君总数据库/videos/04_在暗色网格空间中用发光线框与半透明切片层叠制作三维结构演示.mp4 (37.00s, U01-U02, 21 sentences, 仅用于学习蒸馏)",
+    "差评君总数据库/videos/05_在暗色空间中用硬件线框拆解与对照面板制作结构演示.mp4 (31.97s, U03-U04, 22 sentences, 仅用于学习蒸馏)",
+    "差评君总数据库/videos/10_在暗色背景中用表格逐行高亮与发光矩阵联动展示数据.mp4 (39.77s, U05-U06, 24 sentences, 仅用于学习蒸馏)"
+  ],
+  "distillationStats": {
+    "sourceVideos": 3,
+    "units": 6,
+    "sentences": 67,
+    "activeDurationSec": 104.3,
+    "sampleFps": 8,
+    "maxFramesPerSheet": 30,
+    "totalSampledFrames": 894,
+    "totalSheets": 68
+  },
+  "modes": [
+    "M1: macro_cutaway (宏观CAD透视剖切 × 发光单元阵列 × 悬浮双柱对照 × 留绿栅应力换色 × 扫光盘点 × 多米诺扩容)",
+    "M2: tower_compare (透视网格飞片层叠 × 双色发光线框等高体量对照 × 比例尺人形)",
+    "M3: device_telemetry (精密3D线框剖解 × 扫描刀片剥壳 × 悬浮能量转移切片计数 × 三层爆炸推焦芯片多通道遥测)",
+    "M4: ortho_micro (2D正交排线剖面 × 双闪8控点框选 × 指向3D显微层叠裂纹视窗 × 缺角机理标签列)",
+    "M5: formula_table (竖杠双语徽标 × 滚轮换数公式卡 × 无缝展开全表 × 弹性尾迹扫光定优)",
+    "M6: matrix_table_sync (3D多层发光矩阵含虚线小数扩展笼 × 数据表逐行高亮实时分屏联动)",
+    "M7: obj_teardown (外部 .obj/.stl/.json 3D建模自动特征边线框化 × 任意平面剖切发光截面 × 多部件爆炸导轨)"
+  ],
+  "coreCapabilities": [
+    "原生支持外部 Wavefront .obj / ASCII & Binary .stl / JSON 多部件 3D 模型导入与自动归一化贴地",
+    "二面角特征边提取（crease angle）+ 动态轮廓剪影边（silhouette），彻底消除曲面三角对角乱线",
+    "动态任意平面剖切（cross-section plane slicing）与精确发光交线轮廓生成",
+    "五材质统一暗色工程体系（哑光三面明暗实体 / 精密线框 / 发光玻璃切片 / 钢笔排线剖面 / 缺角 HUD 组件）",
+    "双层 HDR 选择性高斯泛光（0 像素错位）+ 1.5x/2.0x SSAA 抗锯齿 + 弹性尾迹表格扫光",
+    "12 大行业跨领域全域泛化蓝图（机械/软件/医学/半导体/金融/建筑/能源/材料/法律/农业/消费品/历史）",
+    "严格符合《原子化技能正式成片硬规则》：纯色非渐变暗底（四角差<=4.0）、零水印、零字幕、0 音轨、零第三方IP表情包"
+  ]
+}

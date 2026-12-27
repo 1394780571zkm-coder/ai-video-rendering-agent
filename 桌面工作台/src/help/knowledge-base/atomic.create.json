@@ -1,0 +1,79 @@
+{
+  "mode": "atomic",
+  "id": "atomic.create",
+  "title": "单篇技能复刻任务",
+  "scope": "单个独立复刻任务与其用户素材",
+  "source": "桌面工作台/src/index.html",
+  "controls": [
+    {
+      "key": "newAtomicJobBtn",
+      "label": "新建",
+      "purpose": "进入单篇技能制作表单。"
+    },
+    {
+      "key": "clearAtomicDraftBtn",
+      "label": "清空",
+      "purpose": "清空当前未提交的制作表单。"
+    },
+    {
+      "key": "atomicJobTitleInput",
+      "label": "任务名称",
+      "purpose": "为独立复刻任务命名。"
+    },
+    {
+      "key": "atomicSkillSelect",
+      "label": "选择原子技能",
+      "purpose": "指定本次复刻模板。"
+    },
+    {
+      "key": "atomicSourceText",
+      "label": "文稿正文",
+      "purpose": "输入或粘贴需要制作的文稿。"
+    },
+    {
+      "key": "atomicSourceDropzone",
+      "label": "文稿导入区",
+      "purpose": "拖入文稿作为当前任务的输入。"
+    },
+    {
+      "key": "chooseAtomicSourceBtn",
+      "label": "导入文稿文件",
+      "purpose": "选择本地文稿文件。"
+    },
+    {
+      "key": "atomicSourceFileInput",
+      "label": "选择文稿",
+      "purpose": "读取指定文稿。"
+    },
+    {
+      "key": "chooseAtomicUserMaterialsBtn",
+      "label": "添加素材",
+      "purpose": "向本独立任务添加图片、视频以及使用用途。"
+    },
+    {
+      "key": "atomicUserMaterialsDropzone",
+      "label": "素材拖放区",
+      "purpose": "拖入当前任务的用户素材。"
+    },
+    {
+      "key": "atomicUserMaterialsInput",
+      "label": "选择素材",
+      "purpose": "选择当前任务的媒体文件。"
+    },
+    {
+      "key": "atomic-user-material-note",
+      "label": "素材用途",
+      "purpose": "说明指定用户素材是什么、对应文稿何处及如何使用。"
+    },
+    {
+      "key": "remove-atomic-user-material",
+      "label": "移除素材",
+      "purpose": "从当前任务待提交素材列表移除该文件。"
+    },
+    {
+      "key": "createAtomicJobBtn",
+      "label": "交给智能助手自主制作",
+      "purpose": "提交当前技能、文稿和素材，开始独立制作任务。"
+    }
+  ]
+}

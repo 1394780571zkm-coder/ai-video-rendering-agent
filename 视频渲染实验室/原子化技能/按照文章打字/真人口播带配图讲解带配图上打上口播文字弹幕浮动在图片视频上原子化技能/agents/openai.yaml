@@ -1,0 +1,4 @@
+interface:
+  display_name: "斜角媒体观点弹幕"
+  short_description: "让完整口播观点错位浮动在斜角图片或视频上"
+  default_prompt: "使用 $tilted-media-barrage 把这篇完整口播做成斜角媒体窗上的错位上移观点气泡。"

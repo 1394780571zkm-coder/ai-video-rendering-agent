@@ -1,0 +1,11 @@
+{
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#topic-text", "bySec": 0.75 },
+    { "kind": "appearsBy", "selector": "#bubble-1", "bySec": 6.2 },
+    { "kind": "appearsBy", "selector": "#concept-1", "bySec": 14.8 },
+    { "kind": "appearsBy", "selector": "#concept-1 .concept-summary-card", "bySec": 15.9 },
+    { "kind": "before", "a": "#topic-text", "b": "#bubble-1" },
+    { "kind": "before", "a": "#concept-1", "b": "#concept-1 .concept-summary-card" },
+    { "kind": "keepsMoving", "withinSelector": "#stage", "maxStaticSec": 6.2 }
+  ]
+}

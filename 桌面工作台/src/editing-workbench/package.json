@@ -1,0 +1,27 @@
+{
+  "name": "editing-workbench-test",
+  "version": "1.0.0",
+  "description": "剪辑工作台测试配置",
+  "scripts": {
+    "test": "echo '运行测试...' && node test-runner.js",
+    "demo": "echo '打开 demo.html 进行演示测试'",
+    "check-funasr": "curl -f http://localhost:10095/health || echo 'FunASR服务未运行'",
+    "lint": "eslint *.js"
+  },
+  "dependencies": {
+    "fluent-ffmpeg": "^2.1.2"
+  },
+  "devDependencies": {
+    "eslint": "^8.50.0"
+  },
+  "config": {
+    "funasr": {
+      "endpoint": "http://localhost:10095",
+      "language": "zh"
+    },
+    "claude": {
+      "model": "claude-3-5-sonnet-20241022",
+      "apiEndpoint": "https://api.anthropic.com/v1/messages"
+    }
+  }
+}

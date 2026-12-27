@@ -1,0 +1,99 @@
+{
+  "version": "1.0.0",
+  "description": "三大构成 × 物理桌台肌理 × 12类动画原理 × 6-DOF 运镜默认高定工艺预设库（可随题材原创扩展配色与运镜，严禁机械复刻往期内容）",
+  "desk_surfaces": {
+    "linen_drafting": {
+      "label": "亚麻织布细格俯拍台（U02/U03 工艺灵感）",
+      "base_hex": "#cbc9c2",
+      "grid_step": 34,
+      "weave_strength": 1.0,
+      "spotlight_center_gain": 1.075,
+      "vignette_strength": 0.24
+    },
+    "editorial_grid": {
+      "label": "冷静工程方格灰纸台（U04 工艺灵感）",
+      "base_hex": "#c8cacd",
+      "grid_step": 40,
+      "weave_strength": 0.45,
+      "spotlight_center_gain": 1.085,
+      "vignette_strength": 0.28
+    },
+    "warm_gallery": {
+      "label": "浅暖灰棉质相册展台（U01 工艺灵感）",
+      "base_hex": "#d7d5cf",
+      "grid_step": 64,
+      "weave_strength": 0.35,
+      "spotlight_center_gain": 1.055,
+      "vignette_strength": 0.18
+    },
+    "minimal_ivory": {
+      "label": "高调极简米白棉纸台（U05 工艺灵感）",
+      "base_hex": "#f3f1eb",
+      "grid_step": 0,
+      "weave_strength": 0.25,
+      "spotlight_center_gain": 1.03,
+      "vignette_strength": 0.11
+    }
+  },
+  "editorial_palettes": {
+    "lime_studio": {
+      "label": "影棚荧光青柠（工作台活力拆解）",
+      "accent": "#8de844",
+      "accent_text": "#14200c",
+      "secondary": "#1e2226",
+      "badge": "#e86a33",
+      "paper": "#f7f5ef"
+    },
+    "terracotta_archive": {
+      "label": "陶土暖橙档案馆（工业/硬件/历史）",
+      "accent": "#e56a38",
+      "accent_text": "#ffffff",
+      "secondary": "#1c2026",
+      "badge": "#2e6ce0",
+      "paper": "#f6f3eb"
+    },
+    "cobalt_lab": {
+      "label": "钴蓝科研实验室（科技/AI/论文）",
+      "accent": "#2f64e6",
+      "accent_text": "#ffffff",
+      "secondary": "#181c22",
+      "badge": "#eb6e34",
+      "paper": "#f7f7f4"
+    },
+    "emerald_craft": {
+      "label": "翡翠工艺坊（消费/设计/文化）",
+      "accent": "#18c87a",
+      "accent_text": "#0d1f16",
+      "secondary": "#1e2124",
+      "badge": "#e05a3a",
+      "paper": "#f6f4ee"
+    },
+    "amber_editorial": {
+      "label": "琥珀编辑部（商业/财经/人物）",
+      "accent": "#ebb038",
+      "accent_text": "#1f1808",
+      "secondary": "#1d1f24",
+      "badge": "#d6453a",
+      "paper": "#f7f4ec"
+    }
+  },
+  "weight_timing_sec": {
+    "light_sticker_flip": 0.26,
+    "micro_badge_pop": 0.24,
+    "standard_polaroid_arc": 0.48,
+    "heavy_cutout_whip": 0.56,
+    "prop_ring_item": 0.42,
+    "camera_pan_short": 0.78,
+    "camera_pan_long": 1.05,
+    "page_peel": 0.46,
+    "reading_hold_min": 0.70,
+    "reading_hold_climax": 1.40
+  },
+  "camera_3d_baselines": {
+    "overhead_hero_subtle": { "pitch": 4.5, "yaw": -2.2, "roll": -0.6, "dof": 1.1 },
+    "macro_3d_tilt": { "pitch": 11.5, "yaw": -6.5, "roll": -1.4, "dof": 2.4 },
+    "reverse_3d_tilt": { "pitch": 10.0, "yaw": 6.0, "roll": 1.2, "dof": 2.1 },
+    "dramatic_push": { "pitch": 7.5, "yaw": -4.0, "roll": -1.0, "dof": 2.0, "zoom": 1.32 },
+    "flat_clean": { "pitch": 1.8, "yaw": 0.0, "roll": 0.0, "dof": 0.4 }
+  }
+}

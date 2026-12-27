@@ -1,0 +1,15 @@
+{
+  "duration": 14.8,
+  "maxStaticSec": 2.3,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#node1", "bySec": 1.0 },
+    { "kind": "appearsBy", "selector": "#node2", "bySec": 4.3 },
+    { "kind": "appearsBy", "selector": "#node3", "bySec": 7.5 },
+    { "kind": "appearsBy", "selector": "#node4", "bySec": 12.2 },
+    { "kind": "before", "a": "#node1", "b": "#node2" },
+    { "kind": "before", "a": "#node2", "b": "#node3" },
+    { "kind": "staysInFrame", "selector": "#title-block" },
+    { "kind": "keepsMoving", "withinSelector": "#scene" }
+  ]
+}
+

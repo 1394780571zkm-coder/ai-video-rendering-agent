@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文稿智能对齐</title>
+  <link rel="stylesheet" href="manuscript-comparison.css">
+</head>
+<body>
+  <!-- 对齐工作台 -->
+  <div class="alignment-workspace" id="alignmentWorkspace" style="display:none;">
+    <header class="alignment-header">
+      <h1>📝 文稿智能对齐</h1>
+      <div class="header-actions">
+        <button class="btn-help" id="btnHelp">❓ 使用说明</button>
+        <button class="btn-auto-align" id="btnAutoAlign">🤖 自动对齐</button>
+        <button class="btn-close-align" id="btnCloseAlign">✕ 关闭</button>
+      </div>
+    </header>
+
+    <div class="alignment-body">
+      <!-- 左侧面板：原始文稿 -->
+      <div class="left-panel">
+        <div class="panel-header">
+          <h3>原始文稿（含附件）</h3>
+          <div class="panel-stats">
+            <span class="stat-matched" id="leftMatched">已对齐: 0</span>
+            <span class="stat-total" id="leftTotal">总计: 0</span>
+          </div>
+        </div>
+
+        <div class="panel-content" id="leftPanelContent">
+          <!-- 动态生成原始单元 -->
+        </div>
+      </div>
+
+      <!-- 中间连线区域 -->
+      <div class="connection-area">
+        <svg id="connectionsSvg" width="100%" height="100%">
+          <!-- 动态绘制连线 -->
+        </svg>
+      </div>
+
+      <!-- 右侧面板：实际口播 -->
+      <div class="right-panel">
+        <div class="panel-header">
+          <h3>实际口播</h3>
+          <div class="panel-stats">
+            <span class="stat-matched" id="rightMatched">已对齐: 0</span>
+            <span class="stat-total" id="rightTotal">总计: 0</span>
+          </div>
+        </div>
+
+        <div class="panel-content" id="rightPanelContent">
+          <!-- 动态生成口播段落 -->
+        </div>
+      </div>
+    </div>
+
+    <footer class="alignment-footer">
+      <div class="footer-stats">
+        <span class="stat-item">
+          <span class="stat-label">对齐率:</span>
+          <span class="stat-value" id="alignmentRate">0%</span>
+        </span>
+        <span class="stat-item">
+          <span class="stat-label">未对齐原文:</span>
+          <span class="stat-value" id="unmatchedOriginal">0</span>
+        </span>
+        <span class="stat-item">
+          <span class="stat-label">新增内容:</span>
+          <span class="stat-value" id="unmatchedActual">0</span>
+        </span>
+      </div>
+
+      <div class="footer-actions">
+        <button class="btn-secondary" id="btnResetAlignment">重置对齐</button>
+        <button class="btn-primary" id="btnConfirmAlignment">确认对齐</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 使用说明模态框 -->
+  <div class="help-modal" id="helpModal" style="display:none;">
+    <div class="help-content">
+      <button class="close-btn" id="btnCloseHelp">✕</button>
+      <h2>📖 如何使用文稿智能对齐</h2>
+
+      <section class="help-section">
+        <h3>什么是文稿对齐？</h3>
+        <p>
+          当你录制口播时，可能会：<br>
+          • 多念一些字（自由发挥）<br>
+          • 少念一些字（漏读）<br>
+          • 改变句子顺序<br><br>
+          文稿对齐功能会将你原文稿中的<strong>承载内容（附件、想法、资料）</strong>映射到实际念出来的文本上。
+        </p>
+      </section>
+
+      <section class="help-section">
+        <h3>操作步骤</h3>
+        <ol>
+          <li><strong>自动对齐</strong>：点击"自动对齐"按钮，AI会智能匹配原文稿和实际口播</li>
+          <li><strong>手动调整</strong>：如果自动对齐不准确，可以：
+            <ul>
+              <li>点击左侧原文单元，再点击右侧对应的口播段落，建立连接</li>
+              <li>点击已有连接，可以删除连接</li>
+            </ul>
+          </li>
+          <li><strong>确认对齐</strong>：检查无误后，点击"确认对齐"，系统会生成新文稿</li>
+        </ol>
+      </section>
+
+      <section class="help-section">
+        <h3>图例说明</h3>
+        <div class="legend-grid">
+          <div class="legend-item">
+            <span class="color-box matched"></span>
+            <span>已对齐（绿色）</span>
+          </div>
+          <div class="legend-item">
+            <span class="color-box unmatched"></span>
+            <span>未对齐（灰色）</span>
+          </div>
+          <div class="legend-item">
+            <span class="color-box selected"></span>
+            <span>选中状态（蓝色）</span>
+          </div>
+        </div>
+      </section>
+
+      <button class="btn-primary" id="btnCloseHelpModal">知道了</button>
+    </div>
+  </div>
+
+  <script src="manuscript-comparison.js"></script>
+</body>
+</html>

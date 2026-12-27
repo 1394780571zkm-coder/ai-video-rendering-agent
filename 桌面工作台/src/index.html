@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data: file: blob:; media-src 'self' data: file: blob:;" />
+    <title>剪辑工作台</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="edit-studio.css" />
+    <link rel="stylesheet" href="creation.css" />
+    <link rel="stylesheet" href="studio-narration-workflow.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <aside class="rail">
+        <div class="rail-brand">T</div>
+        <button id="writerWorkspaceBtn" class="rail-nav" type="button" title="写作创作" aria-label="文档写作创作工作区">
+          <span class="rail-nav-icon">作</span>
+        </button>
+        <button id="readWorkspaceBtn" class="rail-nav" type="button" title="提示词念稿器" aria-label="提示词念稿器工作区"><span class="rail-nav-icon">念</span></button>
+        <button id="studioWorkspaceBtn" class="rail-nav active" type="button" title="剪辑工作台" aria-label="剪辑工作台"><span class="rail-nav-icon">台</span></button>
+        <button id="coverWorkspaceBtn" class="rail-nav" type="button" title="封面创作" aria-label="封面创作工作区">
+          <span class="rail-nav-icon">封</span>
+        </button>
+        <button id="atomicWorkspaceBtn" class="rail-nav" type="button" title="单篇原子技能复刻" aria-label="单篇原子技能复刻工作区">
+          <span class="rail-nav-icon">单</span>
+        </button>
+        <button id="creationWorkspaceBtn" class="rail-nav" type="button" title="创 · 吸收原子技能" aria-label="创 · 吸收原子技能"><span class="rail-nav-icon">创</span></button>
+        <div class="rail-tools">
+          <button id="askPetBtn" class="rail-tool" type="button" aria-label="问黑猫先生，软件使用助手" title="问黑猫先生 · 软件怎么用"><span>问</span><small>AI 助手</small></button>
+          <button id="addNarrationBtn" class="rail-tool rail-tool-add" type="button" aria-label="添加口播文稿" title="添加口播文稿" hidden>
+            <span>＋</span><small>添加</small>
+          </button>
+          <button id="settingsBtn" class="rail-tool" type="button" aria-label="智能助手连接" title="智能助手连接" hidden>
+            <span>⚙</span><small>连接</small>
+          </button>
+        </div>
+      </aside>
+
+      <section class="window-surface">
+        <header class="titlebar studio-mode" id="titlebar">
+          <div id="titlebarName" class="titlebar-name" hidden><span></span> 剪辑工作台</div>
+          <div class="window-controls">
+            <button id="minimizeBtn" type="button" aria-label="最小化">－</button>
+            <button id="maximizeBtn" type="button" aria-label="最大化">□</button>
+            <button id="closeBtn" class="close-control" type="button" aria-label="关闭">×</button>
+          </div>
+        </header>
+
+        <header id="projectWorkspaceHeader" class="app-header workspace-section" hidden>
+          <div class="header-copy">
+            <h1>口播时间线工作台</h1>
+            <p id="projectSubtitle" hidden>正在读取本地项目…</p>
+          </div>
+          <div class="header-actions" hidden>
+            <div class="metric"><span>单元</span><strong id="unitCount">—</strong></div>
+            <div class="metric"><span>字数</span><strong id="wordCount">—</strong></div>
+            <div class="metric"><span>时长</span><strong id="durationCount">—</strong></div>
+            <button id="apiStatusBtn" class="metric danger api-status-button" type="button"><strong id="apiStatusText">智能助手启动中</strong></button>
+          </div>
+        </header>
+
+        <section id="projectWorkspaceContent" class="content-grid workspace-section" hidden>
+          <aside class="left-panel">
+            <div class="section-title"><strong>项目</strong></div>
+            <div id="projectList" class="project-list"></div>
+            <section class="left-preview" aria-labelledby="previewTitle">
+              <div class="preview-title"><h2 id="previewTitle">输出预览</h2><span id="resultReadState" hidden>已读取成果文件</span></div>
+              <div class="preview-tabs">
+                <button id="skillsTab" class="active" type="button">技能阅览</button>
+                <button id="assetsTab" type="button">我的素材</button>
+                <button id="outputsTab" type="button">输出结果</button>
+              </div>
+              <section id="previewBody" class="preview-empty"></section>
+            </section>
+          </aside>
+
+          <section class="center-panel">
+            <div class="current-meta">
+              <span class="current-badge">当前片段</span><b>＋</b>
+              <span id="currentTime">00:00.0 - 00:00.0</span>
+              <span id="currentDuration">0.0 秒</span>
+              <span id="currentChars">0 字</span>
+            </div>
+            <div class="current-heading">
+              <div id="currentNumber" class="current-number">01</div>
+              <div class="current-title-copy" hidden aria-hidden="true">
+                <h2 id="currentTitle">正在读取项目</h2>
+                <p id="currentSummary">请稍候…</p>
+              </div>
+            </div>
+            <section class="script-card">
+              <h3>口播原文</h3>
+              <div id="narrationText" class="narration-text"></div>
+              <div id="narrationCount" class="narration-count">0 / 500</div>
+            </section>
+            <section id="unitSkillCard" class="unit-skill-card">
+              <strong>使用风格模板</strong>
+              <p id="unitSkillHint">选择技能后即可制作；写作画布中的技能会自动带入。</p>
+              <select id="unitSkillSelect" aria-label="当前单元风格模板"><option value="">选择一个风格模板</option></select>
+            </section>
+            <section id="unitRenderCard" class="unit-render-card" aria-labelledby="unitRenderTitle">
+              <div class="unit-render-mark" aria-hidden="true">▶</div>
+              <div class="unit-render-copy">
+                <div class="unit-render-title-row">
+                  <strong id="unitRenderTitle">当前单元动画制作</strong>
+                  <span id="unitRenderStateBadge" class="unit-render-state">待选技能</span>
+                </div>
+                <p id="unitRenderStatus" aria-live="polite">正在读取动画方案与素材状态……</p>
+                <div id="unitRenderRuntime" class="unit-render-runtime" aria-label="后台实际运行信息" hidden></div>
+                <div id="unitRenderProgress" class="unit-render-progress" role="progressbar" aria-label="当前单元动画制作进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+                  <span id="unitRenderProgressBar"></span>
+                </div>
+              </div>
+              <div class="unit-render-actions">
+                <div class="unit-render-launch">
+                  <div class="unit-render-config" aria-label="当前单元智能助手运行选项">
+                    <div class="unit-render-config-heading">
+                      <strong>本次制作预设</strong>
+                      <span>自动沿用上次选择</span>
+                    </div>
+                    <div class="unit-render-config-fields">
+                      <label>
+                        <span>模型</span>
+                        <select id="unitRenderModelSelect" aria-label="当前单元制作模型"></select>
+                      </label>
+                      <label>
+                        <span>推理强度</span>
+                        <select id="unitRenderReasoningEffortSelect" aria-label="当前单元制作推理强度"></select>
+                      </label>
+                    </div>
+                  </div>
+                  <button id="runUnitRenderBtn" class="unit-render-primary" type="button">分析并制作动画</button>
+                  <button id="stopUnitRenderBtn" class="unit-render-primary" type="button" hidden>停止制作</button>
+                </div>
+              </div>
+            </section>
+            <section id="unitRenderJobs" class="unit-render-jobs" aria-label="当前单元独立渲染任务" aria-live="polite"></section>
+            <section class="guidance-canvas-card" aria-labelledby="guidanceCanvasCardTitle">
+              <div class="guidance-canvas-mark" aria-hidden="true">
+                <span></span><span></span><span></span><i></i><b></b>
+              </div>
+              <div class="guidance-canvas-card-copy">
+                <div class="guidance-canvas-card-title-row">
+                  <strong id="guidanceCanvasCardTitle">项目动画指导画布</strong>
+                  <span id="guidanceCanvasBadge">尚未建立</span>
+                </div>
+                <p id="guidanceCanvasCardSummary">把每个口播单元连接到你的画面想法和真实素材，后续智能助手会按这张画布理解并创建动画。</p>
+                <small id="guidanceCanvasCardMeta">文字、图片和连线会保存到项目画布</small>
+              </div>
+              <button id="openGuidanceCanvasBtn" type="button">打开指导画布 <span aria-hidden="true">↗</span></button>
+            </section>
+          </section>
+
+          <aside class="right-panel codex-chat-panel" aria-labelledby="codexChatTitle">
+            <header class="codex-chat-header">
+              <div>
+                <span class="chat-kicker">智能制作助手</span>
+                <h2 id="codexChatTitle">和智能助手对话</h2>
+              </div>
+              <span id="chatConnectionBadge" class="chat-connection-badge">启动中</span>
+            </header>
+            <section class="chat-context-card">
+              <div><span>当前上下文</span><strong id="chatProjectName">工作台</strong></div>
+              <code id="chatThreadInfo" hidden>尚未开始制作</code>
+              <div id="studioReviewContext" hidden></div>
+              <small id="chatContextMode" hidden>当前单元处于只读模式。</small>
+            </section>
+            <section id="chatMessages" class="chat-messages" aria-live="polite"></section>
+            <form id="chatForm" class="chat-composer">
+              <textarea id="chatInput" rows="3" maxlength="12000" placeholder="输入你想问智能助手的内容……"></textarea>
+              <div class="chat-composer-footer">
+                <small id="chatHint" hidden></small>
+                <div class="chat-config-anchor">
+                  <button id="chatRunConfigBtn" class="chat-config-button" type="button" aria-haspopup="true" aria-expanded="false">
+                    <span id="chatRunConfigLabel">跟随智能助手</span>
+                  </button>
+                  <section id="chatRunConfigPopover" class="chat-config-popover" hidden>
+                    <label><span>模型</span><select id="chatModelSelect" aria-label="对话模型"></select></label>
+                    <label><span>推理档位</span><select id="chatReasoningEffortSelect" aria-label="对话推理档位"></select></label>
+                    <label><span>速度</span><select id="chatServiceTierSelect" aria-label="对话速度"></select></label>
+                  </section>
+                </div>
+                <button id="chatStopBtn" type="button" hidden>停止</button>
+                <button id="chatSendBtn" type="submit">发送</button>
+              </div>
+            </form>
+          </aside>
+        </section>
+
+        <section id="projectWorkspaceTimeline" class="timeline-panel workspace-section" hidden>
+          <div class="timeline-toolbar">
+            <div><strong>时间线</strong><label aria-label="调整时间线卡片宽度"><input id="zoomRange" type="range" min="205" max="340" value="250" /></label></div>
+            <label class="timeline-search"><input id="searchInput" type="search" placeholder="搜索单元、口播、素材" /></label>
+            <div id="timelineCurrent" class="timeline-current" hidden></div>
+            <button id="locateCurrentBtn" type="button">定位当前</button>
+          </div>
+          <div class="timeline-ruler" aria-hidden="true"></div>
+          <div id="timelineList" class="timeline-list"></div>
+        </section>
+
+        <div id="embeddedPreparing" class="studio-start" role="status" hidden></div>
+        <section id="creationWorkspace" class="studio-workspace workspace-section" aria-label="创 · 吸收原子技能" hidden></section>
+        <section id="studioWorkspace" class="studio-workspace workspace-section" aria-label="剪辑工作台">
+          <div class="studio-start" role="status"><strong>正在打开剪辑台…</strong><span>正在读取当前项目，可以先切换到其他工作区。</span>
+            <button type="button" id="studioRetry" hidden>重新读取</button>
+          </div>
+        </section>
+        <header id="atomicWorkspaceHeader" class="app-header workspace-section" hidden>
+          <div class="header-copy">
+            <h1>单篇原子技能复刻</h1>
+          </div>
+          <div class="header-actions">
+            <div class="metric"><span>技能</span><strong id="atomicSkillCount">—</strong></div>
+            <div class="metric"><span>任务</span><strong id="atomicJobCount">—</strong></div>
+            <div class="metric"><span>运行</span><strong id="atomicRunningCount">—</strong></div>
+          </div>
+        </header>
+
+        <section id="atomicWorkspaceContent" class="content-grid atomic-content-grid workspace-section" hidden>
+          <aside class="left-panel atomic-left-panel">
+            <div class="section-title atomic-job-section-title">
+              <strong>制作任务</strong>
+              <div class="atomic-job-title-actions"><span id="atomicJobListStatus">本地实时读取</span><button id="newAtomicJobBtn" type="button">＋ 新建</button></div>
+            </div>
+            <div id="atomicJobList" class="atomic-job-list">
+              <div class="no-projects">正在读取独立任务…</div>
+            </div>
+            <section class="atomic-reference-panel" aria-labelledby="atomicReferenceTitle">
+              <div class="preview-title"><h2 id="atomicReferenceTitle">技能参考视频</h2><span id="atomicReferenceState">尚未选择</span></div>
+              <div id="atomicReferencePreview" class="atomic-reference-preview">
+                <div class="preview-empty-copy"><div class="preview-empty-icon">参</div><strong>选择原子技能后查看效果</strong><p>这里播放技能自己的正式参考视频，不是本次任务输出。</p></div>
+              </div>
+            </section>
+          </aside>
+
+          <section class="center-panel atomic-center-panel">
+            <section class="atomic-compose-card" aria-labelledby="atomicComposeTitle">
+              <div class="atomic-compose-heading">
+                <div><span>新建独立视频</span><h2 id="atomicComposeTitle">把一篇文字交给一个原子技能</h2></div>
+                <button id="clearAtomicDraftBtn" type="button">清空</button>
+              </div>
+              <div class="atomic-compose-grid">
+                <label class="atomic-field"><span>任务名称</span><input id="atomicJobTitleInput" type="text" maxlength="80" placeholder="默认使用文稿标题或文件名" /></label>
+                <label class="atomic-field"><span>选择原子技能</span><select id="atomicSkillSelect"><option value="">正在读取技能…</option></select></label>
+              </div>
+              <label id="atomicSourceDropzone" class="atomic-source-field">
+                <span>输入文字，或拖入文稿文件</span>
+                <textarea id="atomicSourceText" rows="7" maxlength="120000" placeholder="在这里粘贴完整原文。智能助手会读取所选原子技能的文档、案例、脚本和可复用母工程，在独立项目目录内完成制作。"></textarea>
+                <div class="atomic-source-footer">
+                  <small id="atomicSourceFileLabel">尚未导入文件</small>
+                  <button id="chooseAtomicSourceBtn" type="button">导入文稿文件</button>
+                </div>
+              </label>
+              <input id="atomicSourceFileInput" type="file" accept=".md,.txt,text/markdown,text/plain" hidden />
+              <section id="atomicUserMaterialsSection" class="atomic-user-materials" aria-labelledby="atomicUserMaterialsTitle">
+                <div class="atomic-user-materials-heading">
+                  <div><span>真实图片 / 视频（可选）</span><strong id="atomicUserMaterialsTitle">上传用户指定素材并逐项备注</strong></div>
+                  <button id="chooseAtomicUserMaterialsBtn" type="button">＋ 添加素材</button>
+                </div>
+                <div id="atomicUserMaterialsDropzone" class="atomic-user-materials-dropzone">
+                  <div id="atomicUserMaterialsList" class="atomic-user-materials-list" aria-live="polite">
+                    <div class="atomic-user-materials-empty" aria-label="尚未添加素材"></div>
+                  </div>
+                </div>
+                <input id="atomicUserMaterialsInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,video/mp4,video/quicktime,video/webm,.m4v" multiple hidden />
+              </section>
+              <div class="atomic-submit-row">
+                <button id="createAtomicJobBtn" class="atomic-primary-button" type="button">交给智能助手自主制作</button>
+              </div>
+              <div id="atomicCreateStatus" class="atomic-create-status" aria-live="polite"></div>
+            </section>
+
+            <section id="atomicCurrentJobCard" class="atomic-current-job-card state-idle" aria-labelledby="atomicCurrentJobTitle">
+              <div class="atomic-current-job-header">
+                <div>
+                  <span id="atomicCurrentJobBadge" class="atomic-job-state state-idle">未选择</span>
+                  <h2 id="atomicCurrentJobTitle">选择左侧任务查看真实制作状态</h2>
+                </div>
+                <div class="atomic-current-actions">
+                  <button id="openAtomicJobFolderBtn" type="button" hidden>打开项目文件夹</button>
+                  <button id="stopAtomicJobBtn" class="atomic-stop-button" type="button" hidden>停止制作</button>
+                  <button id="resumeAtomicJobBtn" class="atomic-primary-button" type="button" hidden>继续完成</button>
+                  <button id="supplementAtomicMaterialsBtn" type="button" hidden>补充或说明素材</button>
+                  <button id="acceptAtomicJobBtn" class="atomic-accept-button" type="button" hidden>确认验收完成</button>
+                </div>
+              </div>
+              <div id="atomicMaterialSupplement" class="atomic-material-supplement" hidden>
+                <strong>补充当前任务的真实素材</strong>
+                <p>说明每个素材对应文稿的哪个对象、在哪里出现、如何使用。保存后继续当前版本。</p>
+                <div id="atomicSupplementRows"></div>
+                <input id="atomicSupplementFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,video/mp4,video/webm,video/quicktime,.m4v" multiple hidden />
+                <div class="atomic-current-actions"><button id="addAtomicSupplementBtn" type="button">添加图片或视频</button><button id="saveAtomicSupplementBtn" class="atomic-primary-button" type="button">保存并继续</button><button id="cancelAtomicSupplementBtn" type="button">取消</button></div>
+                <p id="atomicSupplementError" role="status"></p>
+              </div>
+              <div class="atomic-job-metrics">
+                <div><span>当前阶段</span><strong id="atomicCurrentPhase">—</strong></div>
+                <div><span>已运行</span><strong id="atomicCurrentElapsed">—</strong></div>
+                <div><span>最近信号</span><strong id="atomicCurrentSignal">—</strong></div>
+                <div><span>制作对话</span><strong id="atomicCurrentThread">—</strong></div>
+              </div>
+              <div id="atomicCurrentProgress" class="unit-render-progress" role="progressbar" aria-label="独立任务真实进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span id="atomicCurrentProgressBar"></span></div>
+            </section>
+
+            <section class="atomic-artifacts-card" aria-labelledby="atomicArtifactsTitle">
+              <div class="atomic-artifacts-heading">
+                <div><span>项目输出</span><h2 id="atomicArtifactsTitle">当前任务的素材与输出</h2></div>
+                <div class="preview-tabs atomic-preview-tabs"><button id="atomicAssetsTab" class="active" type="button">制作素材</button><button id="atomicOutputsTab" type="button">输出视频</button></div>
+              </div>
+              <div id="atomicArtifactPreview" class="atomic-artifact-preview">
+                <div class="preview-empty-copy"><div class="preview-empty-icon">出</div><strong>尚未选择制作任务</strong><p>真实生成的素材、代表帧和最终视频会从任务文件夹读取并显示。</p></div>
+              </div>
+            </section>
+          </section>
+
+          <aside class="right-panel codex-chat-panel atomic-chat-panel" aria-labelledby="atomicChatTitle">
+            <header class="codex-chat-header">
+              <div><span class="chat-kicker">智能制作助手</span><h2 id="atomicChatTitle">修改当前视频</h2></div>
+              <span id="atomicChatConnectionBadge" class="chat-connection-badge">启动中</span>
+            </header>
+            <section class="chat-context-card">
+              <div><span>当前上下文</span><strong id="atomicChatJobName">尚未选择任务</strong></div>
+              <code id="atomicChatThreadInfo">尚未开始制作</code>
+              <small id="atomicChatContextMode">任务完成后，修改意见会继续进入制作视频时的同一个上下文。</small>
+            </section>
+            <section id="atomicChatMessages" class="chat-messages" aria-live="polite"></section>
+            <form id="atomicChatForm" class="chat-composer">
+              <textarea id="atomicChatInput" rows="3" maxlength="12000" placeholder="直接用自然语言告诉智能助手你的想法；不要求固定的修改关键词……"></textarea>
+              <div class="chat-composer-footer">
+                <small id="atomicChatHint">等待任务建立制作对话</small>
+                <button id="atomicChatSendBtn" type="submit">发送并生成下一版</button>
+              </div>
+            </form>
+          </aside>
+        </section>
+
+        <section id="atomicWorkspaceTimeline" class="timeline-panel atomic-runtime-panel workspace-section" hidden>
+          <div class="atomic-runtime-heading">
+            <div><strong>自主制作运行记录</strong><span id="atomicRuntimeSummary">选择任务后显示真实运行信息</span></div>
+            <button id="refreshAtomicJobsBtn" type="button">刷新任务</button>
+          </div>
+          <div id="atomicRuntimeDetails" class="atomic-runtime-details">
+            <div><span>任务</span><strong>—</strong><small>尚未选择</small></div>
+            <div><span>智能助手</span><strong>—</strong><small>制作对话尚未建立</small></div>
+            <div><span>后台制作器</span><strong>—</strong><small>等待启动</small></div>
+            <div><span>本地验收</span><strong>—</strong><small>等待最终视频</small></div>
+          </div>
+        </section>
+      </section>
+    </div>
+
+    <div id="uploadModalLayer" class="modal-layer" hidden>
+      <section class="dialog upload-dialog" role="dialog" aria-modal="true" aria-labelledby="uploadDialogTitle">
+        <header class="dialog-header">
+          <div>
+            <p class="dialog-kicker">新建口播项目</p>
+            <h2 id="uploadDialogTitle">添加口播文稿</h2>
+            <p>完整原稿与当前拆分规则会交给本机智能助手；本地校验通过后才建立项目。</p>
+          </div>
+          <button id="closeUploadBtn" class="dialog-close" type="button" aria-label="关闭">×</button>
+        </header>
+
+        <button id="uploadDropzone" class="upload-dropzone" type="button">
+          <span class="upload-plus">＋</span>
+          <strong>拖入文稿，或点击选择文件</strong>
+          <small>支持常用文稿与纯文本文件，最大 5 兆</small>
+        </button>
+
+        <section id="selectedFileCard" class="selected-file-card" hidden>
+          <div class="file-type">稿</div>
+          <div class="selected-file-copy">
+            <strong id="selectedFileName"></strong>
+            <span id="selectedFileMeta"></span>
+            <p id="selectedFilePreview"></p>
+          </div>
+          <button id="replaceFileBtn" type="button">更换</button>
+        </section>
+
+        <section class="project-canvas-picker" aria-labelledby="projectCanvasTitle">
+          <div>
+            <strong id="projectCanvasTitle">项目思路画布（可选）</strong>
+            <p>可先提供整篇文稿的动画思路与连接关系；拆分后，各单元会在分析阶段继续共建自己的画布。</p>
+          </div>
+          <div class="project-canvas-actions">
+            <button id="chooseProjectCanvasBtn" type="button">选择画布文件</button>
+            <button id="clearProjectCanvasBtn" type="button" hidden>清除</button>
+          </div>
+          <small id="selectedProjectCanvasLabel">未选择；不会影响正常拆分</small>
+        </section>
+
+        <label class="field-group">
+          <span>项目名称</span>
+          <input id="projectNameInput" type="text" maxlength="72" placeholder="默认使用文稿文件名" />
+        </label>
+
+        <label class="field-group"><span>单元划分方式</span>
+          <select id="segmentationModeSelect" aria-label="单元划分方式"><option value="intelligent">让智能助手拆分完整动画单元</option><option value="paragraphs">按我已换行的段落拆分（每个非空行一个单元）</option></select>
+          <small>已经划好单元的文章选择按段落拆分；自动折行不会改变边界，回车换行会建立新单元。</small>
+        </label>
+        <section class="codex-run-config" aria-labelledby="codexRunConfigTitle">
+          <div class="run-config-heading">
+            <div>
+              <strong id="codexRunConfigTitle">智能助手运行选项</strong>
+              <small id="modelDescription">正在读取当前账号可用的模型……</small>
+            </div>
+            <span id="runConfigBadge">跟随智能助手</span>
+          </div>
+          <div class="run-config-grid">
+            <label>
+              <span>模型</span>
+              <select id="modelSelect" aria-label="模型"></select>
+            </label>
+            <label>
+              <span>推理档位</span>
+              <select id="reasoningEffortSelect" aria-label="推理档位"></select>
+            </label>
+            <label>
+              <span>速度</span>
+              <select id="serviceTierSelect" aria-label="速度"></select>
+            </label>
+          </div>
+        </section>
+
+        <section class="rules-source-card">
+          <div class="rules-source-mark">规</div>
+          <div>
+            <strong>切分思想来自可维护规则文件夹</strong>
+            <p id="rulesSummaryText">正在检查规则文件……</p>
+            <small id="rulesPathText"></small>
+          </div>
+        </section>
+
+        <div id="segmentationStatus" class="dialog-status" aria-live="polite"></div>
+        <section id="segmentationMonitor" class="run-monitor" aria-labelledby="segmentationMonitorTitle" hidden>
+          <header class="run-monitor-header">
+            <div class="run-monitor-title">
+              <span id="monitorSignal" class="monitor-signal"></span>
+              <div>
+                <strong id="segmentationMonitorTitle">智能助手实时运行监视器</strong>
+                <small id="monitorStatusMessage">等待真实事件……</small>
+              </div>
+            </div>
+            <button id="openMonitorLogBtn" type="button">打开监视日志</button>
+          </header>
+
+          <div class="monitor-metrics">
+            <div><span>已运行</span><strong id="monitorElapsed">00:00</strong></div>
+            <div><span>最后信号</span><strong id="monitorLastSignal">刚刚</strong></div>
+            <div><span>真实事件</span><strong id="monitorEventCount">0</strong></div>
+            <div><span>本机服务</span><strong id="monitorProcess">检查中</strong></div>
+          </div>
+
+          <div class="monitor-identifiers">
+            <span>制作对话 <code id="monitorThreadId">等待建立</code></span>
+            <span>处理轮次 <code id="monitorTurnId">等待建立</code></span>
+          </div>
+
+          <div class="monitor-channel-row">
+            <p id="monitorChannelHint">这里显示的是本机服务的真实运行通知。</p>
+            <button id="toggleMonitorEventsBtn" type="button">收起事件</button>
+          </div>
+          <ol id="monitorEventList" class="monitor-event-list"></ol>
+        </section>
+        <footer class="dialog-actions">
+          <button id="uploadSettingsBtn" class="secondary-button" type="button">智能助手连接</button>
+          <div></div>
+          <button id="cancelUploadBtn" class="secondary-button" type="button">取消</button>
+          <button id="startSegmentationBtn" class="primary-button" type="button">拆分成单元</button>
+        </footer>
+      </section>
+    </div>
+
+    <div id="settingsModalLayer" class="modal-layer" hidden>
+      <section class="dialog settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsDialogTitle">
+        <header class="dialog-header">
+          <div>
+            <h2 id="settingsDialogTitle">连接智能助手</h2>
+            <div class="connection-current">
+              <strong id="codexConnectionTitle">正在检查当前连接…</strong>
+              <span id="codexAccountLabel"></span>
+            </div>
+          </div>
+          <button id="closeSettingsBtn" class="dialog-close" type="button" aria-label="关闭">×</button>
+        </header>
+
+        <ol class="connection-steps" aria-label="连接进度">
+          <li><b>1</b>选择助手</li>
+          <li><b>2</b>检查连接</li>
+          <li><b>3</b>确认使用</li>
+        </ol>
+        <div id="connectionBody">
+          <h3 id="connectionQuestion" tabindex="-1">你想使用哪个助手？</h3>
+          <div id="llmProviderTabs">
+            <button type="button" class="provider-mode-card" data-llm-provider="antigravity">
+              <i aria-hidden="true" class="antigravity-symbol">A</i>
+              <strong>Google 会员（Antigravity）</strong>
+              <span>自动接入本机 Google 会员额度，无需填写密钥</span>
+            </button>
+            <button type="button" class="provider-mode-card" data-llm-provider="codex">
+              <i aria-hidden="true" class="codex-symbol">›_</i>
+              <strong>ChatGPT / Codex</strong>
+              <span>使用本机账号，或在浏览器登录</span>
+            </button>
+            <button type="button" class="provider-mode-card" data-llm-provider="gemini">
+              <i aria-hidden="true" class="gemini-star">✦</i>
+              <strong>Google Gemini API</strong>
+              <span>使用 Gemini API 密钥或本机网关</span>
+            </button>
+            <details id="otherProviders" class="connection-more">
+              <summary>其他服务与多账号设置</summary>
+              <button type="button" class="provider-inline-btn" data-llm-provider="magpie">其他会员 / 多账号</button>
+              <button type="button" class="provider-inline-btn" data-llm-provider="minimax">MiniMax API</button>
+              <button type="button" class="provider-inline-btn" data-llm-provider="custom">自定义接口</button>
+            </details>
+          </div>
+
+          <div id="connectionSetup" hidden>
+          <div id="codexLlmFields" hidden>
+            <p id="nativeHelp" class="connection-copy"></p>
+            <button id="refreshCodexBtn" class="provider-inline-btn" type="button">重新检查登录</button>
+          </div>
+          <div id="antigravityLlmFields" hidden>
+            <div class="connection-detection">
+              <div aria-live="polite">
+                <strong id="antigravityFinding">正在检测本机 Google Antigravity 会员连接…</strong>
+                <p id="antigravityExplanation">只调用本机未修改的官方 Antigravity CLI（ACP 协议），不读取浏览器或令牌文件。</p>
+              </div>
+              <button type="button" id="antigravityRescanBtn" class="provider-inline-btn">重新检测</button>
+            </div>
+            <div id="antigravityActionRow" class="antigravity-action-row" hidden>
+              <button type="button" id="antigravityInstallBtn" class="primary-button" hidden>一键安装官方 agy CLI</button>
+              <button type="button" id="antigravityLoginBtn" class="primary-button" hidden>登录 Google 会员账号</button>
+              <button type="button" id="antigravityDocsLink" class="connection-link">查看官方安装说明 ↗</button>
+            </div>
+            <p class="connection-copy" id="antigravityBilling">通过官方 Antigravity CLI（ACP 协议）消耗你的 Google 会员额度，安全合规不触发风控；安装包发给其他用户后，选择此项也会自动接入对方电脑上已登录的 Google 会员账号。</p>
+          </div>
+          <div id="geminiLlmFields" hidden>
+            <div class="connection-detection">
+              <div aria-live="polite"><strong id="geminiFinding"></strong><p id="geminiExplanation"></p></div>
+              <button type="button" id="geminiRescan" class="provider-inline-btn">重新检测</button>
+            </div>
+            <label class="provider-field" id="geminiSourceRow" hidden>
+              <span>连接方式</span>
+              <select id="geminiSource"></select>
+            </label>
+            <div id="geminiKeyFields">
+              <label class="provider-field">
+                <span class="provider-field-label-row">Gemini API 密钥
+                  <button id="geminiKeyLink" class="connection-link" type="button">去 Google AI Studio 获取 ↗</button>
+                </span>
+                <input type="password" id="geminiKey" autocomplete="off" spellcheck="false" placeholder="将复制的 API 密钥粘贴到这里" />
+              </label>
+            </div>
+            <p class="connection-copy" id="geminiBilling">Gemini API 额度单独计算，可能产生费用。</p>
+
+          </div>
+
+          <div id="minimaxLlmFields" class="provider-fields-card" hidden>
+            <div class="provider-field-row two-col">
+              <label class="provider-field">
+                <span>MiniMax 平台站点</span>
+                <select id="minimaxRegionSelect">
+                  <option value="cn">国内站 (api.minimax.cn)</option>
+                  <option value="global">国际站 (api.minimax.io)</option>
+                </select>
+              </label>
+              <label class="provider-field">
+                <span>默认语言模型</span>
+                <select id="minimaxDefaultModelSelect">
+                  <option value="MiniMax-M4">MiniMax-M4（旗舰）</option>
+                  <option value="MiniMax-M4-Highspeed">MiniMax-M4-Highspeed（极速）</option>
+                  <option value="MiniMax-M3.1-Flash">MiniMax-M3.1-Flash</option>
+                  <option value="MiniMax-M3">MiniMax-M3</option>
+                </select>
+              </label>
+            </div>
+            <label class="provider-field">
+              <span class="provider-field-label-row">
+                <span>MiniMax API Key</span>
+                <small id="minimaxApiKeyHint" class="provider-key-hint"></small>
+              </span>
+              <div class="provider-secret-row">
+                <input id="minimaxApiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="填入从 platform.minimax.cn 获取的 API Key（留空保持已保存密钥）" />
+                <button id="clearMinimaxApiKeyBtn" type="button" class="provider-inline-btn" hidden>清除</button>
+              </div>
+            </label>
+            <div class="provider-field-row two-col">
+              <label class="provider-field">
+                <span>API Base URL</span>
+                <input id="minimaxBaseUrlInput" type="text" autocomplete="off" spellcheck="false" placeholder="https://api.minimax.cn/v1" />
+              </label>
+              <label class="provider-field">
+                <span>额外模型 ID（可选，逗号分隔）</span>
+                <input id="minimaxCustomModelsInput" type="text" autocomplete="off" spellcheck="false" placeholder="例如 MiniMax-M4-Preview" />
+              </label>
+            </div>
+
+          </div>
+
+          <div id="magpieLlmFields" class="provider-fields-card magpie-fields-card" hidden>
+            <div class="magpie-quick-header">
+              <p>检查本机密钥和 Magpie 网关。不会读取浏览器登录信息。</p>
+              <button id="magpieDiscoverBtn" type="button" class="provider-inline-btn">检测本机连接</button>
+            </div>
+            <div id="magpieDiscoverBanner" class="magpie-discover-banner" hidden>
+              <select id="magpieDiscoverList" aria-label="检测到的连接"></select>
+              <button id="magpieImportDiscoveredBtn" type="button" class="provider-inline-btn">添加所选连接</button>
+            </div>
+            <div id="magpieAccountsList" class="magpie-accounts-list"></div>
+            <details class="connection-more" id="manualMember">
+              <summary>手动添加其他服务</summary>
+            <div class="magpie-quick-pills" aria-label="快捷添加主流会员渠道">
+              <button id="magpieQuickDoubaoBtn" type="button" class="magpie-quick-pill" data-quick-magpie="doubao_coding">+ 豆包 Coding 会员</button>
+              <button id="magpieQuickKimiBtn" type="button" class="magpie-quick-pill" data-quick-magpie="kimi_code_cn">+ Kimi Code 会员</button>
+              <button id="magpieQuickGlmBtn" type="button" class="magpie-quick-pill" data-quick-magpie="glm_coding_cn">+ 智谱 GLM 会员</button>
+              <button id="magpieQuickMinimaxBtn" type="button" class="magpie-quick-pill" data-quick-magpie="minimax_coding_cn">+ MiniMax 会员</button>
+              <button id="magpieQuickExternalBtn" type="button" class="magpie-quick-pill" data-quick-magpie="external_magpie">+ 本机 Magpie 网关</button>
+            </div>
+
+            <div class="magpie-add-custom-row">
+              <select id="magpieAddPresetSelect" aria-label="选择更多会员套餐预设">
+                <option value="doubao_agent">豆包 · 火山方舟 Agent Plan 全能会员（含 Seedream 生图额度）</option>
+                <option value="bailian_plan">阿里云百炼 / 通义千问 · Token Plan 会员</option>
+                <option value="tencent_plan">腾讯云 TokenHub · Token Plan 会员</option>
+                <option value="stepfun_plan">阶跃星辰 · Step Plan 会员</option>
+                <option value="kimi_code_global">Kimi Code（国际站 kimi.ai）</option>
+                <option value="glm_coding_global">智谱 Z.ai · GLM Coding Plan（国际站）</option>
+                <option value="minimax_coding_global">MiniMax Coding Plan（国际站 minimax.io）</option>
+              </select>
+              <button id="magpieAddAccountBtn" type="button" class="provider-inline-btn">添加所选套餐</button>
+            </div>
+
+            </details>
+            <details class="connection-more" id="routingOptions">
+              <summary>高级设置 · 默认模型和多账号切换</summary>
+            <div class="provider-field-row two-col">
+              <label class="provider-field">
+                <span>多会员调度与故障转移策略</span>
+                <select id="magpieRoutingStrategySelect">
+                  <option value="order">主备顺序兜底（优先首项，额度耗尽自动切下一家）</option>
+                  <option value="rotate">多会员轮询均摊（按轮次交替分摊额度）</option>
+                  <option value="smart">健康与低延迟优先（自动避开限流渠道）</option>
+                </select>
+              </label>
+              <label class="provider-field">
+                <span>默认智能入口模型（可在主界面随时个性化切换）</span>
+                <select id="magpieDefaultModelSelect">
+                  <option value="magpie-auto">会员池智能路由（自动聚合与兜底）</option>
+                </select>
+              </label>
+            </div>
+
+            </details>
+          </div>
+
+          <div id="customLlmFields" class="provider-fields-card" hidden>
+            <div class="provider-field-row two-col">
+              <label class="provider-field">
+                <span>服务名称</span>
+                <input id="customLlmNameInput" type="text" autocomplete="off" placeholder="例如 DeepSeek / OpenRouter / 自建代理" />
+              </label>
+              <label class="provider-field">
+                <span>接口协议</span>
+                <select id="customLlmWireApiSelect">
+                  <option value="responses">OpenAI Responses API（推荐）</option>
+                  <option value="chat">OpenAI Chat Completions</option>
+                </select>
+              </label>
+            </div>
+            <label class="provider-field">
+              <span>API Base URL</span>
+              <input id="customLlmBaseUrlInput" type="text" autocomplete="off" spellcheck="false" placeholder="https://example.com/v1" />
+            </label>
+            <label class="provider-field">
+              <span class="provider-field-label-row">
+                <span>API Key</span>
+                <small id="customLlmApiKeyHint" class="provider-key-hint"></small>
+              </span>
+              <div class="provider-secret-row">
+                <input id="customLlmApiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="填入第三方服务 API Key（留空保持已保存密钥）" />
+                <button id="clearCustomLlmApiKeyBtn" type="button" class="provider-inline-btn" hidden>清除</button>
+              </div>
+            </label>
+            <label class="provider-field">
+              <span>模型 ID 列表（逗号分隔，首项为默认模型）</span>
+              <input id="customLlmModelsInput" type="text" autocomplete="off" spellcheck="false" placeholder="例如 model-a, model-b" />
+            </label>
+          </div>
+        <details class="connection-more" id="connectionExtras">
+          <summary>更多设置（可选）</summary>
+          <div id="antigravityAdvanced" hidden>
+            <div class="provider-field-row two-col">
+              <label class="provider-field">
+                <span>默认模型</span>
+                <select id="antigravityDefaultModelSelect" aria-label="Antigravity 默认模型">
+                  <option value="gemini-4-neon">Gemini 4 Neon（旗舰推理）</option>
+                  <option value="gemini-4-carbon">Gemini 4 Carbon（深度长任务）</option>
+                  <option value="gemini-4-hydrogen">Gemini 4 Hydrogen（高速执行）</option>
+                </select>
+              </label>
+              <label class="provider-field">
+                <span>思考深度</span>
+                <select id="antigravityEffortSelect" aria-label="Antigravity 思考深度">
+                  <option value="high">高（推荐）</option>
+                  <option value="xhigh">极限（Neon 旗舰）</option>
+                  <option value="medium">均衡</option>
+                  <option value="low">轻量快速</option>
+                </select>
+              </label>
+            </div>
+            <label class="provider-field">
+              <span>自定义 agy 路径（可选，留空自动检测，推荐留空以兼容多台电脑）</span>
+              <input id="antigravityCliPathInput" type="text" autocomplete="off" spellcheck="false" placeholder="留空即自动检测本机 PATH 与官方默认安装位置" />
+            </label>
+          </div>
+          <div id="geminiAdvanced" hidden>
+            <label class="provider-field"><span>Gemini 模型</span>
+              <select id="geminiModel" aria-label="Gemini 模型"></select>
+            </label>
+            <p class="connection-copy">已配置本机 Magpie 网关？启动网关并确认已添加 Gemini，再点上方「重新检测」。</p>
+          </div>
+        <details id="imageSettings" class="connection-more">
+          <summary>图片生成设置（可选）</summary>
+          <div class="provider-section-head"><small id="providerImageSummary"></small></div>
+          <div class="provider-field-row two-col">
+            <label class="provider-field">
+              <span>生图引擎模式</span>
+                <select id="imageProviderSelect">
+                  <option value="auto">自动跟随语言模型（推荐）</option>
+                  <option value="minimax">MiniMax-H3-Image（原生生图 / 改图）</option>
+                  <option value="doubao">豆包 Seedream（火山 Agent Plan 会员生图 / 改图）</option>
+                  <option value="codex">Codex 原生生图 ($imagegen)</option>
+                  <option value="custom">其他兼容生图 API</option>
+                </select>
+              </label>
+              <label id="minimaxImageModelField" class="provider-field" hidden>
+                <span>MiniMax 生图模型</span>
+                <select id="minimaxImageModelSelect">
+                  <option value="MiniMax-H3-Image">MiniMax-H3-Image（旗舰）</option>
+                  <option value="MiniMax-H3-Image-Highspeed">MiniMax-H3-Image-Highspeed（极速）</option>
+                </select>
+              </label>
+              <label id="doubaoImageModelField" class="provider-field" hidden>
+                <span>豆包 Seedream 生图模型</span>
+                <select id="doubaoImageModelSelect">
+                  <option value="doubao-seedream-5.5">豆包 Seedream 5.5（旗舰）</option>
+                  <option value="doubao-seedream-5-0-pro">豆包 Seedream 5.0 Pro</option>
+                  <option value="doubao-seedream-5.0-flash">豆包 Seedream 5.0 Flash（极速）</option>
+                </select>
+              </label>
+            </div>
+
+          <div id="minimaxImageFields" class="provider-fields-card" hidden>
+            <div class="provider-field-row two-col">
+              <label class="provider-field">
+                <span>默认画幅分辨率档位</span>
+                <select id="minimaxImageAreaSelect">
+                  <option value="4K">4K（默认高清）</option>
+                  <option value="2K">2K（均衡）</option>
+                  <option value="1K">1K（快速）</option>
+                </select>
+              </label>
+              <label class="provider-field">
+                <span>生图 API Base URL（留空复用站点）</span>
+                <input id="minimaxImageBaseUrlInput" type="text" autocomplete="off" spellcheck="false" placeholder="默认复用 https://api.minimax.cn/v1" />
+              </label>
+            </div>
+            <label class="provider-field">
+              <span class="provider-field-label-row">
+                <span>MiniMax 生图独立 API Key（留空自动复用上方 MiniMax Key）</span>
+                <small id="minimaxImageApiKeyHint" class="provider-key-hint"></small>
+              </span>
+              <div class="provider-secret-row">
+                <input id="minimaxImageApiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="若语言模型选 Codex 原生账号，可在此单独填写 MiniMax API Key" />
+                <button id="clearMinimaxImageApiKeyBtn" type="button" class="provider-inline-btn" hidden>清除</button>
+              </div>
+            </label>
+            <p class="provider-tip">封面制作直接调用 <code>/v1/images/generations</code> 与 <code>/v1/images/edits</code>（支持 1-16 张参考图）；原子技能和对话中自动注入 <code>minimax_image</code> MCP 工具。</p>
+          </div>
+
+          <div id="doubaoImageFields" class="provider-fields-card" hidden>
+            <div class="provider-field-row two-col">
+              <label class="provider-field">
+                <span>豆包默认画幅清晰度档位</span>
+                <select id="doubaoImageAreaSelect">
+                  <option value="2K">2K（官方推荐多比例适配）</option>
+                  <option value="4K">4K（超清）</option>
+                  <option value="1K">1K（快速）</option>
+                </select>
+              </label>
+              <label class="provider-field">
+                <span>豆包生图端点（留空默认走 Agent Plan）</span>
+                <input id="doubaoImageBaseUrlInput" type="text" autocomplete="off" spellcheck="false" placeholder="https://ark.cn-beijing.volces.com/api/plan/v3" />
+              </label>
+            </div>
+            <label class="provider-field">
+              <span class="provider-field-label-row">
+                <span>豆包生图独立 Key（留空自动复用上方豆包会员 Key）</span>
+                <small id="doubaoImageApiKeyHint" class="provider-key-hint"></small>
+              </span>
+              <div class="provider-secret-row">
+                <input id="doubaoImageApiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="若未在上方添加豆包 Agent Plan 会员，可在此单独填入火山方舟 Key" />
+                <button id="clearDoubaoImageApiKeyBtn" type="button" class="provider-inline-btn" hidden>清除</button>
+              </div>
+            </label>
+            <p class="provider-tip">自动启用 Magpie 的火山方舟 Seedream 生图反代适配（默认关闭角标水印 <code>watermark: false</code>，自动将多参考图与 <code>16:9 / 9:16</code> 画幅比例映射为方舟原生像素规格）。</p>
+          </div>
+
+          <div id="customImageFields" class="provider-fields-card" hidden>
+            <div class="provider-field-row two-col">
+              <label class="provider-field">
+                <span>生图 API Base URL</span>
+                <input id="customImageBaseUrlInput" type="text" autocomplete="off" spellcheck="false" placeholder="https://example.com/v1" />
+              </label>
+              <label class="provider-field">
+                <span>生图模型 ID</span>
+                <input id="customImageModelInput" type="text" autocomplete="off" spellcheck="false" placeholder="例如 gpt-image-1 / flux-pro" />
+              </label>
+            </div>
+            <label class="provider-field">
+              <span class="provider-field-label-row">
+                <span>生图 API Key（留空复用上方第三方 Key）</span>
+                <small id="customImageApiKeyHint" class="provider-key-hint"></small>
+              </span>
+              <div class="provider-secret-row">
+                <input id="customImageApiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="填入生图 API Key" />
+                <button id="clearCustomImageApiKeyBtn" type="button" class="provider-inline-btn" hidden>清除</button>
+              </div>
+            </label>
+          </div>
+        </details>
+        </details>
+          </div>
+          <div id="connectionReview" hidden>
+            <strong id="providerLlmSummary"></strong>
+            <p class="connection-copy" id="reviewHint"></p>
+          </div>
+          <div id="connectionResults" aria-live="polite"></div>
+        </div>
+        <div id="settingsStatus" class="dialog-status" role="status" aria-live="polite"></div>
+        <footer class="dialog-actions settings-dialog-actions">
+          <button id="backProviderBtn" class="secondary-button" type="button" hidden>上一步</button>
+          <span id="connectionFootnote"></span>
+          <button id="cancelSettingsBtn" class="secondary-button" type="button">关闭</button>
+          <button id="testProviderBtn" class="primary-button" type="button" hidden>测试连接</button>
+          <button id="loginCodexBtn" class="primary-button" type="button" hidden>登录 ChatGPT</button>
+          <button id="saveProviderBtn" class="primary-button" type="button" hidden>保存并切换</button>
+        </footer>
+      </section>
+    </div>
+
+    <div id="guidanceCanvasModalLayer" class="guidance-canvas-modal-layer" hidden>
+      <section class="guidance-canvas-dialog" role="dialog" aria-modal="true" aria-labelledby="guidanceCanvasTitle">
+        <header class="guidance-canvas-dialog-header">
+          <div>
+            <p class="dialog-kicker">项目动画指导</p>
+            <h2 id="guidanceCanvasTitle">项目动画指导画布</h2>
+            <p id="guidanceCanvasSubtitle">每个单元的编号和原文是入口；把画面想法、参考素材连接到对应原文，智能助手会沿连线读取。</p>
+          </div>
+          <button id="closeGuidanceCanvasBtn" class="dialog-close" type="button" aria-label="关闭项目动画指导画布">×</button>
+        </header>
+
+        <div class="guidance-canvas-toolbar" role="toolbar" aria-label="画布编辑工具">
+          <div class="guidance-canvas-toolset">
+            <button id="guidanceSelectToolBtn" class="active" type="button" aria-pressed="true" title="选择和移动节点">↖ 选择</button>
+            <button id="guidancePanToolBtn" type="button" aria-pressed="false" title="拖动画布">✋ 平移</button>
+            <button id="guidanceConnectToolBtn" type="button" aria-pressed="false" title="依次点击两个节点建立连线">⌁ 连线</button>
+          </div>
+          <span class="guidance-canvas-toolbar-divider"></span>
+          <button id="addGuidanceTextBtn" type="button">＋ 文字</button>
+          <button id="addGuidanceImageBtn" type="button">▧ 存入素材</button>
+          <input id="guidanceCanvasFileInput" type="file" accept="image/*,video/*,audio/*,.md,.txt,.pdf,.json,.csv" multiple hidden />
+          <span class="guidance-canvas-toolbar-divider"></span>
+          <button id="undoGuidanceCanvasBtn" type="button" title="撤销上一步">↶</button>
+          <button id="redoGuidanceCanvasBtn" type="button" title="恢复上一步">↷</button>
+          <span class="guidance-canvas-toolbar-spacer"></span>
+          <button id="locateGuidanceUnitBtn" type="button">定位当前单元</button>
+          <button id="fitGuidanceCanvasBtn" type="button" title="显示全部节点">适应全部</button>
+          <button id="zoomOutGuidanceCanvasBtn" type="button" aria-label="缩小画布">−</button>
+          <button id="resetGuidanceCanvasZoomBtn" type="button">100%</button>
+          <button id="zoomInGuidanceCanvasBtn" type="button" aria-label="放大画布">＋</button>
+        </div>
+
+        <div class="guidance-canvas-editor-shell">
+          <div id="guidanceCanvasViewport" class="guidance-canvas-viewport" tabindex="0" aria-label="可编辑的项目动画指导画布">
+            <div id="guidanceCanvasWorld" class="guidance-canvas-world">
+              <svg id="guidanceCanvasEdges" class="guidance-canvas-edges" aria-label="节点连线"></svg>
+              <div id="guidanceCanvasNodes" class="guidance-canvas-nodes"></div>
+            </div>
+            <div id="guidanceCanvasEmpty" class="guidance-canvas-empty" hidden>
+              <strong>这张画布还没有节点</strong><span>新建一张文字卡，或存入图片开始组织动画思路。</span>
+            </div>
+            <div id="guidanceCanvasLoading" class="guidance-canvas-loading">正在读取项目画布…</div>
+            <div id="guidanceCanvasToolHint" class="guidance-canvas-tool-hint">选择节点后可在右侧编辑文字</div>
+          </div>
+
+          <aside class="guidance-canvas-inspector" aria-label="画布选中内容编辑器">
+            <div id="guidanceCanvasInspectorEmpty" class="guidance-canvas-inspector-empty">
+              <div class="guidance-inspector-symbol">↖</div>
+              <strong>选择一张卡片</strong>
+              <p>选中文字卡可修改内容；选择素材可查看文件；选择连线可写清楚两者的关系。</p>
+            </div>
+            <div id="guidanceCanvasInspector" hidden>
+              <div class="guidance-canvas-inspector-heading">
+                <span id="guidanceCanvasInspectorKind">文字节点</span>
+                <button id="deleteGuidanceSelectionBtn" type="button">删除</button>
+              </div>
+              <label id="guidanceCanvasTextField"><span>节点文字</span><textarea id="guidanceCanvasNodeText" rows="14" maxlength="24000" placeholder="写下这句话对应的画面、动作、节奏或素材用途"></textarea></label>
+              <label id="guidanceCanvasEdgeField" hidden><span>连线说明</span><input id="guidanceCanvasEdgeLabel" type="text" maxlength="240" placeholder="例如：这张图作为这句原文的画面参考" /></label>
+              <div id="guidanceCanvasFileField" hidden>
+                <span>已存入项目的素材</span>
+                <div id="guidanceCanvasFilePreview" class="guidance-canvas-file-preview"></div>
+                <code id="guidanceCanvasFilePath"></code>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="guidance-canvas-footer">
+          <div>
+            <strong id="guidanceCanvasSaveState">尚未修改</strong>
+            <span id="guidanceCanvasFileMeta">画布尚未读取</span>
+          </div>
+          <div class="guidance-canvas-footer-actions">
+            <button id="openGuidanceCanvasFolderBtn" class="secondary-button" type="button">打开文件位置</button>
+            <button id="saveGuidanceCanvasBtn" class="primary-button" type="button">保存画布</button>
+          </div>
+        </footer>
+      </section>
+    </div>
+
+    <dialog id="unitMaterialDialog" class="dialog unit-material-dialog" aria-labelledby="unitMaterialTitle">
+      <form id="unitMaterialForm">
+        <header class="dialog-header">
+          <div>
+            <h2 id="unitMaterialTitle">补齐素材</h2>
+            <p id="unitMaterialTarget"></p>
+          </div>
+          <button class="dialog-close" type="button" data-unit-material-close aria-label="关闭">×</button>
+        </header>
+        <p id="unitMaterialMessage"></p>
+        <div id="unitMaterialRows"></div>
+        <input id="unitMaterialFileInput" type="file" multiple hidden />
+        <footer class="unit-material-footer">
+          <p id="unitMaterialStatus" role="status"></p>
+          <button class="secondary-button" type="button" data-unit-material-close>取消</button>
+          <button id="submitUnitMaterialsBtn" class="primary-button" type="submit" disabled>确认并继续</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script src="chat-media.js"></script>
+    <script src="renderer.js"></script>
+    <script src="video-review.js"></script>
+    <script src="unit-skill-picker.js"></script>
+    <script src="edit-studio-core.js"></script>
+    <script src="narration-comparison.js"></script>
+    <script src="studio-narration-workflow.js"></script>
+    <script src="edit-studio-view.js"></script>
+    <script src="edit-studio-bricks.js"></script>
+    <script src="edit-studio-app.js"></script>
+    <script src="unit-scene-transform.js"></script>
+    <script src="unit-scene-world.js"></script>
+    <script src="unit-scene-player.js"></script>
+    <script src="edit-studio-selection.js"></script>
+    <script src="edit-studio-scene.js"></script>
+    <script src="edit-studio-review.js"></script>
+    <script src="edit-studio-panels.js"></script>
+    <script src="edit-studio-library.js"></script>
+    <script src="creation.js"></script>
+  </body>
+</html>

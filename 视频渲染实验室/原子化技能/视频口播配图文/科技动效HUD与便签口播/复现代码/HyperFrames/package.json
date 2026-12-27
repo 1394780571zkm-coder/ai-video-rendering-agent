@@ -1,0 +1,7 @@
+{
+  "name": "talk-hud-sticky-notes-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HyperFrames kinetic HUD, tactile sticky-note & live-action talking-head graphics engine"
+}

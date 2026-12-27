@@ -1,0 +1,21 @@
+{
+  "width": 900,
+  "height": 900,
+  "palette": "amber",
+  "text": "检修开始前，工作台上最重要的是诊断电脑。校准齿轮和识别标牌随后送到，两件物品各有自己的落点。",
+  "shots": [
+    {
+      "source": "检修开始前，工作台上最重要的是诊断电脑。校准齿轮和识别标牌随后送到，两件物品各有自己的落点。",
+      "action": "focus", "entry": "present", "layout": "hierarchy", "subject": "screen", "effects": [],
+      "companions": [
+        { "model": "gear", "entrance": "drop", "at": 0.31 },
+        { "model": "token", "entrance": "drop", "at": 0.54 }
+      ],
+      "cameraPath": [
+        { "at": 0, "yaw": 19, "height": 4.2, "distance": 12, "target": [0, 1.05, 0] },
+        { "at": 1, "yaw": -15, "height": 3.5, "distance": 11, "target": [0, 1.12, 0] }
+      ],
+      "duration": 5.7
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "duration": 12.8,
+  "maxStaticSec": 2.4,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#hero-stage", "bySec": 1.2 },
+    { "kind": "appearsBy", "selector": "#ruler-shell", "bySec": 3.25 },
+    { "kind": "appearsBy", "selector": "#hero-1991", "bySec": 6.82 },
+    { "kind": "appearsBy", "selector": "#anchor-middle", "bySec": 6.9 },
+    { "kind": "appearsBy", "selector": "#hero-2025", "bySec": 9.2 },
+    { "kind": "appearsBy", "selector": "#anchor-end", "bySec": 9.4 },
+    { "kind": "appearsBy", "selector": "#conclusion", "bySec": 10.95 },
+    { "kind": "before", "a": "#hero-stage", "b": "#ruler-shell" },
+    { "kind": "staysInFrame", "selector": "#conclusion" },
+    { "kind": "keepsMoving", "withinSelector": "#wide-ruler-scene" }
+  ]
+}

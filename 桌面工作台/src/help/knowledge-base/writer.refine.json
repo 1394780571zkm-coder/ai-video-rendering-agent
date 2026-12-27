@@ -1,0 +1,98 @@
+{
+  "mode": "writer",
+  "id": "writer.refine",
+  "title": "选区参考技能与成品微调",
+  "scope": "选区或指定产物",
+  "source": "文稿编辑器/src/renderer.js",
+  "controls": [
+    {
+      "key": "selectionIntentSkillSearchInput",
+      "label": "搜索原子化技能",
+      "purpose": "筛选可供选区选择的技能。"
+    },
+    {
+      "key": "clear-intent-skill",
+      "label": "取消选择原子化技能",
+      "purpose": "移除选区现有原子技能选择。"
+    },
+    {
+      "key": "intent-skill-category",
+      "label": "技能类别",
+      "purpose": "筛选选区技能类别。"
+    },
+    {
+      "key": "intent-skill-reference",
+      "label": "选择参考视频",
+      "purpose": "切换技能的参考视频。"
+    },
+    {
+      "key": "select-intent-skill",
+      "label": "选择这个技能",
+      "purpose": "将指定技能关联到当前选区。"
+    },
+    {
+      "key": "refinement-input",
+      "label": "图片修改提示词",
+      "purpose": "输入对选定产物的修改意见。"
+    },
+    {
+      "key": "submit-refinement",
+      "label": "重新生成",
+      "purpose": "提交修改意见并重新生成对应成品。"
+    },
+    {
+      "key": "research-options",
+      "label": "资料检索选项",
+      "purpose": "查看当前文字关联的资料来源列表。"
+    },
+    {
+      "key": "toggle-product",
+      "label": "展开成品",
+      "purpose": "打开或收起指定成品详情。"
+    },
+    {
+      "key": "clipHeadExtend",
+      "label": "口播首部延伸",
+      "purpose": "调整导入口播剪辑时保留的前部余量。"
+    },
+    {
+      "key": "clipTailExtend",
+      "label": "口播尾部延伸",
+      "purpose": "调整导入口播剪辑时保留的后部余量。"
+    },
+    {
+      "key": "canvas-inline-editor",
+      "label": "节点编辑框",
+      "purpose": "直接修改对应画布节点内容。"
+    },
+    {
+      "key": "canvas-inline-field",
+      "label": "节点编辑字段",
+      "purpose": "修改当前画布节点的对应字段。"
+    },
+    {
+      "key": "class=clip-settings-close",
+      "label": "关闭口播剪辑设置",
+      "purpose": "关闭当前无稿剪辑设置窗口。",
+      "guideable": false
+    },
+    {
+      "key": "class=clip-settings-cancel",
+      "label": "取消口播剪辑",
+      "purpose": "取消当前导入和剪辑设置。",
+      "guideable": false
+    },
+    {
+      "key": "class=clip-settings-confirm",
+      "label": "确认并开始剪辑",
+      "purpose": "按设置确认导入口播并开始剪辑。",
+      "guideable": false
+    },
+    {
+      "key": "class=button--quiet",
+      "label": "采纳审阅建议",
+      "purpose": "在校对或润色审阅界面采纳指定建议。",
+      "guideable": false
+    }
+  ]
+}

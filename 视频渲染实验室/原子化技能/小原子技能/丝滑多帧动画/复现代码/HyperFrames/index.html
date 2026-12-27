@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <style>
+      :root {
+        --paper-beige: #EEE8D8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      #stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      #rice-growth-clip {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      .scene-field {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        width: 1920px;
+        height: 1080px;
+        background-color: var(--paper-beige);
+      }
+
+      .soil-back {
+        position: absolute;
+        left: 0;
+        top: 800px;
+        z-index: 10;
+        display: block;
+        width: 1920px;
+        height: 340px;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .rice-stack {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        width: 1920px;
+        height: 1080px;
+        pointer-events: none;
+      }
+
+      .rice-stage {
+        position: absolute;
+        left: 510px;
+        top: 101px;
+        width: 900px;
+        height: 900px;
+      }
+
+      .rice-paper {
+        position: absolute;
+        inset: 0;
+        width: 900px;
+        height: 900px;
+        opacity: 0;
+        transform-origin: 450px 705px;
+        will-change: opacity, transform;
+      }
+
+      #rice-paper-01 {
+        opacity: 1;
+      }
+
+      .rice-frame {
+        display: block;
+        width: 900px;
+        height: 900px;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .soil-foreground-window {
+        position: absolute;
+        left: 0;
+        top: 800px;
+        z-index: 30;
+        width: 1920px;
+        height: 280px;
+        overflow: hidden;
+        pointer-events: none;
+        background-image: url("assets/soil-back.png");
+        background-position: left top;
+        background-repeat: no-repeat;
+        background-size: 1920px 340px;
+      }
+
+    </style>
+  </head>
+  <body>
+    <main
+      id="stage"
+      data-composition-id="rice-cutpaper-growth"
+      data-start="0"
+      data-duration="2"
+      data-fps="12"
+      data-width="1920"
+      data-height="1080"
+    >
+      <section
+        id="rice-growth-clip"
+        class="clip"
+        data-start="0"
+        data-duration="2"
+        data-track-index="0"
+      >
+        <div class="scene-field" aria-hidden="true"></div>
+
+        <img
+          class="soil-back"
+          src="assets/soil-back.png"
+          alt=""
+          draggable="false"
+          aria-hidden="true"
+          data-layout-allow-overflow="true"
+        />
+
+        <div class="rice-stack" aria-hidden="true">
+          <div id="rice-stage-01" class="rice-stage" data-layout-allow-overflow="true">
+            <div id="rice-paper-01" class="rice-paper">
+              <img class="rice-frame" src="assets/rice-frames/frame-01.png" alt="" draggable="false" />
+            </div>
+          </div>
+          <div id="rice-stage-02" class="rice-stage">
+            <div id="rice-paper-02" class="rice-paper">
+              <img class="rice-frame" src="assets/rice-frames/frame-02.png" alt="" draggable="false" />
+            </div>
+          </div>
+          <div id="rice-stage-03" class="rice-stage">
+            <div id="rice-paper-03" class="rice-paper">
+              <img class="rice-frame" src="assets/rice-frames/frame-03.png" alt="" draggable="false" />
+            </div>
+          </div>
+          <div id="rice-stage-04" class="rice-stage">
+            <div id="rice-paper-04" class="rice-paper">
+              <img class="rice-frame" src="assets/rice-frames/frame-04.png" alt="" draggable="false" />
+            </div>
+          </div>
+          <div id="rice-stage-05" class="rice-stage">
+            <div id="rice-paper-05" class="rice-paper">
+              <img class="rice-frame" src="assets/rice-frames/frame-05.png" alt="" draggable="false" />
+            </div>
+          </div>
+          <div id="rice-stage-06" class="rice-stage">
+            <div id="rice-paper-06" class="rice-paper">
+              <img class="rice-frame" src="assets/rice-frames/frame-06.png" alt="" draggable="false" />
+            </div>
+          </div>
+          <div id="rice-stage-07" class="rice-stage">
+            <div id="rice-paper-07" class="rice-paper">
+              <img class="rice-frame" src="assets/rice-frames/frame-07.png" alt="" draggable="false" />
+            </div>
+          </div>
+          <div id="rice-stage-08" class="rice-stage">
+            <div id="rice-paper-08" class="rice-paper">
+              <img class="rice-frame" src="assets/rice-frames/frame-08.png" alt="" draggable="false" />
+            </div>
+          </div>
+          <div id="rice-stage-09" class="rice-stage">
+            <div id="rice-paper-09" class="rice-paper">
+              <img class="rice-frame" src="assets/rice-frames/frame-09.png" alt="" draggable="false" />
+            </div>
+          </div>
+          <div id="rice-stage-10" class="rice-stage">
+            <div id="rice-paper-10" class="rice-paper">
+              <img class="rice-frame" src="assets/rice-frames/frame-10.png" alt="" draggable="false" />
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="soil-foreground-window"
+          aria-hidden="true"
+          data-root-neck-overlap-px="6"
+          data-layout-allow-overflow="true"
+        ></div>
+
+      </section>
+    </main>
+
+    <script src="./assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+    <script>
+      (() => {
+        const FPS = 12;
+        const FALL_DURATION = 11 / FPS;
+
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        // Second 0-1: 12 output frames. Horizontal speed stays even while
+        // vertical speed accelerates, producing a gravity-like parabolic arc.
+        tl.fromTo(
+          "#rice-paper-01",
+          { opacity: 1, x: -420 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: FALL_DURATION,
+            ease: "none",
+            immediateRender: true,
+          },
+          0,
+        );
+        tl.fromTo(
+          "#rice-paper-01",
+          { y: -560 },
+          {
+            y: 60,
+            duration: FALL_DURATION,
+            ease: "power2.in",
+            immediateRender: true,
+          },
+          0,
+        );
+
+        // Second 1-2: exactly 12 output frames for anchored growth.
+        // Later, denser stages hold for two frames so maturity lands on frame 23.
+        tl.set("#rice-paper-01", { opacity: 0, x: 0, y: 0 }, 1);
+        tl.set("#rice-paper-02", { opacity: 1 }, 1);
+        tl.set("#rice-paper-02", { opacity: 0 }, 1.0833333333);
+        tl.set("#rice-paper-03", { opacity: 1 }, 1.0833333333);
+        tl.set("#rice-paper-03", { opacity: 0 }, 1.1666666667);
+        tl.set("#rice-paper-04", { opacity: 1 }, 1.1666666667);
+        tl.set("#rice-paper-04", { opacity: 0 }, 1.25);
+        tl.set("#rice-paper-05", { opacity: 1 }, 1.25);
+        tl.set("#rice-paper-05", { opacity: 0 }, 1.3333333333);
+        tl.set("#rice-paper-06", { opacity: 1 }, 1.3333333333);
+        tl.set("#rice-paper-06", { opacity: 0 }, 1.4166666667);
+        tl.set("#rice-paper-07", { opacity: 1 }, 1.4166666667);
+        tl.set("#rice-paper-07", { opacity: 0 }, 1.5833333333);
+        tl.set("#rice-paper-08", { opacity: 1 }, 1.5833333333);
+        tl.set("#rice-paper-08", { opacity: 0 }, 1.75);
+        tl.set("#rice-paper-09", { opacity: 1 }, 1.75);
+        tl.set("#rice-paper-09", { opacity: 0 }, 1.9166666667);
+        tl.set("#rice-paper-10", { opacity: 1 }, 1.9166666667);
+
+        const holdClock = { value: 0 };
+        tl.to(
+          holdClock,
+          {
+            value: 1,
+            duration: 1 / FPS,
+            ease: "none",
+          },
+          1.9166666667,
+        );
+
+        window.__timelines["rice-cutpaper-growth"] = tl;
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>

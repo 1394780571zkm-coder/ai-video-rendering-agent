@@ -1,0 +1,10 @@
+{
+  "duration": 6,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#popup-industry", "bySec": 1.0 },
+    { "kind": "appearsBy", "selector": "#popup-policy", "bySec": 1.1 },
+    { "kind": "staysInFrame", "selector": "#popup-industry" },
+    { "kind": "staysInFrame", "selector": "#popup-policy" },
+    { "kind": "keepsMoving", "withinSelector": "#popup-scene", "maxStaticSec": 1.25 }
+  ]
+}

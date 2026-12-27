@@ -1,0 +1,4 @@
+interface:
+  display_name: "深度推导五｜斜面曲线关系链"
+  short_description: "用无限斜面、落地拟真投影和曲线连线拆解三个相关名词的视觉技能"
+  default_prompt: "使用 $noun-deep-inference-curved-chain 把三个相关名词做成斜面曲线关系链动画。"

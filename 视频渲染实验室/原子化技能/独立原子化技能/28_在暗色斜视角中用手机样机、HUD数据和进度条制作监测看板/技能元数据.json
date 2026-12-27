@@ -1,0 +1,58 @@
+{
+  "id": "28_oblique_dark_hud_monitor_board",
+  "name": "28_在暗色斜视角中用手机样机、HUD数据和进度条制作监测看板",
+  "version": "1.0.0",
+  "engine": "HyperFrames + Three.js (WebGL2) + GLSL + GSAP 3.14.2",
+  "source_video": "28_在暗色斜视角中用手机样机、HUD数据和进度条制作监测看板.mp4",
+  "source_units": 2,
+  "source_sentences": 17,
+  "source_duration_s": 35.29,
+  "default_resolution": "1920x1080",
+  "supported_resolution_range": "128-4096 (even)",
+  "fps": 30,
+  "audio_policy": "silent_only_zero_audio_streams",
+  "palettes": [
+    "emerald_telemetry",
+    "cyan_aerospace",
+    "amber_industrial",
+    "mint_medical"
+  ],
+  "hardware_prototypes": {
+    "screen_devices": [
+      "smartphone",
+      "tablet_console",
+      "handheld_meter",
+      "server_blade",
+      "cockpit_display"
+    ],
+    "wireframe_units": [
+      "battery_cell",
+      "compute_chip",
+      "satellite_bus",
+      "turbine_core",
+      "vault_module"
+    ]
+  },
+  "tags": [
+    "暗色斜视角",
+    "监测看板",
+    "3D硬件样机",
+    "机械滚轮HUD",
+    "双态变色标尺",
+    "动态区间卡尺",
+    "反色故障特写",
+    "滚转归正运镜",
+    "三大构成",
+    "12动画原理"
+  ],
+  "ai_required_docs": [
+    "SKILL.md",
+    "技能说明/01_技术实现层.md",
+    "技能说明/02_语义层模仿.md",
+    "技能说明/03_万物组件与实现指南.md",
+    "../单帧视觉质量与细节验收标准.md",
+    "参考帧/原创关键帧/原创_01_动作总览.jpg"
+  ],
+  "hard_rule_ref": "../原子化技能规则库/原子化技能正式成片硬规则.md",
+  "created_date": "2026-12-07"
+}

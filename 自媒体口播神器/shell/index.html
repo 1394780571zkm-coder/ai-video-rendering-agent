@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自媒体口播神器</title>
+  <link rel="stylesheet" href="/shell/styles.css?v=desktop-shell-16">
+</head>
+<body>
+  <header class="window-titlebar">
+    <div id="windowDragRegion" class="window-drag-region pywebview-drag-region" title="拖动窗口；双击最大化或还原">
+      <span class="window-app-name">自媒体口播神器</span>
+      <span class="window-app-section">本地创作工作台</span>
+    </div>
+    <div class="window-controls" aria-label="窗口控制">
+      <button id="windowMinimize" class="window-control" type="button" aria-label="最小化" title="最小化">
+        <span class="minimize-symbol" aria-hidden="true"></span>
+      </button>
+      <button id="windowMaximize" class="window-control" type="button" aria-label="最大化" title="最大化">
+        <span class="maximize-symbol" aria-hidden="true"></span>
+      </button>
+      <button id="windowClose" class="window-control close" type="button" aria-label="关闭" title="关闭">
+        <span class="close-symbol" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">播</span>
+        <div>
+          <strong>自媒体口播神器</strong>
+          <small>本地 · 可审计 · 不上云</small>
+        </div>
+      </div>
+
+      <nav aria-label="主要功能">
+        <button class="nav-item active" data-page="editor">
+          <span class="nav-icon">✂</span>
+          <span><b>剪辑</b><small>本地自动剪辑</small></span>
+        </button>
+        <button class="nav-item" data-page="teleprompter">
+          <span class="nav-icon">稿</span>
+          <span><b>提示词念稿器</b><small>语音跟随与透明提词窗</small></span>
+        </button>
+      </nav>
+
+      <section class="local-card">
+        <div class="status-row"><i id="healthDot"></i><span id="healthText">正在检查本地组件</span></div>
+        <p id="activityText">FunASR 仅在这台电脑上运行</p>
+        <div class="output-setting">
+          <span>永久成片位置</span>
+          <strong id="outputFolder" title="">未设置，下载时询问</strong>
+        </div>
+        <button id="setOutputFolder">设置永久输出位置</button>
+        <button id="openOutputFolder" hidden>打开成片文件夹</button>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <div class="frame-stack">
+        <iframe id="editorFrame" title="剪辑" src="/editor/?v=desktop-shell-16"></iframe>
+        <iframe id="teleprompterFrame" class="hidden" title="提示词念稿器" data-src="/teleprompter/?v=desktop-shell-16"></iframe>
+      </div>
+    </section>
+  </main>
+  <script src="/shell/app.js?v=desktop-shell-16"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "mode": "creation",
+  "id": "creation.settings",
+  "title": "技能吸收模型配置",
+  "scope": "当前吸收任务",
+  "source": "桌面工作台/src/creation.js",
+  "controls": [
+    {
+      "key": "create-provider",
+      "label": "模型服务",
+      "purpose": "查看或选择本次技能吸收使用的服务。"
+    },
+    {
+      "key": "create-modelSelect",
+      "label": "模型",
+      "purpose": "选择本次技能吸收所用模型。"
+    },
+    {
+      "key": "create-effort",
+      "label": "推理强度",
+      "purpose": "调整吸收任务推理档位。"
+    },
+    {
+      "key": "create-tier",
+      "label": "速度",
+      "purpose": "选择模型可用服务速度。"
+    },
+    {
+      "key": "create-refreshModels",
+      "label": "刷新模型",
+      "purpose": "更新当前服务的模型列表。"
+    },
+    {
+      "key": "create-settings",
+      "label": "配置 API",
+      "purpose": "打开工作台全局连接设置。"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "可复用三维手机模型"
+  short_description: "复用手机本体，替换屏幕内容并控制旋转、翻面和可选拆解"
+  default_prompt: "使用 $reusable-3d-phone-model 在当前视频中加入手机，显示文稿需要的屏幕内容并设计合适的三维姿态。"
+policy:
+  allow_implicit_invocation: true

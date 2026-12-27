@@ -1,0 +1,46 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "chartType": "scatter_regression",
+  "palette": "violet",
+  "blueprint": "molecule_lattice",
+  "meta": {
+    "title": "靶向制剂给药剂量与血药响应二维分布",
+    "subtitle": "N = 68 临床受试样本 · 稳态浓度观测",
+    "citation": "Clinical Pharmacokinetics Cohort Study · 2025"
+  },
+  "chartSpec": {
+    "seed": 8842,
+    "pointCount": 58,
+    "xMin": 0,
+    "xMax": 120,
+    "yMin": 0,
+    "yMax": 100,
+    "slope": 0.68,
+    "intercept": 10,
+    "spread": 0.18,
+    "xLabel": "标准化给药剂量 (mg/m²)",
+    "yLabel": "血药有效响应指数",
+    "outlierCluster": { "cx": 96, "cy": 88, "count": 10 }
+  },
+  "paper": {
+    "venue": "NATURE MEDICINE · COHORT ANALYSIS",
+    "title": "Nonlinear Exposure Clustering in Targeted Therapy Trials",
+    "authors": "M. Klein, S. Reddy, A. Sato",
+    "paragraphs": [
+      "Population-level dose escalation generally tracks a predictable linear trend across median metabolic profiles.",
+      "However, cohorts exhibit a narrow therapeutic band where a distinct outlier subgroup accumulates disproportionate exposure above 85 mg/m².",
+      "Precision dosing must therefore flag the upper cluster rather than relying solely on average regression slopes."
+    ],
+    "highlights": [
+      { "paragraphIndex": 1, "phrase": "narrow therapeutic band", "pillLabel": "窄治疗安全带" },
+      { "paragraphIndex": 1, "phrase": "outlier subgroup", "pillLabel": "高敏异常亚群" }
+    ]
+  },
+  "beats": [
+    { "id": "B01", "type": "establish", "start": 0.0, "end": 2.6, "source": "六十八位临床受试者的剂量响应散点一目了然。" },
+    { "id": "B02", "type": "regression_fit", "start": 2.6, "end": 6.0, "source": "主体样本高度贴合线性正相关回归趋势。", "params": { "label": "主趋势拟合 R² = 0.89" } },
+    { "id": "B03", "type": "cluster_box", "start": 6.0, "end": 9.2, "source": "但高剂量右上角孤立出十例高敏异常亚群。", "params": { "boxLabel": "高敏异常亚群簇" } },
+    { "id": "B04", "type": "paper_evidence", "start": 9.2, "end": 13.6, "source": "临床论文强调窄治疗带内的高敏异常亚群必须单独预警。", "params": { "boxLabel": "高敏异常亚群簇" } }
+  ]
+}

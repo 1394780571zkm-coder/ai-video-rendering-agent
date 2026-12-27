@@ -1,0 +1,104 @@
+{
+  "mode": "studio",
+  "id": "studio.materials",
+  "title": "当前单元素材、输出预览与资源库",
+  "scope": "当前单元；导入轨道素材还会列在剪辑工程导入列表",
+  "source": "桌面工作台/src/renderer.js + edit-studio-library.js",
+  "controls": [
+    {
+      "key": "left-tab=preview",
+      "label": "输出预览",
+      "purpose": "切换至单元的素材、技能和输出预览。"
+    },
+    {
+      "key": "assetsTab",
+      "label": "我的素材",
+      "purpose": "查看当前单元记录的素材以及当前剪辑工程导入的媒体。"
+    },
+    {
+      "key": "outputsTab",
+      "label": "输出结果",
+      "purpose": "查看选定单元的已生成成品。"
+    },
+    {
+      "key": "skillsTab",
+      "label": "技能阅览",
+      "purpose": "查看当前单元使用的原子技能及参考视频。"
+    },
+    {
+      "key": "import-material-slot",
+      "label": "选择或拖入",
+      "purpose": "向指定素材槽导入、替换或追加本地文件。"
+    },
+    {
+      "key": "open-material-path",
+      "label": "打开素材",
+      "purpose": "打开需求槽里的指定素材。"
+    },
+    {
+      "key": "unit-material-pick",
+      "label": "从文件夹选择",
+      "purpose": "在补素材对话框为指定需求选择文件。"
+    },
+    {
+      "key": "unit-material-source",
+      "label": "选择已有素材",
+      "purpose": "把已有素材用于指定任务需求。"
+    },
+    {
+      "key": "unit-material-remove",
+      "label": "移除素材",
+      "purpose": "移除补素材表单中的指定文件。"
+    },
+    {
+      "key": "submitUnitMaterialsBtn",
+      "label": "确认并继续",
+      "purpose": "提交需要的素材并继续该任务。"
+    },
+    {
+      "key": "left-tab=resources",
+      "label": "资源",
+      "purpose": "打开全项目共用的素材资源库。"
+    },
+    {
+      "key": "res-import",
+      "label": "导入资源",
+      "purpose": "将本地图片、视频或音乐复制到资源库供其他项目复用。"
+    },
+    {
+      "key": "res-open",
+      "label": "打开资源库文件夹",
+      "purpose": "在资源管理器查看资源库目录。"
+    },
+    {
+      "key": "res-query",
+      "label": "搜索资源",
+      "purpose": "筛选资源列表。"
+    },
+    {
+      "key": "tag-input",
+      "label": "资源标签",
+      "purpose": "编辑资源的分类标签。"
+    },
+    {
+      "key": "tag-note",
+      "label": "资源备注",
+      "purpose": "填写资源说明。"
+    },
+    {
+      "key": "tag-save",
+      "label": "保存标签",
+      "purpose": "将资源标签及备注保存至索引。"
+    },
+    {
+      "key": "tag-cancel",
+      "label": "取消标签编辑",
+      "purpose": "取消资源标签修改。"
+    },
+    {
+      "key": "res-more",
+      "label": "资源更多操作",
+      "purpose": "打开该资源的更多操作。"
+    }
+  ]
+}

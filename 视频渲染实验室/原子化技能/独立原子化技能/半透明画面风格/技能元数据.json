@@ -1,0 +1,59 @@
+{
+  "name": "半透明画面风格",
+  "slug": "translucent-glass-style",
+  "category": "独立原子化技能",
+  "version": "1.0.0",
+  "role": "atomic-style-engine",
+  "systemDefault": false,
+  "licenseStatus": "distilled-original",
+  "licenseLabel": "工作台原创泛化引擎（建筑级光学毛玻璃 × 网格纸面 × 分层交互与流程图推演）",
+  "commercialUse": true,
+  "tags": ["半透明", "毛玻璃", "磨砂玻璃", "流程图", "看板", "图层剥离", "激光扫描", "交互演示", "暗幕聚光", "软件原理"],
+  "aspectRatios": ["16:9", "9:16", "1:1", "21:9", "custom-even-128-to-4096"],
+  "defaultResolution": "1920x1080",
+  "fps": 30,
+  "engine": "hyperframes-threejs-kawase-glass-gsap",
+  "entryScript": "scripts/produce.mjs",
+  "qaScript": "scripts/qa_check.py",
+  "previewScript": "scripts/preview_sheet.py",
+  "representativeVideo": "参考视频/生物医药临床闭环推演.mp4",
+  "palettes": [
+    "mint_frosted_paper",
+    "ice_cobalt_vellum",
+    "warm_amber_parchment",
+    "obsidian_emerald_glass"
+  ],
+  "gridStyles": ["architectural_cross", "dot_matrix", "clean_hairline"],
+  "modes": [
+    "frosted_workflow",
+    "peel_and_decode",
+    "kanban_and_sheets",
+    "capsule_and_gate",
+    "spotlight_and_bypass"
+  ],
+  "antiCloningPolicy": "STRICT: 严禁像素级/毫秒级复刻源片开场、卡片版式、品牌元素与固定分镜顺序；仅复用底层光学毛玻璃渲染技术与视觉DNA，必须依据新用户文本原创再造空间布景与动效。",
+  "sourceReferences": [
+    "差评君总数据库/videos/21_在浅色网格纸面中用卡片看板流程图与图层剥离制作软件原理动画.mp4 (91.47s, 30fps, U01–U03)",
+    "24_在暗色扁平平面中用浏览器图标弹窗与节点连线及软件界面制作演示动画.mp4 (40.03s, 30fps, U04–U07)",
+    "26_在浅色平面中用系统界面原型与按钮交互动效制作操作演示动画.mp4 (94.80s, 30fps, U08–U10)"
+  ],
+  "distillationStats": {
+    "sourceVideos": 3,
+    "units": 10,
+    "sentences": 25,
+    "sampleFps": 8,
+    "maxFramesPerSheet": 30,
+    "totalSampledFrames": 1519,
+    "totalSheets": 56,
+    "vectorIcons": 16
+  },
+  "coreCapabilities": [
+    "双通道离屏 Kawase 实时光学毛玻璃折射 + 物理挤出厚边 + SDF 左上高光倒角 + Z 高度联动体积投影 + 独立防镜像背面",
+    "纯色非渐变建筑纸面 + 世界坐标 fwidth() 双尺度制图网格 + 巨型背底视差水印（四角亮度差 ≤ 1.5）",
+    "单着色器激光扫描双态剥离窗（0px 错位、零 Z-fighting）+ 凹槽滑轨预备坠入闸门 + 半透明胶囊弧线剥离",
+    "中央细缝展开嵌套玻璃工作流 + 3D 实体流动虚线与巡游光珠 + 电影级 Catmull-Rom 推拉摇移甩镜（含自动滚转）",
+    "深黑顶栏三列半透明看板 + 背后巨字升起 + 5 页 3D 多角度扇形规范文档叠层 + 浅底悬浮黑曜石 Diff 终端窗",
+    "磨砂浏览器胶囊垂向扩窗 + 圆形几何徽章弹性推挤 + 三锁孔物理挂锁插转钥匙 + 1→4→1 发光菱形决策网",
+    "炭黑半透明聚光遮罩 5 处圆形挖空脉冲环 + 1:1 原生锐利 HUD（编号徽章/深黑 Tooltip/拟人贝塞尔光标）+ 三卡去中介几何直连"
+  ]
+}

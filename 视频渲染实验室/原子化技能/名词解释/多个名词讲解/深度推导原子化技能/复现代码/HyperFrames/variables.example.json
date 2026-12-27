@@ -1,0 +1,11 @@
+{
+  "backgroundTheme": "居里夫人在实验台前观察试管",
+  "nouns": [
+    { "name": "放射性研究", "note": "开创性研究", "asset": "assets/nouns/radioactivity.png" },
+    { "name": "钋与镭", "note": "1898 年发现", "asset": "assets/nouns/elements.png" },
+    { "name": "分离镭", "note": "推动原子物理", "asset": "assets/nouns/isolation.png" },
+    { "name": "移动X光队", "note": "一战前线救治", "asset": "assets/nouns/xray-unit.png" },
+    { "name": "双诺贝尔奖", "note": "1903 物理学奖 / 1911 化学奖", "asset": "assets/nouns/nobel-prizes.png" },
+    { "name": "科学史纪录", "note": "首位女性 · 两个领域", "asset": "assets/nouns/legacy.png" }
+  ]
+}

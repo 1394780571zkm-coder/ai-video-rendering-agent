@@ -1,0 +1,13 @@
+{
+  "name": "hyperframes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx.cmd --yes hyperframes@0.7.52 preview",
+    "variables": "node scripts/parse-metric-brief.mjs --file user-input.txt --out variables.generated.json",
+    "render:user": "npm.cmd run variables && npx.cmd --yes hyperframes@0.7.52 render . --variables-file variables.generated.json --strict-variables --quality high --output renders/user-data-report.mp4 --skill motion-graphics",
+    "check": "node scripts/check.mjs",
+    "render": "npx.cmd --yes hyperframes@0.7.52 render",
+    "publish": "npx.cmd --yes hyperframes@0.7.52 publish"
+  }
+}

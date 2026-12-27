@@ -1,0 +1,44 @@
+{
+  "mode": "studio",
+  "id": "studio.narration-details",
+  "title": "口播剪点与资料承接细节",
+  "scope": "口播原片删减和文稿对应审核",
+  "source": "桌面工作台/src/studio-narration-workflow.js",
+  "controls": [
+    {
+      "key": "action=add-cut",
+      "label": "在播放位置添加黄区",
+      "purpose": "在口播原片播放器当前时间新增删除区间。"
+    },
+    {
+      "key": "action=remove-cut",
+      "label": "恢复这段",
+      "purpose": "去掉指定删除区间。"
+    },
+    {
+      "key": "cut",
+      "label": "选择删除区间",
+      "purpose": "选定一个黄区进行细调。"
+    },
+    {
+      "key": "nudge",
+      "label": "微调剪点",
+      "purpose": "调整选中黄区的起止时间。"
+    },
+    {
+      "key": "delta=-1",
+      "label": "向左一毫秒",
+      "purpose": "将当前剪点向前微调一毫秒。"
+    },
+    {
+      "key": "delta=1",
+      "label": "向右一毫秒",
+      "purpose": "将当前剪点向后微调一毫秒。"
+    },
+    {
+      "key": "anchor",
+      "label": "选择资料对应",
+      "purpose": "选择需要核对承接关系的原稿资料。"
+    }
+  ]
+}

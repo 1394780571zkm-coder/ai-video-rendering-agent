@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN" data-composition-variables='[
+  {"id":"mediaKind","type":"enum","label":"媒体类型","default":"image","options":[{"value":"image","label":"图片"},{"value":"video","label":"视频"}]},
+  {"id":"mediaSource","type":"string","label":"媒体路径","default":"assets/images/horse.jpg"},
+  {"id":"mediaFit","type":"enum","label":"媒体适配","default":"cover","options":[{"value":"cover","label":"铺满画面"},{"value":"contain","label":"完整显示"}]},
+  {"id":"phrasesJson","type":"string","label":"短句 JSON","default":"[\"这匹马看起来很安静\",\"其实它一直在观察周围\",\"耳朵会判断声音方向\",\"眼睛会捕捉细小变化\",\"鼻子也在分辨陌生气味\",\"脚步看起来很慢\",\"可每一步都在确认安全\",\"安静并不等于放松警惕\"]"},
+  {"id":"accentColor","type":"color","label":"强调色","default":"#f4d35e"},
+  {"id":"soundEnabled","type":"boolean","label":"启用授权音效","default":false},
+  {"id":"soundSource","type":"string","label":"音效路径","default":""},
+  {"id":"durationSeconds","type":"number","label":"视频时长","default":15.3,"min":5,"max":24,"step":0.01}
+]'>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <title>斜角媒体观点弹幕</title>
+  <script src="assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+  <style>
+    @font-face{font-family:"Jinzi";src:url("assets/fonts/JinzisheBianzheng-Regular.ttf") format("truetype");font-display:block}
+    *{box-sizing:border-box}
+    html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#17130f}
+    #root{position:relative;width:1920px;height:1080px;overflow:hidden;perspective:1800px}
+    .clip{position:absolute;inset:0}
+    .barrage-bg{z-index:1;background:#17130f}
+    .media-plane{
+      position:absolute;
+      left:176px;
+      top:94px;
+      width:1560px;
+      height:880px;
+      inset:auto;
+      z-index:2;
+      object-fit:cover;
+      border-radius:34px;
+      transform-origin:center;
+      box-shadow:56px 64px 90px rgba(0,0,0,.58);
+      filter:saturate(.92) contrast(1.04);
+    }
+    #barrage-overlay{z-index:4}
+    .overlay-card{
+      position:absolute;
+      left:176px;
+      top:94px;
+      width:1560px;
+      height:880px;
+      border-radius:34px;
+      transform-origin:center;
+      transform-style:preserve-3d;
+      overflow:hidden;
+      border:3px solid var(--accentColor);
+      box-shadow:inset 0 0 0 8px rgba(8,9,8,.58),56px 64px 90px rgba(0,0,0,.22);
+    }
+    .top-rule{
+      position:absolute;
+      right:42px;
+      top:42px;
+      width:230px;
+      height:4px;
+      background:var(--accentColor);
+      opacity:.9;
+    }
+    .corner-mark{
+      position:absolute;
+      width:58px;
+      height:58px;
+      border-color:var(--accentColor);
+      opacity:.82;
+    }
+    .corner-mark.left{left:18px;bottom:18px;border-left:4px solid;border-bottom:4px solid}
+    .corner-mark.right{right:18px;bottom:18px;border-right:4px solid;border-bottom:4px solid}
+    .phrase-slot{
+      position:absolute;
+      left:0;
+      top:0;
+      display:inline-block;
+      transform-origin:center;
+      will-change:transform,opacity;
+    }
+    .phrase-float{
+      position:relative;
+      display:inline-block;
+      max-width:650px;
+      padding:13px 22px 16px;
+      border-radius:14px;
+      background:rgba(14,15,12,.82);
+      border:2px solid rgba(255,255,255,.28);
+      font-family:"Jinzi",sans-serif;
+      line-height:1.05;
+      letter-spacing:.02em;
+      white-space:nowrap;
+      color:#f7f1e5;
+      text-shadow:0 5px 18px rgba(0,0,0,.75);
+      transform-origin:center;
+      will-change:transform;
+    }
+    .phrase-flash{
+      position:absolute;
+      inset:-2px;
+      display:block;
+      border:3px solid var(--accentColor);
+      border-radius:14px;
+      opacity:0;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="tilted-media-barrage" data-start="0" data-width="1920" data-height="1080" data-duration="15.3">
+    <section id="barrage-background" class="clip barrage-bg" data-start="0" data-duration="15.3" data-track-index="1"></section>
+    <img id="barrage-image" class="clip media-plane" src="assets/images/horse.jpg" data-start="0" data-duration="15.3" data-track-index="2" alt="" />
+    <video id="barrage-video" class="clip media-plane" src="assets/videos/horse-motion.mp4" data-start="0" data-duration="15.3" data-track-index="3" muted playsinline></video>
+    <section id="barrage-overlay" class="clip" data-start="0" data-duration="15.3" data-track-index="4">
+      <div id="barrage-card" class="overlay-card" data-hf-id="barrage-card" data-layout-allow-overflow>
+        <div class="top-rule" aria-hidden="true"></div>
+        <div class="corner-mark left" aria-hidden="true"></div>
+        <div class="corner-mark right" aria-hidden="true"></div>
+      </div>
+    </section>
+  </div>
+  <script type="module">
+    import { createTiltedBarrage } from "./components/tilted-barrage.js";
+
+    const defaults={
+      mediaKind:"image",
+      mediaSource:"assets/images/horse.jpg",
+      mediaFit:"cover",
+      phrasesJson:'["这匹马看起来很安静","其实它一直在观察周围","耳朵会判断声音方向","眼睛会捕捉细小变化","鼻子也在分辨陌生气味","脚步看起来很慢","可每一步都在确认安全","安静并不等于放松警惕"]',
+      accentColor:"#f4d35e",
+      soundEnabled:false,
+      soundSource:"",
+      durationSeconds:15.3
+    };
+    const variables={...defaults,...(window.__hyperframes?.getVariables?.()||{})};
+    const root=document.getElementById("root");
+    const card=document.getElementById("barrage-card");
+    const imageEl=document.getElementById("barrage-image");
+    const videoEl=document.getElementById("barrage-video");
+    const mediaFit=variables.mediaFit==="contain"?"contain":"cover";
+    const mediaKind=variables.mediaKind==="video"?"video":"image";
+
+    document.querySelectorAll(".clip:not(video)").forEach((element)=>{
+      element.setAttribute("data-duration",String(variables.durationSeconds));
+    });
+    videoEl.setAttribute("data-duration",String(variables.durationSeconds));
+    imageEl.style.objectFit=mediaFit;
+    videoEl.style.objectFit=mediaFit;
+    if(mediaKind==="video"){
+      videoEl.src=variables.mediaSource;
+      videoEl.style.opacity="1";
+      imageEl.style.opacity="0";
+    }else{
+      imageEl.src=variables.mediaSource;
+      imageEl.style.opacity="1";
+      videoEl.style.opacity="0";
+    }
+
+    let lines=[];
+    try{
+      const parsed=JSON.parse(variables.phrasesJson);
+      lines=Array.isArray(parsed)?parsed.map((line)=>String(line).trim()).filter(Boolean):[];
+    }catch{
+      lines=[];
+    }
+    if(lines.length<2||lines.length>12) lines=JSON.parse(defaults.phrasesJson);
+
+    const timeline=createTiltedBarrage({
+      gsap:window.gsap,
+      root,
+      card,
+      lines,
+      mediaKind,
+      durationSeconds:Number(variables.durationSeconds),
+      soundEnabled:Boolean(variables.soundEnabled),
+      soundSource:String(variables.soundSource||"")
+    });
+    window.__timelines=window.__timelines||{};
+    window.__timelines["tilted-media-barrage"]=timeline;
+  </script>
+</body>
+</html>

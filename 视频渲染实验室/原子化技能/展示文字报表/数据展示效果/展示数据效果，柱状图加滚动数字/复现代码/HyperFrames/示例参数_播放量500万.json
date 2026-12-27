@@ -1,0 +1,14 @@
+{
+  "metricLabel": "播放量",
+  "startValue": 0,
+  "targetValue": 5000000,
+  "prefix": "",
+  "unit": "次",
+  "axisDivisor": 10000,
+  "axisUnit": "万次",
+  "metricKind": "views",
+  "chartMode": "bar",
+  "reportTitle": "播放量增长趋势",
+  "xLabels": "发布,1小时,6小时,12小时,24小时,当前",
+  "accentColor": "#e13d45"
+}

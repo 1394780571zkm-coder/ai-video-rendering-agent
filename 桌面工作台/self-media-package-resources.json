@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "description": "联合打包时按 include 收集口播运行资源与隐藏依赖。各用户的剪辑历史、缓存、日志和旧构建产物不随安装包分发。",
+  "source": "../自媒体口播神器",
+  "destination": "自媒体口播神器",
+  "include": ["**/*", "!data", "!data/**", "!logs", "!logs/**", "!build", "!build/**", "!dist", "!dist/**", "!.git", "!.git/**"],
+  "requiredHiddenDirectories": [".runtime", ".venv"],
+  "requiredDirectories": [
+    "editor",
+    "teleprompter",
+    "models/funasr/paraformer-vad-punc",
+    "models/funasr/fsmn-vad",
+    "models/funasr/ct-punc",
+    "tools/ffmpeg/bin"
+  ],
+  "requiredFiles": [
+    "app.py",
+    "teleprompter/提词器/live_asr.py",
+    "models/funasr/live/paraformer.int8.ort",
+    "models/funasr/live/fsmn.onnx",
+    ".venv/Lib/site-packages/onnxruntime/capi/onnxruntime.dll",
+    ".venv/Lib/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.pyd",
+    ".venv/Lib/site-packages/_kaldi_native_fbank.cp312-win_amd64.pyd",
+    ".venv/Lib/site-packages/kaldi-native-fbank-core.dll",
+    ".venv/Lib/site-packages/kaldi_native_fbank/__init__.py",
+    "editor/storage_cleanup.py",
+    "desktop.py",
+    "启动自媒体口播神器.cmd",
+    ".runtime/python/cpython-3.12-windows-x86_64-none/python.exe",
+    ".venv/Scripts/python.exe",
+    "tools/ffmpeg/bin/ffmpeg.exe",
+    "tools/ffmpeg/bin/ffprobe.exe"
+  ],
+  "runtimeDataDirectories": ["data", "logs"],
+  "excludedBuildDirectories": ["build", "dist", ".git"],
+  "verification": "node scripts/verify-self-media-package.mjs"
+}

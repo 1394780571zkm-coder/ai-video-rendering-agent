@@ -1,0 +1,85 @@
+# AI 视频渲染智能体个人非商用传染性开源许可协议（v1.0）
+# AI Video Rendering Agent Non-Commercial Share-Alike Software License (v1.0)
+
+Copyright (c) 2026 1394780571zkm-coder
+
+本协议分为中文与英文两个版本。如中英文条款存在理解差异，以中文版本为准。
+This License is provided in both Chinese and English. In the event of any discrepancy between the two versions, the Chinese version shall prevail.
+
+================================================================================
+第一部分：中文协议正文
+================================================================================
+
+本软件及本仓库所包含的全部源代码、规则文档、原子化技能定义、动画与封面模板、提示词规范及相关材料（统称「本作品」）受著作权法及相关法律法规保护。任何个人在获取、下载、复制、运行、修改、二次开发或分发本作品或其衍生作品时，即视为同意并受本协议全部条款约束。
+
+一、允许的使用范围（仅限个人非商业使用）
+在严格遵守本协议全部条件的前提下，版权人授予您一项全球性的、免版税的、非排他性的、不可转让的、可撤销的有限许可，仅允许您出于「个人非商业目的」：
+1. 下载、安装、运行本作品及其官方预打包发行版本；
+2. 查阅、学习、研究本作品的源代码、规则与架构；
+3. 对本作品进行修改、二次开发、适配或创作衍生软件（统称「衍生作品」）；
+4. 以非商业方式重新分发本作品或您创作的衍生作品。
+
+二、强传染性开源义务（二创软件本身必须同样开源）
+如果您对本作品的任何部分（包括但不限于源代码、架构、界面、脚本、规则体系或原子化技能）进行了修改、二次开发、整合、封装或基于本作品构建了任何衍生作品，并向任何第三方分发或提供使用，您必须同时满足以下全部条件：
+1. 【软件本身必须完整开源】您必须以公开、可免费获取、机器可读的方式，完整公开该衍生作品对应的全部源代码（包括新增模块、修改部分、集成桥接代码及构建说明），不得仅提供闭源二进制文件、加密脚本或受限版本；
+2. 【相同方式共享（Share-Alike）】该衍生作品整体必须继续采用本协议（即同等「仅限个人使用、禁止商用、二创必须开源」的许可条款）对外发布，您不得为其更换更宽松或闭源的协议，也不得附加任何限制他人行使本协议权利的附加条款或技术保护措施；
+3. 【网络服务同等适用】如果您将本作品或基于本作品的衍生作品部署为在线网站、云端服务、API 接口、机器人或软件即服务（SaaS）供他人通过网络交互使用（且前提必须属于非商业性质），您同样必须向所有网络交互用户显著提供对应完整源代码的免费公开获取渠道，并遵循本协议；
+4. 【保留署名与变更说明】您必须在衍生作品的源代码仓库、关于页面及文档显著位置，完整保留原版权人声明（Copyright (c) 2026 1394780571zkm-coder）、原仓库链接及本 LICENSE 文件全文，并清楚标明您所做的修改记录。
+
+三、严格禁止商业用途
+本协议明确禁止任何形式的直接或间接商业用途。未经版权人事先书面授权，任何个人、团队、公司、机构或其他组织均不得将本作品或任何衍生作品用于以下任何行为（包括但不限于）：
+1. 直接或间接出售、出租、有偿转让、打包倒卖本作品、衍生作品或官方发行包；
+2. 将本作品用于任何商业项目、企业/工作室/MCN/机构内部生产环境、商业内容代工制作或收费剪辑服务；
+3. 将本作品或衍生作品集成、嵌入或捆绑至任何商业软件、付费插件、会员服务、广告变现产品、SaaS 平台或商业 API 中；
+4. 将本作品作为付费课程、付费社群、付费训练营、商业咨询或引流变现活动的附赠品、教材软件或盈利工具进行分发；
+5. 任何其他以获取直接或间接经济利益、商业回报或降低企业商业运营成本为目的的使用行为。
+
+如需将本作品用于任何商业用途，或希望豁免本协议中的非商用或开源义务，请通过 GitHub 联系版权人另行获取正式的书面商业授权。
+
+四、第三方组件说明
+本作品所依赖或官方发行包中所附带的第三方开源软件、运行环境、字体或模型（如 Electron、Node.js、Python、FFmpeg、FunASR、HyperFrames、Chromium 等）均归各自原版权人所有，并受其各自原有的开源许可证约束。本协议不改变任何第三方组件自身的原始许可条款。
+
+五、违约自动终止
+一旦您违反本协议的任何条款（包括但不限于将本作品用于商业用途、未按要求公开衍生作品源码、移除版权声明或更改协议类型），本协议授予您的全部许可权利将立即自动终止，您必须立刻停止使用、分发及运行本作品及其衍生作品，并销毁所有副本；版权人保留依法追究侵权责任的权利。
+
+六、免责声明
+本作品按「现状」（AS IS）提供，不附带任何明示或暗示的担保，包括但不限于适销性、特定用途适用性及不侵权的担保。在任何情况下，版权人均不对因使用或无法使用本作品（包括但不限于数据丢失、渲染故障、第三方模型接口费用或内容合规风险）而引起的任何直接、间接、附带、特殊或后果性损害承担责任。
+
+================================================================================
+PART 2: ENGLISH VERSION
+================================================================================
+
+This Software and all source code, rule documents, atomic skill definitions, animation and cover templates, prompt specifications, and related materials contained in this repository (collectively, the "Work") are protected by copyright and applicable laws. By downloading, copying, running, modifying, creating derivative works from, or distributing the Work, you agree to be bound by all terms of this License.
+
+1. Permitted Scope (Personal Non-Commercial Use Only)
+Subject to full compliance with all terms of this License, the Copyright Holder grants you a worldwide, royalty-free, non-exclusive, non-transferable, revocable, limited license solely for PERSONAL, NON-COMMERCIAL USE to:
+(a) Download, install, and run the Work and its official pre-packaged releases;
+(b) Read, study, and research the source code, rules, and architecture of the Work;
+(c) Modify, adapt, or create derivative software based on the Work (collectively, "Derivative Works");
+(d) Distribute the Work or your Derivative Works strictly on a non-commercial basis.
+
+2. Strong Copyleft / Share-Alike Obligation (Derivative Software Must Be Open Source)
+If you modify, adapt, integrate, wrap, or build any Derivative Work based on all or any part of the Work and distribute or make it available to any third party, you MUST comply with ALL of the following conditions:
+(a) Complete Source Code Disclosure: You must publicly release the complete, corresponding, human-readable source code of the entire Derivative Work (including all additions, modifications, integration glue code, and build instructions) free of charge. Distributing closed-source binaries, obfuscated/encrypted scripts, or restricted builds alone is strictly prohibited.
+(b) Share-Alike Under This Exact License: The entire Derivative Work MUST be licensed and distributed under this exact same License (personal non-commercial use only, commercial use prohibited, derivative works must remain open source under this License). You may not relicense it under a more permissive or proprietary license, nor impose any additional restrictions or technical barriers.
+(c) Network Interaction / Remote Service Parity: If you deploy the Work or a Derivative Work as a web application, cloud service, API, bot, or hosted service accessible to others over a network (which itself must remain strictly non-commercial), you must prominently provide all interacting users with free public access to the complete corresponding source code under this License.
+(d) Attribution & Notice Retention: You must retain the original copyright notice (Copyright (c) 2026 1394780571zkm-coder), a link to the original repository, and the full text of this LICENSE file in all copies and prominent places (such as the repository, About page, and documentation), and clearly indicate any modifications you made.
+
+3. Strict Prohibition of Commercial Use
+Any direct or indirect commercial use is strictly prohibited without prior written commercial authorization from the Copyright Holder. No individual, team, company, studio, MCN, institution, or other organization may use the Work or any Derivative Work for, including but not limited to:
+(a) Selling, renting, sublicensing, or reselling the Work, Derivative Works, or official release packages;
+(b) Commercial projects, internal production workflows of enterprises/studios/agencies, paid video editing services, or client delivery;
+(c) Integrating, embedding, or bundling the Work or Derivative Works into any commercial software, paid plugin, membership/subscription service, ad-monetized product, SaaS platform, or commercial API;
+(d) Distributing the Work as part of paid courses, paid communities, bootcamps, commercial consulting, or paid traffic/monetization campaigns;
+(e) Any other activity intended for direct or indirect financial gain, commercial advantage, or reduction of commercial operating costs.
+
+For commercial licensing inquiries, please contact the Copyright Holder via GitHub to obtain a separate written commercial license.
+
+4. Third-Party Components
+Third-party open-source software, runtimes, fonts, and models referenced by the Work or bundled in official releases (such as Electron, Node.js, Python, FFmpeg, FunASR, HyperFrames, Chromium, etc.) remain the property of their respective copyright holders and are governed by their own respective licenses. Nothing in this License alters the license terms of any third-party component.
+
+5. Automatic Termination
+Your rights under this License will terminate automatically and immediately upon any breach of its terms (including commercial use, failure to release Derivative Work source code, removal of notices, or unauthorized relicensing). Upon termination, you must immediately cease all use and distribution and destroy all copies. The Copyright Holder reserves all legal rights and remedies.
+
+6. Disclaimer of Warranty and Limitation of Liability
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES ARISING OUT OF OR IN CONNECTION WITH THE USE OR INABILITY TO USE THE WORK.

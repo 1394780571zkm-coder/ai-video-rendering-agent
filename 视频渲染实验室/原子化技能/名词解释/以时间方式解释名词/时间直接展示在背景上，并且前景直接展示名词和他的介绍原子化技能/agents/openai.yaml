@@ -1,0 +1,5 @@
+interface:
+  display_name: "单实体时间背景解释"
+  short_description: "用巨大年份、前景主体和语义节点解释一个名词的时间事件"
+  default_prompt: "请分析这段口播；若只有一个核心名词且时间明确，就用单实体时间背景结构生成可泛化的 HyperFrames 动画。"
+

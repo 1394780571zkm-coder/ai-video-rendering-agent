@@ -1,0 +1,14 @@
+{
+  "metricLabel": "新增用户",
+  "startValue": 0,
+  "targetValue": 3000000,
+  "prefix": "",
+  "unit": "人",
+  "axisDivisor": 10000,
+  "axisUnit": "万人",
+  "metricKind": "users",
+  "chartMode": "line",
+  "reportTitle": "新增用户累计趋势",
+  "xLabels": "第1周,第2周,第3周,第4周,第5周,当前",
+  "accentColor": "#3578d4"
+}

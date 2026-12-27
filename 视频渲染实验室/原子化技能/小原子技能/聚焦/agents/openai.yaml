@@ -1,0 +1,4 @@
+interface:
+  display_name: "名词具象图挡板纵深聚焦"
+  short_description: "提供透明主体图后，一键直跑锁定挡板纵深模板"
+  default_prompt: "使用 $reveal-with-focus-shutters。先确认我已经提供一张可访问的本地透明背景单主体图；如果没有，先提醒我提供并停止，不得拿样例图替代。图片到位后直接运行根目录脚本，建立实验、检查并渲染，不重写动画源码。"

@@ -1,0 +1,89 @@
+{
+  "mode": "studio",
+  "id": "studio.captions",
+  "title": "字幕生成与样式",
+  "scope": "当前单元或全片字幕轨",
+  "source": "桌面工作台/src/edit-studio-panels.js",
+  "controls": [
+    {
+      "key": "cmd=captions",
+      "label": "字幕",
+      "purpose": "根据逐字对齐时间打开字幕生成和样式面板。"
+    },
+    {
+      "key": "font-action=captions",
+      "label": "生成当前单元字幕",
+      "purpose": "使用当前单元逐字时间生成字幕。"
+    },
+    {
+      "key": "font-action=captionsAll",
+      "label": "生成全部字幕",
+      "purpose": "按全片单元逐字时间生成字幕。"
+    },
+    {
+      "key": "font-search",
+      "label": "搜索字体",
+      "purpose": "筛选本地字体库。"
+    },
+    {
+      "key": "cap-field=scope",
+      "label": "生成范围",
+      "purpose": "选择全片或当前单元。"
+    },
+    {
+      "key": "cap-check=bilingual",
+      "label": "中英双语字幕",
+      "purpose": "开启或关闭中英双语字幕。"
+    },
+    {
+      "key": "cap-check=replaceExisting",
+      "label": "替换现有字幕轨",
+      "purpose": "选择替换已有字幕轨或新建一条。"
+    },
+    {
+      "key": "cap-num=fontSize",
+      "label": "中文字号",
+      "purpose": "设置中文字体大小。"
+    },
+    {
+      "key": "cap-num=subFontSize",
+      "label": "英文字号",
+      "purpose": "设置英文字幕字体大小。"
+    },
+    {
+      "key": "cap-num=y",
+      "label": "上下位置",
+      "purpose": "调整字幕垂直位置。"
+    },
+    {
+      "key": "cap-num=x",
+      "label": "左右位置",
+      "purpose": "调整字幕水平位置。"
+    },
+    {
+      "key": "cap-num=strokeWidth",
+      "label": "描边粗细",
+      "purpose": "调整字幕描边宽度。"
+    },
+    {
+      "key": "cap-color=color",
+      "label": "中文颜色",
+      "purpose": "设置中文字幕颜色。"
+    },
+    {
+      "key": "cap-color=subColor",
+      "label": "英文颜色",
+      "purpose": "设置英文字幕颜色。"
+    },
+    {
+      "key": "cap-color=strokeColor",
+      "label": "描边颜色",
+      "purpose": "设置描边颜色。"
+    },
+    {
+      "key": "confirm-captions",
+      "label": "确定并添加到字幕轨",
+      "purpose": "按当前范围和样式生成字幕并写入时间线。"
+    }
+  ]
+}

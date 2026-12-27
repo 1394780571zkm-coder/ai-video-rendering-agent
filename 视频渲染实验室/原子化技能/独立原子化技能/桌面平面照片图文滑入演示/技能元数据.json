@@ -1,0 +1,39 @@
+{
+  "name": "桌面平面照片图文滑入演示",
+  "slug": "tabletop-flatlay-photo-collage-motion",
+  "category": "独立原子化技能",
+  "version": "1.0.0",
+  "role": "atomic-style-engine",
+  "systemDefault": false,
+  "licenseStatus": "distilled-original",
+  "licenseLabel": "工作台原创泛化引擎（v1.0 三大构成美学 × 12类动画原理 × 6-DOF无限桌面运镜 × 高清实拍图文拼贴）",
+  "presetsFile": "复现代码/tabletop_presets.json",
+  "qualifiedFrameChecklist": "技能说明/04_合格画面强制准出清单.md",
+  "commercialUse": true,
+  "aspectRatios": ["16:9", "9:16", "custom-even"],
+  "defaultResolution": "1920x1080",
+  "masterResolution": "1920x1080",
+  "fps": 30,
+  "engine": "python-pillow-opencv-ffmpeg",
+  "entryScript": "复现代码/scene_runner.py",
+  "qaScript": "复现代码/qa_check.py",
+  "produceScript": "scripts/produce.py",
+  "previewScript": "scripts/preview_sheet.py",
+  "representativeVideo": "参考视频/智能制造工业升级全景工作台_代表成片.mp4",
+  "sourceReference": "差评君总数据库/videos/02_在一个桌面上去滑入各种平面照片或者文字等等.mp4 (106.113s, 5 units, 820 sampled 8fps frames, 30 contact sheets, 仅用于学习蒸馏，未直接分发原片)",
+  "distillationStats": {
+    "units": 5,
+    "sentences": 65,
+    "sampleFps": 8,
+    "maxFramesPerSheet": 30,
+    "totalSampledFrames": 820,
+    "totalSheets": 30
+  },
+  "coreCapabilities": [
+    "4 大真实物理桌台肌理（亚麻织布细格台 / 冷静工程方格纸 / 浅暖灰棉质相册台 / 高调极简米白棉纸）+ 影棚顶置柔光聚焦与自然暗角（零廉价渐变）",
+    "迪士尼 12 类动画原理完整工程化（贝塞尔弧线轨迹、面积守恒挤压拉伸、预备动作蓄力、海拔联动双层物理阴影、速度矢量方向性运动模糊、阻尼角回弹、挂绳物理钟摆、对角撕页卷曲）",
+    "6-DOF 虚拟摄影机运镜与无限大桌面四向一镜到底巡航（支持推拉摇移 + 3D 俯仰偏航滚转 + Tilt-Shift 光学浅景深 + 自动速度甩镜动态模糊）",
+    "6 大跨领域高泛化视觉演法原型（扇形相册双联对照 / 亚麻台引线与场记板因果重排 / 辐射道具围框与推镜喊停 / 无限大桌四向一镜到底 / 双联拍立得时间轴气泡与纯净输入框 / 实体角标滚数与 3D 矩阵等式分裂）",
+    "彻底去品牌化与高清真图无缝嵌入，支持 16:9 与 9:16 双画幅自适应空间重排，强制 -an 零音轨纯净 H.264 交付"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "question": "为什么保温杯外壳不烫，杯盖边却有水珠？",
+  "anchorKind": "question",
+  "eventsJson": "[{\"type\":\"dialogue\",\"side\":\"a\",\"text\":\"这个杯子装了热水，外壳怎么还是凉的？\",\"durationSeconds\":4.89,\"timingBasis\":\"按口播字数与标点估算\"},{\"type\":\"dialogue\",\"side\":\"b\",\"text\":\"因为杯壁中间有一层真空。\",\"durationSeconds\":3.41,\"timingBasis\":\"按口播字数与标点估算\"},{\"type\":\"concept\",\"title\":\"真空夹层\",\"label\":\"保温杯里的科学\",\"summary\":\"双层杯壁之间抽走了大部分空气。\",\"points\":[\"空气被大量抽走\",\"对流路径被切断\"],\"visual\":\"vacuum\",\"imageSrc\":\"assets/images/generated/vacuum-thermos-cutout-v1.png\",\"summaryRevealOffsetSeconds\":1.37,\"durationSeconds\":7.38,\"exitStartOffsetSeconds\":6.23,\"summarySpeechSeconds\":4.02,\"timingBasis\":\"按标题与说明口播估算\"},{\"type\":\"dialogue\",\"side\":\"a\",\"text\":\"真空就是里面什么都没有吗？\",\"durationSeconds\":3.68,\"timingBasis\":\"按口播字数与标点估算\"},{\"type\":\"dialogue\",\"side\":\"b\",\"text\":\"更准确说，是空气被大量抽走。\",\"durationSeconds\":3.84,\"timingBasis\":\"按口播字数与标点估算\"},{\"type\":\"dialogue\",\"side\":\"b\",\"text\":\"所以对流先被它挡住了。\",\"durationSeconds\":3.15,\"timingBasis\":\"按口播字数与标点估算\"},{\"type\":\"dialogue\",\"side\":\"a\",\"text\":\"那杯盖边的水珠，又是哪来的？\",\"durationSeconds\":3.84,\"timingBasis\":\"按口播字数与标点估算\"},{\"type\":\"concept\",\"title\":\"冷凝\",\"label\":\"保温杯里的科学\",\"summary\":\"水蒸气遇到更凉的表面后重新变成小水滴。\",\"points\":[\"遇冷后温度下降\",\"重新聚成小水滴\"],\"visual\":\"condensation\",\"imageSrc\":\"assets/images/generated/condensation-thermos-cutout-v1.png\",\"summaryRevealOffsetSeconds\":1.18,\"durationSeconds\":8.25,\"exitStartOffsetSeconds\":7.1,\"summarySpeechSeconds\":5.08,\"timingBasis\":\"按标题与说明口播估算\"},{\"type\":\"dialogue\",\"side\":\"b\",\"text\":\"热气碰到更凉的杯盖，就会冷凝。\",\"durationSeconds\":4.1,\"timingBasis\":\"按口播字数与标点估算\"},{\"type\":\"dialogue\",\"side\":\"a\",\"text\":\"所以真空在拦热，冷凝是在变成水？\",\"durationSeconds\":4.36,\"timingBasis\":\"按口播字数与标点估算\"},{\"type\":\"dialogue\",\"side\":\"b\",\"text\":\"对，两个现象别混在一起。\",\"durationSeconds\":3.31,\"timingBasis\":\"按口播字数与标点估算\"}]",
+  "turnCount": 9,
+  "conceptCount": 2,
+  "focusTurn": 9,
+  "accentColor": "#ff6b57",
+  "speechRateCps": 3.8,
+  "topicDurationSeconds": 5.62,
+  "durationSeconds": 58.58,
+  "sfxPath": ""
+}

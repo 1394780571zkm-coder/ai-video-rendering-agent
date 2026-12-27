@@ -1,0 +1,4 @@
+interface:
+  display_name: "网格切割图文环绕"
+  short_description: "在可运镜的持续大网格或倾倒透视面板中切出图片、报表与数据窗口"
+  default_prompt: "使用 $grid-cut-media-story，把这段中文内容整理为可运镜浏览的持续网格画布，并在需要时投射到左近右远的强透视斜面上。"

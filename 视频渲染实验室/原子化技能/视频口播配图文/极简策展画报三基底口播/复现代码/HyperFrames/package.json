@@ -1,0 +1,7 @@
+{
+  "name": "editorial-gallery-three-canvas-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HyperFrames Swiss curatorial 3-canvas (Porcelain/Obsidian/Crimson) editorial talking-head graphics engine"
+}

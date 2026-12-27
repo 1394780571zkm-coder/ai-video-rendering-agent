@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>录制口播</title>
+  <link rel="stylesheet" href="recorder.css">
+</head>
+<body>
+  <div class="recorder-container">
+    <!-- 顶部导航 -->
+    <header class="recorder-header">
+      <div class="header-left">
+        <button class="btn-back" id="btnBack">← 返回剪辑台</button>
+        <h1>🎙️ 录制口播</h1>
+      </div>
+      <div class="header-right">
+        <button class="btn-settings" id="btnSettings">⚙️ 设置</button>
+      </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <main class="recorder-main">
+      <!-- 左侧：文稿参考 -->
+      <aside class="manuscript-panel">
+        <div class="panel-header">
+          <h3>📄 参考文稿</h3>
+          <button class="btn-load-manuscript" id="btnLoadManuscript">加载文稿</button>
+        </div>
+
+        <div class="manuscript-content" id="manuscriptContent">
+          <div class="empty-state">
+            <p>暂无文稿</p>
+            <p class="hint">点击"加载文稿"导入文稿写作助手中的内容</p>
+          </div>
+        </div>
+
+        <div class="manuscript-stats" id="manuscriptStats" style="display:none;">
+          <span>总字数: <strong id="totalChars">0</strong></span>
+          <span>预计时长: <strong id="estimatedTime">0:00</strong></span>
+        </div>
+      </aside>
+
+      <!-- 中间：录制区域 -->
+      <section class="recording-area">
+        <!-- 视频预览 -->
+        <div class="video-preview-container">
+          <video id="videoPreview" autoplay muted playsinline></video>
+          <div class="preview-overlay" id="previewOverlay">
+            <div class="camera-icon">📹</div>
+            <p>点击下方开始录制</p>
+          </div>
+        </div>
+
+        <!-- 录制控制 -->
+        <div class="recording-controls">
+          <!-- 录制时间显示 -->
+          <div class="recording-timer" id="recordingTimer">
+            <span class="timer-display">00:00:00</span>
+            <span class="recording-indicator" id="recordingIndicator" style="display:none;">● 录制中</span>
+          </div>
+
+          <!-- 录制按钮 -->
+          <div class="control-buttons">
+            <button class="btn-record" id="btnRecord">
+              <span class="icon">⏺</span>
+              <span class="text">开始录制</span>
+            </button>
+
+            <button class="btn-pause" id="btnPause" style="display:none;">
+              <span class="icon">⏸</span>
+              <span class="text">暂停</span>
+            </button>
+
+            <button class="btn-stop" id="btnStop" style="display:none;">
+              <span class="icon">⏹</span>
+              <span class="text">停止</span>
+            </button>
+          </div>
+
+          <!-- 设备选择 -->
+          <div class="device-selection">
+            <div class="device-group">
+              <label for="cameraSelect">📹 摄像头:</label>
+              <select id="cameraSelect" class="device-select">
+                <option value="">检测中...</option>
+              </select>
+            </div>
+
+            <div class="device-group">
+              <label for="microphoneSelect">🎤 麦克风:</label>
+              <select id="microphoneSelect" class="device-select">
+                <option value="">检测中...</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 录制历史 -->
+        <div class="recording-history">
+          <div class="history-header">
+            <h4>📼 录制历史</h4>
+            <button class="btn-clear-history" id="btnClearHistory">清空</button>
+          </div>
+          <div class="history-list" id="historyList">
+            <div class="empty-state-small">
+              <p>暂无录制记录</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右侧：提示与技巧 -->
+      <aside class="tips-panel">
+        <div class="panel-header">
+          <h3>💡 录制技巧</h3>
+        </div>
+
+        <div class="tips-content">
+          <div class="tip-item">
+            <div class="tip-icon">🎯</div>
+            <div class="tip-text">
+              <h4>对着文稿自然朗读</h4>
+              <p>不必完全照读，可以适当发挥</p>
+            </div>
+          </div>
+
+          <div class="tip-item">
+            <div class="tip-icon">🗣️</div>
+            <div class="tip-text">
+              <h4>语速适中，吐字清晰</h4>
+              <p>保持正常对话的语速即可</p>
+            </div>
+          </div>
+
+          <div class="tip-item">
+            <div class="tip-icon">🎬</div>
+            <div class="tip-text">
+              <h4>不用担心口误</h4>
+              <p>后续AI会自动帮你标记和剪辑</p>
+            </div>
+          </div>
+
+          <div class="tip-item">
+            <div class="tip-icon">⏸️</div>
+            <div class="tip-text">
+              <h4>随时暂停和继续</h4>
+              <p>需要休息时可以暂停录制</p>
+            </div>
+          </div>
+
+          <div class="tip-item">
+            <div class="tip-icon">💾</div>
+            <div class="tip-text">
+              <h4>录制会自动保存</h4>
+              <p>停止后可以在历史记录中查看</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 快捷键 -->
+        <div class="shortcuts-section">
+          <h4>⌨️ 快捷键</h4>
+          <div class="shortcut-list">
+            <div class="shortcut-item">
+              <kbd>Space</kbd>
+              <span>开始/暂停录制</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>Esc</kbd>
+              <span>停止录制</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 设置模态框 -->
+  <div class="modal" id="settingsModal" style="display:none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>⚙️ 录制设置</h2>
+        <button class="btn-close-modal" id="btnCloseModal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="setting-group">
+          <label>视频质量</label>
+          <select id="videoQuality" class="setting-select">
+            <option value="720p">高清 720p</option>
+            <option value="1080p" selected>超清 1080p</option>
+            <option value="1440p">2K 1440p</option>
+            <option value="2160p">4K 2160p</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label>帧率</label>
+          <select id="frameRate" class="setting-select">
+            <option value="24">24 fps</option>
+            <option value="30" selected>30 fps</option>
+            <option value="60">60 fps</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label>音频比特率</label>
+          <select id="audioBitrate" class="setting-select">
+            <option value="128">128 kbps</option>
+            <option value="192" selected>192 kbps</option>
+            <option value="256">256 kbps</option>
+            <option value="320">320 kbps</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label>
+            <input type="checkbox" id="enableCountdown" checked>
+            录制前3秒倒计时
+          </label>
+        </div>
+
+        <div class="setting-group">
+          <label>
+            <input type="checkbox" id="enableAutoStop">
+            静音超过30秒自动停止
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" id="btnResetSettings">恢复默认</button>
+        <button class="btn-primary" id="btnSaveSettings">保存设置</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="recorder.js"></script>
+</body>
+</html>

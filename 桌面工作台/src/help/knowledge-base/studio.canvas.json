@@ -1,0 +1,119 @@
+{
+  "mode": "studio",
+  "id": "studio.canvas",
+  "title": "指导画布",
+  "scope": "当前项目指导画布中的单元关系",
+  "source": "桌面工作台/src/index.html",
+  "controls": [
+    {
+      "key": "left-tab=canvas",
+      "label": "指导画布",
+      "purpose": "打开剪辑台指导画布，把想法、参考素材与单元原文建立关联。"
+    },
+    {
+      "key": "stCanvasPopupBtn",
+      "label": "弹窗展示画布",
+      "purpose": "放大当前指导画布。"
+    },
+    {
+      "key": "openGuidanceCanvasBtn",
+      "label": "打开指导画布",
+      "purpose": "打开当前项目的指导画布。"
+    },
+    {
+      "key": "guidanceSelectToolBtn",
+      "label": "选择节点",
+      "purpose": "选择并移动指导画布节点。"
+    },
+    {
+      "key": "guidancePanToolBtn",
+      "label": "拖动画布",
+      "purpose": "平移画布视野。"
+    },
+    {
+      "key": "guidanceConnectToolBtn",
+      "label": "建立连线",
+      "purpose": "依次选择两个节点连接关系。"
+    },
+    {
+      "key": "addGuidanceTextBtn",
+      "label": "添加文字",
+      "purpose": "创建画面或资料说明节点。"
+    },
+    {
+      "key": "addGuidanceImageBtn",
+      "label": "存入素材",
+      "purpose": "在画布中导入本地素材节点。"
+    },
+    {
+      "key": "guidanceCanvasFileInput",
+      "label": "选择指导素材",
+      "purpose": "选择要加入画布的文件。"
+    },
+    {
+      "key": "guidanceCanvasNodeText",
+      "label": "节点内容",
+      "purpose": "编辑选中的文字节点。"
+    },
+    {
+      "key": "guidanceCanvasEdgeLabel",
+      "label": "连线说明",
+      "purpose": "说明两节点的关联含义。"
+    },
+    {
+      "key": "undoGuidanceCanvasBtn",
+      "label": "撤销",
+      "purpose": "撤销画布编辑。"
+    },
+    {
+      "key": "redoGuidanceCanvasBtn",
+      "label": "恢复",
+      "purpose": "重做画布编辑。"
+    },
+    {
+      "key": "locateGuidanceUnitBtn",
+      "label": "定位当前单元",
+      "purpose": "将视野移至当前 Unit 的原文节点。"
+    },
+    {
+      "key": "fitGuidanceCanvasBtn",
+      "label": "显示全部节点",
+      "purpose": "调整视野以容纳全部节点。"
+    },
+    {
+      "key": "zoomOutGuidanceCanvasBtn",
+      "label": "缩小画布",
+      "purpose": "缩小视图。"
+    },
+    {
+      "key": "zoomInGuidanceCanvasBtn",
+      "label": "放大画布",
+      "purpose": "放大视图。"
+    },
+    {
+      "key": "resetGuidanceCanvasZoomBtn",
+      "label": "重置缩放",
+      "purpose": "恢复默认视图比例。"
+    },
+    {
+      "key": "deleteGuidanceSelectionBtn",
+      "label": "删除",
+      "purpose": "移除所选节点或连线。"
+    },
+    {
+      "key": "openGuidanceCanvasFolderBtn",
+      "label": "打开文件位置",
+      "purpose": "打开当前指导画布文件所在目录。"
+    },
+    {
+      "key": "saveGuidanceCanvasBtn",
+      "label": "保存画布",
+      "purpose": "将当前指导画布修改写入项目。"
+    },
+    {
+      "key": "closeGuidanceCanvasBtn",
+      "label": "关闭画布",
+      "purpose": "返回剪辑台。"
+    }
+  ]
+}

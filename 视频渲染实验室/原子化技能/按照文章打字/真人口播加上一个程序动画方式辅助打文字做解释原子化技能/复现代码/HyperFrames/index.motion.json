@@ -1,0 +1,9 @@
+{
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#reasoning-board-rig", "bySec": 0.95 },
+    { "kind": "appearsBy", "selector": "#reasoning-topic", "bySec": 0.8 },
+    { "kind": "staysInFrame", "selector": "#reasoning-board-rig" },
+    { "kind": "before", "a": "#reasoning-topic", "b": "#reasoning-line-1" },
+    { "kind": "keepsMoving", "withinSelector": "#reasoning-board-layer", "maxStaticSec": 2.6 }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "duration": 50.68,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#segment-01",
+      "bySec": 1.2
+    },
+    {
+      "kind": "keepsMoving",
+      "withinSelector": "#stage",
+      "maxStaticSec": 1.25
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>大量名词展示2：快速列举关系网</title>
+    <script src="./assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+    <script src="./runtime-data.js"></script>
+    <style>
+      @font-face {
+        font-family: "Microsoft YaHei";
+        src: local("Microsoft YaHei");
+      }
+
+      @font-face {
+        font-family: "PingFang SC";
+        src: local("PingFang SC");
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #eeeade;
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      #network-scene {
+        isolation: isolate;
+        overflow: hidden;
+      }
+
+      #network-grid {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        opacity: 0.94;
+      }
+
+      #relation-layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        overflow: visible;
+        pointer-events: none;
+      }
+
+      #object-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+      }
+
+      .noun-node {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        transform: translate(-50%, -50%);
+        transform-origin: 50% 50%;
+        will-change: transform, opacity;
+      }
+
+      .noun-node.anchor {
+        z-index: 8;
+      }
+
+      .noun-image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 15px 14px rgba(51, 62, 59, 0.2));
+        user-select: none;
+      }
+
+      .noun-label {
+        position: absolute;
+        left: 50%;
+        bottom: -20px;
+        transform: translateX(-50%);
+        display: inline-block;
+        min-width: 92px;
+        max-width: 220px;
+        padding: 7px 14px;
+        border: 1px solid rgba(79, 105, 100, 0.22);
+        border-radius: 999px;
+        background: #f8f6ef;
+        color: #25302e;
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.2;
+        text-align: center;
+        white-space: nowrap;
+        box-shadow: 0 8px 18px rgba(65, 77, 74, 0.12);
+      }
+
+      .noun-label.is-hidden {
+        display: none;
+      }
+
+      .relation-visible {
+        fill: none;
+        stroke: #63a9ca;
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-dasharray: 16 14;
+        opacity: 0.72;
+      }
+
+      .relation-mask {
+        fill: none;
+        stroke: #ffffff;
+        stroke-width: 10;
+        stroke-linecap: round;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="large-noun-network"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="10.8" data-duration-source="input"
+    >
+      <section
+        id="network-scene"
+        class="clip"
+        data-start="0"
+        data-duration="10.8"
+        data-track-index="1"
+      >
+        <svg id="network-grid" viewBox="0 0 1920 1080" aria-hidden="true">
+          <defs>
+            <pattern id="minor-grid" width="96" height="96" patternUnits="userSpaceOnUse">
+              <path d="M 96 0 L 0 0 0 96" fill="none" stroke="#9eaaa6" stroke-width="1.2" opacity="0.28" />
+            </pattern>
+            <pattern id="major-grid" width="384" height="384" patternUnits="userSpaceOnUse">
+              <rect width="384" height="384" fill="url(#minor-grid)" />
+              <path d="M 384 0 L 0 0 0 384" fill="none" stroke="#83918d" stroke-width="1.8" opacity="0.2" />
+            </pattern>
+          </defs>
+          <rect width="1920" height="1080" fill="#eeeade" />
+          <rect x="120" y="0" width="1680" height="1080" fill="url(#major-grid)" />
+          <rect x="438" y="82" width="1044" height="848" rx="38" fill="none" stroke="#899692" stroke-width="2" opacity="0.12" />
+          <path d="M 960 76 V 1004 M 304 540 H 1616" fill="none" stroke="#80908b" stroke-width="2" opacity="0.1" />
+        </svg>
+        <svg id="relation-layer" viewBox="0 0 1920 1080" aria-hidden="true">
+          <defs id="relation-defs"></defs>
+          <g id="relation-lines"></g>
+        </svg>
+        <div id="object-layer"></div>
+      </section>
+    </div>
+    <script>
+      (() => {
+        const data = window.__nounNetworkInput;
+        const scene = document.querySelector("#network-scene");
+        const objectLayer = document.querySelector("#object-layer");
+        const relationDefs = document.querySelector("#relation-defs");
+        const relationLines = document.querySelector("#relation-lines");
+        const duration = Number(data.narrationDurationSec || 10.8);
+        scene.dataset.duration = String(duration);
+
+        const byId = new Map();
+        const nodes = new Map();
+        const svgNs = "http://www.w3.org/2000/svg";
+
+        for (const item of data.items) {
+          byId.set(item.id, item);
+          const node = document.createElement("div");
+          node.id = `noun-${item.id}`;
+          node.className = `noun-node ${item.role === "anchor" ? "anchor" : ""}`;
+          node.dataset.topicGroup = item.topicGroup;
+          if (item.row) node.dataset.row = item.row;
+          node.style.left = `${item.x}px`;
+          node.style.top = `${item.y}px`;
+          node.style.width = `${item.size}px`;
+          node.style.height = `${item.size}px`;
+
+          const image = document.createElement("img");
+          image.className = "noun-image";
+          image.src = item.image;
+          image.alt = item.noun;
+          image.draggable = false;
+          node.appendChild(image);
+
+          const label = document.createElement("span");
+          label.className = `noun-label ${data.showLabels ? "" : "is-hidden"}`;
+          label.textContent = item.noun;
+          node.appendChild(label);
+
+          objectLayer.appendChild(node);
+          nodes.set(item.id, node);
+        }
+
+        function finalPlacement(item) {
+          return {
+            x: item.toX ?? item.x,
+            y: item.toY ?? item.y,
+            size: item.toSize ?? item.size,
+          };
+        }
+
+        function lineGeometry(fromItem, toItem) {
+          const from = finalPlacement(fromItem);
+          const to = finalPlacement(toItem);
+          const dx = to.x - from.x;
+          const dy = to.y - from.y;
+          const distance = Math.hypot(dx, dy);
+          const ux = dx / distance;
+          const uy = dy / distance;
+          const fromRadius = from.size * 0.31 + 12;
+          const toRadius = to.size * 0.31 + 12;
+          const x1 = from.x + ux * fromRadius;
+          const y1 = from.y + uy * fromRadius;
+          const x2 = to.x - ux * toRadius;
+          const y2 = to.y - uy * toRadius;
+          return { x1, y1, x2, y2, length: Math.hypot(x2 - x1, y2 - y1) };
+        }
+
+        const relationMasks = [];
+        const antSpeedPxPerSec = 110;
+        data.relations.forEach((relation, index) => {
+          const geometry = lineGeometry(byId.get(relation.from), byId.get(relation.to));
+          const maskId = `relation-mask-${index}`;
+
+          const mask = document.createElementNS(svgNs, "mask");
+          mask.id = maskId;
+          const maskPath = document.createElementNS(svgNs, "line");
+          maskPath.id = `relation-draw-${index}`;
+          maskPath.classList.add("relation-mask");
+          for (const key of ["x1", "y1", "x2", "y2"]) maskPath.setAttribute(key, geometry[key]);
+          maskPath.style.strokeDasharray = `${geometry.length} ${geometry.length}`;
+          maskPath.style.strokeDashoffset = String(geometry.length);
+          mask.appendChild(maskPath);
+          relationDefs.appendChild(mask);
+
+          const visibleLine = document.createElementNS(svgNs, "line");
+          visibleLine.id = `relation-${index}`;
+          visibleLine.classList.add("relation-visible");
+          for (const key of ["x1", "y1", "x2", "y2"]) visibleLine.setAttribute(key, geometry[key]);
+          visibleLine.setAttribute("mask", `url(#${maskId})`);
+          visibleLine.style.opacity = "0";
+          relationLines.appendChild(visibleLine);
+          relationMasks.push({ path: maskPath, line: visibleLine, at: relation.at });
+        });
+
+        const directions = {
+          top: { x: 0, y: -48 },
+          bottom: { x: 0, y: 48 },
+          left: { x: -60, y: 0 },
+          right: { x: 60, y: 0 },
+          center: { x: 0, y: 0 },
+        };
+
+        window.__timelines = window.__timelines || {};
+        const timeline = gsap.timeline({ paused: true });
+        timeline.addLabel("noun-arrivals", 0);
+        timeline.fromTo(
+          "#network-grid",
+          { opacity: 0.9 },
+          { opacity: 0.96, duration, ease: "none" },
+          0,
+        );
+
+        data.items.forEach((item) => {
+          const vector = directions[item.from];
+          timeline.fromTo(
+            nodes.get(item.id),
+            { x: vector.x, y: vector.y, scale: item.role === "anchor" ? 0.2 : 0.3, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: item.role === "anchor" ? 0.62 : 0.52,
+              ease: "power3.out",
+            },
+            item.at,
+          );
+
+          if (item.exitAt !== undefined) {
+            timeline.to(
+              nodes.get(item.id),
+              {
+                y: 26,
+                scale: 0.78,
+                opacity: 0,
+                duration: 0.36,
+                ease: "power2.in",
+              },
+              item.exitAt,
+            );
+          }
+
+          if (item.moveAt !== undefined) {
+            timeline.to(
+              nodes.get(item.id),
+              {
+                x: item.toX - item.x,
+                y: item.toY - item.y,
+                scale: item.toSize === undefined ? 1 : item.toSize / item.size,
+                duration: 0.65,
+                ease: "power3.inOut",
+              },
+              item.moveAt,
+            );
+          }
+        });
+
+        timeline.addLabel("relationship-draw", data.relations.length ? data.relations[0].at : duration);
+        relationMasks.forEach(({ path, line, at }) => {
+          timeline.set(line, { opacity: 0.72 }, at);
+          timeline.to(path, { strokeDashoffset: 0, duration: 0.52, ease: "power2.out" }, at);
+          timeline.set(line, { strokeDashoffset: 0 }, at);
+          timeline.to(
+            line,
+            {
+              strokeDashoffset: -(duration - at) * antSpeedPxPerSec,
+              duration: duration - at,
+              ease: "none",
+            },
+            at,
+          );
+        });
+
+        window.__timelines["large-noun-network"] = timeline;
+      })();
+    </script>
+  </body>
+</html>

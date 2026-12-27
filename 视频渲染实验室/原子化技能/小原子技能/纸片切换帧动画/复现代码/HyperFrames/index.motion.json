@@ -1,0 +1,11 @@
+{
+  "duration": 6.4,
+  "maxStaticSec": 1.0,
+  "assertions": [
+    {"kind": "appearsBy", "selector": "#stage-background", "bySec": 0.05},
+    {"kind": "appearsBy", "selector": "#entity-wolf", "bySec": 0.05},
+    {"kind": "appearsBy", "selector": "#entity-redhood", "bySec": 0.05},
+    {"kind": "keepsMoving", "withinSelector": "#wolf-entrance", "maxStaticSec": 1.0},
+    {"kind": "keepsMoving", "withinSelector": "#redhood-idle", "maxStaticSec": 0.25}
+  ]
+}

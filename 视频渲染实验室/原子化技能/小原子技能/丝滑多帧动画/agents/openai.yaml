@@ -1,0 +1,4 @@
+interface:
+  display_name: "丝滑多帧动画"
+  short_description: "用固定锚点连接八至二十四张位图，制作无漂移的丝滑形态演变动画"
+  default_prompt: "Use $smooth-multi-frame-animation to turn ordered subject stages into a smooth shared-anchor frame animation."

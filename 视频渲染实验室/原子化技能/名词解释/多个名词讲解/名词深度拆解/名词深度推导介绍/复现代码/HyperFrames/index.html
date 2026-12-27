@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>名词简单介绍 · 移动信号</title>
+    <script src="./assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+    <script src="./runtime-data.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Sans SC";
+        src: url("./assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+      }
+
+      :root {
+        --paper: #f3f0e8;
+        --paper-deep: #e8e3d7;
+        --ink: #171814;
+        --muted: #74736c;
+        --line: #292a26;
+        --accent: #e24b35;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        margin: 0;
+        overflow: hidden;
+        background: var(--paper);
+      }
+
+      body {
+        color: var(--ink);
+        font-family: "Noto Sans SC", sans-serif;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+
+      #relation-scene {
+        isolation: isolate;
+        overflow: hidden;
+        background: var(--paper);
+      }
+
+      .paper-grid {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background:
+          radial-gradient(circle, rgba(23, 24, 20, 0.15) 1.55px, transparent 1.75px) 0 0 / 28px 28px,
+          linear-gradient(90deg, rgba(226, 75, 53, 0.035) 1px, transparent 1px) 0 0 / 224px 224px,
+          linear-gradient(rgba(226, 75, 53, 0.035) 1px, transparent 1px) 0 0 / 224px 224px;
+      }
+
+      .paper-wash {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background:
+          radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.72), transparent 39%),
+          radial-gradient(circle at 15% 16%, rgba(226, 75, 53, 0.07), transparent 27%);
+        pointer-events: none;
+      }
+
+      #connector-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        width: 1920px;
+        height: 1080px;
+        overflow: visible;
+        pointer-events: none;
+      }
+
+      .connector-stage {
+        opacity: 0;
+      }
+
+      .connector-line,
+      .contain-line {
+        fill: none;
+        stroke: var(--line);
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .connector-line {
+        stroke-dasharray: 15 15;
+        stroke-dashoffset: 0;
+      }
+
+      .contain-line {
+        stroke-dasharray: 9 12;
+        stroke-dashoffset: 0;
+      }
+
+      .relation-tag rect {
+        fill: var(--paper);
+        stroke: var(--line);
+        stroke-width: 2;
+        rx: 14;
+      }
+
+      .relation-tag text {
+        fill: var(--ink);
+        font-family: "Noto Sans SC", sans-serif;
+        font-size: 25px;
+        font-weight: 700;
+        dominant-baseline: middle;
+        text-anchor: middle;
+      }
+
+      .node-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+      }
+
+      .noun-node {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: fit-content;
+        min-width: 380px;
+        min-height: 160px;
+        padding: 30px 38px;
+        border: 3px solid var(--ink);
+        background: rgba(243, 240, 232, 0.97);
+        will-change: transform, opacity;
+      }
+
+      .noun-node.core {
+        min-width: 480px;
+        min-height: 210px;
+        padding: 38px 44px;
+        border-width: 4px;
+      }
+
+      .noun-node.mode-text {
+        padding-inline: 44px;
+      }
+
+      .noun-node.mode-icon {
+        min-width: 190px;
+        min-height: 190px;
+        padding: 32px;
+      }
+
+      .node-inner {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        width: max-content;
+        max-width: 100%;
+      }
+
+      .core .node-inner {
+        gap: 28px;
+      }
+
+      .mode-text .node-inner,
+      .mode-icon .node-inner {
+        gap: 0;
+      }
+
+      .node-icon {
+        position: relative;
+        flex: 0 0 auto;
+        width: 74px;
+        height: 74px;
+        color: var(--ink);
+      }
+
+      .core .node-icon {
+        width: 96px;
+        height: 96px;
+      }
+
+      .mode-icon .node-icon {
+        width: 104px;
+        height: 104px;
+      }
+
+      .node-icon svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .node-icon path,
+      .node-icon circle,
+      .node-icon line,
+      .node-icon rect,
+      .node-icon polyline {
+        vector-effect: non-scaling-stroke;
+      }
+
+      .node-copy {
+        min-width: 0;
+      }
+
+      .mode-icon .node-copy {
+        display: none;
+      }
+
+      .mode-text .node-icon {
+        display: none;
+      }
+
+      .node-label {
+        display: block;
+        white-space: nowrap;
+        font-size: 47px;
+        font-weight: 900;
+        line-height: 1.04;
+        letter-spacing: -0.055em;
+      }
+
+      .core .node-label {
+        font-size: 60px;
+      }
+
+      .node-secondary {
+        display: block;
+        margin-top: 12px;
+        color: var(--muted);
+        white-space: nowrap;
+        font-size: 25px;
+        font-weight: 500;
+        line-height: 1.1;
+        letter-spacing: 0.08em;
+      }
+
+      .handle {
+        position: absolute;
+        z-index: 4;
+        width: 12px;
+        height: 12px;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+        background: var(--paper);
+      }
+
+      .handle.tl {
+        top: -8px;
+        left: -8px;
+      }
+
+      .handle.tr {
+        top: -8px;
+        right: -8px;
+      }
+
+      .handle.bl {
+        bottom: -8px;
+        left: -8px;
+      }
+
+      .handle.br {
+        right: -8px;
+        bottom: -8px;
+      }
+
+      .core-accent {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        left: 48px;
+        width: 108px;
+        height: 108px;
+        border: 4px solid var(--accent);
+        border-radius: 50%;
+        opacity: 0;
+        transform: translateY(-50%);
+        pointer-events: none;
+      }
+
+      .mode-text .core-accent,
+      .mode-icon .core-accent {
+        display: none;
+      }
+
+      .node-index {
+        position: absolute;
+        top: -39px;
+        left: 0;
+        color: var(--muted);
+        font-family: "Noto Sans SC", sans-serif;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="noun-simple-intro"
+      data-start="0"
+      data-duration="13.5"
+      data-width="1920"
+      data-height="1080"
+    >
+      <section
+        id="relation-scene"
+        class="clip"
+        data-start="0"
+        data-duration="13.5"
+        data-track-index="1"
+      >
+        <div class="paper-grid" data-layout-ignore></div>
+        <div class="paper-wash" data-layout-ignore></div>
+        <svg
+          id="connector-layer"
+          viewBox="0 0 1920 1080"
+          aria-hidden="true"
+          data-layout-ignore
+        ></svg>
+        <div id="node-layer" class="node-layer"></div>
+      </section>
+    </div>
+
+    <script>
+      (() => {
+        const data = window.NOUN_INTRO_DATA;
+        if (!data) {
+          throw new Error("runtime-data.js 未生成。请先运行 npm run build:input。");
+        }
+
+        const SVG_NS = "http://www.w3.org/2000/svg";
+        const center = { x: 960, y: 540 };
+        const nodeLayer = document.querySelector("#node-layer");
+        const connectorLayer = document.querySelector("#connector-layer");
+
+        const iconMarkup = {
+          signal: `
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <line x1="50" y1="50" x2="50" y2="82" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="50" cy="42" r="7" fill="currentColor"/>
+              <path d="M34 56 C24 46,24 32,34 22" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+              <path d="M66 56 C76 46,76 32,66 22" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+              <path d="M23 68 C7 50,7 27,23 10" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+              <path d="M77 68 C93 50,93 27,77 10" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            </svg>`,
+          wave: `
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M8 50 C18 18,29 18,39 50 S60 82,70 50 S91 18,98 46" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="8" cy="50" r="6" fill="currentColor"/>
+              <circle cx="98" cy="46" r="6" fill="currentColor"/>
+            </svg>`,
+          tower: `
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M50 16 L28 86 H72 Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/>
+              <line x1="38" y1="55" x2="62" y2="55" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="50" cy="24" r="7" fill="currentColor"/>
+              <path d="M29 39 C20 31,20 19,29 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+              <path d="M71 39 C80 31,80 19,71 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            </svg>`,
+          device: `
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <rect x="24" y="8" width="52" height="84" rx="11" fill="none" stroke="currentColor" stroke-width="7"/>
+              <line x1="40" y1="20" x2="60" y2="20" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="50" cy="79" r="5" fill="currentColor"/>
+              <path d="M36 53 C43 44,57 44,64 53" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+              <path d="M44 61 C47 57,53 57,56 61" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            </svg>`
+        };
+
+        function createNode(item, index, isCore = false) {
+          const node = document.createElement("article");
+          node.id = isCore ? "noun-core" : `node-${item.id}`;
+          node.className = `noun-node ${isCore ? "core" : ""} mode-${item.mode}`;
+          node.setAttribute("aria-label", item.label);
+          node.innerHTML = `
+            ${isCore ? '<span class="core-accent" data-layout-ignore></span>' : ""}
+            ${isCore ? "" : `<span class="node-index" data-layout-allow-overflow>${String(index).padStart(2, "0")}</span>`}
+            <div class="node-inner">
+              <div class="node-icon">${iconMarkup[item.icon] || ""}</div>
+              <div class="node-copy">
+                <strong class="node-label">${item.label}</strong>
+                ${item.secondary ? `<span class="node-secondary">${item.secondary}</span>` : ""}
+              </div>
+            </div>
+            <span class="handle tl" data-layout-ignore></span>
+            <span class="handle tr" data-layout-ignore></span>
+            <span class="handle bl" data-layout-ignore></span>
+            <span class="handle br" data-layout-ignore></span>
+          `;
+          nodeLayer.appendChild(node);
+          return node;
+        }
+
+        const coreEl = createNode(data.core, 0, true);
+        const nodeEls = data.nodes.map((node, index) => createNode(node, index + 1));
+        const allEls = [coreEl, ...nodeEls];
+
+        function unionRects(rects) {
+          return rects.reduce(
+            (union, rect) => ({
+              left: Math.min(union.left, rect.left),
+              top: Math.min(union.top, rect.top),
+              right: Math.max(union.right, rect.right),
+              bottom: Math.max(union.bottom, rect.bottom)
+            }),
+            {
+              left: Number.POSITIVE_INFINITY,
+              top: Number.POSITIVE_INFINITY,
+              right: Number.NEGATIVE_INFINITY,
+              bottom: Number.NEGATIVE_INFINITY
+            }
+          );
+        }
+
+        function measureNodeInsets(node) {
+          const nodeRect = node.getBoundingClientRect();
+          const scaleX = nodeRect.width / node.offsetWidth;
+          const scaleY = nodeRect.height / node.offsetHeight;
+          const style = getComputedStyle(node);
+          const border = {
+            left: Number.parseFloat(style.borderLeftWidth),
+            right: Number.parseFloat(style.borderRightWidth),
+            top: Number.parseFloat(style.borderTopWidth),
+            bottom: Number.parseFloat(style.borderBottomWidth)
+          };
+          const visibleContent = [...node.querySelectorAll(".node-icon, .node-copy")]
+            .filter((element) => getComputedStyle(element).display !== "none")
+            .map((element) => element.getBoundingClientRect());
+          const contentRect = unionRects(visibleContent);
+          const contentLocal = {
+            left: (contentRect.left - nodeRect.left) / scaleX,
+            right: (contentRect.right - nodeRect.left) / scaleX,
+            top: (contentRect.top - nodeRect.top) / scaleY,
+            bottom: (contentRect.bottom - nodeRect.top) / scaleY
+          };
+          return {
+            left: contentLocal.left - border.left,
+            right: node.offsetWidth - border.right - contentLocal.right,
+            top: contentLocal.top - border.top,
+            bottom: node.offsetHeight - border.bottom - contentLocal.bottom
+          };
+        }
+
+        function auditFramedContentInsets() {
+          const nodeReports = allEls.map((node) => {
+            const insets = measureNodeInsets(node);
+            const minimum = node.classList.contains("core") ? 38 : 30;
+            const balanceTolerance = 4;
+            const passed =
+              Math.min(insets.left, insets.right, insets.top, insets.bottom) >= minimum &&
+              Math.abs(insets.left - insets.right) <= balanceTolerance &&
+              Math.abs(insets.top - insets.bottom) <= balanceTolerance;
+            Object.entries(insets).forEach(([side, value]) => {
+              node.dataset[`inset${side[0].toUpperCase()}${side.slice(1)}`] = value.toFixed(2);
+            });
+            return {
+              id: node.id,
+              minimum,
+              balanceTolerance,
+              passed,
+              insets: Object.fromEntries(
+                Object.entries(insets).map(([side, value]) => [side, Number(value.toFixed(2))])
+              )
+            };
+          });
+
+          const relationReports = relationTags.map(({ tag }, index) => {
+            const frameBox = tag.querySelector("rect").getBBox();
+            const textBox = tag.querySelector("text").getBBox();
+            const insets = {
+              left: textBox.x - frameBox.x,
+              right: frameBox.x + frameBox.width - (textBox.x + textBox.width),
+              top: textBox.y - frameBox.y,
+              bottom: frameBox.y + frameBox.height - (textBox.y + textBox.height)
+            };
+            const minimum = 10;
+            const balanceTolerance = 4;
+            return {
+              id: `relation-tag-${index + 1}`,
+              minimum,
+              balanceTolerance,
+              passed:
+                Math.min(insets.left, insets.right, insets.top, insets.bottom) >= minimum &&
+                Math.abs(insets.left - insets.right) <= balanceTolerance &&
+                Math.abs(insets.top - insets.bottom) <= balanceTolerance,
+              insets: Object.fromEntries(
+                Object.entries(insets).map(([side, value]) => [side, Number(value.toFixed(2))])
+              )
+            };
+          });
+
+          const reports = [...nodeReports, ...relationReports];
+          return {
+            passed: reports.every((report) => report.passed),
+            reports
+          };
+        }
+
+        const layoutTable = {
+          1: [{ x: 960, y: 540 }],
+          2: [
+            { x: 1260, y: 540 },
+            { x: 660, y: 540 }
+          ],
+          3: [
+            { x: 960, y: 650 },
+            { x: 610, y: 340 },
+            { x: 1310, y: 340 }
+          ],
+          4: [
+            { x: 960, y: 540 },
+            { x: 520, y: 300 },
+            { x: 1400, y: 300 },
+            { x: 960, y: 820 }
+          ],
+          5: [
+            { x: 960, y: 540 },
+            { x: 520, y: 300 },
+            { x: 1400, y: 300 },
+            { x: 520, y: 780 },
+            { x: 1400, y: 780 }
+          ],
+          6: [
+            { x: 960, y: 540 },
+            { x: 470, y: 300 },
+            { x: 960, y: 235 },
+            { x: 1450, y: 300 },
+            { x: 1260, y: 805 },
+            { x: 660, y: 805 }
+          ]
+        };
+
+        const positions = allEls.map(() => ({ x: center.x, y: center.y }));
+
+        function toOffset(point) {
+          return { x: point.x - center.x, y: point.y - center.y };
+        }
+
+        function makeSvg(tag, attributes = {}) {
+          const element = document.createElementNS(SVG_NS, tag);
+          Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
+          return element;
+        }
+
+        function connectorGeometry(from, to) {
+          const horizontal = Math.abs(to.x - from.x) >= Math.abs(to.y - from.y);
+          if (horizontal) {
+            const direction = Math.sign(to.x - from.x) || 1;
+            const start = { x: from.x + direction * 200, y: from.y };
+            const end = { x: to.x - direction * 178, y: to.y };
+            const middle = Math.round((start.x + end.x) / 2);
+            return {
+              d: `M ${start.x} ${start.y} H ${middle} V ${end.y} H ${end.x}`,
+              label: { x: middle, y: Math.round((start.y + end.y) / 2) }
+            };
+          }
+          const direction = Math.sign(to.y - from.y) || 1;
+          const start = { x: from.x, y: from.y + direction * 108 };
+          const end = { x: to.x, y: to.y - direction * 84 };
+          const middle = Math.round((start.y + end.y) / 2);
+          return {
+            d: `M ${start.x} ${start.y} V ${middle} H ${end.x} V ${end.y}`,
+            label: { x: Math.round((start.x + end.x) / 2), y: middle }
+          };
+        }
+
+        function addRelationTag(parent, label, point) {
+          const group = makeSvg("g", {
+            class: "relation-tag",
+            transform: `translate(${point.x} ${point.y})`
+          });
+          const width = Math.max(96, [...label].length * 33 + 44);
+          group.appendChild(
+            makeSvg("rect", {
+              x: String(-width / 2),
+              y: "-29",
+              width: String(width),
+              height: "58"
+            })
+          );
+          const text = makeSvg("text", { x: "0", y: "4.22" });
+          text.textContent = label;
+          group.appendChild(text);
+          parent.appendChild(group);
+          return group;
+        }
+
+        const connectorStages = [];
+        const maskPaths = [];
+        const relationTags = [];
+
+        data.nodes.forEach((_, stageIndex) => {
+          const visibleCount = stageIndex + 2;
+          const layout = layoutTable[visibleCount];
+          const stage = makeSvg("g", {
+            id: `connector-stage-${stageIndex + 1}`,
+            class: "connector-stage"
+          });
+          const defs = makeSvg("defs");
+          connectorLayer.appendChild(defs);
+          connectorLayer.appendChild(stage);
+
+          data.nodes.slice(0, stageIndex + 1).forEach((node, nodeIndex) => {
+            const target = layout[nodeIndex + 1];
+            if (node.relationType === "contains") {
+              const x = target.x - 188;
+              const y = target.y - 92;
+              const d = `M ${x + 18} ${y} H ${x + 358} Q ${x + 376} ${y} ${x + 376} ${y + 18} V ${y + 166} Q ${x + 376} ${y + 184} ${x + 358} ${y + 184} H ${x + 18} Q ${x} ${y + 184} ${x} ${y + 166} V ${y + 18} Q ${x} ${y} ${x + 18} ${y} Z`;
+              const maskId = `mask-${stageIndex + 1}-${node.id}`;
+              const mask = makeSvg("mask", {
+                id: maskId,
+                maskUnits: "userSpaceOnUse",
+                x: "0",
+                y: "0",
+                width: "1920",
+                height: "1080"
+              });
+              const maskPath = makeSvg("path", {
+                d,
+                fill: "none",
+                stroke: "white",
+                "stroke-width": "12",
+                "stroke-linecap": "round"
+              });
+              mask.appendChild(maskPath);
+              defs.appendChild(mask);
+              const visiblePath = makeSvg("path", {
+                d,
+                class: "contain-line ant-line",
+                mask: `url(#${maskId})`
+              });
+              stage.appendChild(visiblePath);
+              maskPaths.push({ stageIndex, maskPath });
+              relationTags.push({
+                stageIndex,
+                tag: addRelationTag(stage, node.relationLabel, {
+                  x: target.x,
+                  y: target.y - 128
+                })
+              });
+              return;
+            }
+
+            const geometry = connectorGeometry(layout[0], target);
+            const maskId = `mask-${stageIndex + 1}-${node.id}`;
+            const mask = makeSvg("mask", {
+              id: maskId,
+              maskUnits: "userSpaceOnUse",
+              x: "0",
+              y: "0",
+              width: "1920",
+              height: "1080"
+            });
+            const maskPath = makeSvg("path", {
+              d: geometry.d,
+              fill: "none",
+              stroke: "white",
+              "stroke-width": "12",
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round"
+            });
+            mask.appendChild(maskPath);
+            defs.appendChild(mask);
+            const visiblePath = makeSvg("path", {
+              d: geometry.d,
+              class: "connector-line ant-line",
+              "marker-end": node.relationType === "sequence" ? "url(#relation-arrow)" : "",
+              mask: `url(#${maskId})`
+            });
+            stage.appendChild(visiblePath);
+            maskPaths.push({ stageIndex, maskPath });
+            relationTags.push({
+              stageIndex,
+              tag: addRelationTag(stage, node.relationLabel, geometry.label)
+            });
+          });
+
+          connectorStages.push(stage);
+        });
+
+        const arrowDefs = makeSvg("defs");
+        const marker = makeSvg("marker", {
+          id: "relation-arrow",
+          viewBox: "0 0 10 10",
+          refX: "8",
+          refY: "5",
+          markerWidth: "7",
+          markerHeight: "7",
+          orient: "auto-start-reverse"
+        });
+        marker.appendChild(
+          makeSvg("path", {
+            d: "M 0 0 L 10 5 L 0 10 Z",
+            fill: "var(--line)"
+          })
+        );
+        arrowDefs.appendChild(marker);
+        connectorLayer.insertBefore(arrowDefs, connectorLayer.firstChild);
+
+        maskPaths.forEach(({ maskPath }) => {
+          const length = maskPath.getTotalLength();
+          maskPath.style.strokeDasharray = String(length);
+          maskPath.style.strokeDashoffset = String(length);
+        });
+
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        gsap.set(allEls, {
+          xPercent: -50,
+          yPercent: -50,
+          x: 0,
+          y: 0,
+          opacity: 0,
+          scale: 0.74,
+          transformOrigin: "50% 50%"
+        });
+        gsap.set(connectorStages, { opacity: 0 });
+        gsap.set(relationTags.map(({ tag }) => tag), { opacity: 0, scale: 0.88, transformOrigin: "50% 50%" });
+
+        tl.fromTo(
+          ".ant-line",
+          { strokeDashoffset: 0 },
+          {
+            strokeDashoffset: -960,
+            duration: 13.5,
+            ease: "none",
+            immediateRender: false
+          },
+          0
+        );
+
+        tl.fromTo(
+          coreEl,
+          { x: 0, y: 0, opacity: 0, scale: 0.68 },
+          { x: 0, y: 0, opacity: 1, scale: 1, duration: 0.62, ease: "power3.out" },
+          0.26
+        );
+
+        function nudgeElement(element, fromPoint, toPoint, at) {
+          const from = toOffset(fromPoint);
+          const to = toOffset(toPoint);
+          const phaseOne = {
+            x: from.x + (to.x - from.x) * 0.1,
+            y: from.y + (to.y - from.y) * 0.1
+          };
+          const phaseTwo = {
+            x: from.x + (to.x - from.x) * 0.75,
+            y: from.y + (to.y - from.y) * 0.75
+          };
+          tl.to(element, { ...phaseOne, duration: 0.12, ease: "power3.in" }, at);
+          tl.to(element, { ...phaseTwo, duration: 0.1, ease: "none" }, at + 0.12);
+          tl.to(element, { ...to, duration: 0.38, ease: "power4.out" }, at + 0.22);
+        }
+
+        data.nodes.forEach((node, stageIndex) => {
+          const eventAt = node.at;
+          const visibleCount = stageIndex + 2;
+          const layout = layoutTable[visibleCount];
+          const previousStage = connectorStages[stageIndex - 1];
+
+          if (previousStage) {
+            tl.to(previousStage, { opacity: 0, duration: 0.18, ease: "power1.out" }, eventAt - 0.2);
+          }
+
+          for (let index = 0; index <= stageIndex; index += 1) {
+            nudgeElement(allEls[index], positions[index], layout[index], eventAt);
+            positions[index] = layout[index];
+          }
+
+          const newElement = allEls[stageIndex + 1];
+          const targetOffset = toOffset(layout[stageIndex + 1]);
+          tl.fromTo(
+            newElement,
+            { x: 0, y: 0, opacity: 0, scale: 0.74 },
+            {
+              x: targetOffset.x,
+              y: targetOffset.y,
+              opacity: 1,
+              scale: 1,
+              duration: 0.54,
+              ease: "power3.out"
+            },
+            eventAt + 0.28
+          );
+          positions[stageIndex + 1] = layout[stageIndex + 1];
+
+          const currentStage = connectorStages[stageIndex];
+          const drawAt = eventAt + 0.88;
+          tl.set(currentStage, { opacity: 1 }, drawAt);
+          maskPaths
+            .filter((item) => item.stageIndex === stageIndex)
+            .forEach(({ maskPath }, index) => {
+              tl.to(
+                maskPath,
+                { strokeDashoffset: 0, duration: 0.58, ease: "power2.out" },
+                drawAt + index * 0.08
+              );
+            });
+          relationTags
+            .filter((item) => item.stageIndex === stageIndex)
+            .forEach(({ tag }, index) => {
+              tl.to(
+                tag,
+                { opacity: 1, scale: 1, duration: 0.34, ease: "power2.out" },
+                drawAt + 0.36 + index * 0.08
+              );
+            });
+
+        });
+
+        [10.75, 11.65, 12.55].forEach((at) => {
+          tl.fromTo(
+            ".core-accent",
+            { opacity: 0, scale: 0.72 },
+            { opacity: 0.62, scale: 1, duration: 0.24, ease: "power2.out" },
+            at
+          );
+          tl.to(
+            ".core-accent",
+            { opacity: 0, scale: 1.28, duration: 0.56, ease: "power2.out" },
+            at + 0.24
+          );
+        });
+
+        document.fonts.ready.then(() => {
+          const audit = auditFramedContentInsets();
+          window.__NOUN_INTRO_INSET_AUDIT__ = audit;
+          if (!audit.passed) {
+            throw new Error(`[node-inset-audit] ${JSON.stringify(audit.reports.filter((report) => !report.passed))}`);
+          }
+        });
+
+        window.__timelines["noun-simple-intro"] = tl;
+      })();
+    </script>
+  </body>
+</html>

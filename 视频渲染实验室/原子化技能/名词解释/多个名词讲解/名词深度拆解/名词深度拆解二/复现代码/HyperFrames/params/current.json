@@ -1,0 +1,120 @@
+{
+  "topic": "外卖平台的稳定模式与变化",
+  "composition": {
+    "id": "main",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 38,
+    "background": "#17181b",
+    "surface": "#0a0c0d",
+    "accent": "#00D9A5",
+    "foreground": "#f6f7f5",
+    "muted": "#aeb4b1"
+  },
+  "coreNodes": [
+    {
+      "id": "user",
+      "name": "用户",
+      "summary": "快速拿到食物",
+      "icon": "assets/icons/transparent/user.png"
+    },
+    {
+      "id": "platform",
+      "name": "外卖平台",
+      "summary": "调度配送效率",
+      "emphasis": "效率差",
+      "icon": "assets/icons/transparent/platform.png"
+    },
+    {
+      "id": "rider",
+      "name": "外卖员",
+      "summary": "时间换配送收入",
+      "icon": "assets/icons/transparent/rider.png"
+    }
+  ],
+  "supportingNodes": [
+    {
+      "id": "restaurant",
+      "name": "餐厅",
+      "summary": "没有自有配送体系",
+      "icon": "assets/icons/transparent/restaurant.png"
+    }
+  ],
+  "relations": [
+    {
+      "from": "user",
+      "to": "platform",
+      "label": "每单配送费"
+    },
+    {
+      "from": "platform",
+      "to": "rider",
+      "label": "配送收入"
+    },
+    {
+      "from": "rider",
+      "to": "user",
+      "label": "即时送达"
+    }
+  ],
+  "emphasisWord": "效率差",
+  "premises": [
+    {
+      "title": "即时需求",
+      "detail": "餐厅无配送，只能靠平台骑手"
+    },
+    {
+      "title": "运力充足",
+      "detail": "大量人愿意用时间换取配送收入"
+    },
+    {
+      "title": "没有替代",
+      "detail": "没有更低成本的即时配送方案"
+    }
+  ],
+  "disruption": {
+    "title": "AI配送系统",
+    "detail": "三个长期前提开始同时改变",
+    "icon": "assets/icons/transparent/ai-delivery.png",
+    "technologyTags": [
+      "无人配送车",
+      "机器人",
+      "自动驾驶"
+    ],
+    "changedPremises": [
+      "无需等人工",
+      "机器提供运力",
+      "替代已经出现"
+    ]
+  },
+  "finalTransformation": {
+    "from": "靠时间赚钱",
+    "to": "管理智能配送系统"
+  },
+  "timings": {
+    "userIn": 0.2,
+    "riderIn": 0.75,
+    "deliveryIn": 1.3,
+    "platformIn": 2.6,
+    "feeIn": 3.5,
+    "incomeIn": 4.25,
+    "detailIn": 5.35,
+    "enclosureStart": 6.45,
+    "enclosureEnd": 9.2,
+    "premiseTitleIn": 9.55,
+    "premiseTitleOut": 11.0,
+    "premiseOneIn": 11.0,
+    "premiseTwoIn": 15.7,
+    "premiseThreeIn": 20.0,
+    "tourEnd": 24.35,
+    "aiIn": 25.5,
+    "technologyOneIn": 27.2,
+    "technologyTwoIn": 28.25,
+    "technologyThreeIn": 29.3,
+    "premisesReplace": 30.4,
+    "oldModelBreak": 32.2,
+    "finalRelationIn": 33.5,
+    "finalTextIn": 34.25
+  }
+}

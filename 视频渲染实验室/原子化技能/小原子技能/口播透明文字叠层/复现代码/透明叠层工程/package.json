@@ -1,0 +1,13 @@
+{
+  "name": "speech-transparent-type-overlay",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sample": "node render.mjs --sample",
+    "reference": "node render.mjs --reference",
+    "render": "node render.mjs --input input.example.json"
+  },
+  "dependencies": {
+    "sharp": "^0.34.4"
+  }
+}

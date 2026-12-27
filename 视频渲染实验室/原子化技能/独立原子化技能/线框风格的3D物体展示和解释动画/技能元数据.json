@@ -1,0 +1,57 @@
+{
+  "name": "线框风格的3D物体展示和解释动画",
+  "slug": "wireframe-3d-object-showcase",
+  "category": "独立原子化技能",
+  "version": "1.0.0",
+  "role": "atomic-style-engine",
+  "systemDefault": false,
+  "licenseStatus": "distilled-original",
+  "licenseLabel": "工作台原创泛化引擎（线框风格3D物体展示、比例衰减与档案文档解释）",
+  "commercialUse": true,
+  "tags": [
+    "3D线框",
+    "物体展示",
+    "比例填充",
+    "引线标注",
+    "档案盒开合",
+    "高亮文档卡片",
+    "卡内3D仿真",
+    "跨卡证据连线",
+    "双极性舞台",
+    "网点投影",
+    "科普解释"
+  ],
+  "aspectRatios": ["16:9", "9:16", "1:1", "ultra-wide", "custom-even-128-to-4096"],
+  "defaultResolution": "1920x1080",
+  "previewResolution": "1280x720",
+  "fps": 30,
+  "engine": "hyperframes-threejs-gsap",
+  "entryScript": "scripts/produce.mjs",
+  "qaScript": "scripts/qa_check.py",
+  "previewScript": "scripts/preview_sheet.py",
+  "representativeVideo": "参考视频/航空备降燃油红线与适航标准.mp4",
+  "sourceReferences": [
+    "差评君总数据库/videos/08_用三维圆柱填充与引线标注制作比例演示.mp4 (17.07s, U01+U02, 6 sentences, 仅用于学习蒸馏)",
+    "差评君总数据库/videos/09_在暗色三维空间中用档案盒开合与高亮文档卡片展示标准.mp4 (50.00s, U03, 10 sentences, 仅用于学习蒸馏)"
+  ],
+  "distillationStats": {
+    "units": 3,
+    "sentences": 16,
+    "effectiveDurationSec": 64.66,
+    "sampleFps": 8,
+    "maxFramesPerSheet": 30,
+    "totalSampledFrames": 526,
+    "totalSheets": 24,
+    "canvases": 4
+  },
+  "coreCapabilities": [
+    "M1 透明玻璃线框容器 + 14 种内置复合 3D 原型 + buildCustomObject 参数化 JSON 任意新物体建模",
+    "M2 分段发光液柱（绝对高度锁定刻度环、高亮顶椭圆液面、阻尼余震涟漪、绿→琥珀→朱橙跨阈值变色）",
+    "M3 双段四盖铰链 3D 档案盒（kraft / slate_metal / ivory_museum / blueprint_wire 4 套肤质 + 16 种中性几何印章挤压落印 + 内部索引卡架）",
+    "M4 1600×1020 精密暗黑线框文档卡（粘性顶栏、裁剪滚动、双层反色荧光高亮、内嵌 L-Bar 实时 3D 线框仿真与 Vernier 标尺、独立压暗背面）",
+    "M5 亮暗双极纯色舞台（fwidth() 抗锯齿网格 + 45° 斜排线底座 + 45° Halftone 印刷网点投影 + 3D 硬边斜幕转场）",
+    "深度遮挡巨型 3D 思源宋体标题（真 Z-Buffer 遮挡穿插）、Trim-Path 阶梯引线标注、惯性滞后液面游标、三联斜排压暗聚光与 0 像素误差跨卡发光折线",
+    "内建三大构成美学与 Disney 12 动画原理 + 6 种零硬切转场 + 4 套锁死色板",
+    "严格遵守《原子化技能正式成片硬规则》：纯色非渐变背景、零水印、零字幕、零外部商标、audio_streams == 0"
+  ]
+}

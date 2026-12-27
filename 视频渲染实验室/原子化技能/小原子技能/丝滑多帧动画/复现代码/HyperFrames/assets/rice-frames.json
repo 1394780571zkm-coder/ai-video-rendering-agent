@@ -1,0 +1,91 @@
+{
+  "width": 900,
+  "height": 900,
+  "anchor": {
+    "x": 450,
+    "y": 705
+  },
+  "paperRimExpansionPx": 4,
+  "frames": [
+    {
+      "stage": 1,
+      "filename": "frame-01.png",
+      "anchor": {
+        "x": 450,
+        "y": 705
+      }
+    },
+    {
+      "stage": 2,
+      "filename": "frame-02.png",
+      "anchor": {
+        "x": 450,
+        "y": 705
+      }
+    },
+    {
+      "stage": 3,
+      "filename": "frame-03.png",
+      "anchor": {
+        "x": 450,
+        "y": 705
+      }
+    },
+    {
+      "stage": 4,
+      "filename": "frame-04.png",
+      "anchor": {
+        "x": 450,
+        "y": 705
+      }
+    },
+    {
+      "stage": 5,
+      "filename": "frame-05.png",
+      "anchor": {
+        "x": 450,
+        "y": 705
+      }
+    },
+    {
+      "stage": 6,
+      "filename": "frame-06.png",
+      "anchor": {
+        "x": 450,
+        "y": 705
+      }
+    },
+    {
+      "stage": 7,
+      "filename": "frame-07.png",
+      "anchor": {
+        "x": 450,
+        "y": 705
+      }
+    },
+    {
+      "stage": 8,
+      "filename": "frame-08.png",
+      "anchor": {
+        "x": 450,
+        "y": 705
+      }
+    },
+    {
+      "stage": 9,
+      "filename": "frame-09.png",
+      "anchor": {
+        "x": 450,
+        "y": 705
+      }
+    },
+    {
+      "stage": 10,
+      "filename": "frame-10.png",
+      "anchor": {
+        "x": 450,
+        "y": 705
+      }
+    }
+  ]
+}

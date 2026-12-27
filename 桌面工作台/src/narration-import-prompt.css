@@ -1,0 +1,362 @@
+/* 口播导入提示浮层样式 */
+
+.narration-import-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  pointer-events: all;
+}
+
+.import-prompt-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.import-prompt-card {
+  position: relative;
+  width: 560px;
+  max-width: 90vw;
+  max-height: 85vh;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: promptSlideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes promptSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.import-prompt-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 50%;
+  font-size: 24px;
+  line-height: 1;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 10;
+}
+
+.import-prompt-close:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: #333;
+  transform: rotate(90deg);
+}
+
+.import-prompt-header {
+  padding: 32px 32px 24px;
+  text-align: center;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+  color: white;
+}
+
+.import-prompt-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  animation: iconBounce 0.6s ease-in-out;
+}
+
+@keyframes iconBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.import-prompt-header h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.import-prompt-body {
+  padding: 24px 32px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.import-prompt-desc {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #555;
+  text-align: center;
+}
+
+.import-prompt-desc strong {
+  color: #ff6b35;
+  font-weight: 600;
+}
+
+.import-prompt-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: #e9ecef;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff6b35 0%, #ff8c42 100%);
+  border-radius: 4px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ff6b35;
+  min-width: 45px;
+  text-align: right;
+}
+
+.import-prompt-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.import-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 8px;
+  background: white;
+  border-radius: 10px;
+  border-left: 3px solid #e9ecef;
+  transition: all 0.3s;
+}
+
+.import-step:hover {
+  transform: translateX(4px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.import-step.step-completed {
+  border-left-color: #28a745;
+  background: linear-gradient(90deg, #f0fdf4 0%, white 100%);
+}
+
+.import-step.step-pending {
+  border-left-color: #ffc107;
+}
+
+.step-icon {
+  font-size: 20px;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.step-completed .step-icon {
+  color: #28a745;
+}
+
+.step-pending .step-icon {
+  color: #ffc107;
+}
+
+.step-content {
+  flex: 1;
+}
+
+.step-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.step-desc {
+  font-size: 13px;
+  color: #777;
+  line-height: 1.4;
+}
+
+.import-prompt-hint {
+  margin-top: 20px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #fff9e6 0%, #fff 100%);
+  border-left: 3px solid #ffc107;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #856404;
+  line-height: 1.5;
+}
+
+.import-prompt-actions {
+  padding: 20px 32px 28px;
+  border-top: 1px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f8f9fa;
+}
+
+.import-prompt-actions button {
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  height: 48px;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  font-size: 18px;
+}
+
+.btn-secondary {
+  height: 42px;
+  background: white;
+  color: #666;
+  border: 1px solid #dee2e6;
+}
+
+.btn-secondary:hover {
+  background: #f8f9fa;
+  border-color: #adb5bd;
+  color: #333;
+}
+
+.btn-text {
+  height: 36px;
+  background: transparent;
+  color: #999;
+  font-size: 14px;
+}
+
+.btn-text:hover {
+  color: #666;
+  text-decoration: underline;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .import-prompt-card {
+    width: 90vw;
+    max-height: 90vh;
+  }
+
+  .import-prompt-header {
+    padding: 24px 20px 20px;
+  }
+
+  .import-prompt-header h3 {
+    font-size: 20px;
+  }
+
+  .import-prompt-body {
+    padding: 20px;
+  }
+
+  .import-prompt-actions {
+    padding: 16px 20px 20px;
+  }
+}
+
+/* 暗色模式支持 */
+@media (prefers-color-scheme: dark) {
+  .import-prompt-card {
+    background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+  }
+
+  .import-prompt-desc {
+    color: #cbd5e0;
+  }
+
+  .import-prompt-progress,
+  .import-step {
+    background: #374151;
+  }
+
+  .step-label {
+    color: #e2e8f0;
+  }
+
+  .step-desc {
+    color: #a0aec0;
+  }
+
+  .import-prompt-hint {
+    background: linear-gradient(135deg, #3f2b1b 0%, #2d1f14 100%);
+    color: #ffc107;
+  }
+
+  .import-prompt-actions {
+    background: #1f2937;
+    border-top-color: #374151;
+  }
+
+  .btn-secondary {
+    background: #374151;
+    border-color: #4a5568;
+    color: #cbd5e0;
+  }
+
+  .btn-secondary:hover {
+    background: #4a5568;
+    border-color: #718096;
+  }
+}

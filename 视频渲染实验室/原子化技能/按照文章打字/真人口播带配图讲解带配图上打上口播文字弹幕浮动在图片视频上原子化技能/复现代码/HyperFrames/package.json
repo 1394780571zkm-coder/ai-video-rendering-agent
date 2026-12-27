@@ -1,0 +1,15 @@
+{
+  "name": "tilted-media-barrage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx.cmd --yes hyperframes@0.7.71 preview",
+    "build:variables": "node scripts/parse-barrage-brief.mjs --file user-input.txt --out variables.generated.json",
+    "verify:template": "node scripts/verify-template.mjs",
+    "check": "npm.cmd run verify:template && npx.cmd --yes hyperframes@0.7.71 check",
+    "snapshot": "npx.cmd --yes hyperframes@0.7.71 snapshot --frames 6",
+    "keyframes": "npx.cmd --yes hyperframes@0.7.71 keyframes . --json",
+    "render:user": "npm.cmd run build:variables && node scripts/sync-duration.mjs --variables variables.generated.json --file index.html && npm.cmd run verify:template && npx.cmd --yes hyperframes@0.7.71 render . --variables-file variables.generated.json --strict-variables --quality high --output outputs/斜角媒体观点弹幕_母工程标准输出.mp4 --skill motion-graphics --no-browser-gpu --low-memory-mode --browser-timeout 180 --player-ready-timeout 120000",
+    "render": "npx.cmd --yes hyperframes@0.7.71 render"
+  }
+}

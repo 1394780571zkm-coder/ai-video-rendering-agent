@@ -1,0 +1,44 @@
+{
+  "mode": "writer",
+  "id": "writer.settings",
+  "title": "写作模型设置",
+  "scope": "写作助手模型连接",
+  "source": "文稿编辑器/src/index.html",
+  "controls": [
+    {
+      "key": "settingsButton",
+      "label": "设置",
+      "purpose": "打开写作助手的连接和模型设置。"
+    },
+    {
+      "key": "codexModel",
+      "label": "模型",
+      "purpose": "选择写作助手调用的模型。"
+    },
+    {
+      "key": "codexReasoningEffort",
+      "label": "推理档位",
+      "purpose": "选择写作任务的推理强度。"
+    },
+    {
+      "key": "codexServiceTier",
+      "label": "速度",
+      "purpose": "选择支持的服务速度。"
+    },
+    {
+      "key": "refreshCodexButton",
+      "label": "刷新连接",
+      "purpose": "重新检查 Codex 当前状态。"
+    },
+    {
+      "key": "loginCodexButton",
+      "label": "登录 ChatGPT",
+      "purpose": "启动账号登录流程。"
+    },
+    {
+      "key": "saveSettingsButton",
+      "label": "保存设置",
+      "purpose": "保存写作助手模型配置。"
+    }
+  ]
+}

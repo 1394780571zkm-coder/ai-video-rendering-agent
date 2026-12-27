@@ -1,0 +1,10 @@
+{
+  "name": "tft-poster-strategy",
+  "private": true,
+  "scripts": {
+    "prepare": "node scripts/prepare-content.cjs --input-file params/内容输入模板.json",
+    "check": "node scripts/hyperframes.cjs check",
+    "render": "node scripts/hyperframes.cjs render",
+    "preview": "node scripts/hyperframes.cjs preview"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "category": "asset-fusion",
+  "duration_s": 6,
+  "fps": 30,
+  "canvas": { "w": 1920, "h": 1080, "aspect": "16:9" },
+  "style": "premium layered popup with independent ornamental frame, semantic background, and material title",
+  "palette": ["#EEEade", "#2B2D2F", "#D0AA62", "#E7E4DA"],
+  "font": "materialized raster title",
+  "export": "mp4",
+  "asset_needs": [],
+  "customize": { "title": "深海回声", "background_opacity": 0.52 },
+  "content": {
+    "data_type": "three independent raster layers",
+    "asset": "assets/images/IMG-01_金属橄榄枝包边_已抠图_粉幕.png",
+    "affordance": "ornamental frame, semantic image, and material title fuse into one reusable popup",
+    "element_positions": { "center": [960, 538], "extent": [190, 106, 1730, 970], "safe": [[335, 232, 1585, 844]], "avoid": [] },
+    "derived_palette": ["#2B2D2F", "#D0AA62", "#E7E4DA"],
+    "connectors": []
+  }
+}

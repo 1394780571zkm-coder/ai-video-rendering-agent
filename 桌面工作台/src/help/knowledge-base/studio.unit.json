@@ -1,0 +1,156 @@
+{
+  "mode": "studio",
+  "id": "studio.unit",
+  "title": "单元动画制作、技能与智能助手",
+  "scope": "当前选中 Unit 及其独立制作任务",
+  "source": "桌面工作台/src/edit-studio-library.js + renderer.js",
+  "controls": [
+    {
+      "key": "open-skill-library",
+      "label": "打开原子技能视频库",
+      "purpose": "为当前单元查找、选择主技能和其它技能。"
+    },
+    {
+      "key": "unitSkillSentenceGroup",
+      "label": "按句式筛选",
+      "purpose": "按句式筛选可用技能。"
+    },
+    {
+      "key": "choose-unit-skill",
+      "label": "选择这个技能",
+      "purpose": "将指定技能加入当前单元的技能选择。"
+    },
+    {
+      "key": "unit-skill-category",
+      "label": "技能类别",
+      "purpose": "筛选指定类别的技能。"
+    },
+    {
+      "key": "unitSkillSelect",
+      "label": "当前单元风格模板",
+      "purpose": "选择当前单元的已有风格模板。"
+    },
+    {
+      "key": "stUnitModel",
+      "label": "制作模型",
+      "purpose": "选择当前单元制作使用的模型。"
+    },
+    {
+      "key": "stUnitEffort",
+      "label": "推理档位",
+      "purpose": "选择当前单元制作的推理强度。"
+    },
+    {
+      "key": "unitRenderModelSelect",
+      "label": "当前单元制作模型",
+      "purpose": "设定当前单元的制作模型。"
+    },
+    {
+      "key": "unitRenderReasoningEffortSelect",
+      "label": "当前单元制作推理强度",
+      "purpose": "设定当前单元的制作推理强度。"
+    },
+    {
+      "key": "run-unit-render",
+      "label": "分析并制作动画",
+      "purpose": "运行当前 Unit 的动画制作流程，按钮随任务状态变化。"
+    },
+    {
+      "key": "runUnitRenderBtn",
+      "label": "分析并制作动画",
+      "purpose": "开始当前单元的制作或继续相关状态流程。"
+    },
+    {
+      "key": "stopUnitRenderBtn",
+      "label": "停止制作",
+      "purpose": "停止当前单元的制作。"
+    },
+    {
+      "key": "reset-unit-render",
+      "label": "重置渲染",
+      "purpose": "重置当前单元的渲染状态。"
+    },
+    {
+      "key": "confirmAnimationPlanBtn",
+      "label": "确认方案并预览关键帧",
+      "purpose": "确认当前动画方案，进入关键帧生成和预览。"
+    },
+    {
+      "key": "refreshAnimationPlanBtn",
+      "label": "重新理解画布",
+      "purpose": "重新分析当前单元指导画布。"
+    },
+    {
+      "key": "approveUnitKeyframesBtn",
+      "label": "确认关键帧并生成可编辑动画",
+      "purpose": "确认关键帧后生成可继续编辑的单元动画。"
+    },
+    {
+      "key": "openUnitSceneBtn",
+      "label": "打开单元动画编辑器",
+      "purpose": "打开当前单元动画编辑。"
+    },
+    {
+      "key": "reopenUnitSceneBtn",
+      "label": "继续编辑动画元素",
+      "purpose": "重新打开当前单元动画编辑器。"
+    },
+    {
+      "key": "right-tab=scene",
+      "label": "单元动画",
+      "purpose": "查看及编辑当前单元动画。"
+    },
+    {
+      "key": "right-tab=chat",
+      "label": "智能助手",
+      "purpose": "打开当前单元或选定制作任务专属对话。"
+    },
+    {
+      "key": "chatInput",
+      "label": "智能助手消息",
+      "purpose": "说明当前单元制作或修改要求。"
+    },
+    {
+      "key": "chatRunConfigBtn",
+      "label": "对话运行配置",
+      "purpose": "打开消息模型和运行设置。"
+    },
+    {
+      "key": "chatModelSelect",
+      "label": "对话模型",
+      "purpose": "选择当前对话使用的模型。"
+    },
+    {
+      "key": "chatReasoningEffortSelect",
+      "label": "对话推理档位",
+      "purpose": "选择当前对话推理强度。"
+    },
+    {
+      "key": "chatServiceTierSelect",
+      "label": "对话速度",
+      "purpose": "选择当前对话服务速度。"
+    },
+    {
+      "key": "chatSendBtn",
+      "label": "发送",
+      "purpose": "将要求发送到当前制作任务。"
+    },
+    {
+      "key": "chatStopBtn",
+      "label": "停止",
+      "purpose": "中断当前对话运行。"
+    },
+    {
+      "key": "class=unit-skill-picker-close",
+      "label": "关闭原子技能视频库",
+      "purpose": "关闭当前单元素材技能选择窗口。",
+      "guideable": false
+    },
+    {
+      "key": "class=unit-skill-video-play",
+      "label": "播放参考视频",
+      "purpose": "预览指定技能的参考视频。",
+      "guideable": false
+    }
+  ]
+}

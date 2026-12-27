@@ -1,0 +1,11 @@
+{
+  "effectType": "boom",
+  "stickerText": "BOOM!",
+  "foregroundSrc": "assets/images/IMG-01_积木塔_已抠图_绿幕.png",
+  "targetLeft": 0.3542,
+  "targetTop": 0.0833,
+  "targetRight": 0.6458,
+  "targetBottom": 0.9167,
+  "clickX": 0.5,
+  "clickY": 0.5
+}

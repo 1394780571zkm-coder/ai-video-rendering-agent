@@ -1,0 +1,22 @@
+{
+  "topic": "电池发展时间线",
+  "heroAsset1800": "assets/media/伏打电堆主体.png",
+  "heroAsset1991": "assets/media/锂离子电池主体.png",
+  "heroAsset2025": "assets/media/储能电池主体.png",
+  "yearStart": 1800,
+  "yearMiddle": 1991,
+  "yearEnd": 2025,
+  "anchorLabel1800": "1800",
+  "anchorTerm1800": "伏打电堆",
+  "anchorLabel1991": "1991",
+  "anchorTerm1991": "进入消费电子",
+  "anchorLabel2025": "今天",
+  "anchorTerm2025": "电动车与城市储能",
+  "conclusion": "从设备到基础设施",
+  "pixelsPerYear": 6,
+  "majorStep": 50,
+  "minorStep": 5,
+  "paperColor": "#eeeade",
+  "inkColor": "#242722",
+  "accentColor": "#7b5600"
+}

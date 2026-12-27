@@ -1,0 +1,2102 @@
+[
+  {
+    "type": "scene",
+    "width": 1920,
+    "height": 1080,
+    "duration": 12.4,
+    "background": "#F2F2F0",
+    "responsive": {
+      "width": 1280,
+      "height": 720,
+      "regions": {
+        "paperMeta": {
+          "box": [
+            68,
+            50,
+            1146,
+            52
+          ],
+          "tall": [
+            6,
+            5,
+            88,
+            5
+          ],
+          "square": [
+            6,
+            5,
+            88,
+            6
+          ],
+          "vertical": false,
+          "wide": [
+            5.3125,
+            6.944444444444445,
+            89.53125,
+            7.222222222222222
+          ]
+        },
+        "paperTitle": {
+          "box": [
+            68,
+            103,
+            1144,
+            84
+          ],
+          "tall": [
+            6,
+            13,
+            88,
+            13
+          ],
+          "square": [
+            6,
+            14,
+            88,
+            11
+          ],
+          "vertical": false,
+          "wide": [
+            5.3125,
+            14.305555555555555,
+            89.375,
+            11.666666666666666
+          ],
+          "tallBox": [
+            68,
+            103,
+            565,
+            154
+          ]
+        },
+        "darkMeta": {
+          "box": [
+            68,
+            50,
+            1146,
+            52
+          ],
+          "tall": [
+            6,
+            5,
+            88,
+            5
+          ],
+          "square": [
+            6,
+            5,
+            88,
+            6
+          ],
+          "vertical": false,
+          "wide": [
+            5.3125,
+            6.944444444444445,
+            89.53125,
+            7.222222222222222
+          ]
+        },
+        "darkTitle": {
+          "box": [
+            68,
+            103,
+            1144,
+            84
+          ],
+          "tall": [
+            6,
+            13,
+            88,
+            13
+          ],
+          "square": [
+            6,
+            14,
+            88,
+            11
+          ],
+          "vertical": false,
+          "wide": [
+            5.3125,
+            14.305555555555555,
+            89.375,
+            11.666666666666666
+          ],
+          "tallBox": [
+            68,
+            103,
+            590,
+            154
+          ]
+        },
+        "strip": {
+          "box": [
+            0,
+            0,
+            300,
+            30
+          ],
+          "tall": [
+            6,
+            33,
+            64,
+            4
+          ]
+        },
+        "note": {
+          "box": [
+            0,
+            0,
+            300,
+            48
+          ],
+          "tall": [
+            6,
+            76,
+            70,
+            8
+          ]
+        },
+        "capacity": {
+          "box": [
+            65,
+            218,
+            1150,
+            408
+          ],
+          "tall": [
+            4,
+            39,
+            92,
+            29
+          ],
+          "square": [
+            5,
+            31,
+            90,
+            50
+          ],
+          "vertical": false,
+          "wide": [
+            5.078125,
+            30.27777777777778,
+            89.84375,
+            56.666666666666664
+          ]
+        },
+        "step0": {
+          "box": [
+            65,
+            242,
+            341,
+            200
+          ],
+          "tall": [
+            15,
+            29,
+            70,
+            14
+          ],
+          "square": [
+            5,
+            34,
+            28,
+            23
+          ],
+          "vertical": false,
+          "wide": [
+            5.078125,
+            33.61111111111111,
+            26.640625,
+            27.77777777777778
+          ]
+        },
+        "step1": {
+          "box": [
+            469,
+            242,
+            341,
+            200
+          ],
+          "tall": [
+            15,
+            46,
+            70,
+            14
+          ],
+          "square": [
+            36,
+            34,
+            28,
+            23
+          ],
+          "vertical": false,
+          "wide": [
+            36.640625,
+            33.61111111111111,
+            26.640625,
+            27.77777777777778
+          ]
+        },
+        "step2": {
+          "box": [
+            873,
+            242,
+            341,
+            200
+          ],
+          "tall": [
+            15,
+            63,
+            70,
+            14
+          ],
+          "square": [
+            67,
+            34,
+            28,
+            23
+          ],
+          "vertical": false,
+          "wide": [
+            68.203125,
+            33.61111111111111,
+            26.640625,
+            27.77777777777778
+          ]
+        },
+        "arrow0": {
+          "box": [
+            411,
+            328,
+            51,
+            28
+          ],
+          "tall": [
+            46,
+            43,
+            8,
+            3
+          ],
+          "square": [
+            33,
+            44,
+            3,
+            3
+          ],
+          "vertical": true,
+          "wide": [
+            32.109375,
+            45.55555555555556,
+            3.984375,
+            3.888888888888889
+          ]
+        },
+        "arrow1": {
+          "box": [
+            815,
+            328,
+            51,
+            28
+          ],
+          "tall": [
+            46,
+            60,
+            8,
+            3
+          ],
+          "square": [
+            64,
+            44,
+            3,
+            3
+          ],
+          "vertical": true,
+          "wide": [
+            63.671875,
+            45.55555555555556,
+            3.984375,
+            3.888888888888889
+          ]
+        },
+        "baseline": {
+          "box": [
+            67,
+            488,
+            1146,
+            9
+          ],
+          "tall": [
+            8,
+            79,
+            84,
+            1
+          ],
+          "square": [
+            5,
+            65,
+            90,
+            1
+          ],
+          "vertical": false,
+          "wide": [
+            5.234375,
+            67.77777777777777,
+            89.53125,
+            1.25
+          ]
+        },
+        "result": {
+          "box": [
+            70,
+            518,
+            485,
+            94
+          ],
+          "tall": [
+            20,
+            81,
+            60,
+            6
+          ],
+          "square": [
+            6,
+            69,
+            40,
+            11
+          ],
+          "vertical": false,
+          "wide": [
+            5.46875,
+            71.94444444444444,
+            37.890625,
+            13.055555555555555
+          ]
+        },
+        "separator": {
+          "box": [
+            597,
+            522,
+            10,
+            84
+          ],
+          "tall": [
+            50,
+            87,
+            1,
+            0.1
+          ],
+          "square": [
+            48,
+            69,
+            1,
+            9
+          ],
+          "vertical": false,
+          "wide": [
+            46.640625,
+            72.5,
+            0.78125,
+            11.666666666666666
+          ]
+        },
+        "increase": {
+          "box": [
+            650,
+            516,
+            505,
+            97
+          ],
+          "tall": [
+            14,
+            89,
+            72,
+            8
+          ],
+          "square": [
+            51,
+            69,
+            44,
+            11
+          ],
+          "vertical": false,
+          "wide": [
+            50.78125,
+            71.66666666666667,
+            39.453125,
+            13.472222222222221
+          ]
+        }
+      }
+    }
+  },
+  {
+    "type": "camera",
+    "id": "lens",
+    "name": "镜头",
+    "keys": [
+      {
+        "t": 0,
+        "scale": 1
+      },
+      {
+        "t": 4.9,
+        "scale": 1.018,
+        "ease": "smooth"
+      },
+      {
+        "t": 5.5,
+        "scale": 1
+      },
+      {
+        "t": 12.4,
+        "scale": 1.025,
+        "ease": "smooth"
+      }
+    ]
+  },
+  {
+    "id": "paperGrid",
+    "name": "瓷白背景 · 暖灰方格",
+    "type": "rect",
+    "role": "background",
+    "x": 0,
+    "y": 0,
+    "width": 1280,
+    "height": 720,
+    "gridSpacing": 48,
+    "gridWidth": 1.2,
+    "color": "#C1C2BB",
+    "opacity": 0.52,
+    "end": 5
+  },
+  {
+    "id": "v2",
+    "name": "生产线   /   贴片与检测",
+    "group": "生产线   /   贴片与检测",
+    "type": "rect",
+    "x": 71,
+    "y": 60,
+    "color": "#8A171A",
+    "start": 0,
+    "end": 5,
+    "width": 9,
+    "height": 24,
+    "region": "paperMeta"
+  },
+  {
+    "id": "v3",
+    "name": "生产线   /   贴片与检测",
+    "group": "生产线   /   贴片与检测",
+    "type": "text",
+    "x": 94,
+    "y": 60,
+    "color": "#636365",
+    "start": 0,
+    "end": 5,
+    "text": "生产线   /   贴片与检测",
+    "fontSize": 21,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 600,
+    "align": "left",
+    "region": "paperMeta"
+  },
+  {
+    "id": "v4",
+    "name": "贴片提速 50%，整线也能快 50% 吗？",
+    "group": "生产线   /   贴片与检测",
+    "type": "text",
+    "x": 68,
+    "y": 111,
+    "color": "#19191B",
+    "start": 0,
+    "end": 5,
+    "text": "贴片提速 50%，整线也能快 50% 吗？",
+    "fontSize": 56,
+    "font": "\"SimSun\",\"Songti SC\",serif",
+    "weight": 900,
+    "align": "left",
+    "breakAt": 9,
+    "lineHeight": 75,
+    "region": "paperTitle"
+  },
+  {
+    "id": "v7",
+    "name": "产能对比图",
+    "group": "产能对比图",
+    "type": "path",
+    "x": 69,
+    "y": 229,
+    "color": "#1A191413",
+    "start": 0.14,
+    "end": 5,
+    "d": "M17 0 H1125 Q1142 0 1142 17 V379 Q1142 396 1125 396 H17 Q0 396 0 379 V17 Q0 0 17 0Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "shadow": {
+      "color": "#00000066",
+      "blur": 20,
+      "y": 10
+    },
+    "edgeColor": "#FFFFFF40",
+    "edgeWidth": 1.5,
+    "opacity": 0,
+    "region": "capacity"
+  },
+  {
+    "id": "v8",
+    "name": "产能对比图",
+    "group": "产能对比图",
+    "type": "path",
+    "x": 69,
+    "y": 221,
+    "color": "#FFFFFF",
+    "start": 0.14,
+    "end": 5,
+    "d": "M17 0 H1125 Q1142 0 1142 17 V379 Q1142 396 1125 396 H17 Q0 396 0 379 V17 Q0 0 17 0Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "shadow": {
+      "color": "#19121937",
+      "blur": 32,
+      "y": 14
+    },
+    "edgeColor": "#FFFFFF",
+    "edgeWidth": 3,
+    "region": "capacity"
+  },
+  {
+    "id": "v9",
+    "name": "每小时可处理的电路板",
+    "group": "产能对比图",
+    "type": "text",
+    "x": 106,
+    "y": 252,
+    "color": "#19191B",
+    "start": 0.35,
+    "end": 5,
+    "text": "每小时可处理的电路板",
+    "fontSize": 30,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "capacity"
+  },
+  {
+    "id": "v10",
+    "name": "单位：块 / 小时",
+    "group": "产能对比图",
+    "type": "text",
+    "x": 982,
+    "y": 253,
+    "color": "#636365",
+    "start": 0.38,
+    "end": 5,
+    "text": "单位：块 / 小时",
+    "fontSize": 28,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 500,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "capacity"
+  },
+  {
+    "id": "v11",
+    "name": "产能对比图",
+    "group": "产能对比图",
+    "type": "rect",
+    "x": 107,
+    "y": 304,
+    "color": "#E5E6E1",
+    "start": 0.43,
+    "end": 5,
+    "width": 1064,
+    "height": 2,
+    "fillWindow": [
+      0,
+      0.4
+    ],
+    "region": "capacity"
+  },
+  {
+    "id": "v12",
+    "name": "产能对比图",
+    "group": "产能对比图",
+    "type": "rect",
+    "x": 302,
+    "y": 337,
+    "color": "#E3E3DD",
+    "start": 0.6,
+    "end": 5,
+    "width": 1,
+    "height": 192,
+    "region": "capacity"
+  },
+  {
+    "id": "v13",
+    "name": "0",
+    "group": "产能对比图",
+    "type": "text",
+    "x": 302,
+    "y": 545,
+    "color": "#636365",
+    "start": 0.7,
+    "end": 5,
+    "text": "0",
+    "fontSize": 26,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 500,
+    "align": "center",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 5
+      },
+      {
+        "t": 0.25,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "capacity"
+  },
+  {
+    "id": "v14",
+    "name": "产能对比图",
+    "group": "产能对比图",
+    "type": "rect",
+    "x": 493,
+    "y": 337,
+    "color": "#E3E3DD",
+    "start": 0.6,
+    "end": 5,
+    "width": 1,
+    "height": 192,
+    "region": "capacity"
+  },
+  {
+    "id": "v15",
+    "name": "30",
+    "group": "产能对比图",
+    "type": "text",
+    "x": 493,
+    "y": 545,
+    "color": "#636365",
+    "start": 0.7,
+    "end": 5,
+    "text": "30",
+    "fontSize": 26,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 500,
+    "align": "center",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 5
+      },
+      {
+        "t": 0.25,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "capacity"
+  },
+  {
+    "id": "v16",
+    "name": "产能对比图",
+    "group": "产能对比图",
+    "type": "rect",
+    "x": 684,
+    "y": 337,
+    "color": "#E3E3DD",
+    "start": 0.6,
+    "end": 5,
+    "width": 1,
+    "height": 192,
+    "region": "capacity"
+  },
+  {
+    "id": "v17",
+    "name": "60",
+    "group": "产能对比图",
+    "type": "text",
+    "x": 684,
+    "y": 545,
+    "color": "#636365",
+    "start": 0.7,
+    "end": 5,
+    "text": "60",
+    "fontSize": 26,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 500,
+    "align": "center",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 5
+      },
+      {
+        "t": 0.25,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "capacity"
+  },
+  {
+    "id": "v18",
+    "name": "产能对比图",
+    "group": "产能对比图",
+    "type": "rect",
+    "x": 875,
+    "y": 337,
+    "color": "#E3E3DD",
+    "start": 0.6,
+    "end": 5,
+    "width": 1,
+    "height": 192,
+    "region": "capacity"
+  },
+  {
+    "id": "v19",
+    "name": "90",
+    "group": "产能对比图",
+    "type": "text",
+    "x": 875,
+    "y": 545,
+    "color": "#636365",
+    "start": 0.7,
+    "end": 5,
+    "text": "90",
+    "fontSize": 26,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 500,
+    "align": "center",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 5
+      },
+      {
+        "t": 0.25,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "capacity"
+  },
+  {
+    "id": "v20",
+    "name": "产能对比图",
+    "group": "产能对比图",
+    "type": "rect",
+    "x": 1066,
+    "y": 337,
+    "color": "#E3E3DD",
+    "start": 0.6,
+    "end": 5,
+    "width": 1,
+    "height": 192,
+    "region": "capacity"
+  },
+  {
+    "id": "v21",
+    "name": "120",
+    "group": "产能对比图",
+    "type": "text",
+    "x": 1066,
+    "y": 545,
+    "color": "#636365",
+    "start": 0.7,
+    "end": 5,
+    "text": "120",
+    "fontSize": 26,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 500,
+    "align": "center",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 5
+      },
+      {
+        "t": 0.25,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "capacity"
+  },
+  {
+    "id": "v22",
+    "name": "贴片",
+    "group": "贴片机产能",
+    "type": "text",
+    "x": 113,
+    "y": 355,
+    "color": "#19191B",
+    "start": 0.7,
+    "end": 5,
+    "text": "贴片",
+    "fontSize": 37,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "capacity"
+  },
+  {
+    "id": "v23",
+    "name": "贴片机产能",
+    "group": "贴片机产能",
+    "type": "rect",
+    "x": 302,
+    "y": 349,
+    "color": "#A7AAA9",
+    "start": 0.8,
+    "end": 5,
+    "width": 509.33,
+    "height": 58,
+    "fillWindow": [
+      0,
+      0.62
+    ],
+    "region": "capacity"
+  },
+  {
+    "id": "v24",
+    "name": "80",
+    "group": "贴片机产能",
+    "type": "text",
+    "x": 743,
+    "y": 356,
+    "color": "#19191B",
+    "start": 1.18,
+    "end": 5,
+    "text": "80",
+    "fontSize": 37,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "capacity"
+  },
+  {
+    "id": "v25",
+    "name": "检测",
+    "group": "检测台产能",
+    "type": "text",
+    "x": 113,
+    "y": 457,
+    "color": "#19191B",
+    "start": 1.45,
+    "end": 5,
+    "text": "检测",
+    "fontSize": 37,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "capacity"
+  },
+  {
+    "id": "v26",
+    "name": "检测台产能",
+    "group": "检测台产能",
+    "type": "rect",
+    "x": 302,
+    "y": 450,
+    "color": "#19191B",
+    "start": 1.51,
+    "end": 5,
+    "width": 573,
+    "height": 58,
+    "fillWindow": [
+      0,
+      0.64
+    ],
+    "region": "capacity"
+  },
+  {
+    "id": "v27",
+    "name": "90",
+    "group": "检测台产能",
+    "type": "text",
+    "x": 809,
+    "y": 457,
+    "color": "#FFFFFF",
+    "start": 1.96,
+    "end": 5,
+    "text": "90",
+    "fontSize": 37,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "capacity"
+  },
+  {
+    "id": "v28",
+    "name": "新增贴片产能",
+    "group": "新增贴片产能",
+    "type": "rect",
+    "x": 811.33,
+    "y": 349,
+    "color": "#8A171A",
+    "start": 2.47,
+    "end": 5,
+    "width": 254.67,
+    "height": 58,
+    "fillWindow": [
+      0,
+      0.65
+    ],
+    "region": "capacity"
+  },
+  {
+    "id": "v29",
+    "name": "120",
+    "group": "新增贴片产能",
+    "type": "text",
+    "x": 981,
+    "y": 356,
+    "color": "#FFFFFF",
+    "start": 2.9,
+    "end": 5,
+    "text": "120",
+    "fontSize": 37,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "capacity"
+  },
+  {
+    "id": "v30",
+    "name": "检测上限",
+    "group": "检测上限",
+    "type": "rect",
+    "x": 874,
+    "y": 323,
+    "color": "#B43128",
+    "start": 3.39,
+    "end": 5,
+    "width": 3,
+    "height": 206,
+    "region": "capacity"
+  },
+  {
+    "id": "v31",
+    "name": "检测上限",
+    "group": "检测上限",
+    "type": "path",
+    "x": 889,
+    "y": 458,
+    "color": "#FBE4DF",
+    "start": 3.6,
+    "end": 5,
+    "d": "M6 0 H179 Q185 0 185 6 V36 Q185 42 179 42 H6 Q0 42 0 36 V6 Q0 0 6 0Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "shadow": {
+      "color": "#00000066",
+      "blur": 20,
+      "y": 10
+    },
+    "edgeColor": "#FFFFFF40",
+    "edgeWidth": 1.5,
+    "region": "capacity"
+  },
+  {
+    "id": "v32",
+    "name": "检测能力不变",
+    "group": "检测上限",
+    "type": "text",
+    "x": 902,
+    "y": 462,
+    "color": "#861015",
+    "start": 3.69,
+    "end": 5,
+    "text": "检测能力不变",
+    "fontSize": 26,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "capacity"
+  },
+  {
+    "id": "v33",
+    "name": "明暗切换",
+    "group": "明暗切换",
+    "type": "rect",
+    "x": 0,
+    "y": 0,
+    "color": "#131416",
+    "start": 5,
+    "width": 1280,
+    "height": 720,
+    "role": "background"
+  },
+  {
+    "id": "inkGrid",
+    "name": "墨黑背景 · 蓝灰方格",
+    "type": "rect",
+    "role": "background",
+    "x": 0,
+    "y": 0,
+    "width": 1280,
+    "height": 720,
+    "gridSpacing": 48,
+    "gridWidth": 1.2,
+    "color": "#43484E",
+    "opacity": 0.39,
+    "start": 5
+  },
+  {
+    "id": "v34",
+    "name": "串联工序   /   产能上限",
+    "group": "串联工序   /   产能上限",
+    "type": "rect",
+    "x": 71,
+    "y": 60,
+    "color": "#F3A598",
+    "start": 5,
+    "width": 9,
+    "height": 24,
+    "region": "darkMeta"
+  },
+  {
+    "id": "v35",
+    "name": "串联工序   /   产能上限",
+    "group": "串联工序   /   产能上限",
+    "type": "text",
+    "x": 94,
+    "y": 60,
+    "color": "#CCCBCA",
+    "start": 5,
+    "text": "串联工序   /   产能上限",
+    "fontSize": 21,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 600,
+    "align": "left",
+    "region": "darkMeta"
+  },
+  {
+    "id": "v36",
+    "name": "整条线，受最慢的一道工序限制",
+    "group": "串联工序   /   产能上限",
+    "type": "text",
+    "x": 68,
+    "y": 111,
+    "color": "#FFFFFF",
+    "start": 5,
+    "text": "整条线，受最慢的一道工序限制",
+    "fontSize": 56,
+    "font": "\"SimSun\",\"Songti SC\",serif",
+    "weight": 900,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "y": 8,
+        "opacity": 1
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "breakAt": 4,
+    "lineHeight": 75,
+    "region": "darkTitle"
+  },
+  {
+    "id": "v39",
+    "name": "贴片节点",
+    "group": "贴片节点",
+    "type": "path",
+    "x": 70,
+    "y": 250,
+    "color": "#25262A",
+    "start": 5,
+    "d": "M14 0 H317 Q331 0 331 14 V173 Q331 187 317 187 H14 Q0 187 0 173 V14 Q0 0 14 0Z",
+    "keys": [
+      {
+        "t": 0,
+        "y": 10,
+        "opacity": 1
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "shadow": {
+      "color": "#00000066",
+      "blur": 20,
+      "y": 10
+    },
+    "edgeColor": "#FFFFFF40",
+    "edgeWidth": 1.5,
+    "region": "step0"
+  },
+  {
+    "id": "v40",
+    "name": "贴片",
+    "group": "贴片节点",
+    "type": "text",
+    "x": 99,
+    "y": 278,
+    "color": "#CCCBCA",
+    "start": 5.1,
+    "text": "贴片",
+    "fontSize": 24,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "step0"
+  },
+  {
+    "id": "v41",
+    "name": "120",
+    "group": "贴片节点",
+    "type": "text",
+    "x": 95,
+    "y": 321,
+    "color": "#FFFFFF",
+    "start": 5.26,
+    "text": "120",
+    "fontSize": 76,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 800,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "step0"
+  },
+  {
+    "id": "v42",
+    "name": "块 / 小时",
+    "group": "贴片节点",
+    "type": "text",
+    "x": 271,
+    "y": 367,
+    "color": "#CCCBCA",
+    "start": 5.4,
+    "text": "块 / 小时",
+    "fontSize": 23,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 500,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "step0"
+  },
+  {
+    "id": "v43",
+    "name": "贴片流向",
+    "group": "贴片流向",
+    "type": "rect",
+    "x": 414,
+    "y": 340,
+    "color": "#FFCA9A",
+    "start": 6.35,
+    "width": 32,
+    "height": 4,
+    "fillWindow": [
+      0,
+      0.42
+    ],
+    "region": "arrow0"
+  },
+  {
+    "id": "v44",
+    "name": "贴片流向",
+    "group": "贴片流向",
+    "type": "path",
+    "x": 444,
+    "y": 332,
+    "color": "#FFCA9A",
+    "start": 6.659999999999999,
+    "d": "M0 0L18 10L0 20Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 0
+      },
+      {
+        "t": 0.14,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "arrow0"
+  },
+  {
+    "id": "v45",
+    "name": "检测节点",
+    "group": "检测节点",
+    "type": "path",
+    "x": 471,
+    "y": 247,
+    "color": "#FFB8A0",
+    "start": 6.84,
+    "d": "M16 0 H321 Q337 0 337 16 V177 Q337 193 321 193 H16 Q0 193 0 177 V16 Q0 0 16 0Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "shadow": {
+      "color": "#00000066",
+      "blur": 20,
+      "y": 10
+    },
+    "edgeColor": "#FFBDAD",
+    "edgeWidth": 1.5,
+    "region": "step1"
+  },
+  {
+    "id": "v46",
+    "name": "检测节点",
+    "group": "检测节点",
+    "type": "path",
+    "x": 474,
+    "y": 250,
+    "color": "#8A171A",
+    "start": 6.84,
+    "d": "M14 0 H317 Q331 0 331 14 V173 Q331 187 317 187 H14 Q0 187 0 173 V14 Q0 0 14 0Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "shadow": {
+      "color": "#00000000",
+      "blur": 20,
+      "y": 10
+    },
+    "edgeColor": "#FFFFFF40",
+    "edgeWidth": 1.5,
+    "region": "step1"
+  },
+  {
+    "id": "v47",
+    "name": "检测",
+    "group": "检测节点",
+    "type": "text",
+    "x": 503,
+    "y": 278,
+    "color": "#FFFFFF",
+    "start": 6.9399999999999995,
+    "text": "检测",
+    "fontSize": 24,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "step1"
+  },
+  {
+    "id": "v48",
+    "name": "90",
+    "group": "检测节点",
+    "type": "text",
+    "x": 499,
+    "y": 321,
+    "color": "#FFFFFF",
+    "start": 7.1,
+    "text": "90",
+    "fontSize": 76,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 800,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "step1"
+  },
+  {
+    "id": "v49",
+    "name": "块 / 小时",
+    "group": "检测节点",
+    "type": "text",
+    "x": 675,
+    "y": 367,
+    "color": "#FFFFFF",
+    "start": 7.24,
+    "text": "块 / 小时",
+    "fontSize": 23,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 500,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "step1"
+  },
+  {
+    "id": "v50",
+    "name": "检测流向",
+    "group": "检测流向",
+    "type": "rect",
+    "x": 818,
+    "y": 340,
+    "color": "#FFCA9A",
+    "start": 7.39,
+    "width": 32,
+    "height": 4,
+    "fillWindow": [
+      0,
+      0.42
+    ],
+    "region": "arrow1"
+  },
+  {
+    "id": "v51",
+    "name": "检测流向",
+    "group": "检测流向",
+    "type": "path",
+    "x": 848,
+    "y": 332,
+    "color": "#FFCA9A",
+    "start": 7.699999999999999,
+    "d": "M0 0L18 10L0 20Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 0
+      },
+      {
+        "t": 0.14,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "arrow1"
+  },
+  {
+    "id": "v52",
+    "name": "整线产出上限节点",
+    "group": "整线产出上限节点",
+    "type": "path",
+    "x": 878,
+    "y": 250,
+    "color": "#25262A",
+    "start": 8.15,
+    "d": "M14 0 H317 Q331 0 331 14 V173 Q331 187 317 187 H14 Q0 187 0 173 V14 Q0 0 14 0Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "shadow": {
+      "color": "#00000066",
+      "blur": 20,
+      "y": 10
+    },
+    "edgeColor": "#FFFFFF40",
+    "edgeWidth": 1.5,
+    "region": "step2"
+  },
+  {
+    "id": "v53",
+    "name": "整线产出上限",
+    "group": "整线产出上限节点",
+    "type": "text",
+    "x": 907,
+    "y": 278,
+    "color": "#CCCBCA",
+    "start": 8.25,
+    "text": "整线产出上限",
+    "fontSize": 24,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "step2"
+  },
+  {
+    "id": "v54",
+    "name": "90",
+    "group": "整线产出上限节点",
+    "type": "text",
+    "x": 903,
+    "y": 321,
+    "color": "#FFFFFF",
+    "start": 8.41,
+    "text": "90",
+    "fontSize": 76,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 800,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "step2"
+  },
+  {
+    "id": "v55",
+    "name": "块 / 小时",
+    "group": "整线产出上限节点",
+    "type": "text",
+    "x": 1079,
+    "y": 367,
+    "color": "#CCCBCA",
+    "start": 8.55,
+    "text": "块 / 小时",
+    "fontSize": 23,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 500,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "step2"
+  },
+  {
+    "id": "v56",
+    "name": "瓶颈转移结论",
+    "group": "瓶颈转移结论",
+    "type": "rect",
+    "x": 71,
+    "y": 493,
+    "color": "#535050",
+    "start": 8.7,
+    "width": 1138,
+    "height": 2,
+    "fillWindow": [
+      0,
+      0.4
+    ],
+    "region": "baseline"
+  },
+  {
+    "id": "v57",
+    "name": "改造前",
+    "group": "瓶颈转移结论",
+    "type": "text",
+    "x": 74,
+    "y": 552,
+    "color": "#CCCBCA",
+    "start": 9,
+    "text": "改造前",
+    "fontSize": 27,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 500,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "result"
+  },
+  {
+    "id": "v58",
+    "name": "80",
+    "group": "瓶颈转移结论",
+    "type": "text",
+    "x": 183,
+    "y": 524,
+    "color": "#FFFFFF",
+    "start": 9.16,
+    "text": "80",
+    "fontSize": 72,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 800,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "result"
+  },
+  {
+    "id": "v59",
+    "name": "瓶颈转移结论",
+    "group": "瓶颈转移结论",
+    "type": "rect",
+    "x": 314,
+    "y": 568,
+    "color": "#FFCA9A",
+    "start": 9.49,
+    "width": 80,
+    "height": 4,
+    "fillWindow": [
+      0,
+      0.42
+    ],
+    "region": "result"
+  },
+  {
+    "id": "v60",
+    "name": "瓶颈转移结论",
+    "group": "瓶颈转移结论",
+    "type": "path",
+    "x": 392,
+    "y": 560,
+    "color": "#FFCA9A",
+    "start": 9.8,
+    "d": "M0 0L18 10L0 20Z",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 0
+      },
+      {
+        "t": 0.14,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "result"
+  },
+  {
+    "id": "v61",
+    "name": "90",
+    "group": "瓶颈转移结论",
+    "type": "text",
+    "x": 448,
+    "y": 524,
+    "color": "#FFCA9A",
+    "start": 9.88,
+    "text": "90",
+    "fontSize": 72,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 800,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "result"
+  },
+  {
+    "id": "v62",
+    "name": "瓶颈转移结论",
+    "group": "瓶颈转移结论",
+    "type": "rect",
+    "x": 600,
+    "y": 528,
+    "color": "#535050",
+    "start": 10.03,
+    "width": 3,
+    "height": 75,
+    "region": "separator"
+  },
+  {
+    "id": "v63",
+    "name": "整线每小时只多产",
+    "group": "瓶颈转移结论",
+    "type": "text",
+    "x": 657,
+    "y": 549,
+    "color": "#FFFFFF",
+    "start": 10.08,
+    "text": "整线每小时只多产",
+    "fontSize": 35,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "increase"
+  },
+  {
+    "id": "v64",
+    "name": "10",
+    "group": "瓶颈转移结论",
+    "type": "text",
+    "x": 976,
+    "y": 520,
+    "color": "#FFCA9A",
+    "start": 10.33,
+    "text": "10",
+    "fontSize": 78,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 800,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "increase"
+  },
+  {
+    "id": "v65",
+    "name": "块",
+    "group": "瓶颈转移结论",
+    "type": "text",
+    "x": 1094,
+    "y": 549,
+    "color": "#FFFFFF",
+    "start": 10.38,
+    "text": "块",
+    "fontSize": 35,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0,
+        "y": 18
+      },
+      {
+        "t": 0.36,
+        "opacity": 1,
+        "y": 0,
+        "ease": "smooth"
+      }
+    ],
+    "region": "increase"
+  },
+  {
+    "id": "readingGuide",
+    "type": "text",
+    "text": "01    /    单位时间产能对照",
+    "x": 0,
+    "y": 0,
+    "fontSize": 22,
+    "weight": 700,
+    "color": "#89191B",
+    "name": "竖版阅读提示",
+    "group": "产线观察",
+    "onlyLayout": "tall",
+    "start": 0.2,
+    "end": 4.9,
+    "keys": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 0.5,
+        "opacity": 1
+      }
+    ],
+    "region": "strip"
+  },
+  {
+    "id": "questionNote",
+    "type": "text",
+    "text": "提速的是单台设备",
+    "x": 0,
+    "y": 0,
+    "fontSize": 33,
+    "weight": 700,
+    "color": "#242426",
+    "name": "竖版证据提示",
+    "group": "产线观察",
+    "onlyLayout": "tall",
+    "start": 3.72,
+    "end": 4.9,
+    "keys": [
+      {
+        "t": 0,
+        "y": 10,
+        "opacity": 0
+      },
+      {
+        "t": 0.4,
+        "y": 0,
+        "opacity": 1
+      }
+    ],
+    "region": "note"
+  },
+  {
+    "id": "v5",
+    "name": "示意数据标识",
+    "group": "示意数据标识",
+    "type": "path",
+    "x": 1060,
+    "y": 54,
+    "color": "#19191B",
+    "start": 0,
+    "end": 5,
+    "d": "M8 0 H143 Q151 0 151 8 V35 Q151 43 143 43 H8 Q0 43 0 35 V8 Q0 0 8 0Z",
+    "shadow": {
+      "color": "#00000066",
+      "blur": 20,
+      "y": 10
+    },
+    "edgeColor": "#FFFFFF40",
+    "edgeWidth": 1.5,
+    "region": "paperMeta"
+  },
+  {
+    "id": "v6",
+    "name": "示意数据",
+    "group": "示意数据标识",
+    "type": "text",
+    "x": 1087,
+    "y": 63,
+    "color": "#FFCA9A",
+    "start": 0,
+    "end": 5,
+    "text": "示意数据",
+    "fontSize": 23,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "region": "paperMeta"
+  },
+  {
+    "id": "v37",
+    "name": "示意数据标识",
+    "group": "示意数据标识",
+    "type": "path",
+    "x": 1060,
+    "y": 54,
+    "color": "#25262A",
+    "start": 5,
+    "d": "M8 0 H143 Q151 0 151 8 V35 Q151 43 143 43 H8 Q0 43 0 35 V8 Q0 0 8 0Z",
+    "shadow": {
+      "color": "#00000066",
+      "blur": 20,
+      "y": 10
+    },
+    "edgeColor": "#FFFFFF40",
+    "edgeWidth": 1.5,
+    "region": "darkMeta"
+  },
+  {
+    "id": "v38",
+    "name": "示意数据",
+    "group": "示意数据标识",
+    "type": "text",
+    "x": 1087,
+    "y": 63,
+    "color": "#FFCA9A",
+    "start": 5,
+    "text": "示意数据",
+    "fontSize": 23,
+    "font": "\"Microsoft YaHei\",sans-serif",
+    "weight": 700,
+    "align": "left",
+    "region": "darkMeta"
+  }
+]

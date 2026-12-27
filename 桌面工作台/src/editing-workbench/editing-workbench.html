@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>剪辑工作台 - 口播视频剪辑助手</title>
+  <link rel="stylesheet" href="editing-workbench.css">
+  <link rel="stylesheet" href="content-carrying.css">
+</head>
+<body>
+  <div class="workbench-container">
+    <!-- 顶部工具栏 -->
+    <header class="workbench-header">
+      <div class="header-left">
+        <h1>剪辑工作台</h1>
+        <div class="project-info">
+          <span id="projectName">未命名项目</span>
+          <span class="separator">|</span>
+          <span id="projectStatus">未保存</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <button class="btn-header" id="btnNewProject" title="新建项目">
+          <span class="icon">📄</span>
+          <span>新建</span>
+        </button>
+        <button class="btn-header" id="btnOpenProject" title="打开项目">
+          <span class="icon">📂</span>
+          <span>打开</span>
+        </button>
+        <button class="btn-header" id="btnSaveProject" title="保存项目">
+          <span class="icon">💾</span>
+          <span>保存</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <button class="btn-header" id="btnManuscript" title="文稿写作">
+          <span class="icon">📝</span>
+          <span>文稿</span>
+        </button>
+        <button class="btn-header" id="btnRecorder" title="录制口播">
+          <span class="icon">🎥</span>
+          <span>录制</span>
+        </button>
+        <button class="btn-header" id="btnCarrying" title="内容承载对照">
+          <span class="icon">📋</span>
+          <span>对照</span>
+        </button>
+        <button class="btn-header btn-primary" id="btnAIProcess" title="AI分析">
+          <span class="icon">🤖</span>
+          <span>AI分析</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主工作区 -->
+    <main class="workbench-main">
+      <!-- 左侧资源库 -->
+      <aside class="resource-panel">
+        <div class="panel-tabs">
+          <button class="tab-btn active" data-tab="media">媒体</button>
+          <button class="tab-btn" data-tab="effects">效果</button>
+          <button class="tab-btn" data-tab="audio">音频</button>
+        </div>
+
+        <div class="tab-content active" id="mediaTab">
+          <div class="resource-toolbar">
+            <button class="btn-icon" id="btnImportMedia" title="导入媒体">
+              <span>➕</span>
+            </button>
+            <button class="btn-icon" id="btnRefreshMedia" title="刷新">
+              <span>🔄</span>
+            </button>
+          </div>
+
+          <div class="media-list" id="mediaList">
+            <div class="empty-state">
+              <p>📦 暂无媒体文件</p>
+              <p class="hint">点击上方 ➕ 导入</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="effectsTab">
+          <div class="effects-categories">
+            <div class="effect-category">
+              <h4>转场</h4>
+              <div class="effect-grid">
+                <div class="effect-item" data-effect="fade">
+                  <div class="effect-preview">淡入淡出</div>
+                  <span class="effect-name">淡入淡出</span>
+                </div>
+                <div class="effect-item" data-effect="dissolve">
+                  <div class="effect-preview">溶解</div>
+                  <span class="effect-name">溶解</span>
+                </div>
+                <div class="effect-item" data-effect="slide">
+                  <div class="effect-preview">滑动</div>
+                  <span class="effect-name">滑动</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="effect-category">
+              <h4>滤镜</h4>
+              <div class="effect-grid">
+                <div class="effect-item" data-effect="brightness">
+                  <div class="effect-preview">🔆</div>
+                  <span class="effect-name">亮度</span>
+                </div>
+                <div class="effect-item" data-effect="contrast">
+                  <div class="effect-preview">⚫⚪</div>
+                  <span class="effect-name">对比度</span>
+                </div>
+                <div class="effect-item" data-effect="saturation">
+                  <div class="effect-preview">🎨</div>
+                  <span class="effect-name">饱和度</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="audioTab">
+          <div class="audio-controls">
+            <div class="audio-group">
+              <h4>背景音乐</h4>
+              <button class="btn-small" id="btnAddMusic">添加音乐</button>
+              <div class="music-list" id="musicList"></div>
+            </div>
+
+            <div class="audio-group">
+              <h4>音效</h4>
+              <button class="btn-small" id="btnAddSound">添加音效</button>
+              <div class="sound-list" id="soundList"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 中间预览和时间轴 -->
+      <section class="editor-section">
+        <!-- 视频预览 -->
+        <div class="preview-container">
+          <div class="preview-toolbar">
+            <button class="btn-icon" id="btnFitScreen" title="适应窗口">
+              <span>⛶</span>
+            </button>
+            <button class="btn-icon" id="btnFullscreen" title="全屏">
+              <span>⛶</span>
+            </button>
+
+            <div class="zoom-control">
+              <button class="btn-icon" id="btnZoomOut">-</button>
+              <span id="zoomLevel">100%</span>
+              <button class="btn-icon" id="btnZoomIn">+</button>
+            </div>
+          </div>
+
+          <div class="video-preview">
+            <video id="videoPlayer" controls></video>
+            <div class="preview-overlay" id="previewOverlay">
+              <p>🎬 导入视频或开始录制</p>
+            </div>
+          </div>
+
+          <div class="playback-controls">
+            <button class="btn-control" id="btnPlayPause">
+              <span class="icon">▶️</span>
+            </button>
+            <button class="btn-control" id="btnStop">
+              <span class="icon">⏹️</span>
+            </button>
+
+            <div class="time-display">
+              <span id="currentTime">00:00:00</span>
+              <span> / </span>
+              <span id="totalTime">00:00:00</span>
+            </div>
+
+            <div class="volume-control">
+              <button class="btn-icon" id="btnMute">
+                <span>🔊</span>
+              </button>
+              <input type="range" id="volumeSlider" min="0" max="100" value="100" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 时间轴 -->
+        <div class="timeline-container">
+          <div class="timeline-toolbar">
+            <div class="toolbar-left">
+              <button class="btn-small" id="btnAddTrack">➕ 添加轨道</button>
+              <button class="btn-small" id="btnCut" title="剪切">✂️ 剪切</button>
+              <button class="btn-small" id="btnDelete" title="删除">🗑️ 删除</button>
+            </div>
+
+            <div class="toolbar-right">
+              <button class="btn-small" id="btnUndo" title="撤销">↶</button>
+              <button class="btn-small" id="btnRedo" title="重做">↷</button>
+            </div>
+          </div>
+
+          <div class="timeline-wrapper">
+            <div class="timeline-tracks" id="timelineTracks">
+              <div class="track" data-track-type="video">
+                <div class="track-header">
+                  <span class="track-icon">🎬</span>
+                  <span class="track-name">视频</span>
+                  <button class="btn-track-toggle" title="显示/隐藏">👁️</button>
+                  <button class="btn-track-lock" title="锁定">🔓</button>
+                </div>
+                <div class="track-content" data-track-id="video-1"></div>
+              </div>
+
+              <div class="track" data-track-type="audio">
+                <div class="track-header">
+                  <span class="track-icon">🎵</span>
+                  <span class="track-name">音频</span>
+                  <button class="btn-track-toggle" title="显示/隐藏">👁️</button>
+                  <button class="btn-track-lock" title="锁定">🔓</button>
+                </div>
+                <div class="track-content" data-track-id="audio-1"></div>
+              </div>
+
+              <div class="track" data-track-type="subtitle">
+                <div class="track-header">
+                  <span class="track-icon">💬</span>
+                  <span class="track-name">字幕</span>
+                  <button class="btn-track-toggle" title="显示/隐藏">👁️</button>
+                  <button class="btn-track-lock" title="锁定">🔓</button>
+                </div>
+                <div class="track-content" data-track-id="subtitle-1"></div>
+              </div>
+            </div>
+
+            <div class="timeline-ruler" id="timelineRuler"></div>
+            <div class="timeline-playhead" id="timelinePlayhead"></div>
+          </div>
+
+          <div class="timeline-zoom">
+            <button class="btn-icon" id="btnTimelineZoomOut">-</button>
+            <input type="range" id="timelineZoomSlider" min="10" max="200" value="100" />
+            <button class="btn-icon" id="btnTimelineZoomIn">+</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右侧属性面板 -->
+      <aside class="properties-panel">
+        <div class="panel-header">
+          <h3>属性</h3>
+        </div>
+
+        <div class="properties-content" id="propertiesContent">
+          <div class="empty-state-small">
+            <p>未选择任何对象</p>
+            <p class="hint">在时间轴上选择片段查看属性</p>
+          </div>
+        </div>
+
+        <!-- AI建议面板 -->
+        <div class="ai-suggestions-panel" id="aiSuggestionsPanel" style="display: none;">
+          <div class="panel-header">
+            <h3>AI建议</h3>
+            <button class="btn-icon" id="btnCloseAI">✕</button>
+          </div>
+
+          <div class="ai-suggestions-content">
+            <div class="suggestion-stats">
+              <div class="stat-item">
+                <span class="stat-label">问题数</span>
+                <span class="stat-value" id="issueCount">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">建议剪辑</span>
+                <span class="stat-value" id="suggestCount">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">质量评分</span>
+                <span class="stat-value" id="qualityScore">-</span>
+              </div>
+            </div>
+
+            <div class="suggestions-list" id="suggestionsList"></div>
+
+            <div class="suggestions-actions">
+              <button class="btn-primary btn-block" id="btnApplyAll">应用所有高优先级</button>
+              <button class="btn-secondary btn-block" id="btnReviewAll">逐个审查</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- 底部状态栏 -->
+    <footer class="workbench-footer">
+      <div class="footer-left">
+        <span id="statusMessage">就绪</span>
+      </div>
+
+      <div class="footer-center">
+        <span id="selectionInfo"></span>
+      </div>
+
+      <div class="footer-right">
+        <button class="btn-export" id="btnExport">
+          <span class="icon">📤</span>
+          <span>导出视频</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- AI处理进度模态框 -->
+  <div class="modal" id="aiProcessModal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>AI分析中</h2>
+      </div>
+      <div class="modal-body">
+        <div class="progress-container">
+          <div class="progress-bar">
+            <div class="progress-fill" id="aiProgressFill"></div>
+          </div>
+          <p class="progress-text" id="aiProgressText">正在初始化...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导出设置模态框 -->
+  <div class="modal" id="exportModal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>导出视频</h2>
+        <button class="btn-close-modal" id="btnCloseExport">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="export-settings">
+          <div class="setting-group">
+            <label>输出格式</label>
+            <select class="setting-select" id="exportFormat">
+              <option value="mp4">MP4 (H.264)</option>
+              <option value="webm">WebM (VP9)</option>
+              <option value="mov">MOV (ProRes)</option>
+            </select>
+          </div>
+
+          <div class="setting-group">
+            <label>分辨率</label>
+            <select class="setting-select" id="exportResolution">
+              <option value="3840x2160">4K (3840×2160)</option>
+              <option value="2560x1440">2K (2560×1440)</option>
+              <option value="1920x1080" selected>1080p (1920×1080)</option>
+              <option value="1280x720">720p (1280×720)</option>
+            </select>
+          </div>
+
+          <div class="setting-group">
+            <label>帧率</label>
+            <select class="setting-select" id="exportFrameRate">
+              <option value="24">24 fps</option>
+              <option value="30" selected>30 fps</option>
+              <option value="60">60 fps</option>
+            </select>
+          </div>
+
+          <div class="setting-group">
+            <label>质量</label>
+            <select class="setting-select" id="exportQuality">
+              <option value="high">高质量 (大文件)</option>
+              <option value="medium" selected>中等质量</option>
+              <option value="low">低质量 (小文件)</option>
+            </select>
+          </div>
+
+          <div class="setting-group">
+            <label>
+              <input type="checkbox" id="exportSubtitles" checked />
+              嵌入字幕
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="btnCancelExport">取消</button>
+        <button class="btn-primary" id="btnStartExport">开始导出</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI处理器：使用FunASR进行语音识别 -->
+  <script src="ai-processor.js"></script>
+  <!-- 内容承载对照系统 -->
+  <script src="content-carrying-system.js"></script>
+  <script src="content-carrying-ui.js"></script>
+  <!-- 主工作台脚本 -->
+  <script src="editing-workbench.js"></script>
+</body>
+</html>

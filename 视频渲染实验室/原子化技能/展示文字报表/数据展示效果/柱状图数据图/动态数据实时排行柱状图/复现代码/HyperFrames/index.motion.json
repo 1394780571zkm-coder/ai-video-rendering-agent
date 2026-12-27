@@ -1,0 +1,11 @@
+{
+  "duration": 12,
+  "maxStaticSec": 0.95,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#board-surface", "bySec": 0.9 },
+    { "kind": "appearsBy", "selector": "#row-card-beijing", "bySec": 1.5 },
+    { "kind": "before", "a": "#board-surface", "b": "#row-card-beijing" },
+    { "kind": "staysInFrame", "selector": "#board-enter" },
+    { "kind": "keepsMoving", "withinSelector": "#chart-scene", "maxStaticSec": 0.95 }
+  ]
+}

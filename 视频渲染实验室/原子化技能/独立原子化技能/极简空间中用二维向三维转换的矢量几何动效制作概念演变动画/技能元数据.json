@@ -1,0 +1,57 @@
+{
+  "name": "极简空间中用二维向三维转换的矢量几何动效制作概念演变动画",
+  "slug": "minimal-2d-to-3d-vector-concept-evolution",
+  "category": "独立原子化技能",
+  "version": "1.0.0",
+  "role": "atomic-style-engine",
+  "systemDefault": false,
+  "licenseStatus": "distilled-original",
+  "licenseLabel": "工作台原创泛化引擎（极简纸感空间二维转三维矢量几何与程序化版画蚀刻概念演变动画）",
+  "commercialUse": true,
+  "tags": [
+    "二维转三维",
+    "矢量几何动效",
+    "概念演变",
+    "版画半调网点",
+    "45度排线投影",
+    "极简暖纸空间",
+    "虚线包围盒",
+    "消隐技术线稿",
+    "材质扫掠显影",
+    "三大构成",
+    "12动画原理",
+    "科普解释"
+  ],
+  "aspectRatios": ["16:9", "9:16", "1:1", "ultra-wide", "custom-even-128-to-4096"],
+  "defaultResolution": "1920x1080",
+  "previewResolution": "1280x720",
+  "fps": 30,
+  "engine": "hyperframes-threejs-gsap",
+  "entryScript": "scripts/produce.mjs",
+  "qaScript": "scripts/qa_check.py",
+  "previewScript": "scripts/preview_sheet.py",
+  "representativeVideo": "参考视频/异构芯片3D封装架构演变.mp4",
+  "sourceReferences": [
+    "差评君总数据库/videos/15_在极简空间中用二维向三维转换的矢量几何动效制作概念演变动画.mp4 (16.13s, 有效 15.25s, U01+U02, 7 sentences, 仅用于学习蒸馏)"
+  ],
+  "distillationStats": {
+    "units": 2,
+    "sentences": 7,
+    "effectiveDurationSec": 15.25,
+    "sampleFps": 8,
+    "maxFramesPerSheet": 30,
+    "totalSampledFrames": 123,
+    "totalSheets": 7,
+    "canvases": 3
+  },
+  "coreCapabilities": [
+    "六大程序化 GLSL fwidth() 抗锯齿版画/蚀刻着色器（halftone / matte_ink / arch_grid / engraved_lines / radial_etch / stipple_stone）",
+    "世界光照锁定 45° 半调核心球体（支持曲面文字与 360° 空间自转且高光不漂移）",
+    "真实几何投影 45° 平行斜排线地面影（零模糊、零渐变、跳跃时原地分离微缩、随材质扫掠同步铺开）",
+    "四阶概念升维管道（3D 虚线包围盒占位 -> 消隐纯白技术线稿 -> 地面虚线靶垫与十字准星抛物弧线磁吸落位 -> 自下而上扫描线材质显影）",
+    "18 种内置 3D 原型（含 11 种跨领域多部件复合原型）+ buildCustomForm 参数化 JSON 任意新物体建模",
+    "12 种去品牌化中性矢量状态徽章 + 零渐变纸白交互打字机指令卡 + 肘形放射引线标注",
+    "内建三大构成美学、Disney 12 动画原理、多关键帧摇臂运镜（长焦平视 -> 建筑 3/4 等轴测）与 9:16 竖屏真空间重排",
+    "严格遵守《原子化技能正式成片硬规则》：4 套纯色非渐变舞台、零水印、零字幕、零外部商标、audio_streams == 0"
+  ]
+}

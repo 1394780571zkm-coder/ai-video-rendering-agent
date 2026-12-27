@@ -1,0 +1,4 @@
+interface:
+  display_name: "深度推导6｜无限斜面纵向推导"
+  short_description: "在无限斜面上成排展示节点并持续向下引出图表和新内容的视觉技能"
+  default_prompt: "使用 $noun-deep-inference-infinite-plane 把一个概念过程做成无限斜面纵向推导动画。"

@@ -1,0 +1,184 @@
+{
+  "mode": "writer",
+  "id": "writer.canvas",
+  "title": "单元共建画布",
+  "scope": "当前 Unit 画布节点及连线",
+  "source": "文稿编辑器/src/index.html",
+  "controls": [
+    {
+      "key": "unitCanvasViewport",
+      "label": "共建画布",
+      "purpose": "查看和编辑本 Unit 的节点和连线，可拖入本地素材节点。"
+    },
+    {
+      "key": "canvasSelectToolButton",
+      "label": "选择工具",
+      "purpose": "选择、拖动和调整画布节点。"
+    },
+    {
+      "key": "canvasHandToolButton",
+      "label": "手型平移",
+      "purpose": "移动画布视野。"
+    },
+    {
+      "key": "addCanvasTextNodeButton",
+      "label": "新建文字节点",
+      "purpose": "添加文字说明节点。"
+    },
+    {
+      "key": "addCanvasGroupNodeButton",
+      "label": "新建分组框",
+      "purpose": "在画布建立分组区域。"
+    },
+    {
+      "key": "addCanvasLinkNodeButton",
+      "label": "新建网页链接",
+      "purpose": "添加网页链接节点。"
+    },
+    {
+      "key": "importCanvasImageButton",
+      "label": "放入图片、视频、音频",
+      "purpose": "为画布导入本地媒体或资料节点。"
+    },
+    {
+      "key": "unitCanvasFileInput",
+      "label": "选择画布素材",
+      "purpose": "选择要导入画布的文件。"
+    },
+    {
+      "key": "addCanvasSkillNodeButton",
+      "label": "创建原子化技能组件",
+      "purpose": "打开技能组件库并将组件放入画布。"
+    },
+    {
+      "key": "canvasSkillSearchInput",
+      "label": "搜索组件",
+      "purpose": "按关键词筛选画布组件库。"
+    },
+    {
+      "key": "add-skill-component",
+      "label": "放入画布",
+      "purpose": "将选择的技能组件加入当前画布。"
+    },
+    {
+      "key": "connectCanvasNodesButton",
+      "label": "连接节点",
+      "purpose": "建立表示关系的节点连线。"
+    },
+    {
+      "key": "unitCanvasEdgeLabel",
+      "label": "连线说明",
+      "purpose": "填写两个节点连线的含义。"
+    },
+    {
+      "key": "unitCanvasNodeText",
+      "label": "节点文字",
+      "purpose": "修改所选文字节点的内容。"
+    },
+    {
+      "key": "undoCanvasButton",
+      "label": "撤销画布操作",
+      "purpose": "恢复上一步画布编辑状态。"
+    },
+    {
+      "key": "redoCanvasButton",
+      "label": "重做画布操作",
+      "purpose": "恢复刚被撤销的操作。"
+    },
+    {
+      "key": "fitCanvasButton",
+      "label": "适应画布",
+      "purpose": "使全部节点适合当前视野。"
+    },
+    {
+      "key": "zoomOutCanvasButton",
+      "label": "缩小画布",
+      "purpose": "缩小视图。"
+    },
+    {
+      "key": "zoomInCanvasButton",
+      "label": "放大画布",
+      "purpose": "放大视图。"
+    },
+    {
+      "key": "resetCanvasZoomButton",
+      "label": "重置缩放",
+      "purpose": "将画布恢复到默认缩放。"
+    },
+    {
+      "key": "deleteCanvasNodeButton",
+      "label": "删除选中内容",
+      "purpose": "移除选中的画布节点或连线。"
+    },
+    {
+      "key": "canvas-node-action=delete",
+      "label": "删除节点",
+      "purpose": "删除指定画布节点。"
+    },
+    {
+      "key": "canvas-node-action=duplicate",
+      "label": "创建副本",
+      "purpose": "复制选中节点。"
+    },
+    {
+      "key": "canvas-node-action=color",
+      "label": "设置颜色",
+      "purpose": "为指定节点选择颜色。"
+    },
+    {
+      "key": "canvas-node-action=connect",
+      "label": "连接节点",
+      "purpose": "从指定节点创建连线。"
+    },
+    {
+      "key": "canvas-node-action=edit",
+      "label": "编辑内容",
+      "purpose": "修改指定节点的内容。"
+    },
+    {
+      "key": "canvas-node-color",
+      "label": "节点颜色",
+      "purpose": "选择该节点的颜色。"
+    },
+    {
+      "key": "canvas-port",
+      "label": "连接端点",
+      "purpose": "从节点侧边拉出连线。"
+    },
+    {
+      "key": "canvas-resize",
+      "label": "调整节点大小",
+      "purpose": "拖动控制点改变节点尺寸。"
+    },
+    {
+      "key": "canvas-open-file",
+      "label": "打开文件",
+      "purpose": "打开画布节点对应的本地资料。"
+    },
+    {
+      "key": "canvas-open-link",
+      "label": "打开链接",
+      "purpose": "打开画布节点中的网页。"
+    },
+    {
+      "key": "select-skill-reference",
+      "label": "设为参考",
+      "purpose": "在技能节点内选择参考视频。"
+    },
+    {
+      "key": "openUnitCanvasFolderButton",
+      "label": "打开画布所在文件夹",
+      "purpose": "在资源管理器打开画布目录。"
+    },
+    {
+      "key": "saveUnitCanvasButton",
+      "label": "保存画布并应用改动",
+      "purpose": "写入当前画布修改并更新关联数据。"
+    },
+    {
+      "key": "closeUnitCanvasButton",
+      "label": "关闭共建画布",
+      "purpose": "返回当前文稿。"
+    }
+  ]
+}

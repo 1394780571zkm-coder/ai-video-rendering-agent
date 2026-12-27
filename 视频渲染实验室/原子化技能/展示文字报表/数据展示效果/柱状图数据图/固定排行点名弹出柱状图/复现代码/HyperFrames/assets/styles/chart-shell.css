@@ -1,0 +1,459 @@
+@font-face {
+  font-family: "BarChart Display";
+  src: url("/assets/fonts/JinzisheBianzheng-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "BarChart Numbers";
+  src: url("/assets/fonts/Geom-Regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+}
+
+:root {
+  --night: #020b16;
+  --night-soft: #061a2b;
+  --cyan: #1fd1ff;
+  --cyan-soft: #81e8ff;
+  --paper: #f7fbff;
+  --paper-cool: #eaf3fa;
+  --ink: #172d48;
+  --muted: #526b84;
+  --line: #b9cad8;
+  --focus: #fff4a6;
+  --focus-border: #f2d85d;
+  --row-step: 68px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--night);
+}
+
+body {
+  color: var(--ink);
+  font-family: "BarChart Display", sans-serif;
+}
+
+#root {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+
+.clip {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+}
+
+.scene-backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 74% 16%, rgba(31, 209, 255, 0.24), transparent 24%),
+    radial-gradient(circle at 18% 78%, rgba(18, 107, 186, 0.22), transparent 31%),
+    linear-gradient(132deg, #010711 0%, #03111f 47%, #061a2b 100%);
+}
+
+.scene-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: -120px;
+  background:
+    linear-gradient(110deg, transparent 0 42%, rgba(31, 209, 255, 0.07) 42.2% 42.5%, transparent 42.8%),
+    linear-gradient(27deg, transparent 0 59%, rgba(69, 151, 222, 0.06) 59.1% 59.35%, transparent 59.6%),
+    repeating-linear-gradient(90deg, transparent 0 156px, rgba(74, 139, 202, 0.035) 158px 160px),
+    repeating-linear-gradient(0deg, transparent 0 112px, rgba(74, 139, 202, 0.03) 114px 116px);
+  opacity: 0.88;
+}
+
+.scene-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 42%, rgba(0, 4, 10, 0.63) 100%);
+}
+
+.network-world {
+  position: absolute;
+  z-index: 1;
+  inset: -42px;
+  width: 2004px;
+  height: 1164px;
+  opacity: 0.52;
+  will-change: transform, opacity;
+}
+
+.network-world path,
+.network-world line {
+  fill: none;
+  stroke: rgba(70, 176, 255, 0.38);
+  stroke-width: 2;
+}
+
+.network-world circle {
+  fill: #91e9ff;
+  opacity: 0.6;
+}
+
+.bg-readout {
+  position: absolute;
+  z-index: 2;
+  right: 58px;
+  top: 236px;
+  display: grid;
+  gap: 12px;
+  width: 16px;
+  opacity: 0.54;
+}
+
+.bg-readout span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 16px rgba(31, 209, 255, 0.9);
+}
+
+.board-stage {
+  position: absolute;
+  z-index: 5;
+  left: 170px;
+  top: 92px;
+  width: 1580px;
+  height: 850px;
+  perspective: 1450px;
+  perspective-origin: 48% 46%;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+.board-tilt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: rotateX(3.8deg) rotateY(-10.5deg) rotateZ(-2.6deg);
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+}
+
+.tech-frame {
+  position: absolute;
+  inset: -40px -48px;
+  border: 2px solid rgba(32, 199, 255, 0.24);
+  box-shadow:
+    0 0 56px rgba(31, 209, 255, 0.19),
+    inset 0 0 38px rgba(31, 209, 255, 0.08);
+}
+
+.tech-frame::before,
+.tech-frame::after {
+  content: "";
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-color: var(--cyan);
+  filter: drop-shadow(0 0 12px rgba(31, 209, 255, 0.68));
+}
+
+.tech-frame::before {
+  left: -14px;
+  top: -14px;
+  border-left: 8px solid var(--cyan);
+  border-top: 8px solid var(--cyan);
+}
+
+.tech-frame::after {
+  right: -14px;
+  bottom: -14px;
+  border-right: 8px solid var(--cyan);
+  border-bottom: 8px solid var(--cyan);
+}
+
+.tech-frame-extra {
+  position: absolute;
+  inset: -40px -48px;
+}
+
+.tech-frame-extra::before,
+.tech-frame-extra::after {
+  content: "";
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-color: #168cca;
+}
+
+.tech-frame-extra::before {
+  right: -14px;
+  top: -14px;
+  border-right: 6px solid #168cca;
+  border-top: 6px solid #168cca;
+}
+
+.tech-frame-extra::after {
+  left: -14px;
+  bottom: -14px;
+  border-left: 6px solid #168cca;
+  border-bottom: 6px solid #168cca;
+}
+
+.board-surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 4px solid var(--cyan);
+  border-radius: 26px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.93), rgba(247, 251, 255, 0.98)),
+    var(--paper);
+  box-shadow:
+    0 44px 88px rgba(0, 0, 0, 0.48),
+    0 0 34px rgba(31, 209, 255, 0.28);
+}
+
+.board-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(107deg, rgba(255, 255, 255, 0.34), transparent 33% 71%, rgba(63, 165, 220, 0.055));
+}
+
+.board-header {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  height: 134px;
+  padding: 28px 74px 20px 92px;
+  border-bottom: 2px solid #d6e2ec;
+}
+
+.title-stack {
+  min-width: 0;
+}
+
+.chart-title {
+  margin: 0;
+  color: #24405f;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 1px;
+}
+
+.chart-title .accent {
+  color: #d95666;
+}
+
+.chart-subtitle {
+  margin-top: 8px;
+  color: #415b74;
+  font-family: "BarChart Numbers", sans-serif;
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+
+.time-badge {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  min-width: 210px;
+  color: #17385d;
+  font-family: "BarChart Numbers", sans-serif;
+}
+
+.time-badge strong {
+  font-size: 31px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.time-badge span {
+  color: #5c7187;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+.chart-body {
+  position: relative;
+  z-index: 2;
+  height: calc(100% - 134px);
+  padding: 38px 86px 38px 92px;
+}
+
+.row-layer {
+  position: relative;
+  width: 100%;
+  height: 552px;
+}
+
+.rank-row {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 54px;
+  transform-origin: 0% 50%;
+  will-change: transform, opacity;
+}
+
+.row-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 238px minmax(0, 1fr) 120px;
+  align-items: center;
+  width: 100%;
+  height: 54px;
+  padding: 0 10px 0 8px;
+  border-radius: 13px;
+  transform-origin: 0% 50%;
+  will-change: transform, opacity;
+}
+
+.rank-glow {
+  position: absolute;
+  z-index: -1;
+  inset: -5px -18px;
+  border: 2px solid var(--focus-border);
+  border-radius: 15px;
+  background: linear-gradient(90deg, rgba(255, 244, 166, 0.94), rgba(255, 248, 196, 0.68));
+  box-shadow: 0 13px 22px rgba(73, 57, 8, 0.22);
+  opacity: 0;
+  will-change: opacity;
+}
+
+.province-cell {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.rank-number {
+  width: 34px;
+  color: #536c84;
+  font-family: "BarChart Numbers", sans-serif;
+  font-size: 23px;
+  text-align: right;
+}
+
+.province-mark {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 3px solid var(--bar-to);
+  border-radius: 50%;
+  background: #17324f;
+  box-shadow: 0 4px 10px rgba(12, 33, 55, 0.18);
+  color: #ffffff;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.province-name {
+  overflow: hidden;
+  color: #17324f;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.16;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-track {
+  position: relative;
+  width: 100%;
+  height: 30px;
+  overflow: hidden;
+  border: 1px solid rgba(72, 107, 137, 0.23);
+  border-radius: 6px 17px 17px 6px;
+  background: linear-gradient(90deg, rgba(154, 176, 195, 0.18), rgba(118, 148, 175, 0.1));
+}
+
+.bar-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px 16px 16px 5px;
+  background: linear-gradient(90deg, var(--bar-from), var(--bar-to));
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.34);
+  transform-origin: 0% 50%;
+  will-change: transform;
+}
+
+.bar-value {
+  padding-left: 16px;
+  color: #183555;
+  font-family: "BarChart Numbers", "BarChart Display", sans-serif;
+  font-size: 27px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bar-value .value-number {
+  display: inline-block;
+  min-width: 68px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.axis-line {
+  position: absolute;
+  left: 330px;
+  right: 124px;
+  bottom: 82px;
+  height: 2px;
+  background: #6b8095;
+}
+
+.axis-ticks {
+  position: absolute;
+  left: 312px;
+  right: 106px;
+  bottom: 48px;
+  display: flex;
+  justify-content: space-between;
+  color: #354f69;
+  font-family: "BarChart Numbers", sans-serif;
+  font-size: 18px;
+}
+
+.chart-footer {
+  position: absolute;
+  left: 92px;
+  right: 86px;
+  bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  color: #324c65;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+.motion-status {
+  color: #126582;
+  font-family: "BarChart Numbers", sans-serif;
+  font-weight: 700;
+}

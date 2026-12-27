@@ -1,0 +1,4 @@
+interface:
+  display_name: "圆窗越界名词轮播"
+  short_description: "用左侧圆窗越界实物和右侧切角信息卡逐个讲解多个名词"
+  default_prompt: "Use $masked-object-noun-carousel to turn this Chinese narration into an original multi-noun HyperFrames explainer with left-only circle escape."

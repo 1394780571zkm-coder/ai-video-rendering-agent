@@ -1,0 +1,7 @@
+interface:
+  display_name: "动词形容词具象化"
+  short_description: "把毁灭、强烈夸赞与低价词绑定对象，生成点击贴纸强调动画"
+  default_prompt: "使用 $verb-adjective-visualization，把口播中的触发词绑定到明确对象，并生成可复刻的鼠标点击贴纸动画。"
+
+policy:
+  allow_implicit_invocation: true

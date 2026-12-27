@@ -1,0 +1,69 @@
+{
+  "mode": "writer",
+  "id": "writer.windows",
+  "title": "窗口与子窗口控制",
+  "scope": "写作界面和当前打开的子窗口",
+  "source": "文稿编辑器/src/index.html",
+  "controls": [
+    {
+      "key": "minimizeButton",
+      "label": "最小化",
+      "purpose": "最小化窗口。"
+    },
+    {
+      "key": "maximizeButton",
+      "label": "最大化或还原",
+      "purpose": "切换窗口最大化状态。"
+    },
+    {
+      "key": "closeButton",
+      "label": "关闭窗口",
+      "purpose": "关闭写作窗口。"
+    },
+    {
+      "key": "close-modal=createProjectModal",
+      "label": "关闭创建项目窗口",
+      "purpose": "关闭新建项目表单。"
+    },
+    {
+      "key": "close-modal=polishSetupModal",
+      "label": "关闭润色设置",
+      "purpose": "关闭当前润色设置。"
+    },
+    {
+      "key": "close-modal=writingReviewModal",
+      "label": "关闭写作审阅",
+      "purpose": "关闭审阅窗口。"
+    },
+    {
+      "key": "close-modal=settingsModal",
+      "label": "关闭设置",
+      "purpose": "关闭写作配置窗口。"
+    },
+    {
+      "key": "close-modal=sharedAssetsModal",
+      "label": "关闭通用素材窗口",
+      "purpose": "返回文稿。"
+    },
+    {
+      "key": "close-modal=allProjectsModal",
+      "label": "关闭全部文稿窗口",
+      "purpose": "返回当前文稿。"
+    },
+    {
+      "key": "closeSelectionIntentSkillModalButton",
+      "label": "关闭原子化技能库",
+      "purpose": "返回选区记录。"
+    },
+    {
+      "key": "closeResearchSourcesButton",
+      "label": "关闭来源列表",
+      "purpose": "关闭资料来源窗口。"
+    },
+    {
+      "key": "closeCanvasSkillPanelButton",
+      "label": "关闭组件库",
+      "purpose": "返回共建画布。"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "duration": 2,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#rice-paper-01", "bySec": 0.01 },
+    { "kind": "before", "a": "#rice-paper-01", "b": "#rice-paper-10" },
+    { "kind": "appearsBy", "selector": "#rice-paper-10", "bySec": 1.99 },
+    { "kind": "staysInFrame", "selector": "#rice-stage-10" }
+  ]
+}

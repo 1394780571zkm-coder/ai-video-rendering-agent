@@ -1,0 +1,149 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "palette": "cyan",
+  "blueprint": "wafer_die",
+  "meta": {
+    "title": "大模型集群推理 P99 尾延迟演化轨迹",
+    "subtitle": "44 组同构算力节点 · 8K 上下文 · 连续压测",
+    "citation": "Benchmark: Batched Serving Stress Suite · 2025"
+  },
+  "dataset": {
+    "mode": "threshold_surge",
+    "ensembleCount": 44,
+    "seed": 20251,
+    "xMin": 0,
+    "xMax": 1200,
+    "yMin": 0,
+    "yMax": 400,
+    "xLabel": "并发请求量 (QPS)",
+    "yLabel": "P99 响应延迟 (ms)",
+    "kneeXEarly": 0.36,
+    "kneeXLate": 0.72
+  },
+  "sidebarItems": [
+    "KV 显存满载",
+    "批调度排队",
+    "互联带宽拥堵",
+    "显存碎片回收",
+    "功耗温控降频"
+  ],
+  "paper": {
+    "venue": "MLSYS 2025 · SYSTEMS BENCHMARK",
+    "title": "Tail-Latency Cliffs in Batched Transformer Serving Clusters",
+    "authors": "L. Chen, M. Patel, K. Takahashi, et al.",
+    "paragraphs": [
+      "As request concurrency scales toward hardware saturation, inference clusters rarely degrade linearly. Queueing delay couples nonlinearly with KV-cache eviction pressure, producing abrupt response cliffs.",
+      "Controlled stress measurements across identical GPU nodes operating under identical batch schedules still reveal substantial variance in knee onset. Minor thermal throttling and memory-bank contention shift individual saturation points.",
+      "Consequently, production SLA guardrails must treat the latency cliff as a probabilistic band rather than a fixed static QPS constant."
+    ],
+    "highlights": [
+      {
+        "paragraphIndex": 1,
+        "phrase": "identical GPU nodes",
+        "pillLabel": "同规格算力节点"
+      },
+      {
+        "paragraphIndex": 1,
+        "phrase": "identical batch schedules",
+        "pillLabel": "相同并发调度"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "B01",
+      "type": "establish",
+      "start": 0.0,
+      "end": 2.8,
+      "source": "压测四十四组算力节点，最终得到这组尾延迟曲线。"
+    },
+    {
+      "id": "B02",
+      "type": "extremes_caliper",
+      "start": 2.8,
+      "end": 5.6,
+      "source": "虽然每台节点进入拥堵的临界点不完全一样，",
+      "params": {
+        "targetY": 200,
+        "yTickLabel": "200ms",
+        "label": "相差约 340 QPS"
+      }
+    },
+    {
+      "id": "B03",
+      "type": "consensus_trend",
+      "start": 5.6,
+      "end": 8.0,
+      "source": "但整个集群依然存在一条共同的延迟拐点趋势。",
+      "params": {
+        "label": "集群共同趋势"
+      }
+    },
+    {
+      "id": "B04",
+      "type": "slope_compare",
+      "start": 8.0,
+      "end": 12.2,
+      "source": "在低并发前期延迟上涨平缓，越过临界后飙升陡峭。",
+      "params": {
+        "runSpan": 150,
+        "runLabel": "150 QPS",
+        "phase1Title": "前期：平稳排队",
+        "phase2Title": "后期：延迟雪崩",
+        "delta1": "+12ms",
+        "delta2": "+136ms"
+      }
+    },
+    {
+      "id": "B05",
+      "type": "inflection_lock",
+      "start": 12.2,
+      "end": 14.8,
+      "source": "工程上把这里称为系统饱和拐点。",
+      "params": {
+        "label": "饱和拐点"
+      }
+    },
+    {
+      "id": "B06",
+      "type": "mechanism_wedges",
+      "start": 14.8,
+      "end": 17.8,
+      "source": "原因在于底层阻塞机制不止线性排队一种，还叠加了显存换页雪球。",
+      "params": {
+        "label1": "线性排队 ①",
+        "label2": "显存换页 ②",
+        "kneeLabel": "饱和拐点"
+      }
+    },
+    {
+      "id": "B07",
+      "type": "paper_evidence",
+      "start": 17.8,
+      "end": 22.0,
+      "source": "论文明确指出，这是同规格算力节点在相同并发调度下的实测结果。",
+      "params": {
+        "curveRef": "late",
+        "bandLabel": "尾延迟暴涨区"
+      }
+    },
+    {
+      "id": "B08",
+      "type": "scatter_cloud",
+      "start": 22.0,
+      "end": 24.2,
+      "source": "微小的散热与访存差异，让饱和拐点呈现天然的离散分布。"
+    },
+    {
+      "id": "B09",
+      "type": "interval_envelope",
+      "start": 24.2,
+      "end": 27.0,
+      "source": "所以工程上的安全边界从来不是一个点，而是一个临界区间。",
+      "params": {
+        "boxLabel": "临界过载区间"
+      }
+    }
+  ]
+}

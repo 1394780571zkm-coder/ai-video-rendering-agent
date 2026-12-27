@@ -1,0 +1,79 @@
+{
+  "mode": "studio",
+  "id": "studio.preview",
+  "title": "播放器、画面与批注",
+  "scope": "当前成片预览和选中单元",
+  "source": "桌面工作台/src/edit-studio-app.js",
+  "controls": [
+    {
+      "key": "preview-mode=performance",
+      "label": "性能优先",
+      "purpose": "视频使用代理文件，单元动画使用低清预览，降低播放压力。"
+    },
+    {
+      "key": "preview-mode=quality",
+      "label": "画质优先",
+      "purpose": "预览使用高画质原片。"
+    },
+    {
+      "key": "stRetryPreview",
+      "label": "重新准备",
+      "purpose": "重试预览准备。"
+    },
+    {
+      "key": "stAnnotate",
+      "label": "批注",
+      "purpose": "在当前画面做分色批注，供后续修改使用。"
+    },
+    {
+      "key": "transport=start",
+      "label": "跳到开头",
+      "purpose": "移动播放头至时间线开始。"
+    },
+    {
+      "key": "transport=prev",
+      "label": "上一帧",
+      "purpose": "向前移动一帧。"
+    },
+    {
+      "key": "stPlayBtn",
+      "label": "播放或暂停",
+      "purpose": "控制当前预览播放。"
+    },
+    {
+      "key": "transport=next",
+      "label": "下一帧",
+      "purpose": "向后移动一帧。"
+    },
+    {
+      "key": "transport=end",
+      "label": "跳到结尾",
+      "purpose": "移动播放头至时间线末尾。"
+    },
+    {
+      "key": "stCaptionToggle",
+      "label": "逐字",
+      "purpose": "切换预览的逐字口播显示。"
+    },
+    {
+      "key": "stRatioSelect",
+      "label": "画面比例",
+      "purpose": "更改剪辑工程画面宽高比。"
+    },
+    {
+      "key": "stFullscreenBtn",
+      "label": "全屏预览",
+      "purpose": "切换预览区域全屏。"
+    },
+    {
+      "key": "stShortcutsBtn",
+      "label": "快捷键",
+      "purpose": "显示当前工作台快捷键。"
+    },
+    {
+      "key": "stFlyBricksToggle",
+      "label": "飞砖动画",
+      "purpose": "切换飞砖动画功能的相关状态。"
+    }
+  ]
+}

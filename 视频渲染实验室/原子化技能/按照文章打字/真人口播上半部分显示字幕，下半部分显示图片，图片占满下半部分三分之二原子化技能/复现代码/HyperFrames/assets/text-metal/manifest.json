@@ -1,0 +1,15 @@
+{
+  "generator": "scripts/render-metal-text.py",
+  "lines": [
+    {
+      "index": 1,
+      "text": "真正的速度不是一味冲刺",
+      "file": "assets/text-metal/line-1-metal.png"
+    },
+    {
+      "index": 2,
+      "text": "耐力来自稳定的节奏",
+      "file": "assets/text-metal/line-2-metal.png"
+    }
+  ]
+}

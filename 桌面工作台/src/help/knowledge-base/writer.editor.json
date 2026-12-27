@@ -1,0 +1,84 @@
+{
+  "mode": "writer",
+  "id": "writer.editor",
+  "title": "正文编辑与全文处理",
+  "scope": "当前文稿正文",
+  "source": "文稿编辑器/src/index.html",
+  "controls": [
+    {
+      "key": "editor",
+      "label": "Markdown 文稿正文",
+      "purpose": "编辑文本，Enter 确认 Unit 边界，划选文字可以关联素材和任务。"
+    },
+    {
+      "key": "md-command=heading",
+      "label": "标题",
+      "purpose": "给当前段落应用 Markdown 标题格式。"
+    },
+    {
+      "key": "md-command=bold",
+      "label": "粗体",
+      "purpose": "将选中文字设为粗体。"
+    },
+    {
+      "key": "md-command=italic",
+      "label": "斜体",
+      "purpose": "将选中文字设为斜体。"
+    },
+    {
+      "key": "md-command=quote",
+      "label": "引用",
+      "purpose": "设置引用段落。"
+    },
+    {
+      "key": "md-command=list",
+      "label": "列表",
+      "purpose": "设置 Markdown 列表。"
+    },
+    {
+      "key": "md-command=link",
+      "label": "链接",
+      "purpose": "插入 Markdown 链接。"
+    },
+    {
+      "key": "proofreadButton",
+      "label": "校对",
+      "purpose": "检查全文错误并展示建议。"
+    },
+    {
+      "key": "polishButton",
+      "label": "润色",
+      "purpose": "打开全文润色设置。"
+    },
+    {
+      "key": "polishReferenceFiles",
+      "label": "润色参考文件",
+      "purpose": "上传参考文稿用于确定风格。"
+    },
+    {
+      "key": "polishReferenceTitle",
+      "label": "参考标题",
+      "purpose": "描述参考作品标题。"
+    },
+    {
+      "key": "polishReferenceText",
+      "label": "参考正文",
+      "purpose": "粘贴参考作品正文。"
+    },
+    {
+      "key": "polishInstruction",
+      "label": "润色要求",
+      "purpose": "指定想要的改写方向。"
+    },
+    {
+      "key": "startPolishButton",
+      "label": "开始润色",
+      "purpose": "提交全文润色任务并等待审阅。"
+    },
+    {
+      "key": "importAudioButton",
+      "label": "导入音频",
+      "purpose": "打开无稿剪辑导入设置。"
+    }
+  ]
+}

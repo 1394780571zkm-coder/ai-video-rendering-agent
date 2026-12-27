@@ -1,0 +1,5 @@
+interface:
+  display_name: "多名词时间线导航"
+  short_description: "用同一横向知识坐标系展示多个名词的演进、并存和迁移"
+  default_prompt: "请从口播中提取时间化名词与关系；若有2到5个主节点，就用多名词时间线导航生成正式 HyperFrames 动画。"
+

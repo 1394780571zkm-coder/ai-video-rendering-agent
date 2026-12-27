@@ -1,0 +1,100 @@
+(() => {
+  "use strict";
+
+  window.PAPER_STAGE_PLAN = Object.freeze({
+    schemaVersion: 1,
+    compositionId: "paper-stop-motion-stage",
+    name: "狼来了·小红帽定格纸片舞台",
+    sourceText: "小红帽走在森林小路上，一只站立的拟人狼从她背后一步一步靠近。小红帽还不知道，危险正在缩短距离。",
+    canvas: Object.freeze({ width: 1920, height: 1080, fps: 30 }),
+    audio: Object.freeze({ enabled: false }),
+    paperSequencePath: "./assets/paper-sequence/paper",
+    scenes: Object.freeze([
+      Object.freeze({
+        id: "wolf-approaches-redhood",
+        masterId: "wolf-redhood-forest-master-v1",
+        durationFrames: 192,
+        background: Object.freeze({
+          id: "forest-background-clean",
+          label: "无人无角色的森林底图",
+          src: "./assets/stage-demo/wolf/source/background-clean.png",
+          z: 0,
+          bbox: Object.freeze([0, 0, 1, 1]),
+          pivot: Object.freeze([0.5, 1]),
+        }),
+        actors: Object.freeze([
+          Object.freeze({
+            id: "wolf",
+            label: "站立的拟人卡通狼",
+            role: "pursuer",
+            src: "./assets/stage-demo/wolf/layers/actor-wolf.png",
+            z: 28,
+            bbox: Object.freeze([0.118421, 0.170032, 0.358852, 0.740701]),
+            pivot: Object.freeze([0.238636, 0.740701]),
+          }),
+          Object.freeze({
+            id: "redhood",
+            label: "提篮子的小红帽",
+            role: "unaware-walker",
+            src: "./assets/stage-demo/wolf/layers/actor-redhood.png",
+            z: 31,
+            bbox: Object.freeze([0.558014, 0.339001, 0.714115, 0.81084]),
+            pivot: Object.freeze([0.636065, 0.81084]),
+          }),
+        ]),
+        props: Object.freeze([]),
+        foreground: Object.freeze([
+          Object.freeze({
+            id: "foreground-ferns",
+            label: "遮住脚边的前景蕨叶",
+            src: "./assets/stage-demo/wolf/layers/foreground-ferns.png",
+            z: 80,
+            occludes: Object.freeze(["wolf", "redhood"]),
+            bbox: Object.freeze([0, 0.705632, 1, 1]),
+            pivot: Object.freeze([0.5, 1]),
+          }),
+        ]),
+        events: Object.freeze([
+          Object.freeze({
+            type: "idle_rock",
+            targets: Object.freeze(["redhood"]),
+            startFrame: 0,
+            durationFrames: 192,
+            holdFrames: 6,
+            intensity: 0.32,
+            evidence: "小红帽走在森林小路上",
+          }),
+          Object.freeze({
+            type: "stepped_traverse",
+            target: "wolf",
+            startFrame: 18,
+            durationFrames: 108,
+            holdFrames: 6,
+            from: Object.freeze({ x: -250, y: 3 }),
+            to: Object.freeze({ x: 230, y: 0 }),
+            evidence: "站立的拟人狼从她背后一步一步靠近",
+          }),
+          Object.freeze({
+            type: "camera_focus",
+            target: "wolf",
+            startFrame: 92,
+            durationFrames: 54,
+            scale: 1.28,
+            screen: Object.freeze({ x: 0.43, y: 0.49 }),
+            targetOffset: Object.freeze({ x: 230, y: 0 }),
+            evidence: "危险正在缩短距离",
+          }),
+          Object.freeze({
+            type: "idle_rock",
+            targets: Object.freeze(["wolf"]),
+            startFrame: 126,
+            durationFrames: 66,
+            holdFrames: 6,
+            intensity: 0.42,
+            evidence: "危险正在缩短距离",
+          }),
+        ]),
+      }),
+    ]),
+  });
+})();

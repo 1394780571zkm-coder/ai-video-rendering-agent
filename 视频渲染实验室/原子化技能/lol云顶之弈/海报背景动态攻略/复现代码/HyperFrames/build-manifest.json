@@ -1,0 +1,83 @@
+{
+  "inputFile": "./params/内容输入模板.json",
+  "topic": "弃船航海模式",
+  "duration": 30,
+  "pages": [
+    {
+      "index": 0,
+      "start": 0,
+      "duration": 15,
+      "type": "timeline",
+      "count": 5
+    },
+    {
+      "index": 1,
+      "start": 15,
+      "duration": 15,
+      "type": "augments",
+      "count": 11
+    }
+  ],
+  "imports": [
+    {
+      "label": "主题海报",
+      "source": "./assets/background.png",
+      "local": "assets/imported/IMG-01.png"
+    },
+    {
+      "label": "第2页第1个图标",
+      "source": "./assets/augments/NoScoutNoPivot_2_.png",
+      "local": "assets/imported/IMG-02.png"
+    },
+    {
+      "label": "第2页第2个图标",
+      "source": "./assets/augments/WorthTheWait_2_.png",
+      "local": "assets/imported/IMG-03.png"
+    },
+    {
+      "label": "第2页第3个图标",
+      "source": "./assets/augments/WorthTheWait_3_.png",
+      "local": "assets/imported/IMG-04.png"
+    },
+    {
+      "label": "第2页第4个图标",
+      "source": "./assets/augments/DA_18_WeightTheWorth_2_.png",
+      "local": "assets/imported/IMG-05.png"
+    },
+    {
+      "label": "第2页第5个图标",
+      "source": "./assets/augments/HardCommit_3_.png",
+      "local": "assets/imported/IMG-06.png"
+    },
+    {
+      "label": "第2页第6个图标",
+      "source": "./assets/augments/LuxurySubscription_3_.png",
+      "local": "assets/imported/IMG-07.png"
+    },
+    {
+      "label": "第2页第7个图标",
+      "source": "./assets/augments/FrontlineFoundation_2_.png",
+      "local": "assets/imported/IMG-08.png"
+    },
+    {
+      "label": "第2页第8个图标",
+      "source": "./assets/augments/BacklineBlueprint_2_.png",
+      "local": "assets/imported/IMG-09.png"
+    },
+    {
+      "label": "第2页第9个图标",
+      "source": "./assets/augments/DA_18_RivalsAugment_2_.png",
+      "local": "assets/imported/IMG-10.png"
+    },
+    {
+      "label": "第2页第10个图标",
+      "source": "./assets/augments/DA_TraitLadder_3_.png",
+      "local": "assets/imported/IMG-11.png"
+    },
+    {
+      "label": "第2页第11个图标",
+      "source": "./assets/augments/TheTraitTree_3_.png",
+      "local": "assets/imported/IMG-12.png"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "mode": "cover",
+  "id": "cover.design",
+  "title": "封面结构与风格",
+  "scope": "当前封面生成任务",
+  "source": "桌面工作台/cover-workspace/src/public/index.html",
+  "controls": [
+    {
+      "key": "mode=real",
+      "label": "真人封面",
+      "purpose": "选择带真实本人形象的封面设计。"
+    },
+    {
+      "key": "mode=nonReal",
+      "label": "非真人封面",
+      "purpose": "选择非真人封面设计方式。"
+    },
+    {
+      "key": "imageSize",
+      "label": "图片尺寸",
+      "purpose": "设置封面画幅或尺寸。"
+    },
+    {
+      "key": "real-category=foreground",
+      "label": "人物在前景",
+      "purpose": "选真人在画面前景的设计结构。"
+    },
+    {
+      "key": "real-category=integrated",
+      "label": "人物融入背景",
+      "purpose": "选择人物与场景融合的封面结构。"
+    },
+    {
+      "key": "real-category=cartoon",
+      "label": "人物卡通 Q 版化",
+      "purpose": "选择将人物作为卡通形象处理的结构。"
+    },
+    {
+      "key": "real-integrated-branch=normal",
+      "label": "正常融入",
+      "purpose": "选正常透视的人物与背景融合。"
+    },
+    {
+      "key": "real-integrated-branch=wide-angle",
+      "label": "广角透视",
+      "purpose": "选广角透视的人物与背景融合。"
+    },
+    {
+      "key": "category=big-background",
+      "label": "大字强调加背景",
+      "purpose": "选突出大标题的非真人结构。"
+    },
+    {
+      "key": "category=plain",
+      "label": "朴素封面",
+      "purpose": "选朴素风格结构。"
+    },
+    {
+      "key": "category=sentence-background",
+      "label": "一句话概括加背景",
+      "purpose": "选用一句话概括主题的非真人结构。"
+    },
+    {
+      "key": "branch=image-core",
+      "label": "图为核心",
+      "purpose": "选择以图像为主、文字辅助的结构。"
+    },
+    {
+      "key": "branch=text-core",
+      "label": "字体为核心",
+      "purpose": "选择以文字为主、图像辅助的结构。"
+    },
+    {
+      "key": "branch=image-text-core",
+      "label": "图片和字体同为强调",
+      "purpose": "选择图像和文字同等强调。"
+    },
+    {
+      "key": "sentence-branch=contrast",
+      "label": "左右对抗",
+      "purpose": "选择左右对照式概括构图。"
+    },
+    {
+      "key": "sentence-branch=non-contrast",
+      "label": "非对抗",
+      "purpose": "选择非对抗式概括构图。"
+    },
+    {
+      "key": "styleGallery",
+      "label": "参考模板",
+      "purpose": "在模板库选择本次封面的参考风格。"
+    },
+    {
+      "key": "stylePrevBtn",
+      "label": "上一组模板",
+      "purpose": "浏览上一批模板。"
+    },
+    {
+      "key": "styleNextBtn",
+      "label": "下一组模板",
+      "purpose": "浏览下一批模板。"
+    },
+    {
+      "key": "kind=script",
+      "label": "文稿文件",
+      "purpose": "提交用于理解封面主题的文稿。"
+    },
+    {
+      "key": "saveBtn",
+      "label": "生成提示词",
+      "purpose": "根据文稿、结构及素材生成封面提示词，一键模式下可同时出图。"
+    },
+    {
+      "key": "generateImageBtn",
+      "label": "封面图片生成",
+      "purpose": "按当前提示词和参考设置发起出图。"
+    },
+    {
+      "key": "revisionInput",
+      "label": "修改意见",
+      "purpose": "说明对已生成封面的修改方向。"
+    },
+    {
+      "key": "revisionImages",
+      "label": "修改参考图",
+      "purpose": "提供修改所需图片。"
+    }
+  ]
+}

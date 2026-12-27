@@ -1,0 +1,388 @@
+/**
+ * 内容承载对照系统样式
+ */
+
+/* 主容器 */
+.content-carrying-ui {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #f5f5f5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* 顶部 */
+.carrying-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: white;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.carrying-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #333;
+}
+
+.carrying-stats {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+  color: #666;
+}
+
+.carrying-stats span {
+  padding: 4px 10px;
+  background: #f0f0f0;
+  border-radius: 12px;
+}
+
+.carrying-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* 主体 */
+.carrying-body {
+  display: grid;
+  grid-template-columns: 1fr 300px 1fr;
+  gap: 16px;
+  padding: 16px;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* 列 */
+.carrying-column {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.column-header h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.column-count {
+  padding: 4px 12px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.column-list {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+/* 单元卡片 */
+.unit-card {
+  padding: 12px;
+  margin-bottom: 12px;
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.unit-card:hover {
+  border-color: #667eea;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.unit-card.selected {
+  border-color: #667eea;
+  background: #f0f4ff;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.unit-card.mapped {
+  border-color: #4caf50;
+  background: #f1f8f1;
+}
+
+.unit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.unit-id {
+  font-size: 12px;
+  color: #999;
+  font-weight: 600;
+}
+
+.unit-time {
+  font-size: 11px;
+  color: #999;
+  padding: 2px 6px;
+  background: #f5f5f5;
+  border-radius: 4px;
+}
+
+.mapped-badge {
+  padding: 2px 8px;
+  background: #4caf50;
+  color: white;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.unit-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+/* 附件 */
+.unit-attachments {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.attachment-icon {
+  font-size: 16px;
+  cursor: help;
+}
+
+.attachment-count {
+  font-size: 12px;
+  color: #666;
+}
+
+/* 承载内容 */
+.unit-carried {
+  padding-top: 8px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.carried-badge {
+  padding: 4px 10px;
+  background: #ff9800;
+  color: white;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* 映射区域 */
+.carrying-mappings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: white;
+  border-radius: 8px;
+  overflow-y: auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.mappings-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #999;
+  text-align: center;
+}
+
+.mappings-placeholder p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+/* 映射项 */
+.mapping-item {
+  padding: 12px;
+  background: #f9f9f9;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  position: relative;
+}
+
+.mapping-item.confirmed {
+  border-color: #4caf50;
+  background: #f1f8f1;
+}
+
+.mapping-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.mapping-strategy {
+  font-size: 16px;
+}
+
+.mapping-score {
+  padding: 2px 6px;
+  background: #e3f2fd;
+  color: #1976d2;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.mapping-status {
+  margin-left: auto;
+  font-size: 16px;
+}
+
+.mapping-details {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.mapping-from,
+.mapping-to {
+  font-size: 12px;
+  color: #666;
+}
+
+.mapping-arrow {
+  font-size: 18px;
+  color: #667eea;
+}
+
+.btn-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 8px;
+  background: #f44336;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-remove:hover {
+  background: #d32f2f;
+}
+
+/* 底部 */
+.carrying-footer {
+  padding: 16px 20px;
+  background: white;
+  border-top: 2px solid #e0e0e0;
+}
+
+.unmapped-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.unmapped-list h5 {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.unmapped-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unmapped-list li {
+  padding: 6px 10px;
+  margin-bottom: 4px;
+  background: #fff3e0;
+  border-left: 3px solid #ff9800;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #666;
+}
+
+/* 按钮 */
+.btn-primary,
+.btn-secondary {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+  background: white;
+  color: #667eea;
+  border: 2px solid #667eea;
+}
+
+.btn-secondary:hover {
+  background: #667eea;
+  color: white;
+}
+
+/* 滚动条 */
+.column-list::-webkit-scrollbar,
+.carrying-mappings::-webkit-scrollbar {
+  width: 8px;
+}
+
+.column-list::-webkit-scrollbar-track,
+.carrying-mappings::-webkit-scrollbar-track {
+  background: #f5f5f5;
+  border-radius: 4px;
+}
+
+.column-list::-webkit-scrollbar-thumb,
+.carrying-mappings::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.column-list::-webkit-scrollbar-thumb:hover,
+.carrying-mappings::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}

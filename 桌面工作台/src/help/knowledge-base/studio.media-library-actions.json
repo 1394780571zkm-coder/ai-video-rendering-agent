@@ -1,0 +1,49 @@
+{
+  "mode": "studio",
+  "id": "studio.media-library-actions",
+  "title": "资源条目操作",
+  "scope": "资源库指定素材或字体",
+  "source": "桌面工作台/src/edit-studio-library.js",
+  "controls": [
+    {
+      "key": "res-cat",
+      "label": "资源分类",
+      "purpose": "筛选音乐、图片、视频、字体等资源类别。"
+    },
+    {
+      "key": "res-tag",
+      "label": "资源标签筛选",
+      "purpose": "按选中的标签筛选素材列表。"
+    },
+    {
+      "key": "tag-edit",
+      "label": "给素材打标签",
+      "purpose": "打开指定资源的标签编辑。"
+    },
+    {
+      "key": "tag-toggle",
+      "label": "选择已有标签",
+      "purpose": "将指定标签加入或移出当前资源。"
+    },
+    {
+      "key": "audio-preview",
+      "label": "试听",
+      "purpose": "播放指定音乐或音频资源预览。"
+    },
+    {
+      "key": "res-add",
+      "label": "添加到播放头位置",
+      "purpose": "将指定素材添加到时间线播放头；字体资源会在播放头添加文字。"
+    },
+    {
+      "key": "res-reveal",
+      "label": "在文件夹中显示",
+      "purpose": "在资源管理器定位指定媒体文件。"
+    },
+    {
+      "key": "res-remove",
+      "label": "从资源库移到回收站",
+      "purpose": "删除选定资源库文件，和时间线删除片段是不同范围。"
+    }
+  ]
+}

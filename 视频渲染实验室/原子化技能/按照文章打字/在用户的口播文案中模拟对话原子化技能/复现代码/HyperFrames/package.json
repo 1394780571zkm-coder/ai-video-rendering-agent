@@ -1,0 +1,12 @@
+{
+  "name": "pixel-dialogue-concept-loop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx.cmd --yes hyperframes@0.7.71 preview",
+    "check": "npx.cmd --yes hyperframes@0.7.71 check --snapshots --samples 15 --at-transitions",
+    "snapshot": "npx.cmd --yes hyperframes@0.7.71 snapshot --frames 12",
+    "render:reference": "npx.cmd --yes hyperframes@0.7.71 render . --variables-file variables.generated.json --strict-variables --quality high --output \"outputs/双人对话气泡与名词循环_正式参考.mp4\" --skill general-video --no-browser-gpu --low-memory-mode --browser-timeout 180 --player-ready-timeout 120000",
+    "render": "npx.cmd --yes hyperframes@0.7.71 render"
+  }
+}

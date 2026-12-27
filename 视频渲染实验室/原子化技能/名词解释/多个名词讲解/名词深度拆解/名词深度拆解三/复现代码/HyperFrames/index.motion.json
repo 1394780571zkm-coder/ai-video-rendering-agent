@@ -1,0 +1,12 @@
+{
+  "duration": 66,
+  "maxStaticSec": 6.5,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#hero-art", "bySec": 1.2 },
+    { "kind": "appearsBy", "selector": "#report-panel", "bySec": 7.2 },
+    { "kind": "appearsBy", "selector": "#premise-banner", "bySec": 23.2 },
+    { "kind": "before", "a": "#hero-art", "b": "#report-panel" },
+    { "kind": "before", "a": "#report-panel", "b": "#premise-banner" },
+    { "kind": "keepsMoving", "withinSelector": "#noun-scene" }
+  ]
+}

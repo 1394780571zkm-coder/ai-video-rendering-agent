@@ -1,0 +1,7 @@
+{
+  "policy": "silent-no-audio-stream",
+  "tts": "forbidden",
+  "bgm": "forbidden",
+  "sfx": "forbidden",
+  "lines": []
+}

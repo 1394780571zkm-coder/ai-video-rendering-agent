@@ -1,0 +1,17 @@
+{
+  "introTitle": "数据解释",
+  "reportTitle": "2026年第一季度经营数据报告",
+  "periodLabel": "2026 Q1",
+  "keyData": "样本企业收入同比增长21.7%，归母净利润同比增长207%。",
+  "explanation": "利润增长远快于收入增长，说明本轮改善主要来自盈利结构，而不是简单扩张。",
+  "englishOriginal": "Revenue increased 21.7%, while net profit increased 207% year over year.",
+  "chineseTranslation": "收入增长21.7%，净利润增长207%。",
+  "insertedText": "利润增速远高于收入增速，真正变化的是盈利结构。",
+  "calloutValue": "207%",
+  "calloutCaption": "净利润同比增幅",
+  "illustrationTitle": "收入与利润增速对比",
+  "effectMode": "explain",
+  "cameraAngle": "right",
+  "showTitleIntro": 0,
+  "accentColor": "#00d997"
+}

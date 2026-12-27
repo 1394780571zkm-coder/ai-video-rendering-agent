@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, initial-scale=1.0" />
+    <title>以时间线介绍故事</title>
+    <style>
+      @font-face {
+        font-family: "TimelineSans";
+        src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+        font-weight: 100 900;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "TimelineDisplay";
+        src: url("assets/fonts/Geom-Black.ttf") format("truetype");
+        font-weight: 900;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "TimelineDisplay";
+        src: url("assets/fonts/Geom-Bold.ttf") format("truetype");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "TimelineDisplay";
+        src: url("assets/fonts/Geom-Regular.ttf") format("truetype");
+        font-weight: 400;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "TimelineMono";
+        src: url("assets/fonts/Consolas-Bold.ttf") format("truetype");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "TimelineMono";
+        src: url("assets/fonts/Consolas-Regular.ttf") format("truetype");
+        font-weight: 400;
+        font-display: block;
+      }
+    </style>
+    <link rel="stylesheet" href="assets/css/timeline-story.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three/three.module.min.js",
+          "three/addons/": "./assets/vendor/three/addons/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main
+      id="hf-stage"
+      class="timeline-stage"
+      data-stage
+      data-composition-id="timeline-story"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+      data-start="0"
+      data-duration="28"
+      data-track-index="0"
+      aria-label="以时间线介绍故事"
+    >
+      <div id="stage-3d" class="stage-3d">
+        <canvas id="gl-canvas" width="1920" height="1080"></canvas>
+      </div>
+      <div id="overlay-layer" class="overlay-layer" aria-hidden="true"></div>
+      <div id="date-pill-hud" class="date-pill-hud" aria-hidden="true"></div>
+    </main>
+
+    <script src="./assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+    <script src="./scene-data.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        var sceneCfg = window.TIMELINE_SCENE || {};
+        var dur = Number(sceneCfg.duration) > 0 ? Number(sceneCfg.duration) : 28;
+        var stage = document.getElementById("hf-stage");
+        if (stage) stage.setAttribute("data-duration", String(dur));
+        var clock = { t: 0 };
+        var master = gsap.timeline({ paused: true });
+        master.to(
+          clock,
+          {
+            t: dur,
+            duration: dur,
+            ease: "none",
+            onUpdate: function () {
+              if (typeof window.__renderTimelineAt === "function") {
+                window.__renderTimelineAt(clock.t);
+              }
+            },
+          },
+          0
+        );
+        window.__timelines["timeline-story"] = master;
+      })();
+    </script>
+    <script type="module" src="./assets/js/timeline-engine.js"></script>
+  </body>
+</html>

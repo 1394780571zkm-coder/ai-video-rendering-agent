@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>全新优化智能体</title>
+  <link rel="icon" type="image/svg+xml" href="/editor/assets/favicon.svg?v=2">
+  <link rel="stylesheet" href="/editor/assets/styles.css?v=cut-padding-1">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">LOCAL AI VIDEO EDITOR</p>
+      <h1>上传视频，开始剪辑</h1>
+      <p class="lead">导入口播视频，本机会自动完成识别、对齐和初剪；完成后仍可在时间线上逐段精修。</p>
+      <div id="integratedOutputControls" class="integrated-output-controls" hidden>
+        <span id="integratedOutputPath">尚未设置成片输出位置</span>
+        <button id="integratedChooseOutput" type="button">成片输出位置</button>
+        <button id="integratedOpenOutput" type="button">打开输出文件夹</button>
+      </div>
+    </header>
+
+    <section class="panel input-panel">
+      <div id="uploadMode" class="mode-panel">
+        <div class="file-card" id="videoFileCard">
+          <span class="file-copy"><strong>选择视频或音频</strong><small id="videoFileName">支持 MP4、MOV、MKV、AVI、WEBM、M4V、MP3、WAV、M4A</small></span>
+          <button class="pick" id="pickVideoButton" type="button">选择文件</button>
+          <input id="videoFile" type="file" accept="video/*,audio/*,.mkv,.m4v">
+        </div>
+
+        <div class="script-block">
+          <div class="step-title"><div><strong>正确口播原稿（可选）</strong></div></div>
+          <div class="compact-file"><span id="scriptFileName">选择 .txt 或 .md 原稿</span><button id="pickScriptButton" type="button">上传原稿</button><input id="scriptFile" type="file" accept=".txt,.md,text/plain,text/markdown"></div>
+          <div class="or"><span>或者</span></div>
+          <textarea id="scriptText" rows="7" placeholder="可选：把正确的完整口播原文粘贴到这里……"></textarea>
+        </div>
+      </div>
+
+      <fieldset class="cut-padding-settings" aria-describedby="cutPaddingHint">
+        <legend>剪点两侧保留</legend>
+        <p id="cutPaddingHint">默认两侧各向外保留 20 毫秒。空间不足时会在相邻字音、片段或原片边界处限位；设为 0 毫秒则沿用静音低点。</p>
+        <div class="cut-padding-fields">
+          <label for="cutStartPaddingMs">片头向前保留 <span><input id="cutStartPaddingMs" type="number" min="0" max="60000" step="1" value="20" inputmode="numeric"> 毫秒</span></label>
+          <label for="cutEndPaddingMs">片尾向后保留 <span><input id="cutEndPaddingMs" type="number" min="0" max="60000" step="1" value="20" inputmode="numeric"> 毫秒</span></label>
+        </div>
+        <div class="cut-padding-presets" aria-label="同时设置片头和片尾保留量">
+          <span>两侧一起设为</span>
+          <button type="button" data-cut-padding-ms="0">0 毫秒</button>
+          <button type="button" data-cut-padding-ms="10">10 毫秒</button>
+          <button type="button" data-cut-padding-ms="20">20 毫秒</button>
+          <button type="button" data-cut-padding-ms="50">50 毫秒</button>
+          <button type="button" data-cut-padding-ms="100">100 毫秒</button>
+          <button type="button" data-cut-padding-ms="200">200 毫秒</button>
+        </div>
+        <small>只向外延长；遇到其他字音、相邻片段或原片首尾会自动限位，不会向内裁掉已保留内容。自动记住设置，从下次开始剪辑时生效。</small>
+      </fieldset>
+
+      <details class="advanced">
+        <summary>高级设置</summary>
+        <label>本地 FunASR 模型目录<input id="modelRoot" placeholder="自动使用父目录 models\funasr"></label>
+      </details>
+
+      <div class="actions primary-actions">
+        <button id="start" class="start-button" type="button"><span>开始剪辑</span><i>→</i></button>
+        <span class="privacy">视频和音频始终留在本机；无稿模式仅把 FunASR 文字发送给 Codex</span>
+      </div>
+    </section>
+
+    <section class="panel status-panel">
+      <div class="status-row"><span id="jobActivity" role="status">选择素材后即可开始</span><span id="jobPercent"></span></div>
+      <div class="progress-actions">
+        <div id="progressTrack" class="track" role="progressbar" aria-label="剪辑进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div>
+        <button id="cancelJob" class="cancel-button" type="button" hidden>停止剪辑</button>
+      </div>
+      <pre id="error" hidden></pre>
+      <p id="exportStatus" class="timeline-message" role="status"></p>
+      <button id="retryJob" class="secondary-button" type="button" hidden>继续上次任务</button>
+    </section>
+
+    <section id="manuscriptReview" class="manuscript-review" aria-labelledby="manuscriptReviewTitle" hidden>
+      <div class="manuscript-review-heading">
+        <div>
+          <p class="eyebrow">AI MANUSCRIPT REVIEW</p>
+          <h2 id="manuscriptReviewTitle">确认无稿智能体筛出的正确文稿</h2>
+          <p>两个智能体已经完成逐字选稿和独立完整性复审。你看到的是 Markdown 阅读效果；每个原字内部仍保留 FunASR 字符 ID 和时间戳。</p>
+        </div>
+        <span id="manuscriptRevision" class="revision-badge">版本 0</span>
+      </div>
+
+      <div class="manuscript-review-grid">
+        <div class="manuscript-paper-shell">
+          <div class="manuscript-find-row">
+            <input id="manuscriptFind" type="search" placeholder="查找文稿中的文字">
+            <span id="manuscriptSelectionHint">划取文字标记为灰白色删除线；再次划取即可恢复正常</span>
+          </div>
+          <article id="manuscriptDocument" class="manuscript-document" tabindex="0" aria-label="可逐字审阅的 Markdown 文稿"></article>
+          <p id="manuscriptMessage" class="manuscript-message" role="status"></p>
+        </div>
+
+        <aside class="manuscript-inspector">
+          <div class="manuscript-review-status">
+            <strong id="manuscriptAuditStatus">独立复审已完成</strong>
+            <span id="manuscriptAuditSummary"></span>
+          </div>
+          <video id="manuscriptSourcePreview" controls preload="metadata"></video>
+          <button id="manuscriptPreviewSelection" class="secondary-button" type="button">试听所选原字</button>
+          <dl class="manuscript-stats">
+            <div><dt>原始识别字数</dt><dd id="manuscriptTotalCount">0</dd></div>
+            <div><dt>当前保留</dt><dd id="manuscriptKeptCount">0</dd></div>
+            <div><dt>当前删除</dt><dd id="manuscriptDeletedCount">0</dd></div>
+          </dl>
+          <p class="manuscript-rule">灰白色并带横线的文字将在成片中删除；再次划取即可恢复正常亮度并去掉横线。Ctrl+Z / Ctrl+X 可撤销或重做。</p>
+          <button id="approveManuscript" class="start-button" type="button">确认文稿，继续剪辑 <i>→</i></button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="result-shell" id="result" hidden>
+      <section id="timelineEditor" class="timeline-editor" aria-labelledby="timelineTitle" hidden>
+        <div class="timeline-heading">
+          <h3 id="timelineTitle">人工精修时间线</h3>
+          <div class="timeline-heading-actions">
+            <a id="downloadGeneratedScript" class="secondary-button generated-script-link" hidden>查看自动原稿</a>
+            <button id="toggleComparison" class="secondary-button" type="button" aria-pressed="false">开启左右对照</button>
+            <span id="timelineRevision" class="revision-badge">版本 0</span>
+          </div>
+        </div>
+
+        <div class="timeline-toolbar">
+          <div class="timeline-history-actions">
+            <button id="timelineUndo" type="button" title="Ctrl+Z" disabled>撤销</button>
+            <button id="timelineRedo" type="button" title="Ctrl+Shift+Z / Ctrl+X" disabled>重做</button>
+          </div>
+        </div>
+
+        <div id="timelinePreviewGrid" class="timeline-preview-grid">
+          <div id="originalComparisonPane" class="original-comparison-pane" hidden>
+            <span class="comparison-label">原视频</span>
+            <video id="player" controls preload="none"></video>
+          </div>
+          <div class="preview-shell">
+            <video id="timelinePreview" class="timeline-media active" controls preload="auto"></video>
+            <video id="timelinePreviewBuffer" class="timeline-media" preload="auto" aria-hidden="true" tabindex="-1"></video>
+            <video id="instantUnitPreview" preload="auto" hidden aria-hidden="true"></video>
+            <span id="timelinePreviewLabel">当前连续成片正在提前载入</span>
+            <span id="timelinePreviewBusy" class="source-preview-busy" role="status" hidden></span>
+          </div>
+        </div>
+
+        <div class="timeline-transport">
+          <button id="timelinePlayToggle" class="secondary-button" type="button" aria-label="播放时间线">▶ 播放主轨</button>
+          <button id="timelineMute" class="secondary-button" type="button" aria-label="静音预览">🔊 声音</button>
+          <button id="timelineFullscreen" class="secondary-button" type="button">全屏</button>
+          <output id="timelineClock" aria-live="off">00:00.000 / 00:00.000</output>
+        </div>
+        <div id="timelineScroll" class="timeline-scroll" tabindex="0" aria-label="可编辑视频时间线">
+          <div id="timelineCanvas" class="timeline-canvas">
+            <div id="timelineUnits" class="timeline-units"></div>
+            <div id="timelinePlayhead" class="timeline-playhead" role="slider" aria-label="成片播放位置" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" tabindex="0">
+              <span class="timeline-playhead-handle" aria-hidden="true"></span>
+              <span id="timelinePlayheadLabel" class="timeline-playhead-label">00:00.000</span>
+            </div>
+          </div>
+        </div>
+        <p id="timelineMessage" class="timeline-message" role="status"></p>
+        <p id="cutPaddingResult" class="timeline-message" hidden></p>
+        <div class="timeline-recovery-actions">
+          <button id="retryTimeline" class="secondary-button" type="button" hidden>重新加载时间线</button>
+          <a id="downloadCompletedVideo" class="secondary-button" hidden>下载已完成成片</a>
+        </div>
+
+        <details class="shortcut-help">
+          <summary>键盘快捷操作</summary>
+          <div class="shortcut-grid">
+            <span><kbd>←</kbd><kbd>→</kbd> 选择前后单元</span>
+            <span><kbd>[</kbd><kbd>]</kbd> 选择左/右边界</span>
+            <span><kbd>+</kbd><kbd>-</kbd> 延长/缩短所选边界</span>
+            <span><kbd>Alt</kbd> + <kbd>+</kbd>/<kbd>-</kbd> 使用 10 倍步长</span>
+            <span><kbd>Space</kbd> 连续播放/暂停整条时间线</span>
+            <span><kbd>Enter</kbd> 即时播放当前单元（1秒预载，无需渲染）</span>
+            <span><kbd>Delete</kbd> 删除当前单元，后续单元自动前移</span>
+            <span><kbd>Ctrl</kbd> + <kbd>Z</kbd> 整组撤销当前单元的全部变化</span>
+            <span><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> 整组重做一个单元</span>
+          </div>
+        </details>
+
+        <div class="timeline-actions">
+          <button id="downloadFinal" class="start-button" type="button">下载最终成片 <i>→</i></button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <dialog id="exportCleanupDialog" class="export-cleanup-dialog" aria-labelledby="exportCleanupTitle">
+    <h2 id="exportCleanupTitle">成片已保存，清理本次剪辑？</h2>
+    <p id="exportCleanupPath"></p>
+    <p>清理会永久删除软件里的原片副本、时间线、预览和任务记录。刚保存的成片和你从其他文件夹导入的原文件会保留。</p>
+    <p id="exportCleanupStatus" class="timeline-message" role="status"></p>
+    <form method="dialog">
+      <button class="secondary-button" value="keep" autofocus>保留剪辑记录</button>
+      <button class="secondary-button danger-outline" value="clean">清理本次剪辑</button>
+    </form>
+  </dialog>
+  <div id="timelineAdjustPopover" class="timeline-adjust-popover" role="dialog" aria-label="选择时间线调整量" hidden>
+    <strong id="timelineAdjustTitle">选择调整量</strong>
+    <div class="timeline-adjust-presets" aria-label="常用毫秒数">
+      <button type="button" data-adjust-ms="20">20ms</button>
+      <button type="button" data-adjust-ms="50">50ms</button>
+      <button type="button" data-adjust-ms="100">100ms</button>
+      <button type="button" data-adjust-ms="500">500ms</button>
+    </div>
+    <form id="timelineCustomAdjust" class="timeline-custom-adjust">
+      <label for="timelineCustomMs">自定义</label>
+      <input id="timelineCustomMs" type="number" min="1" max="60000" step="1" value="20" inputmode="numeric">
+      <span>ms</span>
+      <button type="submit">确定</button>
+    </form>
+    <small id="timelineAdjustAvailable"></small>
+  </div>
+  <script src="/editor/assets/source-timeline-player.js?v=desktop-shell-18-source-preview"></script>
+  <script src="/editor/assets/app.js?v=export-cleanup-2"></script>
+  <script src="/editor/assets/workbench.js"></script>
+</body>
+</html>

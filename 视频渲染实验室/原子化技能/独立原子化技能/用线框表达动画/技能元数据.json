@@ -1,0 +1,22 @@
+{
+  "name": "用线框表达动画",
+  "category": "独立原子化技能",
+  "version": "2.0.0",
+  "role": "atomic-style-engine",
+  "systemDefault": false,
+  "licenseStatus": "distilled-original",
+  "licenseLabel": "工作台原创泛化引擎（双材质万物线框）",
+  "commercialUse": true,
+  "aspectRatios": ["16:9", "9:16"],
+  "defaultResolution": "1280x720",
+  "masterResolution": "1920x1080",
+  "engine": "python-opencv-pillow-ffmpeg",
+  "sourceReference": "差评君总数据库/videos/44_在暗色环形空间中用节点与倾斜百分比滑块展示比例变化.mp4 (仅用于学习蒸馏，未直接分发原片)",
+  "coreCapabilities": [
+    "Material A: 任意凹/曲线/SVG路径的 2.5D -16.6° 发光半透明玻璃线框体 + 精确液面/水平/径向/纯满充渲染 + 双层加法高斯泛光",
+    "Material B: 任意物体的建筑钢笔排线暗灰线框体（自动左上光源月牙排线暗部 + 自动地面椭圆排线投影 + 可选2笔画拟人眼）",
+    "完整 SVG path (M/L/H/V/C/S/Q/T/Z) 解析器 + 25 种跨领域内置原型对象（植物/航天/硬件/医疗/财经/人物）",
+    "关系语法：单环/同心轨道环/双交叉维恩环 + trim-path 脉冲传导连线 + 轨道公转 + 多主角联动对比",
+    "严格符合《原子化技能正式成片硬规则》：纯色非渐变微噪暗底、零水印、零字幕、无未授权音轨、protected zone 自动防遮挡"
+  ]
+}

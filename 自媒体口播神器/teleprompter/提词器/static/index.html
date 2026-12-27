@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>独立提示词念稿器</title>
+    <link rel="stylesheet" href="/teleprompter/static/styles.css?v=teleprompter-20261221-17" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">提</div>
+          <div>
+            <strong>独立提示词念稿器</strong>
+            <span>本机独立运行 · 实时语音跟随念稿</span>
+          </div>
+        </div>
+
+        <div class="engine-state">
+          <i id="engineDot"></i>
+          <span id="engineStatus">正在检查本地语音服务</span>
+        </div>
+
+      </header>
+
+      <main>
+        <div id="serviceConnectionNotice" class="service-connection-notice hidden">
+          <span role="status">本地提词器响应中断，正在自动重连。文稿可继续编辑。</span>
+          <button id="retryServiceConnection" class="button button-muted button-small" type="button">立即重试</button>
+        </div>
+        <section id="voiceFollowPanel" class="panel voice-follow-panel">
+          <div class="voice-setup">
+            <div class="voice-panel-title">
+              <div>
+                <span class="eyebrow">提词方式</span>
+                <h2>念到哪里，文稿就跟到哪里</h2>
+              </div>
+              <div class="voice-panel-status">
+                <div class="prompt-mode-switch" aria-label="提词方式">
+                  <button id="voiceModeButton" class="active" type="button">语音跟随</button>
+                  <button id="constantModeButton" type="button">匀速滚动</button>
+                </div>
+                <span id="voiceServiceState" class="voice-service-state">
+                  正在检查语音跟随服务
+                </span>
+              </div>
+            </div>
+
+            <div class="microphone-row">
+              <label>
+                <span>录制麦克风</span>
+                <select id="teleprompterMicrophone">
+                  <option value="">正在读取麦克风</option>
+                </select>
+              </label>
+              <button id="refreshMicrophones" class="button button-muted button-small" type="button">
+                刷新麦克风
+              </button>
+              <label class="compact-check">
+                <input id="teleprompterUseGpu" type="checkbox" checked />
+                <span title="先用 CPU 开始识别，显卡就绪后自动加速。显存不足时继续使用 CPU。">使用显卡加速</span>
+              </label>
+            </div>
+
+            <label class="range-setting threshold-setting">
+              <span>语音匹配字数 <output id="teleprompterThresholdValue">匹配到 4 个字就锁定</output></span>
+              <input id="teleprompterThreshold" type="range" min="1" max="10" step="1" value="4" />
+              <div class="range-scale"><span>1 字 · 更灵敏</span><span>10 字 · 更稳妥</span></div>
+              <small>默认 4 字；先匹配当前行和下一行，找不到才检查透明窗内的其他可见行，绝不会跳到窗外段落。</small>
+            </label>
+
+            <div class="voice-action-row">
+              <button id="startVoiceFollow" class="button button-primary" type="button">开始语音跟随</button>
+              <button id="stopVoiceFollow" class="button button-muted" type="button" disabled>停止</button>
+              <button id="previousPromptLine" class="button button-muted button-small" type="button">上一行</button>
+              <button id="nextPromptLine" class="button button-muted button-small" type="button">下一行</button>
+            </div>
+          </div>
+
+          <div class="voice-monitor">
+            <div class="voice-monitor-grid">
+              <div>
+                <span>最近识别</span>
+                <strong id="voiceRecognizedText">还没有开始识别</strong>
+              </div>
+              <div>
+                <span>本行朗读进度</span>
+                <strong id="voiceLineProgress">等待本行语音</strong>
+                <small id="voiceLineAlignment">尚未建立本行配对</small>
+              </div>
+              <div>
+                <span>当前位置</span>
+                <strong id="voiceCurrentLine">第 0 行 / 共 0 行</strong>
+              </div>
+            </div>
+            <div class="voice-level-head">
+              <span>麦克风声音</span>
+              <i id="voiceLevelText">等待声音</i>
+            </div>
+            <div id="voiceSpectrum" class="voice-spectrum" aria-label="实时麦克风声音强度"></div>
+            <p id="voiceFollowMessage">选择麦克风后即可开始；文稿和语音只在本机处理。</p>
+          </div>
+        </section>
+
+        <div class="teleprompter-grid">
+          <section class="panel teleprompter-editor-panel">
+            <div class="panel-head compact">
+              <div>
+                <span class="eyebrow">提词文稿</span>
+                <h2>直接编辑提词内容</h2>
+              </div>
+              <div class="document-actions">
+                <span id="teleprompterTextCount">0 字</span>
+                <button id="selectSource" class="button button-primary" type="button">打开原文（建副本）</button>
+                <button id="saveNow" class="button button-muted" type="button">立即保存</button>
+              </div>
+            </div>
+            <textarea id="teleprompterText" placeholder="输入提词内容，或点击打开原文导入 .txt / .md 文件。"></textarea>
+            <p class="shared-script-note">
+              打开外部原文后，第一次修改会在原文件同目录创建“副本”；自动保存只写副本，原文件不会被覆盖。
+            </p>
+            <div class="reading-legend"><span class="camera">橙字 · 真人出镜</span><span>白字 · 视频 / 动画画面</span><span class="spoken">黄字 · 当前念到</span></div>
+          </section>
+
+          <section class="panel teleprompter-settings-panel">
+            <div class="teleprompter-settings">
+              <div class="settings-title">
+                <strong>显示设置</strong>
+                <span id="nativeOverlayState" class="native-overlay-state">点击开始语音跟随后显示透明置顶窗</span>
+              </div>
+
+              <div id="constantPlaybackActions" class="prompt-playback-actions hidden">
+                <button id="teleprompterPlayPause" class="button button-primary" type="button">开始滚动</button>
+                <button id="teleprompterReset" class="button button-muted" type="button">回到开头</button>
+              </div>
+
+              <label class="range-setting">
+                <span>滚动速度 <output id="teleprompterSpeedValue">42 像素/秒</output></span>
+                <input id="teleprompterSpeed" type="range" min="10" max="120" step="2" value="42" />
+              </label>
+              <label class="range-setting">
+                <span>文字大小 <output id="teleprompterFontSizeValue">54</output></span>
+                <input id="teleprompterFontSize" type="range" min="28" max="96" step="2" value="54" />
+              </label>
+              <label class="range-setting">
+                <span>行距 <output id="teleprompterLineHeightValue">1.65 倍</output></span>
+                <input id="teleprompterLineHeight" type="range" min="1.2" max="2.4" step="0.05" value="1.65" />
+              </label>
+              <label class="range-setting">
+                <span>每行字数 <output id="teleprompterLineCharsValue">10 字</output></span>
+                <input id="teleprompterLineChars" type="range" min="6" max="30" step="1" value="10" />
+              </label>
+              <label class="range-setting">
+                <span>窗口大小 <output id="teleprompterOverlayScaleValue">100%（920 × 720）</output></span>
+                <input id="teleprompterOverlayScale" type="range" min="0.6" max="1.8" step="0.05" value="1" />
+              </label>
+              <label class="range-setting">
+                <span>黄色朗读行位置 <output id="teleprompterFocusPositionValue">居中（50%）</output></span>
+                <input id="teleprompterFocusPosition" type="range" min="20" max="80" step="5" value="50" />
+              </label>
+
+              <div class="switch-settings single">
+                <label class="switch-row">
+                  <input id="teleprompterMirror" type="checkbox" />
+                  <span><strong>镜像文字</strong><small>配合提词器反射镜使用</small></span>
+                </label>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="teleprompter-runtime" aria-hidden="true">
+          <span id="teleprompterPlaybackState">等待语音跟随</span>
+          <div id="teleprompterViewport"><div id="teleprompterContent"></div></div>
+        </div>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/teleprompter/static/prompt_motion.js?v=teleprompter-20261221-17"></script>
+    <script src="/teleprompter/static/voice_progress.js?v=teleprompter-20261221-17"></script>
+    <script src="/teleprompter/static/app.js?v=teleprompter-20261221-17"></script>
+  </body>
+</html>

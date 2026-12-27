@@ -1,0 +1,16 @@
+{
+  "name": "type-narration-camera-cuts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:content": "node scripts/build-content.mjs",
+    "check:template": "node scripts/check-template-connection.mjs",
+    "dev": "npx --yes hyperframes@0.7.88 preview",
+    "check": "npm run check:template && npx --yes hyperframes@0.7.88 check",
+    "snapshot": "npx --yes hyperframes@0.7.88 snapshot --frames 12",
+    "keyframes": "npx --yes hyperframes@0.7.88 keyframes . --json",
+    "render": "npx --yes hyperframes@0.7.88 render",
+    "render:high": "npx --yes hyperframes@0.7.88 render --quality high --output renders/按照用户口播文案打字_成片.mp4",
+    "publish": "npx --yes hyperframes@0.7.88 publish"
+  }
+}

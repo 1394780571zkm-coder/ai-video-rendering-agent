@@ -1,0 +1,10 @@
+{
+  "name": "curie-deep-reasoning-chain",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.7.64 preview --port 3012",
+    "check": "npx --yes hyperframes@0.7.64 check",
+    "render": "npx --yes hyperframes@0.7.64 render --quality high --output outputs/curie-deep-reasoning.mp4"
+  }
+}

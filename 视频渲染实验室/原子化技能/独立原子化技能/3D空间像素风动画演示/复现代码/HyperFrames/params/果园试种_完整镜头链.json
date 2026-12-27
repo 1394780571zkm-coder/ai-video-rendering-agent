@@ -1,0 +1,11 @@
+{
+  "text": "像素果树从一粒粒光点长出来，一枚试种牌落在树旁。冰雹从右侧撞散枝叶，橙色碎片重新聚成一颗苹果。苹果弹到发光的检测台上。48块试种地从检测台向四周铺开。试种记录从地面翻起，加速叠成一座纸柱。",
+  "palette": "amber",
+  "shots": [
+    { "source": "像素果树从一粒粒光点长出来，一枚试种牌落在树旁。", "action": "reveal", "subject": "tree", "secondary": "token", "duration": 5.2 },
+    { "source": "冰雹从右侧撞散枝叶，橙色碎片重新聚成一颗苹果。", "action": "impact", "subject": "tree", "secondary": "beacon", "result": "apple", "duration": 4.4 },
+    { "source": "苹果弹到发光的检测台上。", "action": "fly", "subject": "apple", "duration": 1.65 },
+    { "source": "48块试种地从检测台向四周铺开。", "action": "field", "subject": "apple", "surface": "tiles", "count": 48, "label": "48 块试种地", "duration": 3.8 },
+    { "source": "试种记录从地面翻起，加速叠成一座纸柱。", "action": "stack", "subject": "apple", "duration": 3.45 }
+  ]
+}

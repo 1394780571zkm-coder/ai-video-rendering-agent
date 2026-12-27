@@ -1,0 +1,4 @@
+interface:
+  display_name: "名词深度拆解四"
+  short_description: "将商业种苗文稿制作成斜面图谱、主体落地轻弹与比较板推近动画"
+  default_prompt: "使用 $noun-deep-deconstruction-four 将输入文稿做成固定斜面图谱动画，先准备三阶段位图素材并提供关键帧预览，获批后再渲染。"

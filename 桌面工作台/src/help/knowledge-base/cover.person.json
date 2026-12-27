@@ -1,0 +1,29 @@
+{
+  "mode": "cover",
+  "id": "cover.person",
+  "title": "本人照片",
+  "scope": "真人封面使用的用户本人资料",
+  "source": "桌面工作台/cover-workspace/src/public/index.html",
+  "controls": [
+    {
+      "key": "openUserPersonBtn",
+      "label": "本人照片",
+      "purpose": "打开本人照片管理。"
+    },
+    {
+      "key": "userPersonInput",
+      "label": "上传本人照片",
+      "purpose": "选择本人参考照片。"
+    },
+    {
+      "key": "generateUserPersonBtn",
+      "label": "生成高清照片",
+      "purpose": "使用所提供的本人照片生成高清人物参考图。"
+    },
+    {
+      "key": "closeUserPersonBtn",
+      "label": "关闭本人照片窗口",
+      "purpose": "返回封面创作界面。"
+    }
+  ]
+}

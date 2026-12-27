@@ -1,0 +1,69 @@
+{
+  "mode": "writer",
+  "id": "writer.outline",
+  "title": "大纲",
+  "scope": "当前文稿项目大纲",
+  "source": "文稿编辑器/src/index.html",
+  "controls": [
+    {
+      "key": "openOutlineButton",
+      "label": "打开大纲",
+      "purpose": "打开当前项目大纲编辑窗口。"
+    },
+    {
+      "key": "outlineTextTab",
+      "label": "纯文本",
+      "purpose": "切换纯文本大纲。"
+    },
+    {
+      "key": "outlineCanvasTab",
+      "label": "画布",
+      "purpose": "切换卡片式大纲。"
+    },
+    {
+      "key": "outlineText",
+      "label": "大纲纯文本",
+      "purpose": "编辑大纲内容。"
+    },
+    {
+      "key": "outlineAddNode",
+      "label": "添加卡片",
+      "purpose": "新增大纲节点。"
+    },
+    {
+      "key": "outlineFirstNode",
+      "label": "第一张卡片",
+      "purpose": "在空大纲建立首个节点。"
+    },
+    {
+      "key": "outlineArrange",
+      "label": "整理排列",
+      "purpose": "重新整理大纲卡片布局。"
+    },
+    {
+      "key": "outlineUndo",
+      "label": "撤销大纲操作",
+      "purpose": "恢复上一步大纲编辑。"
+    },
+    {
+      "key": "outlineRedo",
+      "label": "重做大纲操作",
+      "purpose": "恢复撤销的大纲编辑。"
+    },
+    {
+      "key": "outlineSaveButton",
+      "label": "保存大纲",
+      "purpose": "保存当前项目大纲。"
+    },
+    {
+      "key": "outlineInsertButton",
+      "label": "追加到正文",
+      "purpose": "将大纲内容添加到文稿正文。"
+    },
+    {
+      "key": "closeOutlineButton",
+      "label": "关闭大纲",
+      "purpose": "关闭大纲窗口。"
+    }
+  ]
+}

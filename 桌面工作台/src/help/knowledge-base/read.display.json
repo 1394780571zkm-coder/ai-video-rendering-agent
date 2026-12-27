@@ -1,0 +1,59 @@
+{
+  "mode": "read",
+  "id": "read.display",
+  "title": "匀速播放与浮窗设置",
+  "scope": "当前提词会话和浮窗",
+  "source": "自媒体口播神器/teleprompter/提词器/static/index.html",
+  "controls": [
+    {
+      "key": "constantModeButton",
+      "label": "匀速滚动",
+      "purpose": "将提词设为按时间自动滚动。"
+    },
+    {
+      "key": "teleprompterPlayPause",
+      "label": "开始或暂停滚动",
+      "purpose": "控制匀速滚动播放。"
+    },
+    {
+      "key": "teleprompterReset",
+      "label": "回到开头",
+      "purpose": "将提词恢复到正文起点。"
+    },
+    {
+      "key": "teleprompterSpeed",
+      "label": "滚动速度",
+      "purpose": "调整匀速模式每秒滚动速度。"
+    },
+    {
+      "key": "teleprompterFontSize",
+      "label": "文字大小",
+      "purpose": "更改提词显示字号。"
+    },
+    {
+      "key": "teleprompterLineHeight",
+      "label": "行距",
+      "purpose": "更改显示行距。"
+    },
+    {
+      "key": "teleprompterLineChars",
+      "label": "每行字数",
+      "purpose": "调整每行容纳字符数量。"
+    },
+    {
+      "key": "teleprompterOverlayScale",
+      "label": "窗口大小",
+      "purpose": "调整提词浮窗尺寸。"
+    },
+    {
+      "key": "teleprompterFocusPosition",
+      "label": "黄色朗读行位置",
+      "purpose": "调整当前朗读行在浮窗中的垂直位置。"
+    },
+    {
+      "key": "teleprompterMirror",
+      "label": "镜像",
+      "purpose": "翻转提词显示方向，适用于反射式提词器。"
+    }
+  ]
+}

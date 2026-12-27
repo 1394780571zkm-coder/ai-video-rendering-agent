@@ -1,0 +1,109 @@
+{
+  "schema": "editorial-paper-motion-presets.v3.2",
+  "description": "本原子化技能的物理纸媒材质、原创书签、特种夹页、顶置柔光箱打光与 6-DOF 虚拟 3D 运镜默认工艺基线。仅作高质量起点与光学参考，不限制未来智能体按新题材原创配色、扩展新装帧结构或设计全新同风格表现形式。",
+  "generalizationPolicy": "只锁工艺质量底线（有机纸纹/聚焦暗角/居中高亮/真实配图/3D纵深），严禁诱导复刻往期示范片内容；鼓励按题材新增纸色、高亮色盘、装帧形态与运镜轨迹。",
+  "paperMaterials": {
+    "editorial_white": {
+      "baseRgb": [246, 246, 243],
+      "layers": "96px 纤维云斑 + 24px 纸浆肌理 + 5px 细齿纹 + 高频印刷颗粒 + 微量木浆斑点",
+      "usage": "官方文档、产品规格书、新闻报纸、学术期刊、财经报告、GitHub README"
+    },
+    "grid_manuscript": {
+      "baseRgb": [246, 246, 244],
+      "gridStepPx": 44,
+      "gridAlpha": 0.24,
+      "usage": "3D 斜置长文博客（带极淡工程方格暗纹与横向纤维丝）"
+    },
+    "warm_cotton": {
+      "baseRgb": [241, 236, 225],
+      "gridStepPx": 56,
+      "usage": "暖棉复古图文混排页（配柔杏奶油琥珀高亮 #f4d1a0）"
+    },
+    "speckled_kraft": {
+      "warmStoneShades": [[182, 176, 166], [156, 150, 141], [132, 127, 119]],
+      "usage": "原创再生斑点暖砂灰牛皮硬纸板书签（含 1-3px 有机深浅木浆斑点与切口亮边）"
+    },
+    "accent_liner": {
+      "palettes": {
+        "terracotta": "#c64e30",
+        "forest": "#1a7256",
+        "ochre": "#cc8e22",
+        "indigo": "#345292",
+        "vermilion": "#c0362a",
+        "cobalt": "#2e4ec2"
+      },
+      "defaultAngleDeg": 1.9,
+      "usage": "夹在牛皮书签与白纸间的高饱和特种染色夹页纸，同时透过真实 Alpha 镂空装订孔显色"
+    }
+  },
+  "originalFolderTabStyles": {
+    "chamfer_ledger": {
+      "isDefault": true,
+      "geometry": "45° 硬朗建筑斜切角模切耳廓（绝不抄袭原片 S 型弧肩）",
+      "elements": "外缘 6px 主题色窄边条 + 圆角胶囊编号 + 动态竖排 2-4 字中文题材短签 + 底部微型条形码刻线"
+    },
+    "notch_minimal": {
+      "geometry": "平直矩形抽屉卡 + 侧边半圆拇指凹槽",
+      "elements": "3 点状态矩阵 + 等宽编号 + 细横线（适合冷静学术/法律/白皮书）"
+    },
+    "ribbon_top": {
+      "geometry": "顶部横向梯形阶梯档案卡（彻底打破仅放左侧的定势，尤其适合 9:16 竖屏）",
+      "elements": "顶部 5px 主题色激活条 + 横排编号与中文短签"
+    }
+  },
+  "binderHoleStyles": {
+    "double": "默认原创双孔活页 Alpha 镂空（含左上月牙孔壁内影）",
+    "triple": "标准三孔活页镂空",
+    "none": "无孔洁净纸页"
+  },
+  "highlightColors": {
+    "mint": "#12f094",
+    "soft_mint": "#22ec9a",
+    "amber": "#f4d1a0",
+    "violet": "#4868e0",
+    "verdict": "#4ecc7a",
+    "alignmentRule": "强制 line_ink_metrics 实测 textbbox 真实字形墨水中线上下对称居中 + 1.15px 柔边羽化 + 乘性混合"
+  },
+  "studioLighting": {
+    "type": "overhead_softbox_spotlight_plus_lens_vignette",
+    "centerBoost": 1.03,
+    "dirShade": 0.05,
+    "vignetteStrengthLight": 0.22,
+    "vignetteStrengthTilted": 0.30,
+    "draftingDeskGridStepPx": 92,
+    "draftingDeskCrosshair": true,
+    "draftingDeskVerticalType": "通用题材词（ARCHIVE/DOSSIER/REPORT/VOL.26/FIELDLOG/MARKETS），严禁抄袭任何第三方品牌水印"
+  },
+  "camera3DPresets": {
+    "flat_to_oblique_dive": {
+      "description": "先平视建立全局与书签层次，再俯冲切入 3D 斜角微距掠读正文 + 动态浅景深",
+      "example": [
+        {"t": 0.0, "zoom": 1.00, "cx": 0.50, "cy": 0.50, "pitch": 0.0, "yaw": 0.0, "roll": 0.0, "dof": 0.0},
+        {"t": 2.0, "zoom": 1.00, "cx": 0.50, "cy": 0.50, "pitch": 0.0, "yaw": 0.0, "roll": 0.0, "dof": 0.0},
+        {"t": 3.0, "zoom": 1.44, "cx": 0.52, "cy": 0.49, "pitch": 20.0, "yaw": -13.0, "roll": -4.2, "dof": 3.6, "ease": "in_out_cubic"},
+        {"t": 5.5, "zoom": 1.46, "cx": 0.53, "cy": 0.61, "pitch": 17.0, "yaw": 7.0, "roll": 1.8, "dof": 3.4, "ease": "in_out_cubic"}
+      ]
+    },
+    "param_side_tilt_lock": {
+      "description": "规格书全景建立后急速推焦并侧仰 3D 切角锁定参数与反色译条",
+      "example": [
+        {"t": 0.0, "zoom": 1.00, "cx": 0.50, "cy": 0.50, "pitch": 0.0, "yaw": 0.0, "roll": 0.0, "dof": 0.0},
+        {"t": 1.7, "zoom": 1.62, "cx": 0.53, "cy": 0.53, "pitch": 19.0, "yaw": 12.5, "roll": 3.5, "dof": 3.5, "ease": "in_out_cubic"}
+      ]
+    },
+    "oblique_date_whip_pull": {
+      "description": "顶刊先 3D 斜角微距怼日期原位擦换，再急速拉起回正刷双语标题",
+      "example": [
+        {"t": 0.0, "zoom": 1.78, "cx": 0.37, "cy": 0.22, "pitch": 16.0, "yaw": -11.0, "roll": -2.5, "dof": 2.8},
+        {"t": 1.6, "zoom": 1.02, "cx": 0.50, "cy": 0.50, "pitch": 6.0, "yaw": 4.0, "roll": 0.8, "dof": 0.8, "ease": "in_out_quint"}
+      ]
+    },
+    "desk_page_curl_orbit": {
+      "description": "多篇新闻 3D 卷角翻页时保持轻度 3D 桌面俯视并缓慢左右轨道横摇",
+      "example": [
+        {"t": 0.0, "zoom": 1.02, "cx": 0.50, "cy": 0.50, "pitch": 10.0, "yaw": -8.5, "roll": -1.6, "dof": 1.4},
+        {"t": 4.2, "zoom": 1.12, "cx": 0.51, "cy": 0.48, "pitch": 16.5, "yaw": 9.5, "roll": 2.0, "dof": 2.4}
+      ]
+    }
+  }
+}

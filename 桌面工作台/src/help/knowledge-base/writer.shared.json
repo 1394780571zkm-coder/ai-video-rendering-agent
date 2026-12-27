@@ -1,0 +1,34 @@
+{
+  "mode": "writer",
+  "id": "writer.shared",
+  "title": "项目通用素材",
+  "scope": "整个项目，可跨 Unit 引用",
+  "source": "文稿编辑器/src/renderer.js",
+  "controls": [
+    {
+      "key": "sharedAssetsButton",
+      "label": "通用素材库",
+      "purpose": "打开项目内共享的素材库，也可以直接将重复使用的资料拖到此入口。"
+    },
+    {
+      "key": "sharedAssetsDropZone",
+      "label": "添加通用素材",
+      "purpose": "选择或拖入全文需要重复使用的素材，项目内只存一份。"
+    },
+    {
+      "key": "sharedAssetsFileInput",
+      "label": "选择通用素材文件",
+      "purpose": "选择要存入项目通用素材库的本地文件。"
+    },
+    {
+      "key": "pick-shared-asset",
+      "label": "加入这段文字",
+      "purpose": "将选中的共享素材引用到当前文字选区。"
+    },
+    {
+      "key": "remove-shared-asset",
+      "label": "删除通用素材",
+      "purpose": "从项目共享库移除指定素材。"
+    }
+  ]
+}

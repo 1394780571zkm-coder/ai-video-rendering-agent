@@ -1,0 +1,7 @@
+{
+  "name": "self-media-cover-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Embedded cover-title workspace"
+}

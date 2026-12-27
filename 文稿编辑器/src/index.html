@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data: blob:; media-src 'self' file: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.highwayapi.ai;">
+  <title>文档写作助手</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="outline-editor.css">
+</head>
+<body>
+  <div class="window-shell">
+    <header class="titlebar">
+      <div class="titlebar__brand">
+        <span class="brand-mark" aria-hidden="true">文</span>
+        <strong>文档写作助手</strong>
+        <span class="brand-version">先写稿，再明确开始准备</span>
+      </div>
+      <div class="titlebar__drag"></div>
+      <div class="window-controls" aria-label="窗口控制">
+        <button id="minimizeButton" type="button" aria-label="最小化">—</button>
+        <button id="maximizeButton" type="button" aria-label="最大化">□</button>
+        <button id="closeButton" class="window-close" type="button" aria-label="关闭">×</button>
+      </div>
+    </header>
+
+    <nav class="app-toolbar" aria-label="项目工具栏">
+      <button id="newProjectButton" class="button button--primary" type="button">新建文稿项目</button>
+      <label class="project-picker">
+        <span class="sr-only">当前项目</span>
+        <select id="projectSelect" aria-label="当前文稿项目"></select>
+      </label>
+      <button id="openProjectFolderButton" class="button button--quiet" type="button">打开项目文件夹</button>
+      <button id="deleteProjectButton" class="button button--quiet button--danger" type="button" title="彻底清理当前文稿、Unit、素材、剪辑运行目录与渲染视频">删除项目</button>
+      <button id="proofreadButton" class="button button--quiet" type="button" title="校对全文">校对</button>
+      <button id="polishButton" class="button button--quiet" type="button" title="润色全文">润色</button>
+      <button id="importAudioButton" class="button button--quiet" type="button" title="导入音频进行无稿剪辑">导入音频</button>
+      <div class="toolbar-spacer"></div>
+      <div id="codexHeaderState" class="codex-state" data-tone="loading">
+        <span class="codex-state__dot"></span>
+        <span id="codexHeaderLabel">Codex 正在连接</span>
+      </div>
+      <button id="settingsButton" class="icon-button" type="button" aria-label="设置" title="设置">⚙</button>
+    </nav>
+
+    <main id="workspace" class="workspace">
+      <section class="document-pane" aria-label="Markdown 文稿编辑器">
+        <header class="document-heading">
+          <div class="document-heading__main">
+            <p class="eyebrow">MARKDOWN 文稿</p>
+            <div class="document-heading__title-row">
+              <h1 id="documentTitle">请选择文稿项目</h1>
+              <button id="sharedAssetsButton" class="shared-assets-trigger" type="button" aria-label="通用素材" disabled>
+                <span class="shared-assets-trigger__icon" aria-hidden="true">❖</span>
+                <span>通用素材</span>
+                <span id="sharedAssetsCountBadge" class="shared-assets-trigger__count" hidden>0</span>
+                <span class="shared-assets-tooltip" role="tooltip">全文都需要的重复素材可以放这里</span>
+              </button>
+            </div>
+            <p id="documentPath" class="document-path" hidden></p>
+          </div>
+          <div class="document-heading__stats">
+            <span id="unitCountBadge" class="summary-chip">0 个 Unit</span>
+            <span id="backgroundCountBadge" class="summary-chip summary-chip--accent">后台空闲</span>
+          </div>
+        </header>
+
+        <div class="markdown-toolbar" role="toolbar" aria-label="Markdown 快捷格式">
+          <button type="button" data-md-command="heading" title="标题">H</button>
+          <button type="button" data-md-command="bold" title="粗体"><strong>B</strong></button>
+          <button type="button" data-md-command="italic" title="斜体"><em>I</em></button>
+          <button type="button" data-md-command="quote" title="引用">“</button>
+          <button type="button" data-md-command="list" title="列表">•</button>
+          <button type="button" data-md-command="link" title="链接">↗</button>
+        </div>
+
+        <div id="editorCanvas" class="editor-canvas">
+          <div id="selectionTaskDock" class="selection-task-dock" hidden><button id="resumeSelectionTaskButton" type="button"></button><button id="discardSelectionTaskButton" type="button">取消组合</button></div>
+          <div id="editorHighlights" class="editor-highlights" aria-hidden="true"></div>
+          <textarea
+            id="editor"
+            class="markdown-editor"
+            aria-label="Markdown 文稿正文"
+            placeholder="开始写你的口播文稿……\n\n文字会立即归入当前 Unit；按 Enter 只确认边界。需要分析或搜索时，再明确选择对应功能。"
+            spellcheck="false"
+            wrap="soft"
+          ></textarea>
+        </div>
+
+        <footer class="editor-footer">
+          <span id="characterCount">0 字</span>
+          <span class="footer-divider"></span>
+          <span id="autosaveState">等待输入</span>
+          <span class="footer-spacer"></span>
+          <span class="footer-legend"><i class="legend-dot legend-dot--running"></i>准备中</span>
+          <span class="footer-legend"><i class="legend-dot legend-dot--waiting"></i>待补素材</span>
+          <span class="footer-legend"><i class="legend-dot legend-dot--ready"></i>已准备</span>
+        </footer>
+      </section>
+
+      <div id="writerPaneDivider" class="writer-pane-divider" role="separator" aria-label="调整正文与任务面板宽度" aria-orientation="vertical" tabindex="0"></div>
+      <aside id="unitSidebar" class="unit-sidebar" aria-label="当前段落的后台任务与成品">
+        <header class="unit-sidebar__heading">
+          <div>
+            <p class="eyebrow">当前段落 · CODEX APP SERVER</p>
+            <h2>任务与成品</h2>
+            <p id="unitSidebarSummary" hidden></p>
+          </div>
+          <button id="openOutlineButton" class="button button--quiet outline-launcher" type="button" title="打开当前项目的大纲">大纲 ↗</button>
+        </header>
+        <nav id="sidebarMainTabs" class="outline-sidebar-tabs" role="tablist" aria-label="右侧窗口">
+          <button type="button" role="tab" data-sidebar-view="tasks" aria-selected="true">任务</button>
+          <button type="button" role="tab" data-sidebar-view="products" aria-selected="false">成品</button>
+          <button type="button" role="tab" data-sidebar-view="outline" aria-selected="false">大纲</button>
+        </nav>
+        <div id="unitTaskList" class="unit-task-list">
+          <div class="unit-empty">
+            <div class="unit-empty__mark">↵</div>
+            <strong>完成段落后，这里先等你下达任务</strong>
+            <p>输入文字即建立当前 Unit；点击准备按钮，或框选文字确认具体功能后，Codex 才会运行。</p>
+          </div>
+        </div>
+      </aside>
+      <button id="toggleUnitPanelButton" class="unit-panel-toggle" type="button" aria-label="收起任务面板" aria-expanded="true" title="收起任务面板">
+        <span class="unit-panel-toggle__icon" aria-hidden="true"></span>
+      </button>
+    </main>
+  </div>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+
+  <div id="createProjectModal" class="modal-backdrop" hidden>
+    <section class="modal-card modal-card--project" role="dialog" aria-modal="true" aria-labelledby="createProjectTitle">
+      <header class="modal-card__heading">
+        <div>
+          <p class="eyebrow">NEW DOCUMENT PROJECT</p>
+          <h2 id="createProjectTitle">新建文稿项目</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-modal="createProjectModal" aria-label="关闭">×</button>
+      </header>
+      <label class="field">
+        <span>项目名称</span>
+        <input id="projectNameInput" type="text" maxlength="80" placeholder="例如：AI 时代的个人生产力">
+      </label>
+      <div id="projectDropZone" class="project-drop-zone" tabindex="0">
+        <input id="projectFileInput" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
+        <div class="drop-mark">MD/TXT</div>
+        <strong id="projectDropTitle">可选：导入已有 Markdown 或 TXT</strong>
+        <p id="projectDropDetail">导入后会立即打开编辑器，并为已有段落建立 Unit 文件与共建画布，不启动后台。</p>
+      </div>
+      <div class="modal-actions">
+        <button class="button button--quiet" type="button" data-close-modal="createProjectModal">取消</button>
+        <button id="confirmCreateProjectButton" class="button button--primary" type="button">创建并开始写作</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="polishSetupModal" class="modal-backdrop" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="polishSetupTitle">
+      <header class="modal-card__heading">
+        <h2 id="polishSetupTitle">文稿润色</h2>
+        <button class="icon-button" type="button" data-close-modal="polishSetupModal" aria-label="关闭">×</button>
+      </header>
+      <form id="polishSetupForm">
+        <div class="modal-body">
+          <label class="field"><span>参考文稿文件（可多选，选填）</span><input id="polishReferenceFiles" type="file" accept=".md,.txt" multiple></label>
+          <label class="field"><span>参考文稿标题（选填）</span><input id="polishReferenceTitle" type="text"></label>
+          <label class="field"><span>粘贴参考文稿（选填）</span><textarea id="polishReferenceText" rows="5"></textarea></label>
+          <label class="field"><span>润色要求（选填）</span><textarea id="polishInstruction" rows="2"></textarea></label>
+        </div>
+        <div class="modal-actions">
+          <button class="button button--quiet" type="button" data-close-modal="polishSetupModal">取消</button>
+          <button id="startPolishButton" class="button button--primary" type="submit">开始润色</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div id="writingReviewModal" class="modal-backdrop" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="writingReviewTitle">
+      <header class="modal-card__heading">
+        <h2 id="writingReviewTitle"></h2>
+        <button class="icon-button" type="button" data-close-modal="writingReviewModal" aria-label="关闭">×</button>
+      </header>
+      <div id="polishComparison" class="polish-comparison" hidden></div>
+      <div id="writingReviewResults" class="modal-body writing-review-results"></div>
+    </section>
+  </div>
+
+  <div id="settingsModal" class="modal-backdrop" hidden>
+    <section class="modal-card modal-card--settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <header class="modal-card__heading">
+        <div>
+          <p class="eyebrow">LOCAL AI SETTINGS</p>
+          <h2 id="settingsTitle">Codex 任务设置</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-modal="settingsModal" aria-label="关闭">×</button>
+      </header>
+
+      <section class="settings-section">
+        <div class="settings-section__title">
+          <div>
+            <h3>Codex App Server</h3>
+            <p>使用当前 Codex / ChatGPT 登录状态，不需要另下运行程序。</p>
+          </div>
+          <span id="codexConnectionStatus" class="connection-pill">正在连接</span>
+        </div>
+        <p id="codexConnectionDetail" class="settings-detail"></p>
+        <div class="settings-grid settings-grid--three">
+          <label class="field"><span>模型</span><select id="codexModel"></select></label>
+          <label class="field"><span>思考强度</span><select id="codexReasoningEffort"></select></label>
+          <label class="field"><span>服务层级</span><select id="codexServiceTier"></select></label>
+        </div>
+        <div class="inline-actions">
+          <button id="refreshCodexButton" class="button button--quiet" type="button">刷新连接</button>
+          <button id="loginCodexButton" class="button button--quiet" type="button">登录 ChatGPT</button>
+        </div>
+      </section>
+
+      <div class="modal-actions">
+        <button class="button button--quiet" type="button" data-close-modal="settingsModal">取消</button>
+        <button id="saveSettingsButton" class="button button--primary" type="button">保存设置</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="progressModal" class="modal-backdrop modal-backdrop--progress" hidden>
+    <section class="progress-card" role="status" aria-live="polite">
+      <div class="progress-orbit" aria-hidden="true"><span></span></div>
+      <h2 id="progressTitle">正在打开</h2>
+      <p id="progressMessage">正在读取本地项目……</p>
+      <div class="progress-track"><i id="progressModalBar"></i></div>
+    </section>
+  </div>
+
+  <section
+    id="selectionIntentPopover"
+    class="selection-intent-popover"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="selectionIntentTitle"
+    data-placement="above"
+    hidden
+  >
+    <span class="selection-intent-popover__arrow" aria-hidden="true"></span>
+    <header class="selection-intent-popover__heading">
+      <div>
+        <p id="selectionIntentEyebrow" class="eyebrow">选区记录</p>
+        <h2 id="selectionIntentTitle">这部分想怎么呈现？</h2>
+      </div>
+      <p id="selectionIntentQuote" class="selection-intent-popover__quote"></p>
+      <div class="selection-task-actions"><button id="addSelectionToTaskButton" type="button">＋ 加入本次任务，继续划选</button><button id="viewSelectionTasksButton" type="button" hidden>查看已有任务</button></div>
+    </header>
+
+    <div class="selection-intent-popover__body">
+    <div id="selectionTaskRanges" class="selection-task-ranges"></div>
+    <div id="selectionExistingTasks" class="selection-existing-tasks" hidden></div>
+    <div id="selectionIntentModeGroup" class="selection-intent-modes" role="radiogroup" aria-label="呈现方式">
+      <button type="button" role="radio" aria-checked="true" class="is-active" data-intent-type="visual_idea">
+        <span aria-hidden="true">存</span><strong>想法与素材</strong>
+      </button>
+      <button type="button" role="radio" aria-checked="false" data-intent-type="provided_video">
+        <span aria-hidden="true">视</span><strong>使用我的视频</strong>
+      </button>
+      <button type="button" role="radio" aria-checked="false" data-intent-type="on_camera">
+        <span aria-hidden="true">人</span><strong>真人出镜</strong>
+      </button>
+      <button type="button" role="radio" aria-checked="false" data-intent-type="image_generation">
+        <span aria-hidden="true">图</span><strong>生图</strong>
+      </button>
+    </div>
+
+    <p id="selectionIntentStorageHint" class="selection-intent-storage-hint">“保存记录”会把想法和素材连入本 Unit 画布；填写查找方向后点“联网查资料”会启动资料收集。</p>
+    <p id="selectionIntentExecutionHint" class="selection-intent-execution-hint" hidden><strong>执行窗口</strong><span>下面的要求和附件用途会一起发给 Codex App Server。请明确选择网页搜索或图片生成。</span></p>
+
+    <label class="selection-intent-field" for="selectionIntentInstruction">
+      <span id="selectionIntentInstructionLabel">你的想法</span>
+      <textarea id="selectionIntentInstruction" rows="3" placeholder="例如：做成手机收到消息的画面，消息从屏幕顶部弹出。"></textarea>
+    </label>
+
+    <div id="selectionIntentMediaRow" class="selection-intent-media-row">
+      <div id="selectionIntentDropZone" class="selection-intent-dropzone" role="button" tabindex="0" aria-label="拖入图片、视频、Markdown 或文本资料">
+        <input id="selectionIntentFileInput" type="file" accept="image/*,video/*,.md,.txt,text/markdown,text/plain" multiple hidden>
+        <span class="selection-intent-dropzone__mark" aria-hidden="true">＋</span>
+        <div>
+          <strong>拖入图片、视频或文字资料</strong>
+          <p>可直接从网页或资源管理器拖入，也可以点击选择</p>
+        </div>
+      </div>
+      <button id="selectionIntentSharedAssetsButton" class="selection-intent-shared-btn" type="button" title="从项目通用素材中选择，无需重复储存">
+        <span class="selection-intent-shared-btn__mark" aria-hidden="true">❖</span>
+        <strong>通用素材</strong>
+        <small id="selectionIntentSharedAssetsCount">0 个可用</small>
+      </button>
+    </div>
+
+    <div id="selectionIntentAttachmentList" class="selection-intent-attachments" aria-live="polite"></div>
+
+    <section id="selectionIntentSkillChoice" class="selection-intent-skill-choice">
+      <button id="selectionIntentSkillButton" class="selection-intent-skill-button" type="button">
+        <span aria-hidden="true">✦</span>
+        <span><strong>可选：选择图片范式</strong><small>只在图片生成时作为效果约束</small></span>
+        <i aria-hidden="true">›</i>
+      </button>
+      <div id="selectionIntentSkillSummary" class="selection-intent-skill-summary" hidden></div>
+    </section>
+    </div>
+
+    <footer class="selection-intent-popover__actions">
+      <button id="selectionIntentCancelButton" class="button button--quiet" type="button">取消</button>
+      <button id="selectionIntentSaveButton" class="button button--quiet selection-intent-save" type="button">保存记录</button>
+      <button id="selectionIntentWebSearchButton" class="button button--quiet selection-intent-search" type="button" hidden>联网查资料</button>
+      <button id="selectionIntentConfirmButton" class="button button--primary" type="button">打开执行窗口</button>
+    </footer>
+  </section>
+
+  <div id="sharedAssetsModal" class="modal-backdrop shared-assets-backdrop" hidden>
+    <section class="shared-assets-dialog" role="dialog" aria-modal="true" aria-labelledby="sharedAssetsModalTitle">
+      <header class="shared-assets-header">
+        <div>
+          <p class="eyebrow">SHARED PROJECT ASSETS</p>
+          <h2 id="sharedAssetsModalTitle">项目通用素材</h2>
+          <p id="sharedAssetsModalDesc">全文都需要的重复素材可以放这里，全篇只储存一份，框选任意文字时可直接引用给 AI 模型调用。</p>
+        </div>
+        <button class="icon-button" type="button" data-close-modal="sharedAssetsModal" aria-label="关闭通用素材窗口">×</button>
+      </header>
+      <div id="sharedAssetsDropZone" class="shared-assets-dropzone" role="button" tabindex="0" aria-label="拖入或点击添加通用素材">
+        <input id="sharedAssetsFileInput" type="file" accept="image/*,video/*,.md,.txt,text/markdown,text/plain" multiple hidden>
+        <span class="shared-assets-dropzone__mark" aria-hidden="true">＋</span>
+        <div>
+          <strong>拖入图片、视频或文字资料到通用素材库</strong>
+          <p>支持多选与拖拽，相同内容自动去重，不占用重复空间</p>
+        </div>
+      </div>
+      <div class="shared-assets-toolbar">
+        <span id="sharedAssetsModalCount">共 0 个通用素材</span>
+      </div>
+      <div id="sharedAssetsGrid" class="shared-assets-grid" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <div id="allProjectsModal" class="modal-backdrop all-projects-backdrop" hidden>
+    <section class="all-projects-dialog" role="dialog" aria-modal="true" aria-labelledby="allProjectsModalTitle">
+      <header class="all-projects-header">
+        <div>
+          <p class="eyebrow">ALL MANUSCRIPTS</p>
+          <h2 id="allProjectsModalTitle">全部文稿</h2>
+          <p>按编写时间从新到旧排序，支持向下滚动浏览全部文稿。</p>
+        </div>
+        <button class="icon-button" type="button" data-close-modal="allProjectsModal" aria-label="关闭全部文稿窗口">×</button>
+      </header>
+      <div class="all-projects-toolbar">
+        <label>
+          <span class="sr-only">搜索文稿</span>
+          <input id="allProjectsSearchInput" type="search" placeholder="输入关键词快速筛选文稿名称…">
+        </label>
+        <span id="allProjectsCountSummary">共 0 篇文稿</span>
+      </div>
+      <div id="allProjectsList" class="all-projects-list" role="listbox" aria-label="全部文稿列表"></div>
+    </section>
+  </div>
+
+  <div id="selectionIntentSkillModal" class="modal-backdrop selection-skill-backdrop" hidden>
+    <section class="selection-skill-dialog" role="dialog" aria-modal="true" aria-labelledby="selectionIntentSkillModalTitle">
+      <header class="selection-skill-header">
+        <div>
+          <p class="eyebrow">ATOMIC SKILL LIBRARY</p>
+          <h2 id="selectionIntentSkillModalTitle">选择原子化技能</h2>
+          <p>来自原子化技能文件夹的真实参考视频。先播放效果，再决定这一段使用哪个技能。</p>
+        </div>
+        <button id="closeSelectionIntentSkillModalButton" class="icon-button" type="button" aria-label="关闭原子化技能库">×</button>
+      </header>
+      <div class="selection-skill-toolbar">
+        <label><span class="sr-only">搜索原子化技能</span><input id="selectionIntentSkillSearchInput" type="search" placeholder="搜索技能名称、分类或路径"></label>
+        <span id="selectionIntentSkillCatalogSummary">正在读取技能目录…</span>
+      </div>
+      <div class="selection-skill-body">
+        <nav id="selectionIntentSkillCategories" class="selection-skill-categories" aria-label="原子化技能分类"></nav>
+        <div id="selectionIntentSkillGrid" class="selection-skill-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="intentResultPreview" class="intent-result-preview" role="region" aria-label="选区成果快速预览" hidden></section>
+  <div id="researchSourcesModal" class="modal-backdrop research-source-backdrop" hidden>
+    <section class="research-source-dialog" role="dialog" aria-modal="true" aria-labelledby="researchSourcesTitle">
+      <header><h2 id="researchSourcesTitle">这句话的资料依据</h2><button id="closeResearchSourcesButton" type="button" aria-label="关闭来源列表">×</button></header>
+      <p id="researchSourcesQuote"></p>
+      <div id="researchSourcesList"></div>
+    </section>
+  </div>
+
+  <div id="unitCanvasModal" class="modal-backdrop unit-canvas-backdrop" hidden>
+    <section class="unit-canvas-dialog" role="dialog" aria-modal="true" aria-labelledby="unitCanvasTitle">
+      <header class="unit-canvas-header">
+        <div>
+          <p class="eyebrow">UNIT COLLABORATION CANVAS</p>
+          <h2 id="unitCanvasTitle">单元共建画布</h2>
+          <p id="unitCanvasSummary">原文、用户想法、技能与生成成果会连接在同一张画布上。</p>
+        </div>
+        <button id="closeUnitCanvasButton" class="icon-button" type="button" aria-label="关闭共建画布">×</button>
+      </header>
+      <div class="unit-canvas-toolbar" aria-label="画布工具栏">
+        <div class="unit-canvas-tool-group" role="toolbar" aria-label="画布模式">
+          <button id="canvasSelectToolButton" class="unit-canvas-tool is-active" type="button" data-canvas-tool="select" aria-pressed="true" title="选择工具（V）"><span aria-hidden="true">↖</span><span>选择</span></button>
+          <button id="canvasHandToolButton" class="unit-canvas-tool" type="button" data-canvas-tool="hand" aria-pressed="false" title="手型平移（H）"><span aria-hidden="true">✋</span><span>平移</span></button>
+        </div>
+        <span class="unit-canvas-toolbar__divider"></span>
+        <button id="addCanvasTextNodeButton" type="button" title="新建文字节点（T）">＋ 文字</button>
+        <button id="addCanvasGroupNodeButton" type="button" title="新建分组框（G）">□ 分组</button>
+        <button id="addCanvasLinkNodeButton" type="button" title="新建网页链接">↗ 链接</button>
+        <button id="importCanvasImageButton" type="button" title="放入图片、视频、音频">▧ 媒体</button>
+        <button id="addCanvasSkillNodeButton" type="button" title="创建原子化技能组件">✦ 原子技能</button>
+        <input id="unitCanvasFileInput" type="file" accept="image/*,video/*,audio/*,.md,.txt,.pdf,.json,.csv" multiple hidden>
+        <span class="unit-canvas-toolbar__divider"></span>
+        <button id="undoCanvasButton" type="button" aria-label="撤销" title="撤销（Ctrl/Cmd+Z）">↶</button>
+        <button id="redoCanvasButton" type="button" aria-label="重做" title="重做（Ctrl/Cmd+Shift+Z）">↷</button>
+        <button id="connectCanvasNodesButton" type="button" aria-pressed="false" title="拖动节点边缘的连接点，或点击后连接节点">⌁ 连线</button>
+        <span class="unit-canvas-toolbar__divider"></span>
+        <span class="unit-canvas-toolbar__label">选框颜色</span>
+        <div id="unitCanvasColorPicker" class="unit-canvas-colors" aria-label="选框颜色">
+          <button type="button" data-canvas-color="1" aria-label="红色"></button>
+          <button type="button" data-canvas-color="2" aria-label="橙色"></button>
+          <button type="button" data-canvas-color="3" aria-label="黄色"></button>
+          <button type="button" data-canvas-color="4" aria-label="绿色"></button>
+          <button type="button" data-canvas-color="5" aria-label="青色"></button>
+          <button type="button" data-canvas-color="6" aria-label="紫色"></button>
+          <button type="button" data-canvas-color="" class="unit-canvas-color-clear" aria-label="清除颜色">×</button>
+        </div>
+        <span class="unit-canvas-toolbar__spacer"></span>
+        <button id="fitCanvasButton" type="button" aria-label="适应画布" title="适应所有节点">⊙</button>
+        <button id="zoomOutCanvasButton" type="button" aria-label="缩小画布">−</button>
+        <button id="resetCanvasZoomButton" type="button">100%</button>
+        <button id="zoomInCanvasButton" type="button" aria-label="放大画布">＋</button>
+      </div>
+      <div class="unit-canvas-body">
+        <div id="unitCanvasViewport" class="unit-canvas-viewport" tabindex="0" aria-label="可编辑共建画布">
+          <div id="unitCanvasWorld" class="unit-canvas-world">
+            <svg id="unitCanvasEdges" class="unit-canvas-edges" aria-hidden="true"></svg>
+            <div id="unitCanvasNodes" class="unit-canvas-nodes"></div>
+            <div id="unitCanvasMarquee" class="unit-canvas-marquee" hidden></div>
+          </div>
+          <div id="unitCanvasDropHint" class="unit-canvas-drop-hint">把图片拖到画布任意位置</div>
+        </div>
+        <aside class="unit-canvas-inspector" aria-label="节点检查器">
+          <div class="unit-canvas-inspector__empty" id="unitCanvasInspectorEmpty">
+            <strong>选择一个节点</strong>
+            <p>可以拖动、改文字、改颜色或删除。悬停窗口后拖动边框上的控制点调整长宽，拖动角点同时调整宽高；双击文字窗也能直接编辑。</p>
+          </div>
+          <div id="unitCanvasInspector" hidden>
+            <p class="eyebrow">当前节点</p>
+            <strong id="unitCanvasInspectorType">文字窗</strong>
+            <label id="unitCanvasTextField" class="field"><span id="unitCanvasNodeTextLabel">节点文字</span><textarea id="unitCanvasNodeText" rows="12"></textarea></label>
+            <label id="unitCanvasEdgeField" class="field" hidden><span>连线标签</span><input id="unitCanvasEdgeLabel" type="text" maxlength="120" placeholder="可选：说明这条关系"></label>
+            <div id="unitCanvasSkillDetails" class="unit-canvas-skill-details" hidden></div>
+            <p id="unitCanvasFilePath" class="unit-canvas-file-path"></p>
+            <button id="deleteCanvasNodeButton" class="button button--quiet button--danger" type="button">删除选中内容</button>
+          </div>
+        </aside>
+        <aside id="unitCanvasSkillPanel" class="unit-canvas-skill-panel" hidden aria-label="原子化技能组件库">
+          <header class="unit-canvas-skill-panel__header">
+            <div><p class="eyebrow">COMPONENT LIBRARY</p><h3>原子化技能</h3><p>先播放参考视频，再把技能作为一个大节点放入画布。</p></div>
+            <button id="closeCanvasSkillPanelButton" class="icon-button" type="button" aria-label="关闭组件库">×</button>
+          </header>
+          <label class="unit-canvas-skill-search"><span class="sr-only">搜索原子化技能</span><input id="canvasSkillSearchInput" type="search" placeholder="搜索技能名称或分类"></label>
+          <div id="unitCanvasSkillList" class="unit-canvas-skill-list"><div class="unit-canvas-skill-list__empty">正在读取技能目录…</div></div>
+        </aside>
+      </div>
+      <footer class="unit-canvas-footer">
+        <div>
+          <strong id="unitCanvasSaveState">尚未修改</strong>
+          <span id="unitCanvasDiffSummary">保存后会解析节点、连线与排版分别改了什么。</span>
+        </div>
+        <div>
+          <button id="openUnitCanvasFolderButton" class="button button--quiet" type="button">打开画布所在文件夹</button>
+          <button id="saveUnitCanvasButton" class="button button--primary" type="button">保存画布并应用改动</button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <div id="outlineModal" class="outline-backdrop" hidden>
+    <section class="outline-dialog" role="dialog" aria-modal="false" aria-labelledby="outlineTitle" tabindex="-1">
+      <header class="outline-header">
+        <div><p class="eyebrow">创作准备 · 项目大纲</p><h2 id="outlineTitle">创作大纲</h2><p id="outlineProjectName"></p></div>
+        <button id="closeOutlineButton" class="icon-button" type="button" aria-label="关闭大纲">×</button>
+      </header>
+      <div class="outline-toolbar">
+        <div class="outline-history-tools"><button id="outlineUndo" type="button" title="撤销（Ctrl+Z）" disabled>撤销</button><button id="outlineRedo" type="button" title="重做（Ctrl+Shift+Z / Ctrl+Y）" disabled>重做</button></div>
+        <div class="outline-modes" role="tablist" aria-label="大纲编辑方式">
+          <button id="outlineTextTab" role="tab" aria-selected="true" aria-controls="outlineTextPanel" type="button">纯文本</button>
+          <button id="outlineCanvasTab" role="tab" aria-selected="false" aria-controls="outlineCanvasPanel" type="button">画布</button>
+        </div>
+        <div id="outlineCanvasTools" class="outline-canvas-tools" hidden>
+          <button id="outlineAddNode" type="button">＋ 添加卡片</button>
+          <button id="outlineArrange" type="button">整理排列</button>
+        </div>
+      </div>
+      <div class="outline-body">
+        <section id="outlineTextPanel" role="tabpanel" aria-labelledby="outlineTextTab" class="outline-text-panel">
+          <p class="outline-help">先把想讲的内容列下来。空一行可分成一张画布卡片，两种方式的内容会同步。</p>
+          <textarea id="outlineText" aria-label="大纲纯文本" placeholder="例如：&#10;开头：抛出一个值得思考的问题&#10;&#10;展开：列出观点、例子和转折&#10;&#10;结尾：回到主题，给出行动建议" spellcheck="false"></textarea>
+        </section>
+        <section id="outlineCanvasPanel" role="tabpanel" aria-labelledby="outlineCanvasTab" class="outline-canvas-panel" hidden>
+          <p class="outline-help">双击空白处新建卡片，点击卡片输入文字，点击空白处保存并退出编辑。拖动卡片内部移动，任意边缘可拖出连线；拖动线条断开。空白处拖动框选，Shift 加选；中键或空格 + 拖动平移，滚轮缩放。</p>
+          <div id="outlineViewport" class="outline-viewport" tabindex="0" aria-label="大纲画布">
+            <div id="outlineWorld" class="outline-world"><svg id="outlineEdges" class="outline-edges" aria-hidden="true"></svg><div id="outlineNodes"></div></div>
+            <div id="outlineCanvasEmpty" class="outline-canvas-empty">把想法放到画布上<button id="outlineFirstNode" class="button button--quiet" type="button">＋ 第一张卡片</button></div>
+          </div>
+        </section>
+      </div>
+      <footer class="outline-footer">
+        <div><strong id="outlineSaveState" role="status" aria-live="polite">正在读取…</strong><span>大纲独立保存到当前项目，随时打开继续写。</span></div>
+        <div class="outline-footer-actions"><button id="outlineSaveButton" class="button button--quiet" type="button">保存大纲</button><button id="outlineInsertButton" class="button button--primary" type="button">追加到正文</button></div>
+      </footer>
+    </section>
+  </div>
+  <script src="outline-editor.js"></script>
+  <script src="selection-anchors.js"></script>
+  <script src="selection-draft-memory.js"></script>
+  <script src="selection-popover-layout.js"></script>
+  <script src="intent-highlight-hover.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

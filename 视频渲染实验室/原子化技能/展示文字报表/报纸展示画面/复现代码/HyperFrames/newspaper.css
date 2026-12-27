@@ -1,0 +1,47 @@
+@font-face {
+  font-family: NewspaperLocal;
+  src: url("assets/fonts/NewspaperBody.ttf") format("truetype");
+  font-weight: 400;
+  font-display: block;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow: hidden; background: #eeeade; }
+#newspaper { position: relative; overflow: hidden; isolation: isolate; }
+#paper { position: relative; transform-origin: 0 0; will-change: transform; }
+#artwork { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+#text-layer, #marks, #annotations { position: absolute; inset: 0; pointer-events: none; }
+#text-layer { z-index: 2; }
+#marks { z-index: 3; }
+#annotations { z-index: 4; }
+.text-block {
+  position: absolute;
+  margin: 0;
+  color: #211a15;
+  font-family: NewspaperLocal, serif;
+  font-weight: 400;
+  line-height: 1.48;
+  text-align: justify;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.selection { position: relative; }
+.mark { position: absolute; pointer-events: none; transform-origin: left center; }
+.marker { background: #e3b842; opacity: .42; mix-blend-mode: multiply; }
+.underline { background: #a62e23; height: 3px; }
+.circle { border: 3px solid #a62e23; border-radius: 48% 52% 46% 54%; }
+.note {
+  position: absolute;
+  padding: 12px 22px;
+  color: #211a15;
+  background: #f1e5cc;
+  border: 2px solid #9f3026;
+  box-shadow: 5px 6px 0 #211a1522;
+  font: 400 26px/1.5 NewspaperLocal, serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.quote { color: #a62e23; margin-bottom: 12px; }
+.moving-quote { position: absolute; color: #a62e23; font-family: NewspaperLocal, serif; line-height: 1.5; white-space: pre-wrap; pointer-events: none; }
+.connector { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.connector path { fill: none; stroke: #a62e23; stroke-width: 2.5; stroke-linecap: round; }
+.insert-note { box-shadow: none; border-width: 0 0 0 4px; }

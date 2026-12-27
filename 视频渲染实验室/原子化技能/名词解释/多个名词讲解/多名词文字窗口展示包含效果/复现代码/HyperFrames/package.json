@@ -1,0 +1,14 @@
+{
+  "name": "hyperframes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.7.82 preview",
+    "template-check": "node scripts/check-template-reuse.mjs",
+    "check": "npx --yes hyperframes@0.7.82 check",
+    "snapshot": "npx --yes hyperframes@0.7.82 snapshot --frames 8",
+    "keyframes": "npx --yes hyperframes@0.7.82 keyframes . --json",
+    "render": "npx --yes hyperframes@0.7.82 render",
+    "publish": "npx --yes hyperframes@0.7.82 publish"
+  }
+}

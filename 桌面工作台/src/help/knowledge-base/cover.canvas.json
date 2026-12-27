@@ -1,0 +1,74 @@
+{
+  "mode": "cover",
+  "id": "cover.canvas",
+  "title": "封面标题和参考资料画布",
+  "scope": "当前封面任务",
+  "source": "桌面工作台/cover-workspace/src/public/index.html",
+  "controls": [
+    {
+      "key": "openCreativeCanvasBtn",
+      "label": "进入画布编辑",
+      "purpose": "打开封面文字及参考素材画布。"
+    },
+    {
+      "key": "canvasImagesInput",
+      "label": "添加参考图",
+      "purpose": "选择图片作为封面的参考资料。"
+    },
+    {
+      "key": "canvasAddNoteBtn",
+      "label": "整体说明",
+      "purpose": "在画布添加总体要求。"
+    },
+    {
+      "key": "titleInput",
+      "label": "封面标题",
+      "purpose": "填写最终封面要显示的标题。"
+    },
+    {
+      "key": "canvasResetViewBtn",
+      "label": "回到起点",
+      "purpose": "恢复画布初始视图。"
+    },
+    {
+      "key": "canvasZoom",
+      "label": "画布缩放",
+      "purpose": "调整参考画布显示比例。"
+    },
+    {
+      "key": "canvasDoneBtn",
+      "label": "完成编辑",
+      "purpose": "确认封面画布编辑，返回生成页面。"
+    },
+    {
+      "key": "closeCreativeCanvasBtn",
+      "label": "关闭画布",
+      "purpose": "关闭参考素材画布。"
+    },
+    {
+      "key": "doodleBrushSize",
+      "label": "画笔大小",
+      "purpose": "调整修改参考图涂鸦笔粗细。"
+    },
+    {
+      "key": "clearDoodleBtn",
+      "label": "清空涂鸦",
+      "purpose": "清除当前参考图上的涂鸦。"
+    },
+    {
+      "key": "cancelDoodleBtn",
+      "label": "取消涂鸦",
+      "purpose": "取消本次涂鸦编辑。"
+    },
+    {
+      "key": "importDoodleBtn",
+      "label": "导入修改参考图",
+      "purpose": "将涂鸦作为修改参考图加入任务。"
+    },
+    {
+      "key": "closeDoodleBtn",
+      "label": "关闭涂鸦",
+      "purpose": "关闭修改参考图涂鸦窗口。"
+    }
+  ]
+}

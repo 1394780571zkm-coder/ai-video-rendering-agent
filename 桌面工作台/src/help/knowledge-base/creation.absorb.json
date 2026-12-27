@@ -1,0 +1,99 @@
+{
+  "mode": "creation",
+  "id": "creation.absorb",
+  "title": "吸收、批注与修改要求",
+  "scope": "当前技能吸收草稿及两条样片",
+  "source": "桌面工作台/src/creation.js",
+  "controls": [
+    {
+      "key": "create-sample0",
+      "label": "原片样片",
+      "purpose": "选择当前原片预览。"
+    },
+    {
+      "key": "create-sample1",
+      "label": "吸收样片",
+      "purpose": "选择当前生成样片预览。"
+    },
+    {
+      "key": "create-scrub",
+      "label": "播放位置",
+      "purpose": "拖动定位样片时间。"
+    },
+    {
+      "key": "create-prev",
+      "label": "上一帧",
+      "purpose": "移动到上一帧。"
+    },
+    {
+      "key": "create-play",
+      "label": "播放或暂停",
+      "purpose": "控制样片播放。"
+    },
+    {
+      "key": "create-next",
+      "label": "下一帧",
+      "purpose": "移动到下一帧。"
+    },
+    {
+      "key": "create-stAnnotate",
+      "label": "批注",
+      "purpose": "对预览画面中的问题区域做批注。"
+    },
+    {
+      "key": "create-chatTab",
+      "label": "吸收目标",
+      "purpose": "打开吸收要求和反馈对话。"
+    },
+    {
+      "key": "create-sceneTab",
+      "label": "组件参数",
+      "purpose": "查看并编辑草稿组件参数。"
+    },
+    {
+      "key": "create-useReview",
+      "label": "将修改要求填入对话框",
+      "purpose": "把画面批注意见加入吸收修改输入。"
+    },
+    {
+      "key": "create-focus",
+      "label": "吸收目标",
+      "purpose": "填写需要学习的镜头、时段和效果。"
+    },
+    {
+      "key": "create-visual",
+      "label": "仅分析画面",
+      "purpose": "语音对齐失败时允许仅按视觉内容分析。"
+    },
+    {
+      "key": "create-feedback",
+      "label": "修改意见",
+      "purpose": "填写生成草稿后的具体改进要求。"
+    },
+    {
+      "key": "create-add",
+      "label": "添加图片或视频",
+      "purpose": "为修改提供媒体参考资料。"
+    },
+    {
+      "key": "create-extra",
+      "label": "补充媒体",
+      "purpose": "选择要添加的媒体。"
+    },
+    {
+      "key": "create-send",
+      "label": "吸收",
+      "purpose": "提交原片和吸收方向，或提交后续修改要求。"
+    },
+    {
+      "key": "create-cancel",
+      "label": "停止",
+      "purpose": "停止当前技能吸收任务。"
+    },
+    {
+      "key": "create-zoom",
+      "label": "预览缩放",
+      "purpose": "调整样片预览视图。"
+    }
+  ]
+}

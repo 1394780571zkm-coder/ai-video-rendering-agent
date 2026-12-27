@@ -1,0 +1,47 @@
+{
+  "duration": 13.5,
+  "maxStaticSec": 4.2,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#noun-core",
+      "bySec": 0.8
+    },
+    {
+      "kind": "before",
+      "a": "#noun-core",
+      "b": "#node-wave"
+    },
+    {
+      "kind": "before",
+      "a": "#node-wave",
+      "b": "#node-tower"
+    },
+    {
+      "kind": "before",
+      "a": "#node-tower",
+      "b": "#node-device"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#noun-core"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#node-wave"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#node-tower"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#node-device"
+    },
+    {
+      "kind": "keepsMoving",
+      "withinSelector": "#relation-scene",
+      "maxStaticSec": 2.5
+    }
+  ]
+}

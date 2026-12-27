@@ -1,0 +1,99 @@
+{
+  "mode": "writer",
+  "id": "writer.unit",
+  "title": "单元任务与成品",
+  "scope": "正文当前 Unit 或指定选区任务",
+  "source": "文稿编辑器/src/renderer.js",
+  "controls": [
+    {
+      "key": "sidebar-view=tasks",
+      "label": "任务",
+      "purpose": "查看当前单元相关制作任务、进度及素材要求。"
+    },
+    {
+      "key": "sidebar-view=products",
+      "label": "成品",
+      "purpose": "查看当前单元的产物及其关联文字。"
+    },
+    {
+      "key": "sidebar-view=outline",
+      "label": "大纲",
+      "purpose": "打开侧栏大纲视图。"
+    },
+    {
+      "key": "toggleUnitPanelButton",
+      "label": "收起任务面板",
+      "purpose": "折叠或展开右侧单元面板。"
+    },
+    {
+      "key": "open-unit-canvas",
+      "label": "打开共建画布",
+      "purpose": "打开指定已确认边界的 Unit 的共建画布。"
+    },
+    {
+      "key": "prepare-unit",
+      "label": "分析并准备当前单元",
+      "purpose": "以选定 Unit 为范围启动或重新运行分析与准备。"
+    },
+    {
+      "key": "material-dropzone",
+      "label": "单元需求素材槽",
+      "purpose": "为指定 Unit 的指定素材需求拖入文件。"
+    },
+    {
+      "key": "attach-material",
+      "label": "选择素材文件",
+      "purpose": "为当前素材需求选择或补充新版本文件。"
+    },
+    {
+      "key": "cancel-task",
+      "label": "取消任务",
+      "purpose": "停止指定的正在排队或运行的任务。"
+    },
+    {
+      "key": "retry-task",
+      "label": "重试任务",
+      "purpose": "用当前模型连接重试指定任务。"
+    },
+    {
+      "key": "retry-unit",
+      "label": "重试失败任务",
+      "purpose": "重试指定 Unit 的失败任务。"
+    },
+    {
+      "key": "focus-intent",
+      "label": "关联文字",
+      "purpose": "定位到任务关联的正文范围。"
+    },
+    {
+      "key": "focus-view=products",
+      "label": "定位全部关联文字",
+      "purpose": "定位成品对应的全部文字。"
+    },
+    {
+      "key": "clear-focused-intent",
+      "label": "恢复全部标记",
+      "purpose": "退出单个意图的定位，恢复正文里的所有标记。"
+    },
+    {
+      "key": "toggle-refine",
+      "label": "继续微调",
+      "purpose": "针对指定的任务成品追加修改要求。"
+    },
+    {
+      "key": "select-skill",
+      "label": "切换技能",
+      "purpose": "查看本 Unit 中指定技能工作区。"
+    },
+    {
+      "key": "open-path",
+      "label": "打开文件",
+      "purpose": "打开控件所关联的本地文件或目录。"
+    },
+    {
+      "key": "open-url",
+      "label": "打开来源网页",
+      "purpose": "打开指定资料来源网页。"
+    }
+  ]
+}

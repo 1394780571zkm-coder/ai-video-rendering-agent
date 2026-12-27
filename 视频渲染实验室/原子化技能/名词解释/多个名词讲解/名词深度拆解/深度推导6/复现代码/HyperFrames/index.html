@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <script src="./assets/vendor/gsap/gsap-3.14.2.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Microsoft YaHei";
+        src: local("Microsoft YaHei");
+      }
+
+      @font-face {
+        font-family: "Noto Sans SC";
+        src: local("Noto Sans SC");
+      }
+
+      @font-face {
+        font-family: "HF Mono";
+        src: local("Consolas");
+      }
+
+      :root {
+        --ink: #171c19;
+        --paper: #f4f1e8;
+        --field: #d5d7d0;
+        --green: #0a764d;
+        --green-dark: #075c3d;
+        --red: #c5403d;
+        --lime: #d9f05a;
+        --grid: rgba(23, 28, 25, 0.105);
+      }
+
+      * { box-sizing: border-box; }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        margin: 0;
+        overflow: hidden;
+        background: var(--field);
+      }
+
+      body {
+        color: var(--ink);
+        font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #root,
+      .scene,
+      .environment {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      .environment {
+        background: var(--field);
+      }
+
+      .environment::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: rgba(255,255,255,.12);
+        clip-path: polygon(0 0, 100% 0, 100% 28%, 0 62%);
+      }
+
+      .outside-index {
+        display: none;
+        align-items: center;
+        gap: 18px;
+        color: rgba(23,28,25,.66);
+        font: 800 16px/1 "HF Mono", monospace;
+        letter-spacing: .15em;
+      }
+
+      .outside-index::before {
+        content: "";
+        width: 76px;
+        height: 4px;
+        background: var(--red);
+      }
+
+      .panel-stage {
+        position: absolute;
+        left: -260px;
+        top: -260px;
+        width: 2440px;
+        height: 1600px;
+        perspective: 1500px;
+        perspective-origin: 48% 42%;
+      }
+
+      .panel-frame {
+        position: absolute;
+        inset: 0;
+        transform-style: preserve-3d;
+        will-change: transform, opacity;
+      }
+
+      .knowledge-panel {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--paper);
+        border: 0;
+        box-shadow: none;
+        transform: rotateX(6.5deg) rotateY(-3.2deg) rotateZ(-7deg);
+        transform-origin: 50% 48%;
+        transform-style: preserve-3d;
+      }
+
+      .knowledge-panel::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 9;
+        pointer-events: none;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.7);
+      }
+
+      .paper-grid {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70' viewBox='0 0 70 70'%3E%3Cpath d='M0 0H70M0 0V70' fill='none' stroke='%23171c19' stroke-opacity='.105' stroke-width='1'/%3E%3C/svg%3E");
+        background-size: 70px 70px;
+        opacity: .58;
+      }
+
+      .page-content {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 2;
+        width: 100%;
+        height: 3000px;
+        will-change: transform;
+      }
+
+      .paper-header {
+        position: absolute;
+        left: 438px;
+        top: 406px;
+        width: 1520px;
+        height: 190px;
+        display: grid;
+        grid-template-columns: 168px 1fr;
+        column-gap: 38px;
+        align-items: start;
+      }
+
+      .header-code {
+        height: 116px;
+        padding: 18px 22px 0 0;
+        border-right: 2px solid var(--ink);
+        font: 800 14px/1 "HF Mono", monospace;
+        letter-spacing: .15em;
+      }
+
+      .header-code strong {
+        display: block;
+        margin-top: 20px;
+        font-size: 58px;
+        letter-spacing: -.06em;
+      }
+
+      .header-kicker {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 13px;
+        color: var(--green-dark);
+        font: 800 15px/1 "HF Mono", monospace;
+        letter-spacing: .18em;
+      }
+
+      .header-kicker::before {
+        content: "";
+        width: 58px;
+        height: 6px;
+        background: var(--red);
+      }
+
+      .paper-title {
+        margin: 0;
+        font-size: 58px;
+        line-height: 1.05;
+        letter-spacing: -.055em;
+        font-weight: 900;
+      }
+
+      .paper-subtitle {
+        margin-top: 15px;
+        color: rgba(23,28,25,.68);
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: .04em;
+      }
+
+      .flow-map {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        width: 2440px;
+        height: 3000px;
+        pointer-events: none;
+        overflow: visible;
+      }
+
+      .flow-path {
+        fill: none;
+        stroke: rgba(23,28,25,.62);
+        stroke-width: 3.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .flow-dot {
+        fill: var(--red);
+        stroke: var(--paper);
+        stroke-width: 5;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      .flow-arrow {
+        fill: var(--ink);
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      .flow-node {
+        position: absolute;
+        z-index: 3;
+        width: 380px;
+        height: 470px;
+      }
+
+      .node-eggs { left: 392px; top: 732px; }
+      .node-tadpole { left: 826px; top: 732px; }
+      .node-froglet { left: 1260px; top: 732px; }
+      .node-adult { left: 1694px; top: 732px; }
+
+      .object-zone {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 370px;
+        height: 300px;
+      }
+
+      .node-eggs .object-zone,
+      .node-tadpole .object-zone,
+      .node-froglet .object-zone,
+      .node-adult .object-zone { left: 0; top: 0; }
+
+      .object-zone::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 23px;
+        width: 250px;
+        height: 62px;
+        border: 1px solid rgba(10,118,77,.2);
+        border-radius: 50%;
+        transform: translateX(-50%);
+      }
+
+      .asset-anchor {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        z-index: 2;
+        width: var(--asset-size);
+        height: var(--asset-size);
+        transform: translate(-50%, -50%);
+      }
+
+      .node-eggs .asset-anchor { --asset-size: 330px; }
+      .node-tadpole .asset-anchor { --asset-size: 330px; }
+      .node-froglet .asset-anchor { --asset-size: 338px; }
+      .node-adult .asset-anchor { --asset-size: 370px; }
+
+      .asset-anchor > * {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform-origin: 76% 84%;
+        will-change: transform, opacity;
+      }
+
+      .cast-shadow {
+        z-index: 0;
+        pointer-events: none;
+        background: #141916;
+        -webkit-mask-image: var(--mask-image);
+        mask-image: var(--mask-image);
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+      }
+
+      .shadow-near { filter: blur(7px); }
+      .shadow-mid { filter: blur(14px); }
+      .shadow-far { filter: blur(23px); }
+
+      .object-art {
+        z-index: 4;
+        object-fit: contain;
+        filter: saturate(1.08) contrast(1.035);
+      }
+
+      .identity-card {
+        position: absolute;
+        left: 0;
+        top: 286px;
+        width: 372px;
+        height: 118px;
+        border: 2px solid var(--ink);
+        background: var(--paper);
+        box-shadow: 0 12px 24px rgba(23,28,25,.11);
+        transform-origin: 50% 100%;
+        will-change: transform, opacity;
+      }
+
+      .node-eggs .identity-card,
+      .node-tadpole .identity-card,
+      .node-froglet .identity-card,
+      .node-adult .identity-card { left: 0; top: 286px; width: 372px; }
+
+      .card-head {
+        height: 67px;
+        padding: 13px 18px 11px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--ink);
+        color: #fff;
+      }
+
+      .card-title {
+        font-size: 34px;
+        line-height: 1;
+        letter-spacing: -.045em;
+        font-weight: 900;
+      }
+
+      .card-number {
+        font: 900 18px/1 "HF Mono", monospace;
+      }
+
+      .card-foot {
+        height: 49px;
+        display: grid;
+        grid-template-columns: 52px 114px 1fr;
+        align-items: center;
+      }
+
+      .card-code {
+        align-self: stretch;
+        display: grid;
+        place-items: center;
+        background: var(--green-dark);
+        color: #fff;
+        font: 900 20px/1 "HF Mono", monospace;
+      }
+
+      .card-en {
+        padding-left: 14px;
+        font: 700 12px/1.08 "HF Mono", monospace;
+        color: rgba(23,28,25,.66);
+      }
+
+      .card-fact {
+        padding: 0 16px;
+        border-left: 1px solid rgba(23,28,25,.32);
+        font-size: 14px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .node-note {
+        position: absolute;
+        color: rgba(23,28,25,.70);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: .04em;
+      }
+
+      .node-eggs .node-note,
+      .node-tadpole .node-note,
+      .node-froglet .node-note,
+      .node-adult .node-note { left: 4px; top: 420px; width: 365px; }
+
+      .summary-board {
+        position: absolute;
+        left: 470px;
+        top: 1430px;
+        z-index: 3;
+        width: 1500px;
+        height: 610px;
+        padding: 64px 72px;
+        border: 3px solid var(--ink);
+        background: rgba(244,241,232,.94);
+        box-shadow: 0 28px 52px rgba(23,28,25,.13);
+        will-change: transform, opacity;
+      }
+
+      .summary-tag {
+        color: var(--green-dark);
+        font: 900 15px/1 "HF Mono", monospace;
+        letter-spacing: .17em;
+      }
+
+      .summary-title {
+        margin: 16px 0 36px;
+        font-size: 52px;
+        line-height: 1.08;
+        letter-spacing: -.045em;
+      }
+
+      .summary-row {
+        display: grid;
+        grid-template-columns: 225px 1fr 245px;
+        gap: 24px;
+        align-items: center;
+        min-height: 70px;
+        border-top: 1px solid rgba(23,28,25,.18);
+      }
+
+      .summary-row:first-of-type { border-top: 0; }
+
+      .summary-stage {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 24px;
+        font-weight: 900;
+      }
+
+      .summary-stage i {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        background: var(--ink);
+        color: #fff;
+        font: normal 900 14px/1 "HF Mono", monospace;
+      }
+
+      .summary-track {
+        height: 18px;
+        background: rgba(23,28,25,.11);
+        overflow: hidden;
+      }
+
+      .summary-fill {
+        width: var(--fill);
+        height: 100%;
+        background: var(--green);
+        transform-origin: left center;
+        will-change: transform;
+      }
+
+      .summary-value {
+        font-size: 18px;
+        font-weight: 800;
+        color: rgba(23,28,25,.7);
+      }
+
+      .summary-final {
+        margin-top: 30px;
+        padding-top: 22px;
+        border-top: 2px solid var(--ink);
+        font-size: 25px;
+        line-height: 1.4;
+        font-weight: 800;
+      }
+
+      .deep-dive-board {
+        position: absolute;
+        left: 470px;
+        top: 2180px;
+        z-index: 3;
+        width: 1500px;
+        height: 560px;
+        padding: 62px 72px;
+        border: 3px solid var(--ink);
+        background: var(--ink);
+        color: #fff;
+        box-shadow: 0 30px 56px rgba(23,28,25,.18);
+        will-change: transform, opacity;
+      }
+
+      .deep-kicker {
+        color: var(--lime);
+        font: 900 15px/1 "HF Mono", monospace;
+        letter-spacing: .17em;
+      }
+
+      .deep-title {
+        margin: 16px 0 38px;
+        font-size: 52px;
+        line-height: 1.08;
+        letter-spacing: -.045em;
+      }
+
+      .deep-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .deep-cell {
+        min-height: 190px;
+        padding: 24px 26px;
+        border: 1px solid rgba(255,255,255,.24);
+      }
+
+      .deep-cell span {
+        display: block;
+        margin-bottom: 20px;
+        color: var(--lime);
+        font: 900 14px/1 "HF Mono", monospace;
+        letter-spacing: .13em;
+      }
+
+      .deep-cell strong {
+        display: block;
+        font-size: 31px;
+        line-height: 1.2;
+      }
+
+      .deep-cell p {
+        margin: 14px 0 0;
+        color: rgba(255,255,255,.7);
+        font-size: 17px;
+        line-height: 1.45;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="noun-deep-inference-six" data-start="0" data-duration="19.2" data-width="1920" data-height="1080">
+      <section id="frog-growth-scene" class="scene clip" data-start="0" data-duration="19.2" data-track-index="1" data-layout-allow-overflow="">
+        <div class="environment">
+          <div class="outside-index" data-layout-allow-overlap="">BIOLOGY / 04 · 01—04</div>
+
+          <div class="panel-stage" data-layout-allow-overflow="">
+            <div class="panel-frame" data-layout-allow-overflow="">
+              <div class="knowledge-panel" data-layout-allow-overflow="">
+                <div class="paper-grid"></div>
+
+                <main class="page-content" data-layout-allow-overflow="">
+                  <header class="paper-header">
+                    <div class="header-code">LIFE CYCLE<strong>04</strong></div>
+                    <div>
+                      <div class="header-kicker">FROG METAMORPHOSIS</div>
+                      <h1 class="paper-title">一只青蛙，如何完成水陆转换</h1>
+                      <div class="paper-subtitle">从卵块到成蛙 · 同一张关系图向下展开</div>
+                    </div>
+                  </header>
+
+                  <svg class="flow-map" viewBox="0 0 2440 3000" aria-hidden="true">
+                    <path id="flow-1" class="flow-path" d="M 764 1070 H 804"></path>
+                    <circle id="dot-1" class="flow-dot" cx="754" cy="1070" r="9"></circle>
+                    <path id="arrow-1" class="flow-arrow" d="M 802 1057 L 828 1070 L 802 1083 Z"></path>
+                    <path id="flow-2" class="flow-path" d="M 1198 1070 H 1238"></path>
+                    <circle id="dot-2" class="flow-dot" cx="1188" cy="1070" r="9"></circle>
+                    <path id="arrow-2" class="flow-arrow" d="M 1236 1057 L 1262 1070 L 1236 1083 Z"></path>
+                    <path id="flow-3" class="flow-path" d="M 1632 1070 H 1672"></path>
+                    <circle id="dot-3" class="flow-dot" cx="1622" cy="1070" r="9"></circle>
+                    <path id="arrow-3" class="flow-arrow" d="M 1670 1057 L 1696 1070 L 1670 1083 Z"></path>
+                    <path id="flow-4" class="flow-path" d="M 1880 1198 H 1980 Q 2004 1198 2004 1222 V 1342 Q 2004 1366 1980 1366 H 1220 V 1408"></path>
+                    <circle id="dot-4" class="flow-dot" cx="1880" cy="1198" r="9"></circle>
+                    <path id="arrow-4" class="flow-arrow" d="M 1207 1406 L 1233 1406 L 1220 1432 Z"></path>
+                    <path id="flow-5" class="flow-path" d="M 1220 2042 V 2158"></path>
+                    <circle id="dot-5" class="flow-dot" cx="1220" cy="2042" r="9"></circle>
+                    <path id="arrow-5" class="flow-arrow" d="M 1207 2156 L 1233 2156 L 1220 2182 Z"></path>
+                  </svg>
+
+                  <article class="flow-node node-eggs" data-layout-allow-overflow="">
+                    <div class="object-zone">
+                      <div class="asset-anchor" style="--mask-image: url('./assets/images/frog-eggs.png')">
+                        <div class="cast-shadow shadow-far"></div>
+                        <div class="cast-shadow shadow-mid"></div>
+                        <div class="cast-shadow shadow-near"></div>
+                        <img class="object-art" src="./assets/images/frog-eggs.png" alt="青蛙卵块">
+                      </div>
+                    </div>
+                    <div class="identity-card">
+                      <div class="card-head"><span class="card-title">卵块</span><span class="card-number">#01</span></div>
+                      <div class="card-foot"><span class="card-code">A</span><span class="card-en">egg<br>mass</span><span class="card-fact">水中孵化起点</span></div>
+                    </div>
+                    <div class="node-note">胶质卵团保护胚胎，并维持湿润环境</div>
+                  </article>
+
+                  <article class="flow-node node-tadpole" data-layout-allow-overflow="">
+                    <div class="object-zone">
+                      <div class="asset-anchor" style="--mask-image: url('./assets/images/tadpole.png')">
+                        <div class="cast-shadow shadow-far"></div>
+                        <div class="cast-shadow shadow-mid"></div>
+                        <div class="cast-shadow shadow-near"></div>
+                        <img class="object-art" src="./assets/images/tadpole.png" alt="蝌蚪">
+                      </div>
+                    </div>
+                    <div class="identity-card">
+                      <div class="card-head"><span class="card-title">蝌蚪</span><span class="card-number">#02</span></div>
+                      <div class="card-foot"><span class="card-code">B</span><span class="card-en">aquatic<br>larva</span><span class="card-fact">尾部推进 · 鳃呼吸</span></div>
+                    </div>
+                    <div class="node-note">身体先为完全水生的游泳方式服务</div>
+                  </article>
+
+                  <article class="flow-node node-froglet" data-layout-allow-overflow="">
+                    <div class="object-zone">
+                      <div class="asset-anchor" style="--mask-image: url('./assets/images/froglet.png')">
+                        <div class="cast-shadow shadow-far"></div>
+                        <div class="cast-shadow shadow-mid"></div>
+                        <div class="cast-shadow shadow-near"></div>
+                        <img class="object-art" src="./assets/images/froglet.png" alt="幼蛙">
+                      </div>
+                    </div>
+                    <div class="identity-card">
+                      <div class="card-head"><span class="card-title">幼蛙</span><span class="card-number">#03</span></div>
+                      <div class="card-foot"><span class="card-code">C</span><span class="card-en">froglet<br>stage</span><span class="card-fact">四肢形成 · 尾部吸收</span></div>
+                    </div>
+                    <div class="node-note">肺逐步接管呼吸，身体转向水陆两栖</div>
+                  </article>
+
+                  <article class="flow-node node-adult" data-layout-allow-overflow="" data-layout-allow-overlap="">
+                    <div class="object-zone">
+                      <div class="asset-anchor" style="--mask-image: url('./assets/images/adult-frog.png')">
+                        <div class="cast-shadow shadow-far"></div>
+                        <div class="cast-shadow shadow-mid"></div>
+                        <div class="cast-shadow shadow-near"></div>
+                        <img class="object-art" src="./assets/images/adult-frog.png" alt="成蛙">
+                      </div>
+                    </div>
+                    <div class="identity-card">
+                      <div class="card-head"><span class="card-title">成蛙</span><span class="card-number">#04</span></div>
+                      <div class="card-foot"><span class="card-code">D</span><span class="card-en">adult<br>frog</span><span class="card-fact">四肢跳跃 · 水陆活动</span></div>
+                    </div>
+                    <div class="node-note">肺与皮肤共同呼吸，活动范围扩展到陆地</div>
+                  </article>
+
+                  <section class="summary-board" data-layout-allow-overflow="" data-layout-allow-overlap="">
+                    <div class="summary-tag" data-layout-allow-overlap="">SYSTEM TRANSITION / 04</div>
+                    <h2 class="summary-title" data-layout-allow-overlap="">青蛙成长，不只是变大，而是身体系统连续换挡</h2>
+                    <div class="summary-row">
+                      <div class="summary-stage"><i>01</i>卵块</div>
+                      <div class="summary-track"><div class="summary-fill" style="--fill: 24%"></div></div>
+                      <div class="summary-value">胚胎形成</div>
+                    </div>
+                    <div class="summary-row">
+                      <div class="summary-stage"><i>02</i>蝌蚪</div>
+                      <div class="summary-track"><div class="summary-fill" style="--fill: 46%"></div></div>
+                      <div class="summary-value">鳃呼吸 · 水中游动</div>
+                    </div>
+                    <div class="summary-row">
+                      <div class="summary-stage"><i>03</i>幼蛙</div>
+                      <div class="summary-track"><div class="summary-fill" style="--fill: 72%"></div></div>
+                      <div class="summary-value">四肢和肺逐步成熟</div>
+                    </div>
+                    <div class="summary-row">
+                      <div class="summary-stage"><i>04</i>成蛙</div>
+                      <div class="summary-track"><div class="summary-fill" style="--fill: 100%"></div></div>
+                      <div class="summary-value">完成水陆转换</div>
+                    </div>
+                    <div class="summary-final">关键变化：尾部退化、四肢形成、呼吸系统重组，最终获得水陆两种环境中的行动能力。</div>
+                  </section>
+
+                  <section class="deep-dive-board" data-layout-allow-overflow="" data-layout-allow-overlap="">
+                    <div class="deep-kicker">THE DEEP SWITCH / 03 SYSTEMS</div>
+                    <h2 class="deep-title">继续往下看：真正被重做的是三套身体系统</h2>
+                    <div class="deep-grid">
+                      <div class="deep-cell"><span>01 / BREATH</span><strong>鳃 → 肺 + 皮肤</strong><p>呼吸方式从完全依赖水体，转向适应空气与潮湿皮肤交换。</p></div>
+                      <div class="deep-cell"><span>02 / MOTION</span><strong>尾部 → 四肢</strong><p>推进方式从摆尾游动，改造成支撑、爬行和跳跃。</p></div>
+                      <div class="deep-cell"><span>03 / HABITAT</span><strong>水中 → 水陆两栖</strong><p>活动边界从池塘内部，扩展到水边和陆地环境。</p></div>
+                    </div>
+                  </section>
+                </main>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+
+      const tl = gsap.timeline({ paused: true });
+      const connectorIds = ["#flow-1", "#flow-2", "#flow-3", "#flow-4", "#flow-5"];
+      const dotIds = ["#dot-1", "#dot-2", "#dot-3", "#dot-4", "#dot-5"];
+      const arrowIds = ["#arrow-1", "#arrow-2", "#arrow-3", "#arrow-4", "#arrow-5"];
+
+      gsap.set(".panel-frame", { opacity: 0, y: 38, scale: 0.982 });
+      gsap.set([".header-code", ".header-kicker", ".paper-title", ".paper-subtitle"], { opacity: 0, y: 24 });
+      gsap.set(".object-art", { opacity: 0 });
+      gsap.set(".cast-shadow", { opacity: 0 });
+      gsap.set(".identity-card", { opacity: 0 });
+      gsap.set(".node-note", { opacity: 0, y: 12 });
+      gsap.set(".summary-board", { opacity: 0, y: 460 });
+      gsap.set(".summary-fill", { scaleX: 0 });
+      gsap.set(".deep-dive-board", { opacity: 0, y: 520 });
+      gsap.set(".deep-cell", { opacity: 0, y: 22 });
+      gsap.set(connectorIds, { opacity: 0 });
+      gsap.set(dotIds, { opacity: 0, scale: 0.72 });
+      gsap.set(arrowIds, { opacity: 0, scale: 0.72 });
+
+      connectorIds.forEach((id) => {
+        const path = document.querySelector(id);
+        const length = path.getTotalLength();
+        path.style.strokeDasharray = `${length}`;
+        path.style.strokeDashoffset = `${length}`;
+      });
+
+      tl.to(".panel-frame", { opacity: 1, y: 0, scale: 1, duration: 0.62, ease: "power3.out" }, 0.04)
+        .to(".header-code", { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 0.18)
+        .to(".header-kicker", { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.24)
+        .to(".paper-title", { opacity: 1, y: 0, duration: 0.46, ease: "power3.out" }, 0.30)
+        .to(".paper-subtitle", { opacity: 1, y: 0, duration: 0.34, ease: "power2.out" }, 0.48)
+        .to(".page-content", { y: -420, duration: 8.15, ease: "none" }, 0.65)
+        .to(".page-content", { y: -1600, duration: 9.90, ease: "none" }, 8.80);
+
+      function addLanding(selector, at) {
+        const art = `${selector} .object-art`;
+        const near = `${selector} .shadow-near`;
+        const mid = `${selector} .shadow-mid`;
+        const far = `${selector} .shadow-far`;
+
+        tl.set(art, { opacity: 1, y: -158, rotation: -2.2, scale: 0.985 }, at)
+          .set(near, { opacity: 0.018, x: -5, y: 14, scaleX: 0.70, scaleY: 0.22, skewX: 10 }, at)
+          .set(mid, { opacity: 0.009, x: -15, y: 8, scaleX: 0.76, scaleY: 0.20, skewX: 12 }, at)
+          .set(far, { opacity: 0.004, x: -24, y: 1, scaleX: 0.82, scaleY: 0.18, skewX: 14 }, at)
+          .to(art, { y: 0, rotation: 0, scale: 1, duration: 0.50, ease: "power2.in" }, at)
+          .to(near, { opacity: 0.12, x: -9, y: 8, scaleX: 0.98, scaleY: 0.48, skewX: 10, duration: 0.50, ease: "power2.in" }, at)
+          .to(mid, { opacity: 0.052, x: -30, y: -2, scaleX: 1.02, scaleY: 0.43, skewX: 13, duration: 0.50, ease: "power2.in" }, at)
+          .to(far, { opacity: 0.020, x: -50, y: -13, scaleX: 1.06, scaleY: 0.38, skewX: 16, duration: 0.50, ease: "power2.in" }, at)
+          .to(art, { y: -12, scaleY: 1.01, duration: 0.13, ease: "power2.out" }, at + 0.50)
+          .to(art, { y: 0, scaleY: 1, duration: 0.20, ease: "power2.inOut" }, at + 0.63);
+      }
+
+      function addCard(selector, at) {
+        const card = `${selector} .identity-card`;
+        const note = `${selector} .node-note`;
+        tl.set(card, { opacity: 1, y: 32, rotation: -1.2 }, at)
+          .to(card, { y: 0, rotation: 0, duration: 0.24, ease: "power4.out" }, at)
+          .to(note, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, at + 0.15);
+      }
+
+      function drawConnector(index, at, duration) {
+        tl.set(connectorIds[index], { opacity: 1 }, at)
+          .set(dotIds[index], { opacity: 1 }, at)
+          .to(dotIds[index], { scale: 1, duration: 0.18, ease: "back.out(2.2)" }, at)
+          .to(connectorIds[index], { strokeDashoffset: 0, duration, ease: "power2.out" }, at + 0.05)
+          .set(arrowIds[index], { opacity: 1 }, at + duration)
+          .to(arrowIds[index], { scale: 1, duration: 0.16, ease: "back.out(2.0)" }, at + duration);
+      }
+
+      function pulseDownArrow(index, at) {
+        tl.to(arrowIds[index], {
+          y: 18,
+          duration: 0.22,
+          ease: "power1.inOut",
+          repeat: 3,
+          yoyo: true
+        }, at).to(arrowIds[index], { y: 0, duration: 0.12, ease: "power2.out" }, at + 1.76);
+      }
+
+      addLanding(".node-eggs", 1.02);
+      addCard(".node-eggs", 1.66);
+      drawConnector(0, 2.00, 0.48);
+
+      addLanding(".node-tadpole", 2.68);
+      addCard(".node-tadpole", 3.32);
+      drawConnector(1, 3.66, 0.48);
+
+      addLanding(".node-froglet", 4.34);
+      addCard(".node-froglet", 4.98);
+      drawConnector(2, 5.32, 0.48);
+
+      addLanding(".node-adult", 6.00);
+      addCard(".node-adult", 6.64);
+      drawConnector(3, 7.04, 1.26);
+      pulseDownArrow(3, 8.34);
+
+      tl.set(".summary-board", { opacity: 1, y: 460 }, 8.72)
+        .to(".summary-board", { y: 0, duration: 0.92, ease: "power4.out" }, 8.72)
+        .to(".summary-fill", { scaleX: 1, duration: 0.82, stagger: 0.10, ease: "power3.out" }, 9.28);
+
+      drawConnector(4, 13.18, 0.92);
+      pulseDownArrow(4, 14.14);
+
+      tl.set(".deep-dive-board", { opacity: 1, y: 520 }, 14.18)
+        .to(".deep-dive-board", { y: 0, duration: 0.96, ease: "power4.out" }, 14.18)
+        .to(".deep-cell", { opacity: 1, y: 0, duration: 0.42, stagger: 0.10, ease: "power3.out" }, 14.78);
+
+      window.__timelines["noun-deep-inference-six"] = tl;
+    </script>
+  </body>
+</html>

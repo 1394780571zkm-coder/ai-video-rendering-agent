@@ -1,0 +1,38 @@
+{
+  "name": "科技动效HUD与便签口播",
+  "slug": "tech-kinetic-hud-sticky-talking-head",
+  "category": "视频口播配图文",
+  "version": "1.1.0",
+  "role": "atomic-talking-head-engine",
+  "systemDefault": false,
+  "licenseStatus": "distilled-original",
+  "licenseLabel": "工作台原创泛化引擎（科技动能HUD×手作便签×人物丝滑变形）",
+  "commercialUse": true,
+  "aspectRatios": [
+    "16:9",
+    "9:16",
+    "4:3",
+    "3:4",
+    "custom-even-128-to-4096"
+  ],
+  "defaultResolution": "1920x1080",
+  "fps": 30,
+  "engine": "hyperframes-gsap-rvm-pytorch-gpu",
+  "entryScript": "scripts/produce.mjs",
+  "qaScript": "scripts/qa_check.py",
+  "representativeVideo": "参考视频/科技动效HUD与便签口播_全组件视效大赏_16x9.mp4",
+  "distillationStats": {
+    "units": 6,
+    "sampleFps": 8,
+    "maxFramesPerSheet": 36,
+    "components": 20,
+    "palettes": 7,
+    "speakerModes": 10
+  },
+  "coreCapabilities": [
+    "实心粗体+镂空描边滚动字墙 + NYT/Vox数据蓝图暖白底 + 黑曜遥测暗底 + 暖米手作胶带便签 + 极简浅灰工程流（7套纯色零渐变色板）",
+    "20类蒸馏视觉组件：杂志章节标版、三态分布变形柱图、10×10百格占比矩阵、4节点电路总线实时遥测终端、左环右报告荧光划亮、黑曜反白三阶路径、物理跷跷板平衡博弈、订单电量卡、脑图发散、阶梯金条、巨数同步矩阵、聚焦推镜看板、三列能力矩阵、胶带便签时钟红章、真人悬浮便签、逐字键帽波形时间轴、全景毛玻璃HUD、真实GPU折射像素HUD、RVM背后巨字/文件目录、同源模糊氛围视频+追踪标靶",
+    "动画12原则驱动的人物比例与位置巨丝滑连续变形引擎（二次贝塞尔弧线+预备动作+缓入缓出+挤压拉伸+重叠跟随+粗白描边抠像）",
+    "原生四画幅架构级重排（16:9 / 4:3 / 3:4 / 9:16），零拉伸裁切 + 100% 真人口播原片色彩保护"
+  ]
+}

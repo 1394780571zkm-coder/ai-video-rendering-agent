@@ -1,0 +1,11 @@
+{
+  "duration": 27.5,
+  "maxStaticSec": 6,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#unit-grinder .object-window.inside .object-img", "bySec": 0.5 },
+    { "kind": "before", "a": "#unit-grinder .unit-title", "b": "#unit-grinder .unit-action" },
+    { "kind": "staysInFrame", "selector": "#unit-grinder .unit-circle-bed" },
+    { "kind": "staysInFrame", "selector": "#unit-kettle .unit-circle-bed" },
+    { "kind": "staysInFrame", "selector": "#unit-dripper .unit-circle-bed" }
+  ]
+}

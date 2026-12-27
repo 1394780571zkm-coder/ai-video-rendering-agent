@@ -1,0 +1,110 @@
+{
+  "plan": "示例素材",
+  "schema_version": 1,
+  "scenes": [
+    {
+      "id": "wolf-approaches-redhood",
+      "master_id": "wolf-redhood-forest-master-v1",
+      "registered_size": [
+        1672,
+        941
+      ],
+      "assets": {
+        "forest-background-clean": {
+          "group": "background",
+          "source": "./assets/stage-demo/wolf/source/background-clean.png",
+          "mode": "RGB",
+          "width": 1672,
+          "height": 941,
+          "bbox_px": [
+            0,
+            0,
+            1672,
+            941
+          ],
+          "bbox_norm": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "pivot_norm": [
+            0.5,
+            1.0
+          ]
+        },
+        "wolf": {
+          "group": "actors",
+          "source": "./assets/stage-demo/wolf/layers/actor-wolf.png",
+          "mode": "RGBA",
+          "width": 1672,
+          "height": 941,
+          "bbox_px": [
+            198,
+            160,
+            600,
+            697
+          ],
+          "bbox_norm": [
+            0.118421,
+            0.170032,
+            0.358852,
+            0.740701
+          ],
+          "pivot_norm": [
+            0.238636,
+            0.740701
+          ]
+        },
+        "redhood": {
+          "group": "actors",
+          "source": "./assets/stage-demo/wolf/layers/actor-redhood.png",
+          "mode": "RGBA",
+          "width": 1672,
+          "height": 941,
+          "bbox_px": [
+            933,
+            319,
+            1194,
+            763
+          ],
+          "bbox_norm": [
+            0.558014,
+            0.339001,
+            0.714115,
+            0.81084
+          ],
+          "pivot_norm": [
+            0.636065,
+            0.81084
+          ]
+        },
+        "foreground-ferns": {
+          "group": "foreground",
+          "source": "./assets/stage-demo/wolf/layers/foreground-ferns.png",
+          "mode": "RGBA",
+          "width": 1672,
+          "height": 941,
+          "bbox_px": [
+            0,
+            664,
+            1672,
+            941
+          ],
+          "bbox_norm": [
+            0.0,
+            0.705632,
+            1.0,
+            1.0
+          ],
+          "pivot_norm": [
+            0.5,
+            1.0
+          ]
+        }
+      }
+    }
+  ],
+  "ok": true,
+  "errors": []
+}

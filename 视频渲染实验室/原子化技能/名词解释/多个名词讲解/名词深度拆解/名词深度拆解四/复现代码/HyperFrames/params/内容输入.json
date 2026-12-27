@@ -1,0 +1,74 @@
+{
+  "term": "商业红薯种苗",
+  "thesis": "技术上能自留，经济上未必划算",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 14.4
+  },
+  "assets": {
+    "commercial": "assets/images/commercial-sweet-potato-stock.png",
+    "saved": "assets/images/saved-seed-tubers.png",
+    "virusFree": "assets/images/virus-free-slips.png"
+  },
+  "assetChains": {
+    "commercial": "assets/asset-chain/commercial-stock",
+    "saved": "assets/asset-chain/saved-seed-tubers",
+    "virusFree": "assets/asset-chain/virus-free-slips"
+  },
+  "entities": [
+    {
+      "id": "commercial",
+      "title": "商业种苗",
+      "index": "#1",
+      "english": "commercial planting stock",
+      "note": "购买的是稳定性"
+    },
+    {
+      "id": "saved",
+      "title": "自留薯种",
+      "index": "#2",
+      "english": "farmer-saved stock",
+      "note": "技术上可以自留"
+    },
+    {
+      "id": "virusFree",
+      "title": "脱毒种苗",
+      "index": "#3",
+      "english": "virus-free slips",
+      "note": "整齐 · 健康 · 稳定"
+    }
+  ],
+  "comparison": {
+    "title": "自留薯种与脱毒种苗 · 示意指数",
+    "disclaimer": "只表达文稿关系，不冒充田间统计",
+    "rows": [
+      {
+        "label": "自留薯种",
+        "value": 58,
+        "descriptor": "病害与整齐度更易波动"
+      },
+      {
+        "label": "脱毒种苗",
+        "value": 92,
+        "descriptor": "整季表现更稳定"
+      }
+    ],
+    "callouts": [
+      { "eyebrow": "表面节省", "value": "少一笔购苗费" },
+      { "eyebrow": "隐性代价", "value": "缺株 · 病害 · 规格不齐" }
+    ],
+    "conclusion": "算的是整季收益，不是一袋种苗"
+  },
+  "captions": [
+    { "start": 0.0, "end": 1.7, "text": "核心逻辑摆在眼前" },
+    { "start": 1.7, "end": 3.5, "text": "农户技术上当然可以自留薯种" },
+    { "start": 3.5, "end": 5.7, "text": "只是连年自留后，健康度和整齐度可能下降" },
+    { "start": 5.7, "end": 7.2, "text": "产量与商品薯率也更容易波动" },
+    { "start": 7.2, "end": 9.2, "text": "商业种苗没有强行禁止农户自留" },
+    { "start": 9.2, "end": 12.0, "text": "而是让农户把缺株、病害和分级损耗算进账里" },
+    { "start": 12.0, "end": 14.4, "text": "使用脱毒种苗，往往让整季收益更稳" }
+  ],
+  "audio": []
+}

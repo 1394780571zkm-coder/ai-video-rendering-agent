@@ -1,0 +1,14 @@
+{
+  "name": "reasoning-board-typewriter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx.cmd --yes hyperframes@0.7.72 preview",
+    "prepare": "node scripts/prepare-content.mjs --file params/本次内容.json",
+    "check:template": "node scripts/check-template-connection.mjs",
+    "check": "npm.cmd run prepare && npm.cmd run check:template && npx.cmd --yes hyperframes@0.7.72 check --strict",
+    "snapshot": "npm.cmd run prepare && npm.cmd run check:template && npx.cmd --yes hyperframes@0.7.72 snapshot --frames 8",
+    "render:content": "node scripts/render-content.mjs --file params/本次内容.json",
+    "render": "npx.cmd --yes hyperframes@0.7.72 render"
+  }
+}

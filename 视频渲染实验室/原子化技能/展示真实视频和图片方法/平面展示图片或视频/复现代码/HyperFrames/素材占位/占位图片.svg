@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#d9d0be"/>
+  <path d="M0 0h1280v720H0z" fill="none" stroke="#171a1d" stroke-width="18"/>
+  <path d="M0 120h1280M0 240h1280M0 360h1280M0 480h1280M0 600h1280M160 0v720M320 0v720M480 0v720M640 0v720M800 0v720M960 0v720M1120 0v720" stroke="#171a1d" stroke-opacity=".14" stroke-width="3"/>
+  <rect x="120" y="118" width="1040" height="484" rx="12" fill="#fff9ef" stroke="#171a1d" stroke-width="8"/>
+  <rect x="120" y="118" width="24" height="484" fill="#ff5a36"/>
+  <circle cx="640" cy="320" r="92" fill="#ff5a36"/>
+  <path d="M615 260l105 60-105 60z" fill="#fff9ef"/>
+  <text x="640" y="500" text-anchor="middle" font-family="Arial, sans-serif" font-size="58" font-weight="700" fill="#171a1d">占位验证 / PLACEHOLDER</text>
+</svg>
+

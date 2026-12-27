@@ -1,0 +1,553 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-resolution="landscape"
+  data-composition-variables='[
+    {"id":"introTitle","type":"string","label":"开场标题","default":"财报重点"},
+    {"id":"reportTitle","type":"string","label":"报告标题","default":"2026年第一季度经营数据报告"},
+    {"id":"periodLabel","type":"string","label":"统计周期","default":"2026 Q1"},
+    {"id":"keyData","type":"string","label":"原文重点数据","default":"样本企业合计实现营业收入3525.77亿元，同比增长21.7%；实现归母净利润203.07亿元。"},
+    {"id":"explanation","type":"string","label":"解释口播","default":"利润增长明显快于收入增长，说明盈利质量正在改善。"},
+    {"id":"englishOriginal","type":"string","label":"英文原文","default":"Repeat viewers generated 64% more conversions than first-time visitors."},
+    {"id":"chineseTranslation","type":"string","label":"中文翻译或解释","default":"回访用户的转化贡献，比首次访问用户高64%。"},
+    {"id":"insertedText","type":"string","label":"腾出空间后插入的文字","default":"回访用户的转化贡献，比首次访问用户高64%。"},
+    {"id":"calloutValue","type":"string","label":"斜线提取数字","default":"203.07亿元"},
+    {"id":"calloutCaption","type":"string","label":"提取数字说明","default":"Q1归母净利润合计"},
+    {"id":"illustrationTitle","type":"string","label":"插图标题","default":"三类内容的转化贡献"},
+    {"id":"effectMode","type":"enum","label":"本次使用的效果","default":"callout","options":[{"value":"callout","label":"斜线提取"},{"value":"translate","label":"翻译插入"},{"value":"explain","label":"深度解释插入"},{"value":"illustration","label":"报表插图"}]},
+    {"id":"cameraAngle","type":"enum","label":"镜头角度","default":"auto","options":[{"value":"auto","label":"自动变化"},{"value":"left","label":"左倾"},{"value":"right","label":"右倾"},{"value":"top","label":"俯视"}]},
+    {"id":"showTitleIntro","type":"number","label":"显示标题开场","default":1,"min":0,"max":1},
+    {"id":"accentColor","type":"color","label":"标注颜色","default":"#00d997"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>展示文字报表·纸张报表版</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Paper Display";
+        src: url("assets/fonts/JinzisheBianzheng-Regular.ttf") format("truetype");
+        font-weight: 700;
+      }
+      @font-face {
+        font-family: "Paper UI";
+        src: url("assets/fonts/Geom-Regular.otf") format("opentype");
+        font-weight: 400;
+      }
+      :root {
+        --accent: #00d997;
+        --paper: #fdfdfb;
+        --paper-grid: rgba(81, 115, 103, 0.075);
+        --ink: #191b1c;
+        --muted: #727976;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #171918;
+      }
+      body { font-family: "Paper UI", sans-serif; }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        color: #ecebe5;
+      }
+      .clip { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      .background {
+        z-index: 0;
+        background:
+          radial-gradient(circle at 48% 28%, rgba(69, 78, 73, 0.5), transparent 38%),
+          #181a19;
+      }
+      .background::before {
+        content: "";
+        position: absolute;
+        inset: -80px;
+        background:
+          repeating-linear-gradient(0deg, transparent 0 58px, rgba(255,255,255,0.032) 59px 60px),
+          repeating-linear-gradient(90deg, transparent 0 58px, rgba(255,255,255,0.028) 59px 60px);
+        transform: rotate(-4deg) scale(1.08);
+      }
+      .background::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,0.58));
+      }
+      .title-layer { z-index: 10; }
+      .title-window {
+        position: absolute;
+        left: 610px;
+        top: 350px;
+        width: 700px;
+        height: 250px;
+        border: 2px solid #707673;
+        border-radius: 8px;
+        background: #101211;
+        box-shadow: 0 26px 70px rgba(0,0,0,0.55);
+        overflow: hidden;
+      }
+      .window-bar {
+        height: 42px;
+        border-bottom: 2px solid #4d514f;
+        background: #333735;
+        display: flex;
+        align-items: center;
+        padding: 0 16px;
+        gap: 10px;
+      }
+      .window-dot { width: 13px; height: 13px; border-radius: 50%; background: #838985; }
+      .window-dot:first-child { background: var(--accent); }
+      .intro-title {
+        position: absolute;
+        inset: 68px 30px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent);
+        font-family: "Paper Display", serif;
+        font-size: 104px;
+        letter-spacing: 8px;
+        white-space: nowrap;
+      }
+      .intro-rule {
+        position: absolute;
+        left: 100px;
+        bottom: 36px;
+        width: 500px;
+        height: 3px;
+        background: var(--accent);
+        transform-origin: left center;
+      }
+      .paper-layer { z-index: 5; perspective: 1500px; }
+      .paper-stage {
+        position: absolute;
+        left: 110px;
+        top: 70px;
+        width: 1660px;
+        height: 1220px;
+        transform-style: preserve-3d;
+      }
+      .paper {
+        position: absolute;
+        left: 70px;
+        top: 36px;
+        width: 1480px;
+        height: 1120px;
+        overflow: hidden;
+        color: var(--ink);
+        background:
+          linear-gradient(to right, var(--paper-grid) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--paper-grid) 1px, transparent 1px),
+          radial-gradient(circle at 20% 12%, rgba(255,255,255,0.98), transparent 36%),
+          var(--paper);
+        background-size: 30px 30px, 30px 30px, auto, auto;
+        border: 1px solid rgba(42, 54, 49, 0.28);
+        box-shadow: 0 34px 65px rgba(0,0,0,0.4);
+        transform-origin: 50% 50%;
+      }
+      .back-paper {
+        background:
+          linear-gradient(to right, rgba(81, 115, 103, 0.055) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(81, 115, 103, 0.055) 1px, transparent 1px),
+          #f7f8f5;
+        background-size: 30px 30px, 30px 30px, auto;
+        box-shadow: 0 24px 52px rgba(0,0,0,0.3);
+        transform-origin: 10% 5%;
+      }
+      .back-one { left: 112px; top: 56px; z-index: 2; transform: rotate(1.5deg); opacity: 0.82; }
+      .back-two { left: 154px; top: 78px; z-index: 1; transform: rotate(3deg); opacity: 0.68; }
+      .page { z-index: 3; opacity: 0; }
+      .paper-head {
+        height: 96px;
+        padding: 28px 64px 18px;
+        border-bottom: 2px solid #212322;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+      .paper-head h1 {
+        margin: 0;
+        max-width: 930px;
+        font-family: "Paper Display", sans-serif;
+        font-size: 46px;
+        line-height: 1;
+        letter-spacing: 2px;
+      }
+      .paper-meta {
+        color: #6e706d;
+        font-size: 18px;
+        letter-spacing: 3px;
+        text-align: right;
+      }
+      .paper-body { position: relative; height: 1024px; padding: 38px 66px 54px; }
+      .eyebrow { color: #727976; font-size: 16px; letter-spacing: 4px; margin-bottom: 14px; }
+      .lead {
+        margin: 0 0 22px;
+        font-family: "Paper Display", serif;
+        font-size: 25px;
+        line-height: 1.65;
+        color: #292d2b;
+      }
+      .columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 46px;
+        color: #464d49;
+        font-family: "Paper Display", serif;
+        font-size: 19px;
+        line-height: 1.72;
+      }
+      .columns p { margin: 0 0 14px; }
+      .focus-band {
+        position: absolute;
+        left: 65px;
+        right: 65px;
+        top: 322px;
+        z-index: 3;
+        min-height: 88px;
+      }
+      .focus-data {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        min-height: 88px;
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        font-family: "Paper Display", sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.45;
+      }
+      .focus-marker {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: var(--accent);
+        opacity: 0.83;
+        transform-origin: left center;
+      }
+      .callout-box {
+        position: absolute;
+        right: 95px;
+        top: 185px;
+        z-index: 7;
+        min-width: 292px;
+        padding: 14px 22px 17px;
+        border: 3px solid #161918;
+        background: var(--accent);
+        box-shadow: 8px 9px 0 rgba(22,25,24,0.22);
+      }
+      .callout-value { font-family: "Paper Display"; font-size: 54px; line-height: 1; }
+      .callout-caption { margin-top: 5px; font-size: 17px; letter-spacing: 2px; }
+      .connector {
+        position: absolute;
+        inset: 0;
+        z-index: 6;
+        width: 1360px;
+        height: 810px;
+        pointer-events: none;
+      }
+      .connector path { fill: none; stroke: #181a19; stroke-width: 4; }
+      .connector circle { fill: var(--accent); stroke: #181a19; stroke-width: 4; }
+      .source-tag {
+        position: absolute;
+        left: 67px;
+        bottom: 34px;
+        font-size: 16px;
+        color: #69716d;
+        letter-spacing: 2px;
+      }
+      .english-copy {
+        margin: 0;
+        font-family: "Paper UI", serif;
+        color: #2e302e;
+        font-size: 24px;
+        line-height: 1.58;
+      }
+      .english-band {
+        position: absolute;
+        left: 68px;
+        right: 68px;
+        top: 278px;
+        z-index: 3;
+        min-height: 96px;
+      }
+      .english-focus {
+        position: relative;
+        z-index: 1;
+        min-height: 96px;
+        padding: 12px 10px;
+        display: flex;
+        align-items: center;
+        font-family: "Paper UI", serif;
+        font-size: 28px;
+        line-height: 1.35;
+        font-weight: 700;
+      }
+      .english-marker {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: var(--accent);
+        transform-origin: left center;
+      }
+      .translation-slot {
+        position: absolute;
+        left: 78px;
+        right: 78px;
+        top: 392px;
+        z-index: 7;
+        padding: 14px 22px;
+        color: var(--accent);
+        background: #141716;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        transform-origin: left center;
+      }
+      .english-lower {
+        position: absolute;
+        left: 78px;
+        right: 78px;
+        top: 390px;
+        color: #4c5550;
+        font-family: "Paper UI", serif;
+        font-size: 21px;
+        line-height: 1.58;
+      }
+      .illustration-grid {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 44px;
+        align-items: start;
+      }
+      .chart-card {
+        padding: 24px 26px 18px;
+        border: 2px solid #252725;
+        background: #f2f4f2;
+        box-shadow: 11px 12px 0 rgba(35,37,35,0.12);
+      }
+      .chart-title { margin-bottom: 16px; font-size: 21px; font-weight: 700; letter-spacing: 2px; }
+      .bar-chart { width: 100%; height: 290px; overflow: visible; }
+      .bar-chart text { fill: #444640; font-family: "Paper UI"; font-size: 16px; }
+      .bar { fill: var(--accent); transform-box: fill-box; transform-origin: 50% 100%; }
+      .bar.alt { fill: #222624; }
+      .chart-note { color: #626a66; font-size: 16px; line-height: 1.5; }
+      .illustration-copy h2 { margin: 0 0 18px; font-family: "Paper Display"; font-size: 39px; }
+      .illustration-copy p { margin: 0 0 18px; color: #49514d; font-family: "Paper Display", serif; font-size: 22px; line-height: 1.65; }
+      .insight-chip {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 11px 15px;
+        background: var(--accent);
+        font-size: 22px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="paper-report-explainer" data-start="0" data-duration="16" data-width="1920" data-height="1080">
+      <section id="paper-background" class="background clip" data-start="0" data-duration="16" data-track-index="1"></section>
+
+      <section id="paper-layer" class="paper-layer clip" data-start="0" data-duration="16" data-track-index="5" data-layout-allow-overflow>
+        <div id="paper-stage" class="paper-stage">
+          <article class="paper back-paper back-one"></article>
+          <article class="paper back-paper back-two"></article>
+
+          <article id="page-callout" class="paper page">
+            <header class="paper-head">
+              <h1 class="report-title">2026年第一季度经营数据报告</h1>
+            </header>
+            <div class="paper-body">
+              <p class="lead">本报告汇总样本企业经营表现，并从收入、利润和研发投入三个维度观察增长质量。数据显示，行业景气度回升，但不同公司的盈利改善速度存在明显差异。</p>
+              <div class="columns">
+                <div><p>报告期内，多数样本企业实现收入增长，研发费用保持稳定。头部企业依靠产品结构优化，提高了单位业务的利润贡献。</p><p>与此同时，新增项目的规模扩张并未同步带来现金流改善，增长质量仍需结合利润率判断。</p></div>
+                <div><p>其中，13家公司实现收入与利润同步增长，6家公司首次扭亏。行业集中度继续提升，龙头企业的优势更加明显。</p><p>从结构看，高毛利业务占比上升，是本期利润改善的主要原因。</p></div>
+              </div>
+              <div class="focus-band">
+                <div class="focus-marker"></div>
+                <p id="callout-key-data" class="focus-data">样本企业合计实现营业收入3525.77亿元，同比增长21.7%；实现归母净利润203.07亿元。</p>
+              </div>
+              <svg class="connector" viewBox="0 0 1360 810" aria-label="斜线提取关键数字">
+                <path id="connector-path" d="M 876 415 L 1015 320 L 1100 320" />
+                <circle cx="876" cy="415" r="8" />
+              </svg>
+              <div class="callout-box">
+                <div id="callout-value" class="callout-value">203.07亿元</div>
+                <div id="callout-caption" class="callout-caption">Q1归母净利润合计</div>
+              </div>
+            </div>
+          </article>
+
+          <article id="page-translate" class="paper page">
+            <header class="paper-head">
+              <h1 class="report-title">Audience Conversion Research</h1>
+            </header>
+            <div class="paper-body">
+              <p class="english-copy">The study compared first-time visitors with returning audiences across six consecutive months. Total traffic increased steadily, but the strongest commercial signal came from users who returned after their first exposure.</p>
+              <div class="english-band">
+                <div class="english-marker"></div>
+                <div id="english-original" class="english-focus">Repeat viewers generated 64% more conversions than first-time visitors.</div>
+              </div>
+              <div id="translation-slot" class="translation-slot">回访用户的转化贡献，比首次访问用户高64%。</div>
+              <div id="english-lower" class="english-lower">This difference remained visible after controlling for campaign size, channel mix, and seasonal variation. The finding suggests that repeat attention is a better predictor of commercial value than raw reach alone. Teams should therefore measure the quality of return visits, not only total exposure.</div>
+            </div>
+          </article>
+
+          <article id="page-illustration" class="paper page">
+            <header class="paper-head">
+              <h1 class="report-title">内容增长与转化结构报告</h1>
+            </header>
+            <div class="paper-body illustration-grid">
+              <figure class="chart-card">
+                <figcaption id="illustration-title" class="chart-title">三类内容的转化贡献</figcaption>
+                <svg class="bar-chart" viewBox="0 0 520 290" aria-label="内容转化贡献柱状图">
+                  <line x1="42" y1="240" x2="500" y2="240" stroke="#777970" stroke-width="2" />
+                  <line x1="42" y1="28" x2="42" y2="240" stroke="#777970" stroke-width="2" />
+                  <rect class="bar" x="84" y="92" width="82" height="148" rx="4" />
+                  <rect class="bar alt" x="220" y="146" width="82" height="94" rx="4" />
+                  <rect class="bar" x="356" y="48" width="82" height="192" rx="4" />
+                  <text x="90" y="270">短视频</text><text x="230" y="270">图文</text><text x="368" y="270">回访</text>
+                  <text x="105" y="80">62%</text><text x="241" y="134">38%</text><text x="377" y="36">74%</text>
+                </svg>
+                <div class="chart-note">插图必须服务于报表论点，不能成为无关装饰。</div>
+              </figure>
+              <div class="illustration-copy">
+                <h2>增长来自流量，价值来自回访</h2>
+                <p>短视频贡献了最大规模的新增访问，但回访用户在最终转化中的贡献更高。单看播放量会高估增长质量。</p>
+                <p id="illustration-key-data">短视频带来的新增访问占比达到62%，但最终转化率只有3.8%。</p>
+                <div id="illustration-insight" class="insight-chip">应把回访率加入核心考核指标</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="title-layer" class="title-layer clip" data-start="0" data-duration="16" data-track-index="9">
+        <div class="title-window">
+          <div class="window-bar"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span></div>
+          <div id="intro-title" class="intro-title">财报重点</div>
+          <div class="intro-rule"></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const defaults = {
+        introTitle: "财报重点",
+        reportTitle: "2026年第一季度经营数据报告",
+        periodLabel: "2026 Q1",
+        keyData: "样本企业合计实现营业收入3525.77亿元，同比增长21.7%；实现归母净利润203.07亿元。",
+        explanation: "利润增长明显快于收入增长，说明盈利质量正在改善。",
+        englishOriginal: "Repeat viewers generated 64% more conversions than first-time visitors.",
+        chineseTranslation: "回访用户的转化贡献，比首次访问用户高64%。",
+        insertedText: "回访用户的转化贡献，比首次访问用户高64%。",
+        calloutValue: "203.07亿元",
+        calloutCaption: "Q1归母净利润合计",
+        illustrationTitle: "三类内容的转化贡献",
+        effectMode: "callout",
+        cameraAngle: "auto",
+        showTitleIntro: 1,
+        accentColor: "#00d997",
+      };
+      const variables = { ...defaults, ...(window.__hyperframes?.getVariables?.() || {}) };
+      document.documentElement.style.setProperty("--accent", variables.accentColor);
+      document.getElementById("intro-title").textContent = variables.introTitle;
+      document.querySelectorAll(".report-title").forEach((node) => { node.textContent = variables.reportTitle; });
+      document.querySelectorAll(".period-label").forEach((node) => { node.textContent = variables.periodLabel; });
+      document.getElementById("callout-key-data").textContent = variables.keyData;
+      document.getElementById("callout-value").textContent = variables.calloutValue;
+      document.getElementById("callout-caption").textContent = variables.calloutCaption;
+      document.getElementById("english-original").textContent = variables.englishOriginal;
+      document.getElementById("translation-slot").textContent = variables.insertedText || variables.chineseTranslation || variables.explanation;
+      document.getElementById("illustration-title").textContent = variables.illustrationTitle;
+      document.getElementById("illustration-key-data").textContent = variables.keyData;
+      document.getElementById("illustration-insight").textContent = variables.explanation;
+
+      const mode = ["callout", "translate", "explain", "illustration"].includes(variables.effectMode) ? variables.effectMode : "callout";
+      const pageMode = mode === "explain" ? "translate" : mode;
+      const activePage = document.getElementById(`page-${pageMode}`);
+      document.querySelectorAll(".page").forEach((page) => { page.style.opacity = page === activePage ? "1" : "0"; });
+
+      const angleNames = ["left", "right", "top"];
+      const contentHash = [...`${variables.reportTitle}${variables.keyData}`].reduce((sum, character) => sum + character.charCodeAt(0), 0);
+      const angleName = variables.cameraAngle === "auto" ? angleNames[contentHash % angleNames.length] : variables.cameraAngle;
+      const anglePresets = {
+        left: { rotationX: 5, rotationY: -9, rotationZ: -2.8, x: -30, y: 24 },
+        right: { rotationX: 4, rotationY: 9, rotationZ: 2.5, x: 24, y: 20 },
+        top: { rotationX: 1.5, rotationY: -2, rotationZ: -0.8, x: 0, y: 4 },
+      };
+      const angle = anglePresets[angleName] || anglePresets.left;
+      const introEnabled = Number(variables.showTitleIntro) !== 0;
+      const paperStart = introEnabled ? 3.05 : 0.22;
+
+      window.__timelines = window.__timelines || {};
+      const timeline = gsap.timeline({ paused: true });
+      gsap.set("#paper-stage", { transformPerspective: 1500, ...angle });
+      gsap.set(".title-window", { opacity: introEnabled ? 1 : 0 });
+      gsap.set("#paper-layer", { opacity: 1 });
+      gsap.set(".focus-marker, .english-marker", { scaleX: 0 });
+      gsap.set(".callout-box, .translation-slot, .connector", { opacity: 0 });
+      gsap.set(".bar", { scaleY: 0 });
+
+      if (introEnabled) {
+        timeline.fromTo(".title-window", { opacity: 0, scale: 0.78, y: -28 }, { opacity: 1, scale: 1, y: 0, duration: 0.72, ease: "expo.out" }, 0.18);
+        timeline.fromTo("#intro-title", { opacity: 0, x: 52, scaleX: 0.82 }, { opacity: 1, x: 0, scaleX: 1, duration: 0.85, ease: "power3.out" }, 0.42);
+        timeline.fromTo(".intro-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "circ.out" }, 0.7);
+        timeline.to(".title-window", { opacity: 0, scale: 0.9, y: -45, duration: 0.34, ease: "power3.in" }, 2.62);
+      }
+
+      timeline.fromTo("#paper-stage", {
+        opacity: 0,
+        y: angle.y + 760,
+        rotationX: angle.rotationX + 18,
+        rotationY: angle.rotationY * 1.6,
+        rotationZ: angle.rotationZ * 2.2,
+        scale: 0.82,
+      }, {
+        opacity: 1,
+        y: angle.y,
+        rotationX: angle.rotationX,
+        rotationY: angle.rotationY,
+        rotationZ: angle.rotationZ,
+        scale: 1,
+        duration: 1.15,
+        ease: "expo.out",
+      }, paperStart);
+      timeline.fromTo(".back-two", { x: 120, y: 54, opacity: 0 }, { x: 0, y: 0, opacity: 0.68, duration: 0.82, ease: "power4.out" }, paperStart + 0.26);
+      timeline.fromTo(".back-one", { x: 72, y: 32, opacity: 0 }, { x: 0, y: 0, opacity: 0.82, duration: 0.76, ease: "power4.out" }, paperStart + 0.42);
+
+      if (mode === "callout") {
+        timeline.fromTo(".focus-marker", { scaleX: 0 }, { scaleX: 1, duration: 1.05, ease: "power2.inOut" }, paperStart + 3.65);
+        timeline.to("#paper-stage", { x: angle.x - 42, y: angle.y - 34, scale: 1.075, rotationY: angle.rotationY * 0.64, duration: 1.65, ease: "expo.out" }, paperStart + 4.7);
+        timeline.fromTo("#connector-path", { strokeDasharray: 420, strokeDashoffset: 420 }, { strokeDashoffset: 0, duration: 0.72, ease: "power2.out" }, paperStart + 7.35);
+        timeline.fromTo(".connector", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "none" }, paperStart + 7.35);
+        timeline.fromTo(".callout-box", { opacity: 0, scale: 0.72, x: 52, y: -30 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.58, ease: "back.out(1.35)" }, paperStart + 7.85);
+        timeline.to(".callout-box", { scale: 1.035, duration: 0.28, yoyo: true, repeat: 1, ease: "sine.inOut" }, paperStart + 9.2);
+      } else if (mode === "translate" || mode === "explain") {
+        timeline.fromTo(".english-marker", { scaleX: 0 }, { scaleX: 1, duration: 0.92, ease: "power2.inOut" }, paperStart + 2.25);
+        timeline.to("#english-lower", { y: 104, duration: 0.74, ease: "power3.inOut" }, paperStart + 3.55);
+        timeline.fromTo(".translation-slot", { opacity: 0, scaleX: 0, x: -28 }, { opacity: 1, scaleX: 1, x: 0, duration: 0.78, ease: "expo.out" }, paperStart + 3.72);
+        timeline.to("#paper-stage", { rotationY: angle.rotationY * -0.8, rotationZ: angle.rotationZ * -0.7, x: angle.x + 35, scale: 1.045, duration: 1.75, ease: "expo.out" }, paperStart + 5.2);
+      } else {
+        timeline.fromTo(".chart-card", { opacity: 0, x: -120, rotation: -4 }, { opacity: 1, x: 0, rotation: 0, duration: 0.82, ease: "expo.out" }, paperStart + 1.05);
+        timeline.fromTo(".bar", { scaleY: 0 }, { scaleY: 1, duration: 0.72, stagger: 0.12, ease: "back.out(1.2)" }, paperStart + 1.62);
+        timeline.fromTo(".illustration-copy", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.92, ease: "power4.out" }, paperStart + 1.38);
+        timeline.fromTo(".insight-chip", { opacity: 0, scale: 0.78 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, paperStart + 3.65);
+        timeline.to("#paper-stage", { rotationY: angle.rotationY * -0.55, rotationZ: angle.rotationZ * 0.5, y: angle.y - 25, scale: 1.055, duration: 1.85, ease: "expo.out" }, paperStart + 4.3);
+      }
+
+      timeline.to(".background", { filter: "brightness(1.08)", duration: 6.5, ease: "none" }, paperStart);
+      window.__timelines["paper-report-explainer"] = timeline;
+    </script>
+  </body>
+</html>

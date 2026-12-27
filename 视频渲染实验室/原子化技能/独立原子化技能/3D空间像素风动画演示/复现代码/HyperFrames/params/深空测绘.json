@@ -1,0 +1,13 @@
+{
+  "text": "冰原上空，测绘卫星聚合成形，校准标牌落到它身侧。突然，冰屑击碎了卫星，橙色应急模块重新聚成巡视车。巡视车越过冰面，跃上校准台。测绘记录从校准台向四周铺开，直到布满地表。一叠叠测绘图纸离开地面，在巡视车脚下加速聚成高柱。",
+  "palette": "ion",
+  "shots": [
+    { "source": "冰原上空，测绘卫星聚合成形，校准标牌落到它身侧。", "action": "reveal", "subject": "satellite", "secondary": "token", "duration": 5.2 },
+    { "source": "突然，冰屑击碎了卫星，橙色应急模块重新聚成巡视车。", "action": "impact", "subject": "satellite",
+      "secondary": { "layers": [[".11.", "1111", ".11.", "...."], [".11.", "1111", "111.", ".1.."], ["....", ".11.", ".11.", "...."]] },
+      "result": "rover", "duration": 4.4 },
+    { "source": "巡视车越过冰面，跃上校准台。", "action": "fly", "subject": "rover", "duration": 1.65 },
+    { "source": "测绘记录从校准台向四周铺开，直到布满地表。", "action": "field", "subject": "rover", "duration": 3.8 },
+    { "source": "一叠叠测绘图纸离开地面，在巡视车脚下加速聚成高柱。", "action": "stack", "subject": "rover", "duration": 3.45 }
+  ]
+}

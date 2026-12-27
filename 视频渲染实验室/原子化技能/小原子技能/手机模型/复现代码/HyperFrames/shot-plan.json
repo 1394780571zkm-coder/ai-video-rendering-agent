@@ -1,0 +1,16 @@
+{
+  "category": "reusable-3d-model",
+  "duration_s": 8,
+  "fps": 30,
+  "canvas": { "w": 1920, "h": 1080, "aspect": "16:9" },
+  "style": "本地可复用三维手机模型能力演示",
+  "export": "mp4",
+  "content": {
+    "model_source": "assets/model/explodable-phone-model.js",
+    "primary_uses": ["屏幕内容载体", "完整手机出镜", "倾斜旋转翻面", "产品特写"],
+    "default_state": "assembled",
+    "optional_capability": "只有硬件题材才使用拆解",
+    "demonstrated_states": ["assembled", "reference-pose", "exploding", "fully-exploded"],
+    "screen_modes": ["home", "payment", "custom-texture"]
+  }
+}

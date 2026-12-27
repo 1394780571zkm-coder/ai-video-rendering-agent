@@ -1,0 +1,54 @@
+{
+  "mode": "read",
+  "id": "read.voice",
+  "title": "语音跟随",
+  "scope": "当前提词会话",
+  "source": "自媒体口播神器/teleprompter/提词器/static/index.html",
+  "controls": [
+    {
+      "key": "voiceModeButton",
+      "label": "语音跟随",
+      "purpose": "将提词模式设为根据麦克风识别的朗读进度移动。"
+    },
+    {
+      "key": "teleprompterMicrophone",
+      "label": "麦克风",
+      "purpose": "选择语音输入设备。"
+    },
+    {
+      "key": "refreshMicrophones",
+      "label": "刷新麦克风",
+      "purpose": "重新获取可用输入设备。"
+    },
+    {
+      "key": "teleprompterUseGpu",
+      "label": "使用 GPU",
+      "purpose": "调整本地语音识别加速选项。"
+    },
+    {
+      "key": "teleprompterThreshold",
+      "label": "匹配阈值",
+      "purpose": "调整语音跟随识别的匹配要求。"
+    },
+    {
+      "key": "startVoiceFollow",
+      "label": "开始语音跟随",
+      "purpose": "启动麦克风和朗读进度跟随。"
+    },
+    {
+      "key": "stopVoiceFollow",
+      "label": "停止",
+      "purpose": "停止语音跟随。"
+    },
+    {
+      "key": "previousPromptLine",
+      "label": "上一行",
+      "purpose": "手动将提词定位到上一行。"
+    },
+    {
+      "key": "nextPromptLine",
+      "label": "下一行",
+      "purpose": "手动将提词定位到下一行。"
+    }
+  ]
+}
